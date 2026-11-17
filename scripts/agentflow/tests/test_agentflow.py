@@ -687,5 +687,32 @@ class SmokeDwellUnitTests(unittest.TestCase):
         self.assertEqual(missing, ["REREAD"])
 
 
+class ActiveGameLogUnitTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        sys.path.insert(0, str(REPO / "scripts" / "agentflow"))
+        import flow  # noqa: PLC0415
+
+        cls.active_log = staticmethod(flow._active_game_log)
+
+    def test_newest_of_latest_and_todays_dated_log_wins(self):
+        with tempfile.TemporaryDirectory(prefix="agentflow-log-") as tmp:
+            inst = Path(tmp)
+            latest = inst / "logs" / "latest.log"
+            dated = inst / "logs" / f"{datetime.date.today().isoformat()}.log"
+            latest.parent.mkdir(parents=True)
+            latest.write_text("latest", encoding="utf-8")
+            dated.write_text("dated", encoding="utf-8")
+            numbered = inst / "logs" / f"{datetime.date.today().isoformat()}.1.log"
+            os.utime(latest, (100, 100))
+            os.utime(dated, (200, 200))
+            self.assertEqual(self.active_log(inst), dated)
+            numbered.write_text("numbered", encoding="utf-8")
+            os.utime(numbered, (250, 250))
+            self.assertEqual(self.active_log(inst), numbered)
+            os.utime(latest, (300, 300))
+            self.assertEqual(self.active_log(inst), latest)
+
+
 if __name__ == "__main__":
     unittest.main()

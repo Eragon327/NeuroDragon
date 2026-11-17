@@ -1466,6 +1466,13 @@ def _game_running() -> bool:
     return "minecraft.windows.exe" in out.stdout.lower()
 
 
+def _active_game_log(inst: Path) -> Path:
+    latest = inst / "logs" / "latest.log"
+    dated = list((inst / "logs").glob(f"{datetime.date.today().isoformat()}*.log"))
+    candidates = [path for path in [latest, *dated] if path.is_file()]
+    return max(candidates, key=lambda path: path.stat().st_mtime, default=latest)
+
+
 def cmd_smoke(root: Path, args) -> int:
     profile, error = _load_profile(root, args.profile)
     if profile is None:
@@ -1511,7 +1518,7 @@ def cmd_smoke(root: Path, args) -> int:
     if inst is None:
         print("agentflow: no instance configured")
         return 1
-    log = inst / "logs" / "latest.log"
+    log = _active_game_log(inst)
     exe = Path(args.exe) if args.exe else inst / "Minecraft.Windows.exe"
     if not args.no_launch and not exe.is_file():
         print(f"agentflow: {exe} does not exist")
@@ -1572,6 +1579,11 @@ def cmd_smoke(root: Path, args) -> int:
         text = ""
         first_ok: float | None = None
         while time.time() < deadline:
+            active_log = _active_game_log(inst)
+            if active_log != log:
+                log = active_log
+                offset = 0
+                print(f"agentflow: switched to new game log {log.name}")
             text, _ = _read_since(log, offset)
             ok, missing, forbidden = _eval_profile(profile, text)
             if _smoke_stop(ok, forbidden, first_ok, time.time(), dwell):

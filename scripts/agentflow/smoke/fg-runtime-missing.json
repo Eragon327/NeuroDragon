@@ -1,0 +1,29 @@
+{
+  "name": "fg-runtime-missing",
+  "tier": "L1",
+  "timeout_s": 300,
+  "dwell_s": 10,
+  "why": "F4 fallback: with fg-runtime absent, Streamline stays uninitialized, frame inputs report not-ready, the original swapchain keeps presenting and VV SR continues to evaluate in a world.",
+  "requires": [
+    "\\[fg\\] streamline: runtime not found at .*fg-runtime",
+    "\\[fg\\] native swapchain left to overlay 0x[0-9a-f]+",
+    "安装游戏内面板：完成",
+    "\\[fg\\] inputs: ready=0 frame=\\d+ reason=exports-missing",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b",
+    "\\[eval\\] f=\\d+ .*ret=0x0*1(?:\\s|$)"
+  ],
+  "forbids": [
+    "\\[fg\\] streamline: slUpgradeInterface",
+    "\\[fg\\] streamline: DLSS_G transition mode=1",
+    "\\[fg\\] streamline: DLSS_G state .*presented=2",
+    "0x887A0005",
+    "\\[fg\\] device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 2,
+    "\\[eval\\] f=\\d+ .*ret=0x0*1(?:\\s|$)": 3
+  }
+}
