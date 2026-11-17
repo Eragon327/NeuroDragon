@@ -1,0 +1,157 @@
+[2026-11-17 13:21:16.948 IFO][LeviLamina]                                                                       
+[2026-11-17 13:21:16.948 IFO][LeviLamina]          _               _ _                    _                     
+[2026-11-17 13:21:16.948 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-11-17 13:21:16.948 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-11-17 13:21:16.948 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-11-17 13:21:16.948 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-11-17 13:21:16.948 IFO][LeviLamina]                                                                       
+[2026-11-17 13:21:16.948 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-11-17 13:21:16.948 IFO][LeviLamina]                                                                       
+[2026-11-17 13:21:16.948 IFO][LeviLamina]                                                                       
+[2026-11-17 13:21:16.948 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-11-17 13:21:16.948 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-11-17 13:21:17.346 IFO][CrashLogger] CrashLogger 启用成功
+[2026-11-17 13:21:17.348 IFO][LeviLamina] 正在加载模组……
+[2026-11-17 13:21:17.350 IFO][LeviLamina] 正在加载 NeuroDragon v0.1.0
+[2026-11-17 13:21:17.673 DBG][NeuroDragon] [fg] hook CreateDXGIFactory at 0x7ff9b6901590
+[2026-11-17 13:21:17.727 DBG][NeuroDragon] [fg] hook CreateDXGIFactory1 at 0x7ff9b69003e0
+[2026-11-17 13:21:17.779 DBG][NeuroDragon] [fg] hook CreateDXGIFactory2 at 0x7ff9b6948d50
+[2026-11-17 13:21:17.828 DBG][NeuroDragon] [fg] hook D3D12CreateDevice at 0x7ff902346b50
+[2026-11-17 13:21:17.828 DBG][NeuroDragon] [fg] swapchain probe installed t=11870.5ms hooks=1 dxgi=0x7ff9b68f0000
+[2026-11-17 13:21:17.833 DBG][NeuroDragon] NR model already in place, skipping (E:\LeviLauncher\versions\1.26.51.01\nvngx_dlssnr.dll , 254 MB)
+[2026-11-17 13:21:17.833 IFO][LeviLamina] NeuroDragon 已加载
+[2026-11-17 13:21:17.833 IFO][LeviLamina] 已加载 1 个模组
+[2026-11-17 13:21:22.659 WRN][Server] <LVL|3857907712> Migration started
+[2026-11-17 13:21:22.661 WRN][Server] <LVL|3857907712> Migration completed in 0.001000 seconds
+[2026-11-17 13:21:22.744 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=16787.0ms tid=30908 hr=0x00000000 factory=0x2cceffffff0 caller=NeuroDragon.dll +0x34c0b <- NeuroDragon.dll +0x346d3 <- Minecraft.Windows.exe +0xe00f420 <- Minecraft.Windows.exe +0xdf90ef7 <- Minecraft.Windows.exe +0xdfc61ce <- Minecraft.Windows.exe +0xdfc4991
+[2026-11-17 13:21:22.812 DBG][NeuroDragon] [fg] hook IDXGIFactory::CreateSwapChain at 0x7ff9b691a8f0
+[2026-11-17 13:21:22.882 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForHwnd at 0x7ff9b691c430
+[2026-11-17 13:21:22.953 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForCoreWindow at 0x7ff9b6983f20
+[2026-11-17 13:21:23.057 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForComposition at 0x7ff9b691c5b0
+[2026-11-17 13:21:23.057 DBG][NeuroDragon] [fg] streamline: init attempt
+[2026-11-17 13:21:23.057 DBG][NeuroDragon] [fg] streamline: runtime not found at E:\LeviLauncher\versions\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-11-17 13:21:23.104 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=17147.0ms tid=30908 hr=0x00000000 factory=0x2ccfe3d17e0 caller=NeuroDragon.dll +0x34c0b <- NeuroDragon.dll +0x34753 <- D3D12Core.dll +0x324a4 <- D3D12Core.dll +0x30ffc <- D3D12Core.dll +0x2f596 <- D3D12Core.dll +0x2f388
+[2026-11-17 13:21:23.597 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=17639.3ms tid=30908 hr=0x00000000 factory=0x2ccfed0a850 caller=NeuroDragon.dll +0x34c0b <- NeuroDragon.dll +0x346d3 <- NvCamera64.dll +0x1eace1 <- NvCamera64.dll +0x6d762 <- NvCamera64.dll +0x6d071 <- NvCamera64.dll +0x2e4ff
+[2026-11-17 13:21:23.686 DBG][NeuroDragon] [fg] device created 0x2ccfe779b50 caller=NeuroDragon.dll +0x34804 <- Minecraft.Windows.exe +0xdf911e6 <- Minecraft.Windows.exe +0xdfc61ce <- Minecraft.Windows.exe +0xdfc4991 <- Minecraft.Windows.exe +0xb72a8c8 <- Minecraft.Windows.exe +0xb72c440
+[2026-11-17 13:21:24.024 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd req t=18066.2ms tid=30908 factory=0x2cceffffff0 device=0x2cce9ca67b0 hwnd=0x40b6e 2560x1369 fmt=28 buffers=3 usage=0x20 flags=0x42 effect=3 scaling=0 caller=NeuroDragon.dll +0x366b0 <- NeuroDragon.dll +0x36438 <- Minecraft.Windows.exe +0xe00fd69 <- Minecraft.Windows.exe +0xdf939c2 <- Minecraft.Windows.exe +0xdfc61ce <- Minecraft.Windows.exe +0xdfc4991
+[2026-11-17 13:21:24.032 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd done t=18074.2ms hr=0x00000000 chain=0x2cd562bd830
+[2026-11-17 13:21:24.088 DBG][NeuroDragon] [fg] first flip t=18130.3ms context=0x2cc80000040 swapChain=0x2cd562bd830
+[2026-11-17 13:21:24.140 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain::Present at 0x7ff9b68f84c0
+[2026-11-17 13:21:24.196 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain1::Present1 at 0x7ff9b68f89a0
+[2026-11-17 13:21:24.250 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain3::ResizeBuffers1 at 0x7ff9b698c1b0
+[2026-11-17 13:21:24.250 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1 reason=exports-missing
+[2026-11-17 13:21:24.266 IFO][NeuroDragon] [fg] inputs: ready=0 frame=2 reason=exports-missing
+[2026-11-17 13:21:24.271 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3 reason=exports-missing
+[2026-11-17 13:21:26.193 WRN][Server] <LVL|3857907712> Time played notifier not required for 'zh_CN'
+[2026-11-17 13:21:26.208 IFO][LeviLamina] 正在启用模组……
+[2026-11-17 13:21:26.208 IFO][LeviLamina] 正在启用 NeuroDragon v0.1.0
+[2026-11-17 13:21:26.208 DBG][NeuroDragon] [probe] 模块已 PIN（禁用后仍需重启游戏才能彻底卸载）
+[2026-11-17 13:21:26.208 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-11-17 13:21:26.209 IFO][NeuroDragon] [fg] inputs: ready=0 frame=173 reason=exports-missing
+[2026-11-17 13:21:26.372 DBG][NeuroDragon] [nr] level 监听 join=true exit=true
+[2026-11-17 13:21:26.463 DBG][NeuroDragon] [sr] frame-context hook @ 0x7ff6f7aa53c0
+[2026-11-17 13:21:26.530 DBG][NeuroDragon] [vv] taau hooked at 0x7ff6f522f860 (rva 0xb74f860)
+[2026-11-17 13:21:26.584 DBG][NeuroDragon] [vv] level listeners join=true exit=true tick=true
+[2026-11-17 13:21:26.644 DBG][NeuroDragon] [vv] taau draw hooked at 0x7ff6f5232820 (rva 0xb752820)
+[2026-11-17 13:21:26.644 DBG][NeuroDragon] [vv] texture table: layout ok (rva 0xdfa4214 -> global 0x12006060); ctx resolved on first sample
+[2026-11-17 13:21:26.705 DBG][NeuroDragon] [vv] material texture hooked at 0x7ff6f7ad64e0 (rva 0xdff64e0)
+[2026-11-17 13:21:26.705 WRN][NeuroDragon] [vv] D3D12CreateDevice not hooked; render targets stay unresolved
+[2026-11-17 13:21:26.705 IFO][NeuroDragon] [vv] options: marker './mods/NeuroDragon\config\force_bilinear.flag' present=0 (mod dir './mods/NeuroDragon'), 'E:\LeviLauncher\versions\1.26.51.01\force_bilinear.flag' present=0
+[2026-11-17 13:21:26.764 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-11-17 13:21:26.766 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=20808.2ms tid=30908 hr=0x00000000 factory=0x2cd716644b0 caller=NeuroDragon.dll +0x34c0b <- NeuroDragon.dll +0x34753 <- D3D12Core.dll +0x324a4 <- D3D12Core.dll +0x30ffc <- D3D12Core.dll +0x2f596 <- D3D12Core.dll +0x2f388
+[2026-11-17 13:21:26.766 DBG][NeuroDragon] [fg] device created 0x2ccfe779b50 caller=NeuroDragon.dll +0x34804 <- NeuroDragon.dll +0x83cc9 <- NeuroDragon.dll +0x39f2e <- NeuroDragon.dll +0x3ab3d <- LeviLamina.dll +0xa376c <- LeviLamina.dll +0xa53d8
+[2026-11-17 13:21:26.861 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=20903.5ms tid=30908 hr=0x00000000 factory=0x2cd716644b0 caller=NeuroDragon.dll +0x34c0b <- NeuroDragon.dll +0x346d3 <- NeuroDragon.dll +0x83de2 <- NeuroDragon.dll +0x39f2e <- NeuroDragon.dll +0x3ab3d <- LeviLamina.dll +0xa376c
+[2026-11-17 13:21:26.861 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd req t=20903.5ms tid=30908 factory=0x2cd716644b0 device=0x2ccfea37c80 hwnd=0x90e86 8x8 fmt=28 buffers=2 usage=0x20 flags=0x0 effect=4 scaling=0 caller=NeuroDragon.dll +0x366b0 <- NeuroDragon.dll +0x36438 <- NeuroDragon.dll +0x83e6d <- NeuroDragon.dll +0x39f2e <- NeuroDragon.dll +0x3ab3d <- LeviLamina.dll +0xa376c
+[2026-11-17 13:21:26.866 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd done t=20908.3ms hr=0x00000000 chain=0x2cd89434020
+[2026-11-17 13:21:26.938 WRN][NeuroDragon] overlay: DXGI hooks could not be installed; will retry
+[2026-11-17 13:21:27.136 IFO][NeuroDragon] 安装游戏内面板：失败，用时 371 ms
+[2026-11-17 13:21:27.136 WRN][NeuroDragon] overlay: not installed yet; the probe watcher will retry
+[2026-11-17 13:21:27.136 IFO][LeviLamina] 已在 0.9 秒内启用 1 个模组
+[2026-11-17 13:21:27.197 DBG][NeuroDragon] [vv] taau #1 viewport=2560x1369+0,0 mode=0(Taau) factor=0.7500 dynScale=1.0000 jitter=14 clipping=true mvFilter=false varianceBias=0.750..1.250 minFactor=0.250 targetFps=30.0 pixelScaling=5.000 smoothing=0.300 submits=0 lists=0
+[2026-11-17 13:21:27.197 DBG][NeuroDragon] [vv] texture table ctx=0x2cc80000040 (global rva 0x12006060); handle->native is a plain read
+[2026-11-17 13:21:27.200 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.203 IFO][NeuroDragon] [sr] ctx call #1 engine=000002CC80000040 ctx=000002CCF24ED780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.203 IFO][NeuroDragon] [sr] ctx #1 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:27.412 DBG][NeuroDragon] [vv] taau #2 viewport=2560x1369+0,0 mode=0(Taau) factor=0.7500 dynScale=1.0000 jitter=15 clipping=true mvFilter=false varianceBias=0.750..1.250 minFactor=0.250 targetFps=30.0 pixelScaling=5.000 smoothing=0.300 submits=0 lists=0
+[2026-11-17 13:21:27.414 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.414 IFO][NeuroDragon] [sr] ctx call #2 engine=000002CC80000040 ctx=000002CCF166CDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.414 IFO][NeuroDragon] [sr] ctx #2 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:27.424 DBG][NeuroDragon] [vv] taau #3 viewport=2560x1369+0,0 mode=0(Taau) factor=0.7500 dynScale=1.0000 jitter=0 clipping=true mvFilter=false varianceBias=0.750..1.250 minFactor=0.250 targetFps=30.0 pixelScaling=5.000 smoothing=0.300 submits=0 lists=0
+[2026-11-17 13:21:27.427 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.428 IFO][NeuroDragon] [sr] ctx call #3 engine=000002CC80000040 ctx=000002CCF24ED780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.428 IFO][NeuroDragon] [sr] ctx #3 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:27.433 DBG][NeuroDragon] [vv] taau #4 viewport=2560x1369+0,0 mode=0(Taau) factor=0.7500 dynScale=1.0000 jitter=1 clipping=true mvFilter=false varianceBias=0.750..1.250 minFactor=0.250 targetFps=30.0 pixelScaling=5.000 smoothing=0.300 submits=0 lists=0
+[2026-11-17 13:21:27.435 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.436 IFO][NeuroDragon] [sr] ctx call #4 engine=000002CC80000040 ctx=000002CCF166CDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.436 IFO][NeuroDragon] [sr] ctx #4 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:27.446 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.449 IFO][NeuroDragon] [sr] ctx call #5 engine=000002CC80000040 ctx=000002CCF24ED780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.449 IFO][NeuroDragon] [sr] ctx #5 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:27.465 DBG][NeuroDragon] [vv] arg11 mv material handle=0x002A native=0x2cd6f487450 1920x1026 fmt=10 (role=InputBufferMotionVectors)
+[2026-11-17 13:21:27.466 IFO][NeuroDragon] [sr] ctx call #6 engine=000002CC80000040 ctx=000002CCF166CDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.478 IFO][NeuroDragon] [sr] ctx call #7 engine=000002CC80000040 ctx=000002CCF24ED780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.488 IFO][NeuroDragon] [sr] ctx call #8 engine=000002CC80000040 ctx=000002CCF166CDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.498 IFO][NeuroDragon] [sr] ctx call #9 engine=000002CC80000040 ctx=000002CCF24ED780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:27.508 IFO][NeuroDragon] [sr] ctx call #10 engine=000002CC80000040 ctx=000002CCF166CDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000 valid=1
+[2026-11-17 13:21:28.648 WRN][Server] <LVL|3857907712> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-11-17 13:21:28.648 WRN][Server] <LVL|3857907712> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-11-17 13:21:29.200 WRN][Server] <LVL|3857907712> Connecting to websocket at: wss://signaling-tm-eastasia.franchise.minecraft-services.net/ws/v1.0/messaging/connect
+[2026-11-17 13:21:30.160 IFO][NeuroDragon] [fg] inputs: ready=0 frame=600 reason=exports-missing
+[2026-11-17 13:21:31.502 IFO][NeuroDragon] [sr] ctx #600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:34.155 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1200 reason=exports-missing
+[2026-11-17 13:21:35.025 IFO][NeuroDragon] [sr] ctx #1200 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:37.179 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1800 reason=exports-missing
+[2026-11-17 13:21:38.060 IFO][NeuroDragon] [sr] ctx #1800 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:40.210 IFO][NeuroDragon] [fg] inputs: ready=0 frame=2400 reason=exports-missing
+[2026-11-17 13:21:41.090 IFO][NeuroDragon] [sr] ctx #2400 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:43.297 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3000 reason=exports-missing
+[2026-11-17 13:21:44.271 IFO][NeuroDragon] [sr] ctx #3000 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:46.526 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3600 reason=exports-missing
+[2026-11-17 13:21:47.391 IFO][NeuroDragon] [sr] ctx #3600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:49.546 IFO][NeuroDragon] [fg] inputs: ready=0 frame=4200 reason=exports-missing
+[2026-11-17 13:21:50.431 IFO][NeuroDragon] [sr] ctx #4200 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:52.581 IFO][NeuroDragon] [fg] inputs: ready=0 frame=4800 reason=exports-missing
+[2026-11-17 13:21:53.481 IFO][NeuroDragon] [sr] ctx #4800 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:21:56.141 IFO][NeuroDragon] [fg] inputs: ready=0 frame=5400 reason=exports-missing
+[2026-11-17 13:21:57.061 IFO][NeuroDragon] [sr] ctx #5400 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000
+[2026-11-17 13:21:57.152 WRN][Server] <LVL|3857907712> Packet rate limiting enabled
+[2026-11-17 13:21:57.182 WRN][Server] <LVL|3857907712> Pack Stack - None
+[2026-11-17 13:21:58.503 WRN][Server] <LVL|3857907712> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-11-17 13:21:58.691 WRN][Server] <LVL|3857907712> Player connected: Eragon3276538, xuid: 2535409079292133
+[2026-11-17 13:21:58.865 WRN][Server] <LVL|3857907712> Player PartyIdUpdate:  pfid: 123BB64BF366A90D, partyid: , isLeader: false
+[2026-11-17 13:22:00.312 WRN][Server] <LVL|3857907712> Player Spawned: Eragon3276538 xuid: 2535409079292133, pfid: 123BB64BF366A90D
+[2026-11-17 13:22:01.128 DBG][NeuroDragon] [vv] world entered; render generation bumped
+[2026-11-17 13:22:01.700 IFO][NeuroDragon] [fg] inputs: ready=0 frame=6000 reason=exports-missing
+[2026-11-17 13:22:03.530 IFO][NeuroDragon] [sr] ctx #6000 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000
+[2026-11-17 13:22:07.830 IFO][NeuroDragon] [fg] inputs: ready=0 frame=6600 reason=exports-missing
+[2026-11-17 13:22:09.561 IFO][NeuroDragon] [sr] ctx #6600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000
+[2026-11-17 13:22:13.860 IFO][NeuroDragon] [fg] inputs: ready=0 frame=7200 reason=exports-missing
+[2026-11-17 13:22:15.632 IFO][NeuroDragon] [sr] ctx #7200 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:19.901 IFO][NeuroDragon] [fg] inputs: ready=0 frame=7800 reason=exports-missing
+[2026-11-17 13:22:21.633 IFO][NeuroDragon] [sr] ctx #7800 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:25.902 IFO][NeuroDragon] [fg] inputs: ready=0 frame=8400 reason=exports-missing
+[2026-11-17 13:22:27.638 IFO][NeuroDragon] [sr] ctx #8400 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:31.907 IFO][NeuroDragon] [fg] inputs: ready=0 frame=9000 reason=exports-missing
+[2026-11-17 13:22:33.633 IFO][NeuroDragon] [sr] ctx #9000 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:37.901 IFO][NeuroDragon] [fg] inputs: ready=0 frame=9600 reason=exports-missing
+[2026-11-17 13:22:39.634 IFO][NeuroDragon] [sr] ctx #9600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:43.897 IFO][NeuroDragon] [fg] inputs: ready=0 frame=10200 reason=exports-missing
+[2026-11-17 13:22:45.630 IFO][NeuroDragon] [sr] ctx #10200 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:49.898 IFO][NeuroDragon] [fg] inputs: ready=0 frame=10800 reason=exports-missing
+[2026-11-17 13:22:51.630 IFO][NeuroDragon] [sr] ctx #10800 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:22:55.888 IFO][NeuroDragon] [fg] inputs: ready=0 frame=11400 reason=exports-missing
+[2026-11-17 13:22:57.620 IFO][NeuroDragon] [sr] ctx #11400 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:01.884 IFO][NeuroDragon] [fg] inputs: ready=0 frame=12000 reason=exports-missing
+[2026-11-17 13:23:03.611 IFO][NeuroDragon] [sr] ctx #12000 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:07.880 IFO][NeuroDragon] [fg] inputs: ready=0 frame=12600 reason=exports-missing
+[2026-11-17 13:23:09.611 IFO][NeuroDragon] [sr] ctx #12600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:13.880 IFO][NeuroDragon] [fg] inputs: ready=0 frame=13200 reason=exports-missing
+[2026-11-17 13:23:15.611 IFO][NeuroDragon] [sr] ctx #13200 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:19.876 IFO][NeuroDragon] [fg] inputs: ready=0 frame=13800 reason=exports-missing
+[2026-11-17 13:23:21.607 IFO][NeuroDragon] [sr] ctx #13800 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:25.877 IFO][NeuroDragon] [fg] inputs: ready=0 frame=14400 reason=exports-missing
+[2026-11-17 13:23:27.607 IFO][NeuroDragon] [sr] ctx #14400 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:31.877 IFO][NeuroDragon] [fg] inputs: ready=0 frame=15000 reason=exports-missing
+[2026-11-17 13:23:33.608 IFO][NeuroDragon] [sr] ctx #15000 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000
+[2026-11-17 13:23:37.877 IFO][NeuroDragon] [fg] inputs: ready=0 frame=15600 reason=exports-missing
+[2026-11-17 13:23:39.610 IFO][NeuroDragon] [sr] ctx #15600 q=0 f=-1.000 extra=1.000 flags=0x0 | engine aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1369 tail=1.000

@@ -1,0 +1,13 @@
+# EXP-0205 postmortem / EXP-0206 premise
+
+Raw evidence: 2026-11-17-EXP-0205-runtime-missing-fail.log
+
+- Lines 31-32: Streamline init stops at missing fg-runtime, before slInit or interface upgrade.
+- Lines 38-41: the first flip nevertheless installs FG Present/Present1/ResizeBuffers1 hooks on the native chain and labels them SL proxy hooks.
+- Lines 66-68: Overlay reports that DXGI hooks cannot be installed and panel installation fails.
+- Lines 123-157: the world is entered and native Present/input frames continue, but there are no VV heartbeats or SR eval lines.
+- SwapchainProbe.cpp:645 installs the chain hooks without checking whether nativeInterface(swapChain) differs from swapChain. Overlay.cpp:1409 uses MH_CreateHook on the same native targets, so the FG hooks prevent Overlay from owning them.
+
+Single runtime change for EXP-0206: call streamline::nativeInterface before installing the chain hooks. If it returns the input chain, leave Present/Present1/ResizeBuffers1 to Overlay and log the explicit native fallback. Proxy behavior remains unchanged.
+
+Test infrastructure issue found in the same run: after the local date changed, the game wrote logs/2026-11-17.log while flow.py smoke still monitored logs/latest.log. Select the newest of latest.log and today's dated log so the replayed assertions run against the actual process output; this does not change the runtime experiment variable.

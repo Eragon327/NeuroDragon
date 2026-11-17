@@ -1,0 +1,10 @@
+{
+  "configuration": "release --test=n",
+  "dll_sha256": "6bbc931cba566a818f6436556816db9c028058d303731e4fc60edd420474f034",
+  "dll_size": 1219072,
+  "markers": {
+    "swapchain probe installed": false,
+    "hook CreateDXGIFactory": false,
+    "native swapchain left to overlay": false
+  }
+}

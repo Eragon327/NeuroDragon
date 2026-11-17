@@ -1,0 +1,11 @@
+{
+  "configuration": "release --test=y",
+  "dll_sha256": "649e5726de66f417498702dd273d0e72008b1ea2e8aafe5058e599eb0314108b",
+  "deployed_dll_sha256": "649e5726de66f417498702dd273d0e72008b1ea2e8aafe5058e599eb0314108b",
+  "deployed_matches": true,
+  "dll_size": 1371136,
+  "markers": {
+    "swapchain probe installed": true,
+    "native swapchain left to overlay": true
+  }
+}

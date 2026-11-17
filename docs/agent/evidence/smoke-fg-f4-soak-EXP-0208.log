@@ -1,0 +1,8 @@
+# agentflow smoke fg-f4-soak on EXP-0208
+# started 2026-11-17T13:47:33.936+08:00  verdict=FAIL elapsed=420s
+# tree 734a59baea2cb579  head 80c331ed
+# dll not deployed for this exp
+# profile D:\Documents\NeuroDragon\main\scripts\agentflow\smoke\fg-f4-soak.json
+# requires=['\\[fg\\] streamline: native swapchain 0x[0-9a-f]+ <- proxy 0x[0-9a-f]+', '\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 accepted=1', '\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2', '\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0', '\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b']
+# missing=['\\[fg\\] streamline: native swapchain 0x[0-9a-f]+ <- proxy 0x[0-9a-f]+', '\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 accepted=1', '\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2', '\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0', '\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b', '\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2 x0/3', '\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0 x0/3', '\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b x0/3']  forbidden=[]
+# log E:\LeviLauncher\versions\1.26.51.01\logs\2026-11-17.3.log offset 6567970 -> 6567970

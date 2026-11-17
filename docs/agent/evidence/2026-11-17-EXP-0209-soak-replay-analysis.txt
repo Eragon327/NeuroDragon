@@ -1,0 +1,11 @@
+# EXP-0208 collection postmortem / EXP-0209 replay premise
+
+- `smoke-fg-f4-soak-EXP-0208.log` monitored the previous process's `2026-11-17.3.log` from byte offset 6567970. It therefore missed every assertion and closed EXP-0208 as a collection failure.
+- The actual client wrote `2026-11-17.4.log`, preserved independently as `2026-11-17-EXP-0208-soak-actual.log`.
+- In that raw log, the first qualifying SR heartbeat is 13:48:41.132 and the last is 13:55:56.181: more than seven minutes of world rendering, exceeding the requested 300-second soak. Fixed 2x and valid inputs recur throughout; steady heartbeats report injected +300/+600, skipped +0 and rebuilds=0.
+- Normal exit follows: DLSS_G shutdown begins at 13:56:00.665 and returns 0 at 13:56:01.412.
+- `flow.py smoke --profile fg-f4-soak --replay docs/agent/evidence/2026-11-17-EXP-0208-soak-actual.log` prints PASS.
+
+Root cause of the collection failure: cmd_smoke selected the active log and byte offset before launching the game. The new process created a new numbered log after that selection. The loop now reselects the active log each second and switches to offset zero when a new file appears; the existing unit test now covers a numbered log created after an earlier selection.
+
+No runtime code or deployed DLL changes are needed for EXP-0209. Replay the preserved raw soak with the corrected profile, then use it as the long-run leg of FG-F4.

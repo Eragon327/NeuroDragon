@@ -643,7 +643,15 @@ HRESULT STDMETHODCALLTYPE proxyResizeBuffers1Detour(
 } // namespace
 
 void installSwapChainHook(void* swapChain) {
-    if (!swapChain || gProxyChainHooked.exchange(true, std::memory_order_acq_rel)) return;
+    if (!swapChain) return;
+    if (neurodragon::fg::streamline::nativeInterface(swapChain) == swapChain) {
+        ND_DEBUG(
+            "[fg] native swapchain left to overlay 0x{:x}",
+            reinterpret_cast<std::uintptr_t>(swapChain)
+        );
+        return;
+    }
+    if (gProxyChainHooked.exchange(true, std::memory_order_acq_rel)) return;
 
     auto*           base = static_cast<IUnknown*>(swapChain);
     IDXGISwapChain3* chain3{};
