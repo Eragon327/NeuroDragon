@@ -16,7 +16,7 @@
 ```
 阶段 1  NR + SR 主体              进行中（用户判定：一半）
 阶段 2  NR/SR 接进 VV，替掉 TAAU   M6：B0 / B1a / B1c 已通过（切点、颜色、编码定死），B2 开工
-阶段 3  FG（帧生成）              未开始（此前判「不排期」，2026-10-24 改为排进来）
+阶段 3  FG（帧生成）              F0–F4 已通过（2026-11-17）：VV + DLSS-G 固定 2x、直通回退与完整回归
 阶段 4  RR（光线重建）            最后尝试，可能结构性不可做（判据见 §5）
 ```
 
@@ -37,7 +37,7 @@
 |---|---|---|---|---|
 | 1 | NR 神经渲染 + SR 超分（RT 路线，复用引擎 DLSS） | 🟡 一半 | NR 批 1–4；SR 的 S1–S3 | [nr](specs/nr.md) / [sr](specs/sr.md) / [trp](specs/trp.md) |
 | 2 | NR + SR 接入 VV 管线，替代 TAAU | 🟡 R3 阶段 A–D 与 F1–F3 均已通过（EXP-0058/0061/0062/0063/0065/0067/0068/0070/0073/0074/0076）：draw 级 suppress、旧路径清理、出存档继续 DLSS、同帧无偏色 | M4 → M5 → M6 停在覆盖后缓冲；2026-10-28 改走 **R3**（A 纯色 ✅ → B DLSS ✅ → C 引擎 MV ✅ → D 收口 ✅ → F1–F3 ✅） | [vv](specs/vv.md) §34–§35 |
-| 3 | FG 帧生成 | 🟡 **F0 通过**（EXP-0119/0121）：`load()` 早于链创建；hudless = `listCount-3` | F0 ✅ → F1：Streamline 包装链（DLSSG=eOff） | [fg](specs/fg.md) |
+| 3 | FG 帧生成 | ✅ **F0–F4 通过**（2026-11-17）：固定 2x、原生直通回退、完整交互矩阵与 7 分钟 soak | Streamline 代理链 + 每帧 Depth/MV/Hudless + UI 后 dispatch；EXP-0206/0207/0209/0210 | [fg](specs/fg.md) |
 | 4 | RR 光线重建（尝试） | ⬜ 未开始，**可能不可做** | 先答 §5 的决定性问题 | [nr](specs/nr.md) §12 |
 
 ## 2. 阶段 1：NR + SR（用户判定：一半）
@@ -121,9 +121,10 @@ Mac/Windows 点位与 F0–F4 验收见 [specs/fg.md](specs/fg.md)。
 2. ✅ 不需要 P3/P5 符号：list 级边界 `listCount-3`（世界写入后、UI 前）取得无 HUD 的最终 LDR；
    splash/toast/头像/快捷栏/准星都在 UI list（N-2）（EXP-0121）。
 
-VV 的 Depth/MV 与 D3D12 注入链已经在阶段 2 打通，不再是未开工项。Streamline 运行时搜索路径、
-交换链包装、输入 fence 和 UI 后 Present 调度按 FG spec 的 F0–F4 顺序验证；每步失败都直通原始 Present，
-不影响已经完成的 SR。当前下一步是 **F1：Streamline 包装链（DLSSG=eOff）**。
+**2026-11-17 F0–F4 全部通过**：Streamline 代理链、每帧 Depth/MV/Hudless、固定 2x、
+FG 开关、进出世界、菜单直通、F11/拖窗、截图与正常退出均有日志证据（EXP-0207）；
+缺失运行库时原生链留给 Overlay，SR 不受影响（EXP-0205/0206）；连续 7 分钟 soak 与最终重建 DLL
+启动回归通过（EXP-0209/0210）。MFG、动态倍率、FSR-FG/XeFG 与 RT 线仍不在本阶段范围。
 
 ### 4.4 明确不碰
 

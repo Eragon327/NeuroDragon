@@ -1,6 +1,6 @@
 # FG：VV 线 DLSS-G 帧生成
 
-> **状态**：设计已定，尚未实施（2026-10-29）。
+> **状态**：F0–F4 实施与实机回归完成（2026-11-17，EXP-0206/0207/0209/0210）。
 >
 > **路线选择**：先做 **VV + DLSS-G 固定 2x + Streamline**，RT 线后排。
 > **呈现语义**：按用户决定，**FG dispatch 放在全部游戏 UI 合成之后、原始 Present 之前**。
@@ -137,22 +137,24 @@ P6 flip / Present：FG dispatch → 原始 Present
 - ~~游戏实际使用哪个 swapchain 创建入口~~ **已答（2026-10-30，EXP-0119）**：
   `CreateDXGIFactory1` → `CreateSwapChainForHwnd`；钩子装在 `load()` 就早于创建。
   剩下的是 Streamline 包装这条已存在的链（F1），不是时序。
-- Streamline DLSS-G 与当前直连 NGX 的 VV DLSS-SR 是否能在同一进程稳定共存。
-- SL 常量与 VV 矩阵、MV 坐标、reversed-Z 的完整对应。
-- MPO/DWM、VRR、全屏切换与输入延迟的实机表现。
+- ~~Streamline DLSS-G 与当前直连 NGX 的 VV DLSS-SR 是否能在同一进程稳定共存~~
+  **已答（EXP-0200/0202/0203）**：三槽与逐槽描述符下 SR/FG 持续推进，空载及外部 GPU 高负载均成立。
+- ~~SL 常量与 VV 矩阵、MV 坐标、reversed-Z 的完整对应~~ **已答（F2/F3）**：
+  常量来自同帧 TAA 快照并携带引擎 jitter；实际 `presented=2` 与新鲜输入已验证。
+- MPO/DWM、VRR 与输入延迟仍是观察项；F11、全屏和拖窗回归已通过，不扩大为新的画质或延迟承诺。
 
 IDB 工作遵守现有协议：主 agent 使用 canon/已服务反编译快照；新函数由锚点会话服务，
 不为 FG 单独并发打开库。
 
 ## 5. 目标架构
 
-建议新增独立 `fg/` 模块，不把 FG 塞进 NR 或 VV SR：
+实现为独立 `fg/` 模块，不把 FG 塞进 NR 或 VV SR：
 
 ```text
-fg/Streamline.*     DLL 搜索、slInit/slSetD3DDevice、feature 函数绑定、日志与关闭
-fg/Swapchain.*      factory/swapchain 创建、FG Present、Resize 与直通回退
-fg/FrameInputs.*    帧号、Depth/MV/hudless 标记、SL 常量、输入 fence
-fg/Config.*         开关、固定 2x、诊断状态（也可并入现有 config 体系）
+fg/Streamline.*      DLL 搜索、slInit/slSetD3DDevice、feature 函数绑定、日志与关闭
+fg/SwapchainProbe.*  factory/swapchain 创建、FG Present、Resize 与直通回退
+fg/FrameInputs.*     帧号、Depth/MV/hudless 标记、SL 常量、输入 fence
+fg/HudlessProbe.*    世界写入后、UI 前的最终 LDR hudless
 ```
 
 与现有代码的接线：
@@ -161,8 +163,9 @@ fg/Config.*         开关、固定 2x、诊断状态（也可并入现有 confi
   之前（EXP-0119 证明早于游戏创建）；`enable()` 太晚。Overlay 的临时 DXGI 对象必须绕过
   升级后的 factory（F1）。
 - `vv/VvSr.cpp`：只发布已经验证的 Depth/MV 与帧常量，不让 SR 拥有 FG 生命周期。
-- P3/P5 新钩子：复制最终 LDR hudless；不拿 `arg10` 冒充。
-- `ui/Overlay.cpp`：面板绘制后、原始 `Present/Present1` 前调用 FG dispatch。
+- `fg/HudlessProbe.cpp`：按 list 边界复制最终 LDR hudless；不拿 `arg10` 冒充。
+- `ui/Overlay.cpp`：在原生 Present 绘制诊断面板；FG dispatch 由 Streamline 代理 Present 完成，
+  诊断面板不作为 hudless 输入。原生链则完整留给 Overlay，不安装 FG 的代理链钩子。
 - `NeuroDragon::disable()`：先停新帧与 FG，再按 GPU/fence 依赖释放输入、Streamline 和 SR。
 
 ## 6. 实施阶段
@@ -190,12 +193,11 @@ fg/Config.*         开关、固定 2x、诊断状态（也可并入现有 confi
   面板 Present 钩子仍命中（`[vv] frame time`），游戏不退出。
 - `ALLOW_TEARING` 暂时移除：创建时补 `0x800` 后，游戏的 `ResizeBuffers1` 仍传 `0x42`，
   而 SL proxy 的 resize 绕过 overlay 的 vtable 钩子，DXGI 返回 invalid call（EXP-0129）。
-- **DLSS-G 的加载待解**：`slInit` 不带 `DLSS_G` 时 `slSetFeatureLoaded` 返回 34（插件未请求）；
-  带 `DLSS_G` 时设备设置与首个代理链都成功，但约 2 s 后插件创建
-  `nv.sl.dlss_g.cmdQ.pacer` 失败，随后 `0x887A0005`（device removed）、
-  灵动视效不可用（EXP-0132/0133）。
-- **当前可用基线**（EXP-0134）：代理链 + 不加载 DLSS-G；游戏稳定、面板 Present 正常、
-  灵动视效可开、退出正常。DLSS-G 的加载是 F1 唯一剩下的阻塞项。
+- **DLSS-G 的早期加载阻塞已解**：EXP-0132/0133 曾出现 `cmdQ.pacer` 与 device removed；
+  当前运行时已可加载并实际固定 2x。退出先卸载 DLSS-G 再完整 `slShutdown`，
+  由 EXP-0198–0200 验证，不再停在“代理链 + 不加载 DLSS-G”的临时基线。
+- **当前基线**（EXP-0200 及 F4 回归）：三命令槽、VvSr/NR 逐槽描述符、有效 jitter、
+  原生链直通回退，以及正常代理链上的固定 2x。
 - 固定 Streamline 版本，准备 `sl.interposer/sl.common/sl.dlss_g/sl.reflex/sl.pcl` 与可发现的 `nvngx_dlssg`。
 - 使用 manual hooking、frame-based resource tagging、DXGI factory proxy。
 - 创建 Streamline 包装链，但保持 `DLSSGMode::eOff`。
@@ -228,6 +230,11 @@ HUD 不随生成帧扭曲，FG 关闭立即恢复原呈现。
 
 覆盖静止、移动、快速转视角、开关 FG、进出世界、菜单、暂停、F11、拖窗、截图和长时间运行。
 记录光栅帧率、实际呈现倍率、FG 错误、回退次数；观感只作次要信号，不替代日志判据。
+
+**通过（2026-11-17）**：EXP-0207 覆盖完整交互矩阵、F2 截图与正常退出；
+EXP-0205/0206 证明缺失运行库时原生直通且面板/SR 恢复；EXP-0209 的实际日志覆盖
+13:48:41–13:55:56 的连续 soak 与 `shutdown result=0`；EXP-0210 对最终重建 DLL
+再次通过代理链、固定 2x、输入和 SR 启动回归。
 
 ## 7. 验收矩阵
 
