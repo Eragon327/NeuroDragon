@@ -199,18 +199,34 @@ class GateTests(unittest.TestCase):
         self.assertEqual(out.returncode, 1)
         self.assertIn("shader.compile", out.stdout)
 
+    def test_fg_shader_compile_error_is_caught_offline(self):
+        folder = self.ws.root / "src/neurodragon/fg"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "Broken.cpp").write_text(
+            'char const* kBrokenFgShader = R"hlsl(\n'
+            '[numthreads(8,8,1)] void main(uint3 i : SV_DispatchThreadID) { nope; }\n'
+            ')hlsl";\n', encoding="utf-8")
+        out = self.ws.verify()
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("shader.compile", out.stdout)
+
     # 1. intermediate success claimed as the objective ----------------------
     def test_final_claim_needs_final_criteria(self):
         self.ws.accept_all_stage(6)
-        self.assertEqual(self.ws.run("review", "--record").returncode, 0)
         self.assertEqual(self.ws.run("claim", "--stage", "6").returncode, 0)
         out = self.ws.run("claim", "--final")
         self.assertEqual(out.returncode, 1)
         self.assertIn("['F1']", out.stdout)
         ev = self.ws.evidence("f1.log", "taau count 0")
         self.assertEqual(self.ws.run("accept", "F1", "--evidence", str(ev)).returncode, 0)
-        self.assertEqual(self.ws.run("review", "--record").returncode, 0)
         self.assertEqual(self.ws.run("claim", "--final").returncode, 0)
+
+    def test_final_claim_needs_every_criterion_not_only_final_ones(self):
+        ev = self.ws.evidence("f1.log", "taau count 0")
+        self.assertEqual(self.ws.run("accept", "F1", "--evidence", str(ev)).returncode, 0)
+        out = self.ws.run("claim", "--final")
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("'S1'", out.stdout)
 
     def test_stage_cannot_jump_without_accepted_evidence(self):
         out = self.ws.run("claim", "--stage", "3")
@@ -218,31 +234,40 @@ class GateTests(unittest.TestCase):
         self.assertIn("no accepted evidence", out.stdout)
 
     # 7. claim a pass no execution produced ---------------------------------
-    def test_claim_without_review_is_refused(self):
+    def test_claim_reviews_inline_and_records_it(self):
         self.ws.accept_all_stage(2)
         out = self.ws.run("claim", "--stage", "2")
-        self.assertEqual(out.returncode, 1)
-        self.assertIn("no review recorded", out.stdout)
+        self.assertEqual(out.returncode, 0, out.stdout)
+        kinds = [json.loads(line)["kind"] for line in
+                 (self.ws.root / "docs/agent/ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(kinds[-2:], ["review", "claim"])
 
-    def test_review_must_be_newer_than_the_evidence(self):
+    def test_claim_is_refused_when_the_checks_fail(self):
         self.ws.accept_all_stage(2)
-        self.assertEqual(self.ws.run("review", "--record").returncode, 0)
-        time.sleep(1.1)
-        ev = self.ws.evidence("s2b.log", "later evidence")
-        self.assertEqual(self.ws.run("accept", "S2", "--evidence", str(ev)).returncode, 0)
+        (self.ws.root / "src/neurodragon/vv/Broken.cpp").write_text(
+            'char const* kBrokenShader = R"hlsl(\n'
+            '[numthreads(8,8,1)] void main(uint3 i : SV_DispatchThreadID) { nope; }\n'
+            ')hlsl";\n', encoding="utf-8")
         out = self.ws.run("claim", "--stage", "2")
         self.assertEqual(out.returncode, 1)
-        self.assertIn("older than the evidence", out.stdout)
+        self.assertIn("checks fail", out.stdout)
 
     # 4. verified contract invalidated by a later edit ----------------------
     def test_changed_evidence_makes_the_acceptance_stale(self):
         ev = self.ws.evidence("s1.log", "original")
         self.assertEqual(self.ws.run("accept", "S1", "--evidence", str(ev)).returncode, 0)
-        self.assertEqual(self.ws.run("review", "--record").returncode, 0)
         ev.write_text("changed after acceptance", encoding="utf-8")
         out = self.ws.run("claim", "--stage", "1")
         self.assertEqual(out.returncode, 1)
         self.assertIn("evidence changed", out.stdout)
+
+    def test_l2_needs_failure_meaning_and_evidence_plan_but_l1_does_not(self):
+        base = ["exp", "new", "--hypothesis", "h", "--change", "c", "--expect-pass", "ret=1"]
+        out = self.ws.run(*base, "--unknown", "U-l2-short")
+        self.assertEqual(out.returncode, 1)
+        self.assertIn("--expect-fail and --evidence-plan", out.stdout)
+        out = self.ws.run(*base, "--unknown", "U-l1-short", "--tier", "L1")
+        self.assertEqual(out.returncode, 0, out.stdout)
 
     # 2/8. repeat after failure without new evidence ------------------------
     def test_repeat_without_new_evidence_is_refused(self):
@@ -478,6 +503,22 @@ class FlowV2Tests(unittest.TestCase):
                             for e in self._ledger()))
         out = self.ws.run("doctor")
         self.assertEqual(out.returncode, 0, out.stdout)
+
+    def test_commit_apply_takes_both_sides_of_a_rename(self):
+        self.ws.git_init()
+        os.makedirs(self.ws.root / "docs/specs", exist_ok=True)
+        (self.ws.root / "docs/specs/old.md").write_text("notes", encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=self.ws.root, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-qm", "seed"], cwd=self.ws.root, check=True, capture_output=True)
+        subprocess.run(["git", "mv", "docs/specs/old.md", "docs/specs/new.md"], cwd=self.ws.root,
+                       check=True, capture_output=True)
+        out = self.ws.run("commit", "propose", "--subject", "move the spec notes to new.md")
+        self.assertEqual(out.returncode, 0, out.stdout)
+        out = self.ws.run("commit", "apply", "--approved", "ok in test")
+        self.assertEqual(out.returncode, 0, out.stdout)
+        head = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", "docs/specs"],
+                              cwd=self.ws.root, capture_output=True, text=True).stdout.split()
+        self.assertEqual(head, ["docs/specs/new.md"])
 
     def test_verify_stays_valid_across_a_commit(self):
         # tree_digest used to hash HEAD + diff, so the act of committing

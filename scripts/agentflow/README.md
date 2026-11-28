@@ -6,22 +6,48 @@
 
 | 失败模式（2026-10-25 的实例） | 机制 | 硬/软 |
 |---|---|---|
-| 中间模块跑通当目标完成 | `claim --final` 只认 `kind: "final"` 的验收项 + 证据 + review | 硬（命令拒绝） |
+| 中间模块跑通当目标完成 | `claim --final` 要求契约里**所有**验收项都有未变的证据（不只 `final` 项） | 硬（命令拒绝） |
 | 没证据的重复实机 | `exp new`：同一 unknown 上次失败 → 必须 `--postmortem` + 晚于上次的 `--from-evidence`；`deploy`：同树同 unknown 再跑必须 `--replicate --why` | 硬 |
 | 绕过前置检查直接进游戏 | `xmake` 的 `before_build` 跑 `gate build`；`deploy` 要求当前树有通过的 `verify` | 硬（构建失败 / 部署拒绝） |
 | 已验证契约被后续改动破坏 | `accept` 记录证据哈希；证据一变 `claim`/`review` 立即拒绝 | 硬 |
 | 假设写成事实 | `exp close` 必须有证据文件；失败必须有 `--next` | 硬 |
 | 把假证据塞进没跑的实验 | `exp cancel`：不加证据也能收尾，不占 attempt；`exp update` 事后补 runbook/tier | 硬 |
 | 未授权扩大范围 | `contract set` 必须 `--user-authorization`，写入账本 | 硬（命令拒绝） |
-| 声称通过但没有执行 | `review` 重跑检查 + 重算哈希；`claim` 要求 review 晚于证据 | 硬 |
+| 声称通过但没有执行 | `claim` 当场重跑检查 + 重算哈希，通过才记 review+claim；`review` 可单独跑（不记账） | 硬 |
 | 手抄 DLL 绕过部署 | `deploy` 记 sha256；`doctor` 比对实际部署文件 | 检测（不能阻止 cp） |
 | 历史不可读（2102 行一个 commit） | `commit propose`：类型由文件组决定、subject 禁空话、trailer 从账本生成；`apply` 只执行批准过的那份内容（tree 一变就拒） | 硬 |
 | 跨 session 丢意图 / 未提交归属 | `brief`（开局一个视图）+ `handoff write`（结束一句话）；`dirty` 的「未归属」= 没记账的手尾 | 视图 + `doctor` 警告 |
 | 把能测的事甩给人 / 重复实机 | `smoke`：按 `smoke/*.json` 断言日志、锚定 byte offset、launch lease + 每 session 预算；`runbook` 把 L2 成批列出 | L1 硬（预算/lease），L2 靠视图 |
 
+## 2026-11-29 精简
+
+审查账本（10-25 → 11-18：243 个实验，L2 占 77%；`claim` 10 次、`review` 23 次；RE 队列服务 2 条）后做的减法：
+
+- `claim` 不再要求先 `review --record`、也没有「review 必须晚于证据」的时序规则——它自己重跑检查、重算哈希再记账。
+  `claim --final` 不再卡 stage 6，改为要求所有验收项都被接受且证据未变。
+- `exp new` 的 `--expect-fail` / `--evidence-plan` 只对 L2 必填：L0/L1 的失败含义与证据位置已由退出码或 smoke 配置给出。
+- 某次实验专用的分析脚本（`fg_pair.py` 等）移到 `scripts/analysis/`；结束了的 smoke 配置移到 `smoke/archive/`，
+  `_load_profile` 仍按名字找得到（先 `smoke/`，再 `smoke/archive/`）。
+- AGENTS.md 只留规则；下面「规则的来历」收拢原先散在正文里的事故与教训。
+- L2 分「触发型」（日志判定）与「感知型」（鬼影等只有人眼能发现，用户结论词即判据，要写场景、尽量 A/B）。
+- RE 锚点队列（`req` / `re_serve.py`）冻结为实验性，不再加功能。
+
+## 规则的来历
+
+- **一个 commit = 一个状态**：`9bc5c7b` 一次提交 17 个文件 2102 行，既 review 不了也回滚不了。
+- **失败后先分析证据**：2026-10-25 的 VV/DLSS 会话 2h50m 里 26 次构建、约 20 次实机，不少只是为了发现
+  源码、NGX 日志或上一轮证据里已经看得见的错误。
+- **smoke 锚定 byte offset**：4.4 MB 的 `latest.log` 里还躺着上一局的 `ret=0xbad00005`，不锚定就会当成本次的。
+- **否定断言要 `dwell_s`**：EXP-0016 里 loader 的 session 行一出现就判 pass（17 s），渲染器还没开始写日志。
+- **`scripts/agentflow/` 不放标准库同名文件**：加过一个 `re.py`，`argparse` → `import re` 命中它，`flow.py` 起不来。
+- **签名要足够长**：序言 `55 41 57 41 56 41 55 41 54 56 57 53 48 81 EC` 在 26.51 exe 里出现 48182 次；
+  `taau` 的入口签名要到 48 字节才唯一。
+- **地址分模块**：把 26.51 的地址记成 mac 的，下一个 agent 就会去错库里找。
+- **不写 HANDOFF.md / 不在文档里抄地址**：第二份副本必然漂移（AGENTS.md 自己就曾留着已删除的 `r3` 检出）。
+
 ## 文件
 
-- `flow.py` 命令行；`checks.py` 静态检查；`ngx_keys.txt` 由运行时 DLL 字节生成；
+- `flow.py` 命令行（实验专用的分析脚本不放这里，放 `scripts/analysis/`）；`checks.py` 静态检查；`ngx_keys.txt` 由运行时 DLL 字节生成；
   `ngx_required.json` DLSS-SR evaluate 的必需参数（每条带证据说明）；`waivers.json` 有期限的豁免；
   `smoke/*.json` L1 的日志断言（`requires`/`forbids`/`min_occurrences`/`timeout_s`/`dwell_s`）；
   `dwell_s` 是「requires 首次满足后再读多久」——**否定断言**（比如「taau 一次都不出现」）必须给窗口，

@@ -295,21 +295,21 @@ def _compile(src: str, entry: bytes = ENTRY, target: bytes = TARGET) -> tuple[in
 def _programs(root: Path) -> tuple[list[tuple[str, str, str, bytes]], list[str], list[str]]:
     """Return (programs, blind-spots, out-of-scope-chunks).
 
-    Only `src/neurodragon/vv/` is compiled here: every HLSL program in that folder
-    is self-contained and carries the class of mistake this check exists for.  The
+    Only the self-contained VV and FG HLSL programs are compiled here. The
     NR/SR bridges compose their shader source with engine-provided code, so they
     are reported as out of scope instead of being silently assumed covered.
     """
     vv = root / "src" / "neurodragon" / "vv"
+    fg = root / "src" / "neurodragon" / "fg"
     chunks: dict[str, tuple[str, str]] = {}
-    for path in sorted(vv.glob("*.cpp")) + sorted(vv.glob("*.h")):
+    for path in sorted(vv.glob("*.cpp")) + sorted(vv.glob("*.h")) + sorted(fg.glob("*.cpp")):
         text = path.read_text(encoding="utf-8", errors="replace")
         for name, body in CHUNK.findall(text):
             chunks[name] = (body, _rel(root, path))
 
     outside: list[str] = []
     for path in _sources(root):
-        if vv in path.parents:
+        if vv in path.parents or fg in path.parents:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         outside.extend(f"{name} ({_rel(root, path)})" for name, _ in CHUNK.findall(text))

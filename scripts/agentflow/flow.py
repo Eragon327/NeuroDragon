@@ -8,8 +8,9 @@ several of those runs only existed to discover a mistake that was already visibl
 in the source, in the NGX log, or in the previous run's evidence.  This tool turns
 the rules that were being recited into state that a command can check:
 
-  contract   goal / acceptance / stage / out-of-scope / final criteria, and a stage
-             that can only advance through `claim` with fresh evidence.
+  contract   goal / acceptance criteria / out-of-scope.  A criterion is met when it
+             has accepted evidence whose hashes still match; `claim` re-checks that
+             (and re-runs the gate) in one step.
   ledger     append-only JSONL of experiments and their evidence hashes.  A closed
              failure cannot be followed by another attempt until a *newer*
              evidence file exists (that is what "analysed the log" looks like).
@@ -18,8 +19,8 @@ the rules that were being recited into state that a command can check:
   deploy     the only sanctioned way to put a build in front of a human: needs a
              passing verify for the exact tree, an open experiment, an unwaived
              check result, and a fresh build.
-  review     re-executes the checks and re-hashes the evidence, so a reviewer can
-             verify claims without reading the author's prose.
+  review     re-executes the checks and re-hashes the evidence without claiming
+             anything (`claim` does the same work inline before it records).
   doctor     finds the states that mean someone bypassed the flow.
 
 Nothing here proves the game works; it proves the steps that can be checked were
@@ -469,6 +470,16 @@ def _experiment_tail(root: Path, unknown: str) -> dict | None:
 
 def cmd_exp_new(root: Path, args) -> int:
     cfg = config(root)
+    # L0/L1 are judged by an exit code or a smoke profile, which already says what
+    # failure looks like and where the evidence is.  A human run (L2) is the
+    # expensive one: it must say both before anybody is asked to play.
+    if args.tier == "L2":
+        missing = [flag for flag, value in (("--expect-fail", args.expect_fail),
+                                            ("--evidence-plan", args.evidence_plan)) if not value]
+        if missing:
+            print(f"agentflow: an L2 experiment needs {' and '.join(missing)} "
+                  f"(L0/L1 may leave them out).")
+            return 1
     exps = experiments(root)
     previous = _experiment_tail(root, args.unknown)
     attempt = 1
@@ -516,8 +527,8 @@ def cmd_exp_new(root: Path, args) -> int:
         "kind": "exp", "id": exp_id, "status": "open", "attempt": attempt,
         "opened": now(),
         "unknown": args.unknown, "hypothesis": args.hypothesis, "change": args.change,
-        "expect_pass": args.expect_pass, "expect_fail": args.expect_fail,
-        "evidence_plan": args.evidence_plan, "tree": tree_digest(root),
+        "expect_pass": args.expect_pass, "expect_fail": args.expect_fail or "",
+        "evidence_plan": args.evidence_plan or "", "tree": tree_digest(root),
         "head": head_sha(root),
         "tier": args.tier,
         "runbook": [step.strip() for step in (args.runbook or "").split("|") if step.strip()],
@@ -797,16 +808,22 @@ def cmd_review(root: Path, args) -> int:
 
 
 def cmd_claim(root: Path, args) -> int:
+    """Claim a stage or the final objective.
+
+    The independent part of a claim is mechanical: the checks pass on this tree and
+    every needed criterion has accepted evidence whose hashes still match.  `claim`
+    does that work itself and records it, so there is no separate `review --record`
+    to run first and no "review must be newer than the evidence" ordering rule.
+    """
     con = contract(root)
     events = ledger(root)
     accepts = {e["criterion"]: e for e in events if e.get("kind") == "accept"}
 
     if args.final:
-        needed = [c for c in con["criteria"] if c.get("kind") == "final"]
+        # The final objective means every criterion, not only the `final` ones:
+        # an intermediate stage left unproven cannot hide behind a final accept.
+        needed = list(con["criteria"])
         label = "final"
-        if con["stage"] < 6:
-            print(f"agentflow: final claim needs stage 6, contract is at {con['stage']}")
-            return 1
     else:
         stage = int(args.stage)
         if stage < 1 or stage > 6:
@@ -825,26 +842,22 @@ def cmd_claim(root: Path, args) -> int:
         print(f"agentflow: cannot claim {label}; evidence changed since acceptance: {stale}")
         return 1
 
-    reviews = [e for e in events if e.get("kind") == "review"]
-    if not reviews:
-        print("agentflow: no review recorded - `flow.py review --record` is the independent check")
+    findings, _ = run_checks(root)
+    errors = [f for f in findings if f["level"] == "error"]
+    if errors:
+        print_findings(findings)
+        print(f"agentflow: cannot claim {label}; the checks fail on this tree")
         return 1
-    last_review = reviews[-1]
-    if not last_review.get("ok"):
-        print("agentflow: the last review did not pass")
-        return 1
-
-    latest_accept = max(datetime.datetime.fromisoformat(accepts[c["id"]]["ts"]).timestamp() for c in needed)
-    review_ts = datetime.datetime.fromisoformat(last_review["ts"]).timestamp()
-    if review_ts < latest_accept:
-        print(f"agentflow: cannot claim {label}; the review is older than the evidence "
-              f"({last_review['ts'][:16]}). Run `flow.py review --record` again.")
-        return 1
+    tree = tree_digest(root)
+    evidence = {c["id"]: [e["sha256"] for e in accepts[c["id"]].get("evidence", [])] for c in needed}
+    review = append(root, {"kind": "review", "ok": True, "tree": tree,
+                           "checks": [f["id"] for f in findings], "evidence": evidence,
+                           "by": "claim"})
 
     if args.final:
         append(root, {"kind": "claim", "final": True,
-                      "criteria": [c["id"] for c in needed], "review": last_review["ts"]})
-        print("claimed: final objective met (all final criteria accepted and reviewed)")
+                      "criteria": [c["id"] for c in needed], "review": review["ts"]})
+        print("claimed: final objective met (every criterion accepted, evidence unchanged, checks pass)")
         return 0
 
     stage = int(args.stage)
@@ -855,7 +868,7 @@ def cmd_claim(root: Path, args) -> int:
     con["updated"] = now()
     write_json(paths(root)["contract"], con)
     append(root, {"kind": "claim", "stage": stage, "criteria": [c["id"] for c in needed],
-                  "review": last_review["ts"]})
+                  "review": review["ts"]})
     print(f"claimed stage {stage} - {STAGES[stage]}")
     return 0
 
@@ -986,8 +999,12 @@ def _dirty_status(root: Path) -> list[tuple[str, str]]:
         if len(line) < 4:
             continue
         code, rel = line[:2].strip(), line[3:]
-        if " -> " in rel:                       # rename: the destination is the file
-            rel = rel.split(" -> ", 1)[1]
+        if " -> " in rel:
+            # A staged rename is two paths. `commit apply` runs `git commit -- <files>`,
+            # which only takes what the pathspec names: listing just the destination
+            # would commit a copy and leave the source's deletion behind in the index.
+            source, rel = rel.split(" -> ", 1)
+            out.append(("D", source.strip().strip('"')))
         out.append((code, rel.strip().strip('"')))
     return out
 
@@ -1194,8 +1211,18 @@ def _commit_apply(root: Path, args) -> int:
     if not files:
         print("agentflow: the proposal has no files")
         return 1
-    added = subprocess.run(["git", "add", "-A", "--", *files], cwd=root, capture_output=True,
-                           text=True, encoding="utf-8", errors="replace")
+    # A deleted path that is already gone from the index (the source of a staged
+    # rename) makes `git add` fail; stage removals with `rm --cached` instead.
+    present = [f for f in files if (root / f).exists()]
+    gone = [f for f in files if not (root / f).exists()]
+    added = subprocess.CompletedProcess([], 0, "", "")
+    if present:
+        added = subprocess.run(["git", "add", "-A", "--", *present], cwd=root, capture_output=True,
+                               text=True, encoding="utf-8", errors="replace")
+    if added.returncode == 0 and gone:
+        added = subprocess.run(["git", "rm", "-q", "--cached", "--ignore-unmatch", "--", *gone],
+                               cwd=root, capture_output=True, text=True, encoding="utf-8",
+                               errors="replace")
     if added.returncode != 0:
         print("agentflow: git add failed: " + (added.stderr.strip() or added.stdout.strip()))
         return 1
@@ -1389,8 +1416,13 @@ SMOKE_DEFAULTS = {"name": "smoke", "tier": "L1", "timeout_s": 180,
 
 def _load_profile(root: Path, name: str) -> tuple[dict | None, str]:
     path = Path(name)
-    if not path.is_file():
-        path = root / "scripts" / "agentflow" / "smoke" / f"{name}.json"
+    smoke = root / "scripts" / "agentflow" / "smoke"
+    # Profiles whose experiment is over live in smoke/archive/: out of the way of
+    # the current ones, but still resolvable by name for --replay or a re-run.
+    for candidate in (smoke / f"{name}.json", smoke / "archive" / f"{name}.json"):
+        if path.is_file():
+            break
+        path = candidate
     if not path.is_file():
         return None, f"no smoke profile {name!r}"
     profile = read_json(path, None)
@@ -1737,8 +1769,8 @@ def main(argv: list[str] | None = None) -> int:
     new.add_argument("--hypothesis", required=True)
     new.add_argument("--change", required=True)
     new.add_argument("--expect-pass", required=True)
-    new.add_argument("--expect-fail", required=True)
-    new.add_argument("--evidence-plan", required=True)
+    new.add_argument("--expect-fail", help="required for L2: what a failure would mean")
+    new.add_argument("--evidence-plan", help="required for L2: which raw files will decide it")
     new.add_argument("--postmortem")
     new.add_argument("--from-evidence")
     new.add_argument("--user-authorization")
