@@ -6,8 +6,8 @@
   "why": "F4 soak: keep fixed 2x active in a world for five minutes after all assertions first match. Require fresh frame inputs, actual two-frame presentation and continuing SR heartbeats with no device or submission failures.",
   "requires": [
     "\\[fg\\] streamline: native swapchain 0x[0-9a-f]+ <- proxy 0x[0-9a-f]+",
-    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 accepted=1",
-    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 maxFrames=\\d+ presented=2",
     "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
     "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
   ],
@@ -24,7 +24,7 @@
     "Assertion failed"
   ],
   "min_occurrences": {
-    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2": 3,
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 maxFrames=\\d+ presented=2": 3,
     "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0": 3,
     "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 3
   }

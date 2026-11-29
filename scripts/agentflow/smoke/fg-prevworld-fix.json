@@ -1,0 +1,19 @@
+{
+  "name": "fg-prevworld-fix",
+  "tier": "L2",
+  "timeout_s": 600,
+  "dwell_s": 5,
+  "why": "EXP-0249: the camera generateFrame builds with must be confirmed against the TAA origin, and only then is PrevWorld moved to the current camera at the two insert sites.",
+  "requires": [
+    "\\[fg\\] prevworld probe: hooks actor=1 batch=1 generateFrame=1",
+    "\\[fg\\] prevworld fix: enabled=1 verified=1 .* applied=[1-9]"
+  ],
+  "forbids": [
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

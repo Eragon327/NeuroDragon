@@ -1,0 +1,19 @@
+{
+  "name": "fg-prevworld-probe",
+  "tier": "L2",
+  "timeout_s": 600,
+  "dwell_s": 5,
+  "why": "EXP-0248: while the camera moves in a world, the TEST probe must report the order of the frame-build calls and whether this frame's camera origins are already present in one of their arguments.",
+  "requires": [
+    "\\[fg\\] prevworld probe: hooks actor=1 batch=1 generateFrame=1",
+    "\\[fg\\] prevworld probe: order=.* delta=\\S+ hits:"
+  ],
+  "forbids": [
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

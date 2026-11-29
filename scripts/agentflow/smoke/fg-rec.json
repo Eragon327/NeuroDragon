@@ -1,0 +1,29 @@
+{
+  "name": "fg-rec",
+  "tier": "L2",
+  "timeout_s": 900,
+  "dwell_s": 5,
+  "why": "EXP-0240: at 4x on a ridden cart, the TEST recorder must record at least one 10 s run of real-frame colour/depth/engine-MV and write it completely (the barcode stamp lets a screen-video frame be matched to it); FG stays at presented=4. Also asserts what the FG panel renders (FG-C2): off after FG is switched off, 4x in both the pipeline node and the active row after 4x is applied.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=\\d+ presented=4",
+    "\\[ui\\] fg panel: node=off row=off max=\\d+ enabled=0",
+    "\\[ui\\] fg panel: node=4x row=4x max=\\d+ enabled=1",
+    "\\[fg\\] recorder: armed seconds=10",
+    "\\[fg\\] recorder: start frame=\\d+ src=\\d+x\\d+ stored=\\d+x\\d+ capacity=\\d+ bytes=\\d+",
+    "\\[fg\\] recorder: written ok=1 frames=(?:[1-9]\\d{2,}) drops=\\d+ lost=0 ",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "\\[fg\\] recorder: written ok=0",
+    "\\[fg\\] recorder: RAM allocation failed",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

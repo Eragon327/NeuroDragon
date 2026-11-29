@@ -5,9 +5,9 @@
   "dwell_s": 20,
   "why": "EXP-0186: fixed 2x DLSS-G with Reflex. Require one accepted eOn transition, one eOff transition, actual two presented frames, continuing valid F2 inputs and SR, with no device errors. The accepted transition carries the requested mode; current Streamline can report mode=0 in the state readback even while presented=2, so actual presentation is authoritative here. HUD/artefacts remain a secondary user signal.",
   "requires": [
-    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 accepted=1",
-    "\\[fg\\] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 accepted=0",
-    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 presented=2",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=\\d+ max=\\d+ accepted=0 rollback=0 restored=0",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=1 status=0x0 maxFrames=\\d+ presented=2",
     "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
     "\\[fg\\] hudless: published serial=[1-9]\\d* size=\\d+x\\d+ fmt=\\d+",
     "\\[vvsr\\] sr arg10 #\\d+: .*eval=1\\b",

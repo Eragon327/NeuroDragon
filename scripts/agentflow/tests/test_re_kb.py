@@ -298,6 +298,22 @@ class ReTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("nothing known", r.stdout)
 
+    def test_target_build_is_identified_by_recorded_hash_not_path(self):
+        sys.path.insert(0, str(AGENTFLOW))
+        import hashlib
+        import re_serve
+        with tempfile.TemporaryDirectory() as tmp:
+            moved = Path(tmp) / "Instances" / "Minecraft.Windows.exe"
+            moved.parent.mkdir()
+            moved.write_bytes(b"MZ-the-module")
+            gone = Path(tmp) / "versions" / "Minecraft.Windows.exe"   # where the .i64 was imported from
+            sha = hashlib.sha256(b"MZ-the-module").digest()
+            self.assertTrue(re_serve.same_module(moved, moved, None, 0))
+            self.assertTrue(re_serve.same_module(moved, gone, sha, 13))
+            self.assertFalse(re_serve.same_module(moved, gone, None, 13))            # no hash: path only
+            self.assertFalse(re_serve.same_module(moved, gone, sha, 14))             # other size
+            self.assertFalse(re_serve.same_module(moved, gone, hashlib.sha256(b"x").digest(), 13))
+
     # -- the seam re_serve.py depends on (no IDA needed for these) --------
     def test_first_literal_run_proves_the_file_matches_the_database(self) -> None:
         sys.path.insert(0, str(AGENTFLOW))

@@ -1,0 +1,38 @@
+{
+  "name": "fg-release-4x",
+  "tier": "L1",
+  "timeout_s": 300,
+  "dwell_s": 20,
+  "why": "EXP-0252: the release build (--test=n) must run the whole FG bootstrap, which used to sit inside #ifdef TEST. Require the DXGI hooks, slInit, DLSS-G load with maxFrames=5, the SL proxy chain, accepted 4x, four actually presented frames, fresh inputs and SR - all from release INFO lines, with the native-chain fallback absent.",
+  "requires": [
+    "\\[fg\\] streamline: DXGI factory/device hooks installed",
+    "\\[fg\\] streamline: init result=0 runtime=",
+    "\\[fg\\] streamline: DLSS_G loaded=1 result=0",
+    "\\[fg\\] streamline: DLSS_G options .*maxFrames=5",
+    "\\[fg\\] streamline: SL proxy chain hooked",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4",
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "cmdQ\\.pacer",
+    "\\[fg\\] streamline: (?:native swapchain|factory upgrade failed)",
+    "\\[fg\\] streamline: DLSS_G loaded=0",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 .*accepted=0",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "\\[fg\\] streamline: DLSS_G (?:options|state) .*\\bstatus=0x0*[1-9a-f]",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4": 2,
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0": 2,
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 2
+  }
+}

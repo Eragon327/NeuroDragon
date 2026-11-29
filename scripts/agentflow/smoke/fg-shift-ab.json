@@ -1,0 +1,27 @@
+{
+  "name": "fg-shift-ab",
+  "tier": "L2",
+  "timeout_s": 600,
+  "dwell_s": 5,
+  "why": "EXP-0238: at 4x, while the camera really translates (ridden cart), each of the three TEST factors on the clipToPrevClip camera-origin delta (+1 release, -1 flipped, -8 control) must have been live for at least one 2 s window with >=20 moving frames, FG must stay at presented=4 and nothing may fail. The visual verdict per factor is the user's; this profile only proves the trigger happened.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=\\d+ presented=4",
+    "\\[fg\\] diag shift: requested mode=1 scale=-1",
+    "\\[fg\\] diag shift: requested mode=2 scale=-8",
+    "\\[fg\\] diag shift: window mode=0 scale=1 frames=\\d+ moving=(?:[2-9]\\d|\\d{3,})",
+    "\\[fg\\] diag shift: window mode=1 scale=-1 frames=\\d+ moving=(?:[2-9]\\d|\\d{3,})",
+    "\\[fg\\] diag shift: window mode=2 scale=-8 frames=\\d+ moving=(?:[2-9]\\d|\\d{3,})",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed|reprojection-not-invertible|reprojection-inconsistent)",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

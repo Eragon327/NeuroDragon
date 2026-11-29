@@ -1,0 +1,29 @@
+{
+  "name": "fg-4x-fence",
+  "tier": "L1",
+  "timeout_s": 240,
+  "dwell_s": 30,
+  "why": "EXP-0221: at 4x the DLSS-G input fence must be cached after the Present (value names this Present), so the next prep pass waits for this frame's Depth/MV; checks the mechanism, not the ghost itself (that needs a recording).",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=\\d+ presented=4",
+    "\\[fg\\] inputs: post-present fence value=\\d+ previous=\\d+ frame=\\d+",
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "queue Wait on the DLSS-G fence failed",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "\\[fg\\] streamline: DLSS_G (?:options|state) .*\\bstatus=0x0*[1-9a-f]",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] inputs: post-present fence value=\\d+ previous=\\d+ frame=\\d+": 3,
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 2
+  }
+}

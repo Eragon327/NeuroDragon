@@ -1,0 +1,38 @@
+{
+  "name": "fg-multiplier-matrix",
+  "tier": "L2",
+  "timeout_s": 420,
+  "dwell_s": 20,
+  "why": "Formal FG: every runtime-supported multiplier from 2x through 6x is accepted once and produces the corresponding actual presented-frame count without breaking frame inputs or SR. DLSSGOptions readback can remain at frames=1, so the accepted transition and actual presentation are authoritative.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=2 requested=3 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=4 requested=5 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=5 requested=6 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=2",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=3",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=5",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=6",
+    "\\[fg\\] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=\\d+ requested=\\d+ max=6 accepted=0 rollback=0 restored=0",
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "cmdQ\\.pacer",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 .*accepted=0",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "\\[fg\\] streamline: DLSS_G (?:options|state) .*\\bstatus=0x0*[1-9a-f]",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0": 5,
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 5
+  }
+}

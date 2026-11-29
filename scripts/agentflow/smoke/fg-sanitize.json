@@ -1,0 +1,28 @@
+{
+  "name": "fg-sanitize",
+  "tier": "L2",
+  "timeout_s": 900,
+  "dwell_s": 5,
+  "why": "EXP-0241: at 4x on a ridden cart looping through curves, the FG-only MV sanitiser must be active, must remove a large block of implausible vectors in at least one 2 s window (the curve bursts of EXP-0240), and must be switched off and on again once from the TEST panel for the A/B; FG stays at presented=4.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=\\d+ presented=4",
+    "\\[fg\\] mv sanitize: active size=\\d+x\\d+ floor=96",
+    "\\[fg\\] mv sanitize: window frames=\\d+ flaggedFrames=[1-9]\\d* maxFlaggedPx=(?:[1-9]\\d{3,}) ",
+    "\\[fg\\] mv sanitize: enabled=0",
+    "\\[fg\\] mv sanitize: enabled=1",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "\\[fg\\] mv sanitize: setup failed",
+    "\\[fg\\] mv sanitize shader:",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed|reprojection-not-invertible|reprojection-inconsistent)",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

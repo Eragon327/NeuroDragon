@@ -168,6 +168,21 @@ def configured_exe(re_dir: Path) -> Path | None:
     return None
 
 
+def same_module(expected: Path, exe: Path, recorded_sha: bytes | None, recorded_size: int) -> bool:
+    """Is `expected` (the exe this checkout deploys next to) the module the database was
+    built from?  The path alone is not the identity: LeviLauncher moved its instances from
+    `versions/` to `Instances/` (2026-11-24), which left every .i64 pointing at a path that
+    no longer exists and made the 26.51 database look like a reference database.  The hash
+    the database recorded at import decides; without one, only an identical path counts."""
+    if expected.resolve() == exe.resolve():
+        return True
+    if not recorded_sha:
+        return False
+    if recorded_size and expected.stat().st_size != recorded_size:
+        return False
+    return sha256_file(expected) == recorded_sha.hex()
+
+
 def build_identity(re_dir: Path, exe: Path, recorded_sha: bytes | None,
                    recorded_size: int) -> dict:
     """Identify the module this database was built from.
@@ -761,7 +776,11 @@ def main() -> int:
 
     expected = configured_exe(re_dir)
     is_target = bool(expected is not None and expected.is_file()
-                     and expected.resolve() == exe.resolve())
+                     and same_module(expected, exe, recorded_sha, recorded_size))
+    if is_target and expected.resolve() != exe.resolve():
+        _log(f"[re_serve] {exe} is gone, but {expected} is the same module (sha256 matches "
+             f"the one this .i64 recorded): serving as the target build")
+        exe = expected
     if expected is not None and expected.is_file():
         if expected.resolve() == exe.resolve() and recorded_size and \
                 expected.stat().st_size != recorded_size:

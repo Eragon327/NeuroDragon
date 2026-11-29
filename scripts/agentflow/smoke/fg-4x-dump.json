@@ -1,0 +1,25 @@
+{
+  "name": "fg-4x-dump",
+  "tier": "L1",
+  "timeout_s": 300,
+  "dwell_s": 70,
+  "why": "EXP-0225: one-shot readback of the tagged Depth / MV / hudless colour at 4x (frames 600/1200/1800 after tagging starts) to check the engine motion vectors on near-camera / first-person geometry offline.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] dump: frame=\\d+ depth=1 mv=1 hud=1 render=\\d+x\\d+ display=\\d+x\\d+",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "\\[fg\\] dump: frame=\\d+ depth=0",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] dump: frame=\\d+ depth=1 mv=1 hud=1": 3
+  }
+}

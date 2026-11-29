@@ -1,0 +1,24 @@
+{
+  "name": "fg-cadence-ab",
+  "tier": "L2",
+  "timeout_s": 240,
+  "dwell_s": 5,
+  "why": "Capture aligned FG off, 2x and 4x transitions for an external recorded-video cadence comparison; this profile validates triggers, not visual quality.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=\\d+ requested=\\d+ max=6 accepted=0 rollback=0 restored=0",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=2",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4",
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "fg-official-soak",
+  "tier": "L2",
+  "timeout_s": 600,
+  "dwell_s": 300,
+  "why": "Final formal-FG regression: persisted 4x, live 2x and off/on, two successful resizes, two screenshots and five minutes of continued 4x presentation, fresh inputs and SR.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=6 accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=\\d+ requested=\\d+ max=6 accepted=0 rollback=0 restored=0",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=2",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4",
+    "\\[fg\\] proxy ResizeBuffers1 fallback .*hr=0x00000000",
+    "\\[shot\\] 已写入 .*\\.png",
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "cmdQ\\.pacer",
+    "\\[fg\\] streamline: DLSS_G transition mode=1 .*accepted=0",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed)",
+    "\\[fg\\] streamline: DLSS_G (?:options|state) .*\\bstatus=0x0*[1-9a-f]",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=6 accepted=1 rollback=0 restored=1": 2,
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=2": 2,
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=5 presented=4": 3,
+    "\\[fg\\] proxy ResizeBuffers1 fallback .*hr=0x00000000": 2,
+    "\\[shot\\] 已写入 .*\\.png": 2,
+    "\\[fg\\] inputs: frame=\\d+ token=\\d+ size=\\d+x\\d+ depth=0x[0-9a-f]+ mv=0x[0-9a-f]+ hud=0x[0-9a-f]+ const=0 tag=0 status=0x0": 3,
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b": 3
+  }
+}

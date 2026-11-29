@@ -574,9 +574,25 @@ docs/agent/re/builds/index.json
 
 # Evidence binaries stay local: they are large, git is not a backup store, and
 # `flow.py review` only needs the file on disk (the ledger keeps path + sha256).
+# The same holds one level down, where the frame recorder puts each experiment:
+# a pair of frames is 2-3 GB, the recorder also writes bin/ and *.ndrw dumps, and
+# the screenshots and built DLLs referenced by the ledger stay local too.
 docs/agent/evidence/*.png
 docs/agent/evidence/*.jpg
 docs/agent/evidence/*.jpeg
 docs/agent/evidence/*.webp
 docs/agent/evidence/*.bin
 docs/agent/evidence/*.dmp
+docs/agent/evidence/**/*.png
+docs/agent/evidence/**/*.jpg
+docs/agent/evidence/**/*.jpeg
+docs/agent/evidence/**/*.webp
+docs/agent/evidence/**/*.bin
+docs/agent/evidence/**/*.ndrw
+docs/agent/evidence/**/*.dmp
+docs/agent/evidence/**/*.dll
+docs/agent/evidence/**/*.pdb
+
+# The shared scratch of this machine (root AGENTS.md): author-side tools, the
+# archive of old evidence, backups and drafts. It is machine state, not history.
+/_local/

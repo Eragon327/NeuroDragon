@@ -1,0 +1,27 @@
+{
+  "name": "fg-sanitize-rotation",
+  "tier": "L2",
+  "timeout_s": 900,
+  "dwell_s": 5,
+  "why": "EXP-0243: at 4x, head flicks while standing must no longer make the FG-only MV sanitiser reject (near) the whole frame (EXP-0242: ~2.0M px per window), the ridden-cart curves must still be cleaned (a window with >=1000 px removed), and the windows must report onlyA/onlyB so the true rotation order is decided from the log.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=\\d+ accepted=1 rollback=0 restored=1",
+    "\\[fg\\] streamline: DLSS_G state frame=\\d+ result=0 mode=\\d+ frames=\\d+ status=0x0 maxFrames=\\d+ presented=4",
+    "\\[fg\\] mv sanitize: active size=\\d+x\\d+ floor=96",
+    "\\[fg\\] mv sanitize: window frames=\\d+ flaggedFrames=[1-9]\\d* maxFlaggedPx=(?:[1-9]\\d{3,}) .* onlyA=\\d+ onlyB=\\d+",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "\\[fg\\] mv sanitize: window .*maxFlaggedPx=(?:[1-9]\\d{6,}) ",
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "\\[fg\\] mv sanitize: setup failed",
+    "\\[fg\\] mv sanitize shader:",
+    "\\[fg\\] inputs: .*reason=(?:token-failed|constants-failed|tag-failed|reprojection-not-invertible|reprojection-inconsistent|reprojection-not-finite)",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}
