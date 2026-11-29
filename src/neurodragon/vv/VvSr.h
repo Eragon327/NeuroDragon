@@ -137,19 +137,29 @@ struct FrameSnapshot {
     unsigned displayWidth{};
     unsigned displayHeight{};
     void*    depth{};         ///< depthR32, DXGI_FORMAT_R32_FLOAT
-    void*    motion{};        ///< mvRg32, DXGI_FORMAT_R16G16_FLOAT
+    void*    motion{};        ///< R16G16_FLOAT; TEST may substitute the FG-only diagnostic texture
     unsigned depthFormat{};
     unsigned motionFormat{};
     unsigned depthState{};
     unsigned motionState{};
     bool     reset{};         ///< the frame was fed to DLSS-SR as a history reset
     bool     matrices{};      ///< the TAA snapshot below was valid for that frame
+#ifdef TEST
+    void*    captureQueue{};  ///< filled only after the SR injection was submitted
+    void*    capturePrepDepth{}; // optional TEST snapshot before DLSS evaluate
+    void*    captureColor{};  ///< prepared linear render-resolution color, not final backbuffer
+    void*    captureMotion{}; ///< prepared pixel MV before FG diagnostic substitution
+#endif
     unsigned taaSerial{};     ///< which TAA snapshot (see probe::vv::taaSnapshotSerial)
     float    current[16]{};   ///< TAAContext +0x200, camera-relative view-projection
     float    previous[16]{};  ///< TAAContext +0x240, the same for the previous frame
     float    camera[6]{};     ///< TAAContext +0x280: current xyz, then previous xyz
     float    jitter[2]{};     ///< effective Jitter.Offset passed to DLSS-SR for this frame
 };
+
+#ifdef TEST
+void noteCaptureSubmission(void* queue);
+#endif
 
 /// Copy of the last published snapshot. False until a frame recorded successfully.
 [[nodiscard]] bool frameSnapshot(FrameSnapshot* out);

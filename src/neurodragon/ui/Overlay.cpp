@@ -4,6 +4,7 @@
 #include "neurodragon/Log.h"
 #include "neurodragon/Test.h"
 #include "neurodragon/fg/FrameInputs.h"
+#include "neurodragon/fg/FrameRecorder.h"
 #include "neurodragon/fg/HudlessProbe.h"
 #include "neurodragon/input/KeyBind.h"
 #include "neurodragon/nr/D3D12Bridge.h"
@@ -1225,6 +1226,30 @@ void drawToasts() {
     ImGui::End();
 }
 
+#ifdef TEST
+// EXP-0240: the real-frame sequence as a barcode in the top-left corner while the FG
+// recorder runs. Layout (read back by scripts/agentflow/fg_rec.py), in units of
+// c = round(display height / 60): black box at (0,0) of 20c x 3c; cells x = c*(1+k),
+// k = 0..17, y = c..2c, each (c-2) wide: k=0 white, k=1 black (start marker), then 16
+// bits of the sequence, MSB first (white = 1). The decimal value is printed below.
+void drawRecorderStamp() {
+    unsigned value = 0;
+    if (!fg::recorder::stamp(&value)) return;
+    ImDrawList* draw = ImGui::GetForegroundDrawList();
+    float const c    = std::round(ImGui::GetIO().DisplaySize.y / 60.0f);
+    ImU32 const white = IM_COL32(255, 255, 255, 255), black = IM_COL32(0, 0, 0, 255);
+    draw->AddRectFilled(ImVec2(0, 0), ImVec2(20 * c, 4.2f * c), black);
+    for (unsigned k = 0; k < 18; ++k) {
+        bool const on = k == 0 ? true : k == 1 ? false : ((value >> (15 - (k - 2))) & 1u) != 0;
+        float const x = c * (1 + k);
+        draw->AddRectFilled(ImVec2(x, c), ImVec2(x + c - 2, 2 * c), on ? white : black);
+    }
+    char text[32];
+    std::snprintf(text, sizeof(text), "R %u", value);
+    draw->AddText(nullptr, c * 1.1f, ImVec2(c, 2.4f * c), white, text);
+}
+#endif
+
 void drawFrame(ID3D11RenderTargetView* target) {
     gDeviceContext->OMSetRenderTargets(1, &target, nullptr);
 
@@ -1238,6 +1263,9 @@ void drawFrame(ID3D11RenderTargetView* target) {
 
     if (Overlay::getInstance().isVisible()) menu::render();
     drawToasts();
+#ifdef TEST
+    drawRecorderStamp();
+#endif
 
     ImGui::Render();
     ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
@@ -1367,7 +1395,11 @@ void render(IDXGISwapChain* swapChain) {
     // be dropped just because the panel is closed).
     if (gWarmupFrames > 0) {
         --gWarmupFrames;
+#ifdef TEST
+    } else if (unsigned stampValue = 0; !visible && !toastAlive() && !screenshot && !fg::recorder::stamp(&stampValue)) {
+#else
     } else if (!visible && !toastAlive() && !screenshot) {
+#endif
         return;
     }
 

@@ -1,11 +1,31 @@
 #pragma once
 
+namespace neurodragon::vv::sr {
+struct FrameSnapshot;
+}
+
 namespace neurodragon::fg::inputs {
+
+/// EXP-0243: out32[0..15] = the current-clip -> previous-clip matrix sent to DLSS-G,
+/// out32[16..31] = the same with the rotation reversed (row-major, row vectors).
+/// False when the snapshot cannot be decoded. Only the matrix fields are read.
+bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out16);
 
 /// F2/F3: mark Depth / MotionVectors for one frame and let DLSS-G intercept the final
 /// backbuffer for colour. F3 switches DLSS-G and Reflex only after a successful tag,
 /// never on an invalid frame and never repeatedly.
 /// setEnabled changes the request for the next flip; it does not alter this frame's tags.
+#ifdef TEST
+/// Log clip-to-previous matrices for one adjacent pair of successfully tagged real frames.
+void requestMatrixPair();
+/// EXP-0239: capture up to 4 adjacent pairs automatically while the camera yaws and translates.
+void armTurnPairs();
+/// EXP-0238: factor on the camera-origin delta inside clipToPrevClip, session-only.
+/// 0 = +1 (release), 1 = -1 (flipped), 2 = -8 (exaggerated control).
+void setTranslationMode(unsigned mode);
+[[nodiscard]] unsigned translationMode();
+#endif
+
 void setEnabled(bool enabled);
 [[nodiscard]] bool enabled();
 

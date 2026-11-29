@@ -5,6 +5,11 @@
 namespace neurodragon::probe::vv {
 
 // ---------------------------------------------------------------------------
+#ifdef TEST
+/// Observe DSV recording/submission briefly after a candidate milestone. No GPU calls.
+void beginDepthWindow(unsigned candidates);
+#endif
+
 // Vibrant Visuals: TAAU observation and replacement
 // ---------------------------------------------------------------------------
 //

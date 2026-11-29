@@ -36,6 +36,9 @@ void normalizeOnLoad() {
     if (gConfig.sr.jitterSource < 0 || gConfig.sr.jitterSource > 3) {
         gConfig.sr.jitterSource = 1;
     }
+    if (gConfig.fg.multiplier < 2 || gConfig.fg.multiplier > 6) {
+        gConfig.fg.multiplier = 2;
+    }
 }
 
 } // namespace

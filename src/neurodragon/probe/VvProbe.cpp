@@ -2,6 +2,7 @@
 
 #include "neurodragon/Config.h"
 #include "neurodragon/nr/D3D12Bridge.h"
+#include "neurodragon/probe/PrevWorldProbe.h"
 #include "neurodragon/probe/RenderProbe.h"
 #include "neurodragon/probe/RuntimeOptions.h"
 #include "neurodragon/probe/VvCalibrate.h"
@@ -522,6 +523,13 @@ void createDsvDetour(void* device, void* resource, void const* desc, std::uintpt
             }
         }
     }
+#ifdef TEST
+    // Include descriptor remaps, not just previously unseen resources. This is a
+    // trace identity only; the handle is never dereferenced or used by the picker.
+    static std::atomic<unsigned> traceViews{0};
+    if (handle && traceViews.fetch_add(1, std::memory_order_relaxed) < 2048)
+        ND_DEBUG("[fg] depth view: handle={:#x} resource={:#x}", handle, reinterpret_cast<std::uintptr_t>(resource));
+#endif
     gOriginalCreateDsv(device, resource, desc, handle);
 }
 
@@ -539,7 +547,19 @@ extern std::atomic<unsigned> gDrawSuppressSkips;
 extern std::atomic<unsigned> gInjectedGeneration;
 extern std::atomic<unsigned> gTaauRuns;
 
+#ifdef TEST
+// Window id is the candidate milestone. Limit the trace even if Present stalls.
+std::atomic<unsigned> gDepthWindow{0}, gDepthBinds{}, gDepthSubmits{};
+std::atomic<uint64_t> gDepthUntil{};
+#endif
 void omSetRtvDetour(void* list, unsigned count, std::uintptr_t const* rtvs, int single, std::uintptr_t const* dsv) {
+#ifdef TEST
+    if (auto id = gDepthWindow.load(std::memory_order_acquire); id && list && dsv && *dsv
+        && gPresents.load(std::memory_order_relaxed) < gDepthUntil.load(std::memory_order_relaxed)
+        && gDepthBinds.fetch_add(1, std::memory_order_relaxed) < 2048) {
+        ND_DEBUG("[fg] depth record: window={} list={:#x} handle={:#x} rtvs={}", id, reinterpret_cast<std::uintptr_t>(list), *dsv, count);
+    }
+#endif
     // Pure forward: nothing here changes an argument or a state. What it adds is the
     // one fact the frame does not expose anywhere else - which list bound this frame's
     // arg10. Recorded on every binding, not only while the product is armed: the same
@@ -570,6 +590,24 @@ void omSetRtvDetour(void* list, unsigned count, std::uintptr_t const* rtvs, int 
                 if (!known && sig->rtvSeenCount < std::size(sig->rtvSeen)) {
                     sig->rtvSeen[sig->rtvSeenCount++] = handle;
                 }
+                // The TEST trace observes a recorded binding, not proof of a GPU write.
+#ifdef TEST
+                if (dsv && *dsv && !inject::recordingOwnView()) {
+                    auto const color = inputFinalColorTarget().resource;
+                    if (color && lookupRtv(handle) == color) {
+                        static thread_local std::uintptr_t lastDsv{}, lastColor{};
+                        static thread_local unsigned lastGen{};
+                        auto const cid = reinterpret_cast<std::uintptr_t>(color);
+                        auto const genNow = renderGeneration();
+                        if (*dsv != lastDsv || cid != lastColor || genNow != lastGen) {
+                            lastDsv = *dsv; lastColor = cid; lastGen = genNow;
+                            static std::atomic<unsigned> lines{0};
+                            if (lines.fetch_add(1, std::memory_order_relaxed) < 512)
+                                ND_DEBUG("[fg] scene color bind: gen={} color={:#x} dsv={:#x}", genNow, cid, *dsv);
+                        }
+                    }
+                }
+#endif
                 // Bind-time proof: this list bound the current arg10 native. Cheap
                 // because lookupRtv is a write-through cache; tagged with the frame's
                 // declaration serial so a stale buffer cannot match next frame.
@@ -828,8 +866,11 @@ void drawIndexedInstancedDetour(void* list, unsigned indexCount, unsigned instan
 // The hot path is: bump a counter, copy 32-byte PODs into a preallocated slot, store
 // a ticket. No logger, no AddRef, no GetDesc, no allocation and no argument change -
 // the engine's own recording is what the caller sees either way.
+//
+// EXP-0255: this ring is not a diagnostic any more. fg/HudlessProbe selects the pre-UI
+// display resource from the engine's own RT->PRESENT transition (EXP-0179), so a release
+// build needs the recording too; without it the FG tags carry no HUDLessColor.
 
-#ifdef TEST
 struct BarrierMirror {
     unsigned type;
     unsigned flags;
@@ -880,13 +921,11 @@ std::atomic<std::uint64_t> gBarrierCalls{0};
 std::atomic<std::uint64_t> gBarrierRecords{0};
 std::atomic<std::uint64_t> gBarrierTicket{0};
 std::atomic<bool>          gBarrierRecording{true};
-#endif
 
 // Signature of slot 26: (this, NumBarriers, pBarriers). Forwarded verbatim.
 using ResourceBarrierFn = void (*)(void* list, unsigned count, void const* barriers);
 ResourceBarrierFn gOriginalResourceBarrier{};
 
-#ifdef TEST
 void publishBarrier(void* list, BarrierMirror const& barrier) {
     std::uint64_t const ticket = gBarrierTicket.fetch_add(1, std::memory_order_relaxed);
     BarrierSlot&        slot   = gBarrierRing[ticket & (kBarrierSlots - 1)];
@@ -923,13 +962,10 @@ void recordBarriers(void* list, unsigned count, void const* barriers) {
         publishBarrier(list, barrier);
     }
 }
-#endif
 
 void resourceBarrierDetour(void* list, unsigned count, void const* barriers) {
-#ifdef TEST
     gBarrierCalls.fetch_add(1, std::memory_order_relaxed);
     recordBarriers(list, count, barriers);
-#endif
     // A hook whose original never resolved must not be called at all: an address in
     // gOriginalResourceBarrier is only ever written by MinHook, so a failed hook means
     // this detour cannot have been installed - the guard is the belt to that braces.
@@ -1541,6 +1577,7 @@ void taauDetour(
     void* dep3
 ) {
     auto const index = gTaauHits.fetch_add(1, std::memory_order_relaxed) + 1;
+    probe::prevworld::noteDeclare(camera);
 
     unsigned x = 0, y = 0, width = 0, height = 0;
     if (readable(viewport, 8)) {
@@ -1666,6 +1703,7 @@ void drawDetour(void* self, void* context, void* third, void* fourth) {
         // F2: the snapshot's age. The marker must not reproject with a matrix from a frame
         // whose TAAU draw never ran, and "valid" alone cannot tell the two apart.
         gTaaSnapshotSerial.fetch_add(1, std::memory_order_release);
+        probe::prevworld::noteDraw(snap.camera, snap.current);
     }
     gDrawForwarded.fetch_add(1, std::memory_order_relaxed);
     // The MV / colour role split is captured from the material bindings the original
@@ -1799,6 +1837,7 @@ bool install() {
     // log says so.
     installTextureTable(base);
     installSetTextureHook(base);
+    probe::prevworld::install(base);
 
     // v4: take the engine's D3D12 device early. LeviLamina loads mods before the
     // renderer is built, so the export hook is normally in place before the first
@@ -1824,12 +1863,11 @@ bool install() {
 
 void uninstall() {
     uninstallSetTextureHook();
-#ifdef TEST
-    // EXP-0177: stop writing barrier records. The ring holds raw pointers only, so
-    // nothing has to be released - the reader just stops seeing fresh tickets and the
-    // detour (which stays installed) turns into a pure forward.
+    probe::prevworld::uninstall();
+    // EXP-0255: the ring is release-resident now; stop writing on uninstall. The ring
+    // holds raw pointers only, so nothing has to be released - the detour (which stays
+    // installed) turns into a pure forward.
     gBarrierRecording.store(false, std::memory_order_relaxed);
-#endif
     // EXP-0030: drop the cached renderer context so a reload cannot read through it.
     uninstallTextureTable();
     // The injection created objects on the engine's device, so it has to let go of
@@ -2064,10 +2102,28 @@ unsigned findPreUiSplit(void* const* lists, unsigned listCount) {
 
 } // namespace
 
+#ifdef TEST
+void beginDepthWindow(unsigned candidates) {
+    gDepthBinds.store(0); gDepthSubmits.store(0);
+    gDepthUntil.store(gPresents.load() + 4);
+    gDepthWindow.store(candidates, std::memory_order_release);
+}
+#endif
+
 unsigned onExecuteCommandLists(void* const* lists, unsigned listCount) {
     unsigned split = 0;
     auto const index = gSubmits.fetch_add(1, std::memory_order_relaxed) + 1;
     gSubmittedLists.fetch_add(listCount, std::memory_order_relaxed);
+#ifdef TEST
+    if (auto id = gDepthWindow.load(std::memory_order_acquire); id && lists
+        && gPresents.load(std::memory_order_relaxed) < gDepthUntil.load(std::memory_order_relaxed)
+        && gDepthSubmits.fetch_add(1, std::memory_order_relaxed) < 128) {
+        std::string order;
+        for (unsigned i = 0; i < listCount && i < 256; ++i)
+            order += fmt::format(" {:#x}", reinterpret_cast<std::uintptr_t>(lists[i]));
+        ND_DEBUG("[fg] depth submit: window={} batch={} count={} lists={}", id, index, listCount, order);
+    }
+#endif
     // Which thread submits and how big each submission is, for the first frames
     // only: that is what tells the engine's own submissions apart from the
     // overlay's own D3D11On12 work, and whether a frame is one submission or many.
@@ -2560,7 +2616,6 @@ TaauDrawStats taauDrawStats() {
 }
 
 BarrierStats barrierStats() {
-#ifdef TEST
     // `ticket` is the next ticket, i.e. one past the newest record: the reader below
     // starts there and walks down, and a caller can tell "nothing recorded" (0) from
     // "records exist".
@@ -2569,15 +2624,9 @@ BarrierStats barrierStats() {
         gBarrierRecords.load(std::memory_order_relaxed),
         gBarrierTicket.load(std::memory_order_acquire),
     };
-#else
-    // A release build records nothing (src/neurodragon/Test.h): the counters stay 0 so
-    // the same call site can run everywhere without an #ifdef.
-    return BarrierStats{};
-#endif
 }
 
 unsigned barrierTrace(void const* resource, void* const* lists, unsigned count, BarrierTrace* out, unsigned max) {
-#ifdef TEST
     if (!out || !max || (!lists && count)) {
         return 0;
     }
@@ -2628,14 +2677,6 @@ unsigned barrierTrace(void const* resource, void* const* lists, unsigned count, 
         };
     }
     return found;
-#else
-    (void)resource;
-    (void)lists;
-    (void)count;
-    (void)out;
-    (void)max;
-    return 0;
-#endif
 }
 
 } // namespace neurodragon::probe::vv

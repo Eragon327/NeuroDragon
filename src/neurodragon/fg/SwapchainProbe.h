@@ -9,9 +9,11 @@ namespace neurodragon::fg::probe {
 /// the first flip on one timeline.
 double msSinceProcessStart();
 
-/// F0-a: record when dxgi factories and swap chains are created relative to mod
-/// load, who created them (module + offset) and with which description. TEST only;
-/// a release build installs nothing.
+/// FG bootstrap: install the DXGI factory/device hooks, initialise Streamline on the
+/// first *game* factory call, swap the factory/device for SL's proxies and wrap the
+/// game's swap chain. This is a product path and runs in release too; only the F0
+/// observations (creation timestamps, caller stacks, request descriptions) are
+/// debug-level diagnostics that a release build compiles out.
 ///
 /// `modDir` is only stored: Streamline's slInit runs on the first *game* factory
 /// call, not here. Calling LoadLibrary/WinVerifyTrust from load() deadlocked the

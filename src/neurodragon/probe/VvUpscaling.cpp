@@ -1,6 +1,7 @@
 #include "neurodragon/probe/VvUpscaling.h"
 
 #include "neurodragon/Config.h"
+#include "neurodragon/probe/PrevWorldProbe.h"
 #include "neurodragon/probe/VvProbe.h"
 #include "neurodragon/utils/Utils.h"
 #include "neurodragon/vv/VvSr.h"
@@ -93,6 +94,7 @@ LL_AUTO_STATIC_HOOK(
     void* shared,
     void* shadow
 ) {
+    probe::prevworld::noteBuild(self, views);
     auto const& cfg             = config::get();
     int const   percent         = cfg.sr.vvPercent;
     bool const  nativeRequested = percent == 100;

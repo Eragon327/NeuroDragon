@@ -537,6 +537,9 @@ bool recordingOwnView() { return gRecordingView.load(std::memory_order_relaxed);
 void setRecordingOwnView(bool recording) { gRecordingView.store(recording, std::memory_order_relaxed); }
 
 void submitted() {
+#ifdef TEST
+    neurodragon::vv::sr::noteCaptureSubmission(g.queue);
+#endif
     Slot& slot         = g.slots[g.slot];
     bool  signalFailed = false;
     if (g.queue && slot.fence) {

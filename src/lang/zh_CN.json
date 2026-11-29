@@ -99,9 +99,15 @@
         "fg": {
             "unavailable": "尚未接入",
             "enable": "启用 DLSS 帧生成",
-            "enableTip": "点“应用”切换固定 2x DLSS-G；菜单、加载、Resize 和输入无效时自动直通。",
-            "fixed2x": "固定 2x · DLSS-G + Reflex 低延迟",
-            "description": "使用已验证的 VV 深度、运动矢量、UI 前 hudless 颜色与 TAA 快照；关闭后立即恢复原始呈现。"
+            "enableTip": "点“应用”切换 DLSS-G；菜单、加载、Resize 和输入无效时自动直通。",
+            "multiplier": "帧生成倍率",
+            "multiplierTip": "2x 表示每个真实渲染帧共呈现 2 帧，即生成 1 帧。可选择设备支持的最高 6x。",
+            "maximum": "设备支持上限",
+            "active": "当前生效（已应用）",
+            "off": "关闭",
+            "sanitize": "运动矢量清理（本次会话 A/B，默认关）",
+            "sanitizeTip": "诊断开关：把与相机重投影不一致的实体 MV 置零，用于判断拐弯鬼影是否仍来自实体 MV。不保存，重开游戏恢复默认关。",
+            "description": "DLSS-G + Reflex 低延迟。倍率按设备能力限制；关闭后立即恢复原始呈现。"
         },
         "stats": {
             "frames": "帧统计",

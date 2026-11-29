@@ -3,8 +3,14 @@
 #include "neurodragon/Config.h"
 #include "neurodragon/Log.h"
 #include "neurodragon/Test.h"
+#include "neurodragon/fg/FrameInputs.h"
+#include "neurodragon/fg/FrameRecorder.h"
+#include "neurodragon/fg/MotionSanitize.h"
+#include "neurodragon/fg/MotionDiagnostic.h"
+#include "neurodragon/fg/Streamline.h"
 #include "neurodragon/input/KeyBind.h"
 #include "neurodragon/nr/D3D12Bridge.h"
+#include "neurodragon/probe/PrevWorldProbe.h"
 #include "neurodragon/sr/SrSharpening.h"
 #include "neurodragon/sr/SrStatus.h"
 #include "neurodragon/ui/Overlay.h"
@@ -218,6 +224,7 @@ CounterWatch gNrFailures;
 CounterWatch gSrFailures;
 
 struct Live {
+    fg::streamline::DlssgStatus frameGen{};
     nr::PanelStats      stats{};
     sr::Status          backend{};
     nr::SrStats         srStats{};
@@ -240,6 +247,7 @@ Live sampleLive() {
     double const now = liveNow();
 
     Live live;
+    live.frameGen = fg::streamline::dlssgStatus();
     live.stats   = nr::nrPanelStats();
     live.backend = sr::status();
     live.srStats = nr::srPanelStats();
@@ -394,16 +402,20 @@ bool same(config::Ui const& a, config::Ui const& b) {
         && a.screenshotKeys == b.screenshotKeys;
 }
 
+bool same(config::Fg const& a, config::Fg const& b) {
+    return a.enabled == b.enabled && a.multiplier == b.multiplier;
+}
+
 bool same(config::Config const& a, config::Config const& b) {
     return a.version == b.version && same(a.nr, b.nr) && same(a.sr, b.sr)
-        && a.fg.enabled == b.fg.enabled && same(a.ui, b.ui);
+        && same(a.fg, b.fg) && same(a.ui, b.ui);
 }
 
 bool hasUnsavedChanges() { return gSavedConfigInitialized && !same(config::get(), gSavedConfig); }
 
 bool hasUnappliedChanges() {
     auto const& running = config::get();
-    return !same(gDraft, running.nr) || !same(gDraftSr, running.sr) || gDraftFg.enabled != running.fg.enabled
+    return !same(gDraft, running.nr) || !same(gDraftSr, running.sr) || !same(gDraftFg, running.fg)
         || gDraftPanelKeys.keys() != running.ui.openKeys || gDraftNrKeys.keys() != running.ui.nrKeys
         || gDraftResetKeys.keys() != running.ui.resetKeys || gDraftScreenshotKeys.keys() != running.ui.screenshotKeys;
 }
@@ -652,7 +664,27 @@ void drawPipeline(Layout const& layout, Live const& live) {
     std::string const nrTitle    = "ui.pipeline.nr"_tr();
     std::string const outTitle   = "ui.pipeline.output"_tr();
     std::string const fgTitle    = "ui.pipeline.fg"_tr();
-    std::string const fgDetail   = "ui.pipeline.fgUnavailable"_tr();
+    auto const& fgState = live.frameGen;
+    bool const fgActive = fgState.available && fgState.enabled && fgState.activeMultiplier >= 2;
+    std::string const fgDetail = !fgState.available ? "ui.pipeline.fgUnavailable"_tr()
+                               : fgActive ? std::to_string(fgState.activeMultiplier) + "x"
+                                          : "ui.fg.off"_tr();
+    {
+        // EXP-0239: what the pipeline node and the FG tab's "active" row will render,
+        // from this frame's one snapshot; one line per change so a log can assert it.
+        unsigned const node   = !fgState.available ? 0u : fgActive ? fgState.activeMultiplier : 1u;
+        unsigned const row    = fgState.enabled && fgState.activeMultiplier >= 2 ? fgState.activeMultiplier : 1u;
+        unsigned const packed = (node << 16) | (row << 8) | fgState.maxMultiplier;
+        static unsigned lastPacked = ~0u;
+        if (packed != lastPacked) {
+            lastPacked = packed;
+            char line[128]{};
+            std::snprintf(line, sizeof(line), "[ui] fg panel: node=%s row=%s max=%u enabled=%d",
+                node == 0 ? "unavailable" : node == 1 ? "off" : (std::to_string(node) + "x").c_str(),
+                row == 1 ? "off" : (std::to_string(row) + "x").c_str(), fgState.maxMultiplier, fgState.enabled ? 1 : 0);
+            utils::logger().info("{}", line);
+        }
+    }
 
     bool const worldActive = live.backend.renderWidth != 0 && live.backend.renderHeight != 0;
     bool const outActive   = live.backend.displayWidth != 0 && live.backend.displayHeight != 0;
@@ -666,7 +698,7 @@ void drawPipeline(Layout const& layout, Live const& live) {
     Node const worldNode{worldTitle.c_str(), render,           worldActive,               0};
     Node const nrNode   {nrTitle.c_str(),    nrDetail.c_str(), live.nr == Stage::Running, 1};
     Node const srNode   {upName.c_str(),     upLine.c_str(),   upActive,                  2};
-    Node const fgNode   {fgTitle.c_str(),    fgDetail.c_str(), false,                     3};
+    Node const fgNode   {fgTitle.c_str(),    fgDetail.c_str(), fgActive,                     3};
     Node const outNode  {outTitle.c_str(),   output,           outActive,                 0};
 
     float const target = (live.stats.placement == 1 && !live.stats.afterFallback) ? 1.0f : 0.0f;
@@ -690,6 +722,7 @@ void drawPipeline(Layout const& layout, Live const& live) {
         bool active = false;
         if (index == 0) active = nrFirst ? nrNode.active : srNode.active;
         else if (index == 1) active = nrFirst ? srNode.active : nrNode.active;
+        else if (index == 2 || index == 3) active = fgNode.active;
         float const fromX = slotX(index) + nodeWidth + 4.0f * s;
         float const toX   = slotX(index) + nodeWidth + arrowWidth - 2.0f * s;
         widgets::nodeArrow(ImVec2(fromX, midY), ImVec2(toX, midY), active);
@@ -1149,13 +1182,79 @@ void drawTabSr(Live const& live) {
     }
 }
 
-void drawTabFrameGeneration() {
+void drawTabFrameGeneration(fg::streamline::DlssgStatus const& status) {
+
     widgets::sectionHeader("ui.tab.fg"_tr().c_str());
     if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled)) onDraftEdited();
     widgets::tip("ui.fg.enableTip"_tr().c_str());
     ImGui::Spacing();
-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kTextDim), "%s", "ui.fg.fixed2x"_tr().c_str());
+
+    static char const* const kMultiplierItems[] = {"2x", "3x", "4x", "5x", "6x"};
+    static int const         kMultiplierValues[] = {2, 3, 4, 5, 6};
+    bool const unsupported = !status.available || status.maxMultiplier < 2;
+    int const  count = unsupported ? 1 : static_cast<int>(std::min(status.maxMultiplier, 6u) - 1);
+    int multiplier = gDraftFg.multiplier < 2 || gDraftFg.multiplier > 6 ? 2 : gDraftFg.multiplier;
+    if (!unsupported && multiplier > static_cast<int>(status.maxMultiplier)) {
+        multiplier = static_cast<int>(status.maxMultiplier);
+    }
+    if (unsupported) ImGui::BeginDisabled();
+    if (mappedCombo("ui.fg.multiplier"_tr().c_str(), &multiplier, kMultiplierItems, kMultiplierValues, count)) {
+        gDraftFg.multiplier = multiplier;
+        onDraftEdited();
+    }
+    if (unsupported) ImGui::EndDisabled();
+    widgets::tip("ui.fg.multiplierTip"_tr().c_str());
+
+    char value[32]{};
+    if (status.available && status.maxMultiplier) {
+        std::snprintf(value, sizeof(value), "%ux", status.maxMultiplier);
+        widgets::statRow("ui.fg.maximum"_tr().c_str(), value);
+    } else {
+        widgets::statRow("ui.fg.maximum"_tr().c_str(), "ui.fg.unavailable"_tr().c_str(), kTextDim);
+    }
+    if (status.enabled && status.activeMultiplier >= 2) {
+        std::snprintf(value, sizeof(value), "%ux", status.activeMultiplier);
+        widgets::statRow("ui.fg.active"_tr().c_str(), value);
+    } else {
+        widgets::statRow("ui.fg.active"_tr().c_str(), "ui.fg.off"_tr().c_str(), kTextDim);
+    }
+    {
+        // EXP-0254: session-only A/B for the MV-sanitize rule. Visible in release because
+        // the only in-game evidence about this rule is the user's eye at a cart turn; it is
+        // not persisted and a restart returns to the default off.
+        bool sanitize = fg::sanitize::enabled();
+        if (widgets::toggle("ui.fg.sanitize"_tr().c_str(), &sanitize)) fg::sanitize::setEnabled(sanitize);
+        widgets::tip("ui.fg.sanitizeTip"_tr().c_str());
+    }
     widgets::hint("ui.fg.description"_tr().c_str());
+#ifdef TEST
+    ImGui::Separator();
+    int diagnostic = static_cast<int>(fg::diagnostic::mode());
+    char const* modes[] = {"Original", "Copy control", "Zero ROI", "Negate ROI", "+32px X ROI", "+32px Y ROI"};
+    if (ImGui::Combo("TEST FG MV (30s)", &diagnostic, modes, 6)) {
+        fg::diagnostic::setMode(static_cast<fg::diagnostic::Mode>(diagnostic));
+    }
+    ImGui::TextUnformatted("Immediate, session-only. ROI: bottom 40%. SR unchanged.");
+    if (ImGui::Button("Capture FG frame pair (3s delay)")) fg::inputs::requestMatrixPair();
+    if (ImGui::Button("Arm turn capture (4 pairs)")) fg::inputs::armTurnPairs();
+    if (ImGui::Button("Record 10 s (frame stamp)")) fg::recorder::arm(10);
+    {
+        std::string const rec = fg::recorder::status();
+        if (!rec.empty()) ImGui::TextWrapped("%s", rec.c_str());
+    }
+    {
+        // EXP-0249 A/B: session-only.
+        bool fix = probe::prevworld::fixEnabled();
+        if (ImGui::Checkbox("TEST actor PrevWorld fix (EXP-0249)", &fix)) probe::prevworld::setFixEnabled(fix);
+        ImGui::SameLine();
+        ImGui::TextUnformatted(probe::prevworld::fixVerified() ? "source verified" : "source not verified: inactive");
+        bool flip = probe::prevworld::flipFixEnabled();
+        if (ImGui::Checkbox("TEST actor half-turn fix (EXP-0250)", &flip)) probe::prevworld::setFlipFixEnabled(flip);
+        bool pivot = probe::prevworld::pivotEnabled();
+        if (ImGui::Checkbox("TEST PrevWorld mesh-offset A/B (EXP-0259/0260, on = shipped)", &pivot))
+            probe::prevworld::setPivotEnabled(pivot);
+    }
+#endif
 }
 
 void drawTabDiagnostics() {
@@ -1591,7 +1690,7 @@ void render() {
                     drawTabSr(live);
                     break;
                 case 3:
-                    drawTabFrameGeneration();
+                    drawTabFrameGeneration(live.frameGen);
                     break;
                 case 4:
                     drawTabDiagnostics();

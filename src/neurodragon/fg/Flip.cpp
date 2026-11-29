@@ -31,10 +31,9 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
             static_cast<void*>(this->m_swapChain)
         );
     }
-    // TEST only inside (a release build's version is a no-op): the F0 factory/chain probe.
+    // The Streamline bootstrap + F0 factory/chain probe: the hooks are a product path
+    // (release installs them too); only the diagnostics around them are TEST-only.
     ::neurodragon::fg::probe::installSwapChainHook(this->m_swapChain);
-    // F1 bookkeeping: flip counter + the DLSS-G state readback every 600 flips.
-    ::neurodragon::fg::streamline::presentFrame();
     // F2: constants + Depth/MV tags, once per frame, before the original flip (and thus
     // before Streamline's proxy Present).
     ::neurodragon::fg::inputs::presentFrame(this->m_swapChain);

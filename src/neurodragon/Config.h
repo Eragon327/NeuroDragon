@@ -147,9 +147,12 @@ struct Sr {
 };
 
 struct Fg {
-    // DLSS-G fixed 2x. Changes apply to the running renderer; saving still requires
-    // the panel's "Save as default". Invalid or missing frame inputs pass through.
+    // Changes apply to the running renderer; saving still requires the panel's
+    // "Save as default". Invalid or missing frame inputs pass through.
     bool enabled = true;
+    // Total presented frames per rendered frame, not the number of generated frames.
+    // The renderer clamps this preference to the runtime's advertised capability.
+    int multiplier = 2;
 };
 
 struct Config;
@@ -178,7 +181,7 @@ struct Ui {
 };
 
 struct Config {
-    int version = 8;
+    int version = 9;
     Nr  nr{};
     Sr  sr{};
     Fg  fg{};

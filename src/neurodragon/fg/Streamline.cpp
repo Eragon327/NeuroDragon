@@ -57,15 +57,27 @@ struct State {
     bool                           attempted{};
     bool                           deviceSet{};
     int                            dlssgMode{-1}; ///< last accepted DLSSGMode; -1 = not established
+    int                            dlssgFrames{-1}; ///< last accepted numFramesToGenerate
     bool                           dlssgRunAccepted{};
     void*                          pendingDevice{};
 };
 
 State g;
-std::atomic<uint32_t> gPresentFrames{};
+std::atomic<unsigned> gMaxMultiplier{};
+std::atomic<unsigned> gActiveMultiplier{2};
+std::atomic<bool>     gDlssgAccepted{};
 
 void logMessage(sl::LogType type, char const* msg) {
     ND_DEBUG("[sl] lv={} {}", static_cast<int>(type), msg ? msg : "");
+}
+
+void publishState(sl::DLSSGState const& state, sl::DLSSGOptions const&) {
+    if (state.numFramesToGenerateMax) {
+        unsigned const max = state.numFramesToGenerateMax + 1;
+        gMaxMultiplier.store(max > 6 ? 6 : max, std::memory_order_relaxed);
+    }
+    // This runtime's options readback can stay at frames=1 after a multiplier change.
+    // The accepted setOptions value is the only reliable active-multiplier source.
 }
 
 bool verifySignature(std::wstring const& path) {
@@ -173,11 +185,13 @@ bool init(std::wstring const& modDir) {
     std::wstring const runtime = modRoot + L"\\fg-runtime";
     std::wstring const interposer = runtime + L"\\sl.interposer.dll";
     if (::GetFileAttributesW(interposer.c_str()) == INVALID_FILE_ATTRIBUTES) {
-        ND_DEBUG("[fg] streamline: runtime not found at {}", std::string(runtime.begin(), runtime.end()));
+        // Release needs a reason line: without this the panel only ever says "未接入"
+        // and nothing in the log says the runtime directory is missing (EXP-0251).
+        utils::logger().warn("[fg] streamline: runtime not found at {}", std::string(runtime.begin(), runtime.end()));
         return false;
     }
     if (!verifySignature(interposer)) {
-        ND_DEBUG("[fg] streamline: refusing to load an unsigned sl.interposer.dll");
+        utils::logger().warn("[fg] streamline: refusing to load an unsigned sl.interposer.dll");
         return false;
     }
 
@@ -191,7 +205,7 @@ bool init(std::wstring const& modDir) {
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_USER_DIRS | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
     );
     if (!g.module) {
-        ND_DEBUG("[fg] streamline: LoadLibrary failed {}", ::GetLastError());
+        utils::logger().warn("[fg] streamline: LoadLibrary failed {}", ::GetLastError());
         return false;
     }
     if (!resolve("slInit", g.init) || !resolve("slShutdown", g.shutdown)
@@ -200,6 +214,7 @@ bool init(std::wstring const& modDir) {
         || !resolve("slUpgradeInterface", g.upgrade) || !resolve("slGetNativeInterface", g.getNative)
         || !resolve("slSetD3DDevice", g.setDevice) || !resolve("slSetFeatureLoaded", g.setFeatureLoaded)
         || !resolve("slGetFeatureFunction", g.getFeatureFunction)) {
+        utils::logger().warn("[fg] streamline: a required export is missing from sl.interposer.dll");
         return false;
     }
     // F2's three per-frame exports are core ones, so they can be resolved before the
@@ -246,8 +261,8 @@ bool init(std::wstring const& modDir) {
     pref.renderAPI         = sl::RenderAPI::eD3D12;
 
     sl::Result const result = g.init(pref, sl::kSDKVersion);
-    ND_DEBUG(
-        "[fg] streamline: slInit {} (runtime={})",
+    utils::logger().info(
+        "[fg] streamline: init result={} runtime={}",
         static_cast<int>(result),
         std::string(runtime.begin(), runtime.end())
     );
@@ -338,6 +353,14 @@ bool ensureDevice(void* device) {
         static_cast<int>(result)
     );
     g.deviceSet = result == sl::Result::eOk;
+    if (!g.deviceSet) {
+        // slSetD3DDevice failing keeps DLSS-G unloaded; say so in release.
+        utils::logger().warn(
+            "[fg] streamline: slSetD3DDevice failed result={} device=0x{:x}",
+            static_cast<int>(result),
+            reinterpret_cast<std::uintptr_t>(device)
+        );
+    }
     if (g.deviceSet && g.getFeatureFunction && !g.pclSetMarker) {
         // DLSS-G matches common constants to the presented frame through the PCL
         // PresentStart/PresentEnd markers; without them every present reports the
@@ -373,10 +396,12 @@ bool ensureDevice(void* device) {
         sl::Result const loadResult = g.setFeatureLoaded(sl::kFeatureDLSS_G, true);
         bool              loaded     = false;
         g.isLoaded(sl::kFeatureDLSS_G, loaded);
-        ND_DEBUG(
-            "[fg] streamline: DLSS_G load-after-device result={} loaded={}",
-            static_cast<int>(loadResult),
-            loaded ? 1 : 0
+        // Release status line: "loaded" is exactly what turns the panel from 未接入
+        // into a usable FG tab, so it must be readable without a TEST build.
+        utils::logger().info(
+            "[fg] streamline: DLSS_G loaded={} result={}",
+            loaded ? 1 : 0,
+            static_cast<int>(loadResult)
         );
         if (loaded && g.getFeatureFunction) {
             void* setOptionsFn = nullptr;
@@ -395,25 +420,29 @@ bool ensureDevice(void* device) {
                 options.queueParallelismMode = sl::DLSSGQueueParallelismMode::eBlockPresentingClientQueue;
                 sl::Result const optionsResult = g.dlssgSetOptions(viewport, options);
                 if (optionsResult == sl::Result::eOk) {
-                    g.dlssgMode = static_cast<int>(options.mode);
+                    g.dlssgMode   = static_cast<int>(options.mode);
+                    g.dlssgFrames = static_cast<int>(options.numFramesToGenerate);
                 }
                 sl::DLSSGState   state{};
                 sl::DLSSGOptions current{};
                 sl::Result const stateResult = g.dlssgGetState(viewport, state, &current);
-                ND_DEBUG(
-                    "[fg] streamline: DLSS_G options set={} state={} mode={} frames={} status=0x{:x} presented={}",
+                if (stateResult == sl::Result::eOk) publishState(state, current);
+                utils::logger().info(
+                    "[fg] streamline: DLSS_G options set={} state={} mode={} frames={} status=0x{:x} maxFrames={} presented={}",
                     static_cast<int>(optionsResult),
                     static_cast<int>(stateResult),
                     static_cast<int>(current.mode),
                     current.numFramesToGenerate,
                     static_cast<unsigned>(state.status),
+                    state.numFramesToGenerateMax,
                     state.numFramesActuallyPresented
                 );
             } else {
-                ND_DEBUG(
-                    "[fg] streamline: DLSS_G options unavailable set={} get={}",
+                utils::logger().warn(
+                    "[fg] streamline: DLSS_G options unavailable set={} get={} loaded={}",
                     static_cast<int>(setResolve),
-                    static_cast<int>(getResolve)
+                    static_cast<int>(getResolve),
+                    loaded ? 1 : 0
                 );
             }
         }
@@ -445,29 +474,61 @@ void noteDevice(void* device) {
     }
 }
 
-void presentFrame() {
-    if (!g.dlssgGetState) {
-        return;
+FrameState queryFrameState(unsigned frame) {
+    FrameState out{};
+    if (!g.dlssgGetState) return out;
+    sl::ViewportHandle viewport{0};
+    sl::DLSSGState state{};
+    sl::DLSSGOptions current{};
+    out.result = static_cast<int>(g.dlssgGetState(viewport, state, &current));
+    if (out.result == 0) {
+        publishState(state, current);
+        out.status = static_cast<unsigned>(state.status);
+        out.presented = state.numFramesActuallyPresented;
+        out.fence = state.inputsProcessingCompletionFence;
+        out.fenceValue = out.fence ? state.lastPresentInputsProcessingCompletionFenceValue : 0;
     }
-    // The eOff options are set once before the chain exists. Repeating the call on
-    // every flip raced SL's own Present bookkeeping ("Repeated slDLSSGSetOptions")
-    // and brought the exit hang back (EXP-0143); only count and read state here.
-    uint32_t const frame = gPresentFrames.fetch_add(1, std::memory_order_relaxed) + 1;
-    if (frame == 1 || frame % 600 == 0) {
-        sl::ViewportHandle viewport{0};
-        sl::DLSSGState     state{};
-        sl::DLSSGOptions   current{};
-        sl::Result const   stateResult = g.dlssgGetState(viewport, state, &current);
-        ND_DEBUG(
-            "[fg] streamline: DLSS_G state frame={} result={} mode={} frames={} status=0x{:x} presented={}",
-            frame,
-            static_cast<int>(stateResult),
-            static_cast<int>(current.mode),
-            current.numFramesToGenerate,
-            static_cast<unsigned>(state.status),
-            state.numFramesActuallyPresented
-        );
+    static uint64_t presented = 0;
+    static unsigned queries = 0, errors = 0;
+    static ULONGLONG started = GetTickCount64();
+    static bool previousEnabled = false;
+    static unsigned previousMultiplier = 0;
+    bool const enabled = gDlssgAccepted.load(std::memory_order_relaxed);
+    unsigned const multiplier = gActiveMultiplier.load(std::memory_order_relaxed);
+    if (enabled != previousEnabled || multiplier != previousMultiplier) {
+        presented = queries = errors = 0;
+        started = GetTickCount64();
+        previousEnabled = enabled;
+        previousMultiplier = multiplier;
+    } else {
+        presented += out.presented;
+        ++queries;
+        errors += out.result != 0 ? 1u : 0u;
     }
+    if (frame % 600 == 0 || (frame == 1 && out.result == 0)) {
+        // One status line per ~10 s (the same cadence as [vv] heartbeat): release needs
+        // the actual presented frame count to check a multiplier without a TEST build.
+        if (out.result == 0) {
+            utils::logger().info(
+                "[fg] streamline: DLSS_G state frame={} result=0 mode={} frames={} status=0x{:x} maxFrames={} presented={}",
+                frame, static_cast<int>(current.mode), current.numFramesToGenerate,
+                out.status, state.numFramesToGenerateMax, out.presented
+            );
+        } else {
+            utils::logger().warn(
+                "[fg] streamline: DLSS_G state query failed frame={} result={} status=0x{:x}",
+                frame, out.result, out.status
+            );
+        }
+    }
+    ULONGLONG const now = GetTickCount64();
+    if (now - started >= 2000) {
+        ND_DEBUG("[fg] cadence: frame={} enabled={} multiplier={} queries={} presented={} errors={} elapsedMs={}",
+                 frame, enabled ? 1 : 0, multiplier, queries, presented, errors, now - started);
+        presented = queries = errors = 0;
+        started = now;
+    }
+    return out;
 }
 
 void logDeviceRemovedReason(char const* when) {
@@ -514,9 +575,12 @@ bool unloadDlssg() {
             ND_DEBUG("[fg] streamline: shutdown after DLSS_G unload result={}", static_cast<int>(shutdownResult));
         }
         g.dlssgMode        = -1;
+        g.dlssgFrames      = -1;
         g.dlssgRunAccepted = false;
         g.dlssgSetOptions  = nullptr;
         g.dlssgGetState    = nullptr;
+        gDlssgAccepted.store(false, std::memory_order_relaxed);
+        gActiveMultiplier.store(0, std::memory_order_relaxed);
     }
     return result == sl::Result::eOk;
 }
@@ -551,22 +615,44 @@ bool dlssgOff() { return g.dlssgMode == static_cast<int>(sl::DLSSGMode::eOff); }
 
 bool dlssgOn() { return g.dlssgRunAccepted; }
 
-bool setDlssgEnabled(bool enabled) {
+DlssgStatus dlssgStatus() {
+    return {
+        gMaxMultiplier.load(std::memory_order_relaxed),
+        gActiveMultiplier.load(std::memory_order_relaxed),
+        g.dlssgGetState != nullptr,
+        gDlssgAccepted.load(std::memory_order_relaxed),
+    };
+}
+
+bool setDlssgEnabled(bool enabled, unsigned multiplier) {
+    unsigned const requested = multiplier < 2 ? 2 : (multiplier > 6 ? 6 : multiplier);
+    unsigned const max       = gMaxMultiplier.load(std::memory_order_relaxed);
+    unsigned const effective = max >= 2 && requested > max ? max : requested;
+    uint32_t const frames    = effective - 1;
+
     sl::DLSSGMode const desired = enabled ? sl::DLSSGMode::eOn : sl::DLSSGMode::eOff;
-    if (g.dlssgMode == static_cast<int>(desired)) {
+    if (g.dlssgMode == static_cast<int>(desired)
+        && (desired == sl::DLSSGMode::eOff || g.dlssgFrames == static_cast<int>(frames))) {
         return desired == sl::DLSSGMode::eOff || g.dlssgRunAccepted;
     }
     if (!g.dlssgSetOptions) {
         return false;
     }
+
+    int const previousMode       = g.dlssgMode;
+    int const previousFrames     = g.dlssgFrames;
+    bool const previousAccepted  = g.dlssgRunAccepted;
+
     sl::ViewportHandle viewport{0};
     sl::DLSSGOptions   options{};
     options.mode                 = desired;
-    options.numFramesToGenerate  = 1;
+    options.numFramesToGenerate  = frames;
     options.queueParallelismMode = sl::DLSSGQueueParallelismMode::eBlockPresentingClientQueue;
     sl::Result const optionsResult = g.dlssgSetOptions(viewport, options);
     if (optionsResult == sl::Result::eOk) {
-        g.dlssgMode = static_cast<int>(desired);
+        g.dlssgMode   = static_cast<int>(desired);
+        g.dlssgFrames = static_cast<int>(frames);
+        gActiveMultiplier.store(effective, std::memory_order_relaxed);
     }
 
     if (!g.reflexSetOptions && g.getFeatureFunction) {
@@ -582,25 +668,47 @@ bool setDlssgEnabled(bool enabled) {
         reflex.frameLimitUs = 0;
         reflexResult        = g.reflexSetOptions(reflex);
     }
-    if (enabled && optionsResult == sl::Result::eOk && reflexResult != sl::Result::eOk) {
-        // Do not leave a half-enabled generator running without its required Reflex mode.
-        options.mode = sl::DLSSGMode::eOff;
-        sl::Result const rollback = g.dlssgSetOptions(viewport, options);
-        if (rollback == sl::Result::eOk) {
-            g.dlssgMode = static_cast<int>(sl::DLSSGMode::eOff);
+
+    bool const requestSucceeded = optionsResult == sl::Result::eOk && reflexResult == sl::Result::eOk;
+    bool const accepted         = enabled && requestSucceeded;
+    sl::Result rollbackResult   = sl::Result::eOk;
+    if (!requestSucceeded && previousMode >= 0) {
+        sl::DLSSGOptions rollback{};
+        rollback.mode                 = static_cast<sl::DLSSGMode>(previousMode);
+        rollback.numFramesToGenerate  = previousFrames >= 0 ? static_cast<uint32_t>(previousFrames) : 1;
+        rollback.queueParallelismMode = sl::DLSSGQueueParallelismMode::eBlockPresentingClientQueue;
+        rollbackResult = g.dlssgSetOptions(viewport, rollback);
+        if (rollbackResult == sl::Result::eOk) {
+            g.dlssgMode   = previousMode;
+            g.dlssgFrames = previousFrames;
+            gActiveMultiplier.store(previousFrames >= 0 ? previousFrames + 1 : 0, std::memory_order_relaxed);
         }
-        ND_DEBUG("[fg] streamline: Reflex unavailable; DLSS_G rolled back to eOff ({})", static_cast<int>(rollback));
+        if (g.reflexSetOptions) {
+            sl::ReflexOptions reflex{};
+            reflex.mode = previousMode == static_cast<int>(sl::DLSSGMode::eOn)
+                            ? sl::ReflexMode::eLowLatency
+                            : sl::ReflexMode::eOff;
+            reflex.frameLimitUs = 0;
+            g.reflexSetOptions(reflex);
+        }
     }
-    g.dlssgRunAccepted = enabled && optionsResult == sl::Result::eOk && reflexResult == sl::Result::eOk;
-    ND_DEBUG(
-        "[fg] streamline: DLSS_G transition mode={} options={} reflex={} frames={} accepted={}",
+    g.dlssgRunAccepted = accepted || (!requestSucceeded && previousAccepted && rollbackResult == sl::Result::eOk);
+    gDlssgAccepted.store(g.dlssgRunAccepted, std::memory_order_relaxed);
+    // The spec's C3 criterion: a release log must show the requested multiplier, the
+    // accepted/restored state and the rollback, not only a TEST build.
+    utils::logger().info(
+        "[fg] streamline: DLSS_G transition mode={} options={} reflex={} frames={} requested={} max={} accepted={} rollback={} restored={}",
         static_cast<int>(desired),
         static_cast<int>(optionsResult),
         static_cast<int>(reflexResult),
         options.numFramesToGenerate,
+        requested,
+        max,
+        accepted ? 1 : 0,
+        static_cast<int>(rollbackResult),
         g.dlssgRunAccepted ? 1 : 0
     );
-    return g.dlssgRunAccepted || !enabled;
+    return enabled ? accepted : requestSucceeded;
 }
 
 } // namespace neurodragon::fg::streamline

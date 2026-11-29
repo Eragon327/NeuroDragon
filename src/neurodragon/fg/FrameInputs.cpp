@@ -6,6 +6,12 @@
 #include "neurodragon/fg/streamline-sdk/sl_reflex.h"
 
 #include "neurodragon/fg/HudlessProbe.h"
+#ifdef TEST
+#include "neurodragon/fg/PairReadback.h"
+#include "neurodragon/fg/FrameRecorder.h"
+#include <filesystem>
+#include <fstream>
+#endif
 #include "neurodragon/fg/Streamline.h"
 
 #include <Windows.h>
@@ -33,6 +39,8 @@
 #include <cstring>
 #include <limits>
 #include <mutex>
+#include <string>
+#include <utility>
 
 namespace neurodragon::fg::inputs {
 namespace {
@@ -234,8 +242,10 @@ struct State {
     std::atomic<void*>          fence{nullptr};
     std::atomic<uint64_t>       fenceValue{0};
     std::atomic<bool>           requestedEnabled{true};
+    std::atomic<unsigned>       requestedMultiplier{2};
     std::atomic<sl::FrameToken*> lastToken{nullptr}; ///< this flip's token, for the PCL markers
     int                         attemptedMode{0}; ///< 0=eOff, 1=eOn; one attempt per transition
+    unsigned                    attemptedMultiplier{0};
     bool                        readyLogged{};
     // The fields below are written from two threads - the flip/present thread and the
     // resize/disable path (invalidate) - so they live behind gStateMutex. Nothing that
@@ -310,6 +320,45 @@ struct Decoded {
     float right[3]{};
     float forward[3]{};
 };
+
+#ifdef TEST
+// EXP-0238: runtime factor on the packed camera-origin delta (flip thread reads,
+// panel writes). Index -> factor: 0 = +1 (release), 1 = -1 (flipped), 2 = -8 (control).
+constexpr float kTranslationScales[3] = {1.0f, -1.0f, -8.0f};
+std::atomic<unsigned> gTranslationMode{0};
+struct TranslationWindow {
+    unsigned  mode{~0u};
+    unsigned  frames{};
+    unsigned  moving{};
+    double    sum{};
+    float     peak{};
+    ULONGLONG start{};
+} gTranslationWindow; // flip thread only
+
+float translationScale() { return kTranslationScales[gTranslationMode.load(std::memory_order_relaxed) % 3u]; }
+
+// One summary line per ~2 s per mode: proves which factor was live while the camera
+// was actually translating (a ridden cart moves ~0.1-0.4 blocks per real frame).
+void noteTranslation(float const* delta) {
+    unsigned const  mode = gTranslationMode.load(std::memory_order_relaxed) % 3u;
+    ULONGLONG const now  = GetTickCount64();
+    auto&           w    = gTranslationWindow;
+    float const     len  = std::sqrt(delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]);
+    if (w.mode != mode || now - w.start >= 2000) {
+        if (w.mode != ~0u && w.frames) {
+            utils::logger().info("[fg] diag shift: window mode={} scale={:.0f} frames={} moving={} meanDelta={:.4f} peakDelta={:.4f}",
+                w.mode, kTranslationScales[w.mode], w.frames, w.moving, w.sum / w.frames, w.peak);
+        }
+        w = {};
+        w.mode  = mode;
+        w.start = now;
+    }
+    ++w.frames;
+    if (len > 0.05f) ++w.moving;
+    w.sum += len;
+    if (len > w.peak) w.peak = len;
+}
+#endif
 
 // Axis/near decode taken from the verified decodeMvFrame of 9e0d27a: the 16 floats'
 // columns 0..2 are right/up/forward scaled by the projection, and the row-3/column-2
@@ -436,7 +485,23 @@ bool decodeFrame(vv::sr::FrameSnapshot const& snapshot, Decoded* out, char const
         return false;
     }
 
-    out->clipToPrevClip = multiply(multiply(inverseCurrent, translation(delta[0], delta[1], delta[2])), previous);
+    // EXP-0230: in the fixed-heading cart capture the inverse maps actual colours
+    // back to their sources; the submitted matrix moves them the opposite way.
+    // EXP-0238: TEST selects the origin-delta factor at runtime (default = release +1)
+    // so the release sign, the flipped sign and an exaggerated control can be compared
+    // in one session. Rotation, MV, depth and jitter are untouched.
+#ifdef TEST
+    float const shiftScale = translationScale();
+    noteTranslation(delta);
+#else
+    constexpr float shiftScale = 1.0f;
+#endif
+    // clipToPrevClip = M_cur^-1 * T(-delta) * M_prev. It reproduces the engine MV on static
+    // pixels to 0.02 px while translating (T(+delta) misses by 111 px) and to 0.45 px in a
+    // 93 deg/frame head flick (EXP-0244 recordings). The reversed rotation order,
+    // M_prev^-1 T(-delta) M_cur, lost in all 399 turning windows of EXP-0243.
+    auto const originShift = translation(-shiftScale * delta[0], -shiftScale * delta[1], -shiftScale * delta[2]);
+    out->clipToPrevClip = multiply(multiply(inverseCurrent, originShift), previous);
     if (!finite(out->clipToPrevClip) || !invert(out->clipToPrevClip, &out->prevClipToClip)) {
         *why = "reprojection-not-invertible";
         return false;
@@ -494,12 +559,9 @@ Skip collect(Resources* out, char const** why) {
         *why = "no-sr-snapshot";
         return Skip::NoFreshSr;
     }
+    // The hudless copy is optional diagnostic metadata, never a prerequisite for tags.
     hudless::Frame hud{};
-    if (!hudless::frame(&hud)) {
-        *why = "no-hudless-copy";
-        return Skip::NoFreshHudless;
-    }
-    out->hud = hud;
+    bool const     haveHud = hudless::frame(&hud);
     // Freshness is consumed here, whatever the outcome below: one frame's inputs are read
     // once, and a rejected frame must not be offered again. The lock is only around these
     // three comparisons - the SR/hudless queries above and the resource checks below do
@@ -510,19 +572,17 @@ Skip collect(Resources* out, char const** why) {
     {
         std::lock_guard lock(g.stateMutex);
         srFresh            = out->sr.serial != g.lastSrSerial;
-        hudlessFresh       = hud.serial != g.lastHudlessSerial;
+        hudlessFresh       = haveHud && hud.serial != g.lastHudlessSerial;
         taaFresh           = out->sr.taaSerial != g.lastTaaSerial;
         g.lastSrSerial     = out->sr.serial;
-        g.lastHudlessSerial = hud.serial;
+        if (haveHud) {
+            g.lastHudlessSerial = hud.serial;
+        }
         g.lastTaaSerial    = out->sr.taaSerial;
     }
     if (!srFresh) {
         *why = "sr-not-recorded-this-frame";
         return Skip::NoFreshSr;
-    }
-    if (!hudlessFresh) {
-        *why = "hudless-not-copied-this-frame";
-        return Skip::NoFreshHudless;
     }
     if (out->sr.generation != probe::vv::renderGeneration()) {
         *why = "stale-generation";
@@ -542,14 +602,7 @@ Skip collect(Resources* out, char const** why) {
         *why = "stale-taa-snapshot";
         return Skip::BadMatrices;
     }
-    if (out->sr.displayWidth != hud.width || out->sr.displayHeight != hud.height) {
-        // The copy and the SR output describe different frames (a resize between the two
-        // hooks). Tagging either would misdescribe the frame.
-        *why = "size-mismatch";
-        return Skip::BadResource;
-    }
-    if (out->sr.depthState != kAllShaderResource || out->sr.motionState != kAllShaderResource
-        || hud.state != kAllShaderResource) {
+    if (out->sr.depthState != kAllShaderResource || out->sr.motionState != kAllShaderResource) {
         *why = "not-shader-readable";
         return Skip::BadResource;
     }
@@ -561,9 +614,10 @@ Skip collect(Resources* out, char const** why) {
         *why = "motion-desc";
         return Skip::BadResource;
     }
-    if (!describeTexture(hud.texture, hud.width, hud.height, hud.format)) {
-        *why = "hudless-desc";
-        return Skip::BadResource;
+    out->hud = {};
+    if (hudlessFresh && out->sr.displayWidth == hud.width && out->sr.displayHeight == hud.height
+        && hud.state == kAllShaderResource && describeTexture(hud.texture, hud.width, hud.height, hud.format)) {
+        out->hud = hud;
     }
     *why = "ok";
     return Skip::None;
@@ -592,7 +646,7 @@ sl::Constants buildConstants(Decoded const& decoded, Resources const& resources)
     constants.clipToLensClip = toSl(identity());
 
     constants.jitterOffset = sl::float2(resources.sr.jitter[0], resources.sr.jitter[1]);
-    constants.mvecScale    = sl::float2(
+    constants.mvecScale = sl::float2(
         1.0f / static_cast<float>(resources.sr.renderWidth),
         1.0f / static_cast<float>(resources.sr.renderHeight)
     );
@@ -616,6 +670,130 @@ sl::Constants buildConstants(Decoded const& decoded, Resources const& resources)
     constants.motionVectorsJittered = sl::Boolean::eFalse;
     return constants;
 }
+
+#ifdef TEST
+// Only the flip thread owns first; the panel posts a one-shot request.
+std::atomic<bool> gRequestMatrixPair{false};
+// EXP-0239: armed from the panel; the flip thread then captures up to kTurnPairs pairs
+// by itself while the camera both translates and yaws (a ridden cart in a curve).
+constexpr unsigned    kTurnPairs = 4;
+std::atomic<unsigned> gTurnPairsLeft{0};
+float                 gTriggerYaw{}, gTriggerDelta{};
+bool gAwaitingSecond{}; // flip thread only; defer file I/O until both copies are submitted
+struct MatrixSample {
+    unsigned frame, token;
+    vv::sr::FrameSnapshot sr;
+    Mat4 clipToPrev;
+};
+// EXP-0240: one JSON object per recorded frame - everything needed to re-derive the
+// reprojection offline (raw TAA matrices, camera origins, jitter) next to what was sent.
+void recordFrame(unsigned frame, unsigned token, Resources const& resources, Decoded const& decoded) {
+    if (!recorder::wanted()) return;
+    auto const& sr = resources.sr;
+    auto list = [](float const* v, unsigned n) {
+        std::string out;
+        for (unsigned i = 0; i < n; ++i) {
+            if (i) out += ',';
+            out += fmt::format("{:.9g}", v[i]);
+        }
+        return out;
+    };
+    std::string meta = fmt::format(
+        R"({{"seq":{},"token":{},"tick":{},"sr":{},"taa":{},"gen":{},"reset":{},"render":[{},{}],"jitter":[{}],)"
+        R"("camera":[{}],"current":[{}],"previous":[{}],"clipToPrev":[{}],"forward":[{}],"near":{:.6g},"far":{:.6g},"fov":{:.6g}}})",
+        frame, token, GetTickCount64(), sr.serial, sr.taaSerial, sr.generation, sr.reset ? "true" : "false",
+        sr.renderWidth, sr.renderHeight, list(sr.jitter, 2), list(sr.camera, 6), list(sr.current, 16),
+        list(sr.previous, 16), list(decoded.clipToPrevClip.m, 16), list(decoded.forward, 3), decoded.nearPlane,
+        std::isfinite(decoded.farPlane) ? decoded.farPlane : -1.0f, decoded.fov);
+    recorder::record(sr.captureQueue, sr.captureColor, sr.depth, sr.captureMotion, frame, std::move(meta));
+}
+
+void sampleMatrixPair(unsigned frame, unsigned token, Resources const& resources, Decoded const& decoded) {
+    auto& pending = gAwaitingSecond;
+    static MatrixSample first{};
+    static std::filesystem::path directory;
+    static ULONGLONG due{};
+    auto const& sr = resources.sr;
+    auto copy = [&] {
+        bool const queued = pair::capture(sr.captureQueue, sr.captureColor, sr.depth, sr.captureMotion,
+                                          sr.motion, sr.capturePrepDepth, directory.c_str(), frame);
+        if (!queued) utils::logger().warn("[fg] pair capture: submission failed frame={}", frame);
+        return queued;
+    };
+    if (gRequestMatrixPair.exchange(false, std::memory_order_relaxed)) {
+        pending = false;
+        due = GetTickCount64() + 3000; // dismiss the panel and return to the moving cart
+    }
+    {
+        // Turn trigger: per-frame yaw from consecutive tagged frames' forward axes, and the
+        // camera-origin delta of this frame. Both must exceed the threshold on one frame.
+        static float     lastForward[3]{};
+        static unsigned  lastFrame{};
+        static ULONGLONG nextAllowed{};
+        float const      cosine = dot3(lastForward, decoded.forward);
+        float const      yawDeg = lastFrame + 1 == frame && cosine < 1.0f
+                                    ? std::acos(std::fmax(-1.0f, cosine)) * 57.2957795f : 0.0f;
+        std::memcpy(lastForward, decoded.forward, sizeof(lastForward));
+        lastFrame = frame;
+        float const dx = sr.camera[0] - sr.camera[3], dy = sr.camera[1] - sr.camera[4], dz = sr.camera[2] - sr.camera[5];
+        float const shift = std::sqrt(dx * dx + dy * dy + dz * dz);
+        ULONGLONG const now = GetTickCount64();
+        if (!due && !pending && gTurnPairsLeft.load(std::memory_order_relaxed) && now >= nextAllowed
+            && yawDeg >= 1.5f && yawDeg < 45.0f && shift >= 0.08f && shift < 1.5f && !sr.reset) {
+            gTurnPairsLeft.fetch_sub(1, std::memory_order_relaxed);
+            nextAllowed   = now + 3000;
+            due           = now; // capture this very frame and the next one
+            gTriggerYaw   = yawDeg;
+            gTriggerDelta = shift;
+            utils::logger().info("[fg] pair trigger: turn frame={} yawDeg={:.2f} delta={:.4f} left={}",
+                frame, yawDeg, shift, gTurnPairsLeft.load(std::memory_order_relaxed));
+        }
+    }
+    if (due) {
+        if (GetTickCount64() < due) return;
+        if (sr.reset) return; // a pair across a history reset says nothing about motion
+        due = 0;
+        std::error_code ec;
+        auto root = std::filesystem::temp_directory_path(ec) / "NeuroDragon" / "FGPairs";
+        if (!ec) std::filesystem::create_directories(root, ec);
+        directory = root / fmt::format("{}-{}-{}", GetCurrentProcessId(), frame, GetTickCount64());
+        if (ec || !std::filesystem::create_directory(directory, ec)) {
+            utils::logger().warn("[fg] pair capture: directory creation failed code={}", ec.value());
+            return;
+        }
+        first = {frame, token, sr, decoded.clipToPrevClip};
+        pending = copy();
+        return;
+    }
+    if (!pending) return;
+    pending = false;
+    if (frame != first.frame + 1 || sr.serial != first.sr.serial + 1 || sr.taaSerial != first.sr.taaSerial + 1
+        || sr.generation != first.sr.generation || sr.reset || sr.renderWidth != first.sr.renderWidth
+        || sr.renderHeight != first.sr.renderHeight || token == first.token) {
+        utils::logger().info("[fg] matrix pair rejected: frame={}/{} sr={}/{} taa={}/{} gen={}/{} reset={} token={}/{}",
+            first.frame, frame, first.sr.serial, sr.serial, first.sr.taaSerial, sr.taaSerial,
+            first.sr.generation, sr.generation, sr.reset, first.token, token);
+        return;
+    }
+    if (!copy()) return;
+    auto json = [](MatrixSample const& s) {
+        std::string matrix;
+        for (float value : s.clipToPrev.m) {
+            if (!matrix.empty()) matrix += ',';
+            matrix += fmt::format("{:.9g}", value);
+        }
+        return fmt::format(R"({{"frame":{},"token":{},"sr":{},"taa":{},"gen":{},"render":[{},{}],"jitter":[{},{}],"reset":{},"clipToPrev":[{}]}})",
+            s.frame, s.token, s.sr.serial, s.sr.taaSerial, s.sr.generation, s.sr.renderWidth,
+            s.sr.renderHeight, s.sr.jitter[0], s.sr.jitter[1], s.sr.reset, matrix);
+    };
+    std::ofstream out(directory / "pair.json", std::ios::binary);
+    out << "{\"frames\":[" << json(first) << ',' << json({frame, token, sr, decoded.clipToPrevClip})
+        << fmt::format("],\"trigger\":{{\"yawDeg\":{:.4f},\"delta\":{:.5f}}}}}\n", gTriggerYaw, gTriggerDelta);
+    gTriggerYaw = gTriggerDelta = 0.0f;
+    out.close();
+    utils::logger().info("[fg] pair capture: manifest={} frames={},{}", bool(out), first.frame, frame);
+}
+#endif
 
 // Drops the previous frame's tags when this frame cannot supply its own. The SDK's form is
 // a ResourceTag with a *null resource* ("set to null to remove the specified tag"), not a
@@ -729,16 +907,18 @@ void updateMode(bool validFrame) {
     if (desired && !validFrame) {
         return;
     }
+    unsigned const multiplier = g.requestedMultiplier.load(std::memory_order_relaxed);
     {
         std::lock_guard lock(g.stateMutex);
-        if (g.attemptedMode == desired) {
+        if (g.attemptedMode == desired && g.attemptedMultiplier == multiplier) {
             return;
         }
         // One attempt per transition, success or failure. A failed option call is never
         // retried every frame (EXP-0143); it is retried only after another transition.
-        g.attemptedMode = desired;
+        g.attemptedMode       = desired;
+        g.attemptedMultiplier = multiplier;
     }
-    streamline::setDlssgEnabled(desired != 0);
+    streamline::setDlssgEnabled(desired != 0, multiplier);
 }
 
 struct ModeUpdate {
@@ -748,11 +928,20 @@ struct ModeUpdate {
 
 } // namespace
 
+bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out) {
+    Decoded     decoded{};
+    char const* why = nullptr;
+    if (!decodeFrame(snapshot, &decoded, &why)) return false;
+    std::memcpy(out, decoded.clipToPrevClip.m, sizeof(decoded.clipToPrevClip.m));
+    return true;
+}
+
 void install() {
     // presentSequence is deliberately NOT reset: it is the DLSS-G frame index and has to
     // stay monotonic for the life of the process, including across a mod reload.
     g.readyLogged = false;
     g.requestedEnabled.store(config::get().fg.enabled, std::memory_order_relaxed);
+    g.requestedMultiplier.store(config::get().fg.multiplier, std::memory_order_relaxed);
     {
         std::lock_guard lock(g.stateMutex);
         g.taggedLastFrame = false;
@@ -768,12 +957,20 @@ void uninstall() {
 }
 
 void presentFrame(void* swapChain) {
+#ifdef TEST
+    if (!gAwaitingSecond) pair::poll();
+    recorder::poll();
+#endif
     g.requestedEnabled.store(config::get().fg.enabled, std::memory_order_relaxed);
+    g.requestedMultiplier.store(config::get().fg.multiplier, std::memory_order_relaxed);
     // A failed token this flip must not leave the previous frame's token for the
     // markers; presentMarker() is called after this function returns.
     g.lastToken.store(nullptr, std::memory_order_release);
     ModeUpdate   modeUpdate;
     unsigned const sequence = g.presentSequence.fetch_add(1, std::memory_order_relaxed) + 1;
+#ifdef TEST
+    recorder::noteSequence(sequence); // the overlay stamp drawn inside this flip's Present
+#endif
     {
         std::lock_guard lock(g.stateMutex);
         g.validSequence = 0;
@@ -837,33 +1034,20 @@ void presentFrame(void* swapChain) {
     // DLSS-G's input fence, read once per present. Kept even at eOff: the plugin reports
     // the fence it would use, and the marker must not assume it is 0. A failed query
     // drops the cached fence instead of leaving a stale one in place.
+    // EXP-0223 (refuted): reading the fence after the Present instead - so the next prep
+    // pass waits for *this* frame's inputs - did not remove the 4x arm ghost and cut 4x
+    // throughput from ~45 to ~30 real frames/s (queue stalls on DLSS-G). Keep this read.
     unsigned dlssgStatus = 0;
     if (api.getState) {
-        sl::ViewportHandle viewport{0};
-        sl::DLSSGState     state{};
-        sl::Result const   stateResult = api.getState(viewport, state, nullptr);
-        if (stateResult == sl::Result::eOk) {
-            void* const fence = state.inputsProcessingCompletionFence;
-            g.fence.store(fence, std::memory_order_release);
-            g.fenceValue.store(
-                fence ? state.lastPresentInputsProcessingCompletionFenceValue : 0,
-                std::memory_order_release
-            );
-            dlssgStatus = static_cast<unsigned>(state.status);
-        } else {
-            g.fence.store(nullptr, std::memory_order_release);
-            g.fenceValue.store(0, std::memory_order_release);
-        }
-        if (stateResult != sl::Result::eOk || !g.lastStatusKnown || dlssgStatus != g.lastDlssgStatus) {
-            g.lastStatusKnown = stateResult == sl::Result::eOk;
+        streamline::FrameState const state = streamline::queryFrameState(sequence);
+        g.fence.store(state.fence, std::memory_order_release);
+        g.fenceValue.store(state.fenceValue, std::memory_order_release);
+        dlssgStatus = state.status;
+        if (state.result != 0 || !g.lastStatusKnown || dlssgStatus != g.lastDlssgStatus) {
+            g.lastStatusKnown = state.result == 0;
             g.lastDlssgStatus = dlssgStatus;
-            ND_DEBUG(
-                "[fg] inputs: dlssg state frame={} result={} status={:#x} presented={}",
-                sequence,
-                static_cast<int>(stateResult),
-                dlssgStatus,
-                state.numFramesActuallyPresented
-            );
+            ND_DEBUG("[fg] inputs: dlssg state frame={} result={} status={:#x} presented={}",
+                     sequence, state.result, dlssgStatus, state.presented);
         }
     }
 
@@ -904,9 +1088,7 @@ void presentFrame(void* swapChain) {
         resources.sr.motionFormat,
         resources.sr.motionState
     );
-    // EXP-0191 removed the HUDLessColor tag: DLSS-G uses the intercepted final
-    // backbuffer (world + UI) as its colour input. The hudless copy is still collected
-    // for frame freshness and resource lifecycle checks.
+    // DLSS-G consumes the intercepted backbuffer; hudless is diagnostic metadata only.
     sl::ResourceTag tags[2] = {
         {&depth, sl::kBufferTypeDepth, sl::ResourceLifecycle::eValidUntilPresent},
         {&motion, sl::kBufferTypeMotionVectors, sl::ResourceLifecycle::eValidUntilPresent},
@@ -919,6 +1101,10 @@ void presentFrame(void* swapChain) {
     bool const ok = constantsResult == sl::Result::eOk && tagResult == sl::Result::eOk;
     if (ok) {
         modeUpdate.valid = true;
+#ifdef TEST
+        sampleMatrixPair(sequence, tokenIndex, resources, decoded);
+        recordFrame(sequence, tokenIndex, resources, decoded);
+#endif
         // The first three frames the marker really marks are always logged: a run that
         // spends a few seconds in the world must still produce the success lines a smoke
         // assertion needs, not only the 600th frame's.
@@ -941,6 +1127,14 @@ void presentFrame(void* swapChain) {
             nullptr,
             marked <= 3
         );
+        if (!resources.hud.texture) {
+            // EXP-0228: the HUD-hidden case (no pre-UI copy) now tags normally.
+            static unsigned withoutHud = 0;
+            unsigned const  count      = ++withoutHud;
+            if (count <= 3 || count % 600 == 0) {
+                utils::logger().info("[fg] inputs: tagged without hudless copy frame={} count={}", sequence, count);
+            }
+        }
         // The constants detail rides on the same gate: it is what makes the decoded
         // near/far/fov/aspect checkable in a log, and it must not become one line per
         // frame in a run that lasts minutes.
@@ -1059,6 +1253,20 @@ void awaitInputsFence(void* queue) {
     }
 }
 
+#ifdef TEST
+void requestMatrixPair() { gRequestMatrixPair.store(true, std::memory_order_relaxed); }
+void armTurnPairs() {
+    gTurnPairsLeft.store(kTurnPairs, std::memory_order_relaxed);
+    utils::logger().info("[fg] pair trigger: armed turns={}", kTurnPairs);
+}
+void setTranslationMode(unsigned mode) {
+    unsigned const value = mode < 3u ? mode : 0u;
+    gTranslationMode.store(value, std::memory_order_relaxed);
+    utils::logger().info("[fg] diag shift: requested mode={} scale={:.0f}", value, kTranslationScales[value]);
+}
+unsigned translationMode() { return gTranslationMode.load(std::memory_order_relaxed) % 3u; }
+#endif
+
 void setEnabled(bool enabled) { g.requestedEnabled.store(enabled, std::memory_order_relaxed); }
 
 bool enabled() { return g.requestedEnabled.load(std::memory_order_relaxed); }
@@ -1073,8 +1281,9 @@ void invalidate(char const* why) {
     bool disable = false;
     {
         std::lock_guard lock(g.stateMutex);
-        disable          = g.attemptedMode != 0;
-        g.attemptedMode  = 0;
+        disable               = g.attemptedMode != 0;
+        g.attemptedMode       = 0;
+        g.attemptedMultiplier = 0;
     }
     if (disable) {
         streamline::setDlssgEnabled(false);

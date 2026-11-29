@@ -1,3 +1,9 @@
+#include "neurodragon/fg/MotionDiagnostic.h"
+#include "neurodragon/fg/MotionSanitize.h"
+#include "neurodragon/fg/FrameInputs.h"
+#ifdef TEST
+#include "neurodragon/fg/FrameInputs.h"
+#endif
 #include "neurodragon/vv/VvSr.h"
 
 #include "neurodragon/Config.h"
@@ -126,6 +132,10 @@ struct Pipeline {
     unsigned                    activeSlot{};
     ID3D12Resource*             colorHalf{};
     ID3D12Resource*             depthR32{};
+#ifdef TEST
+    ID3D12Resource*             prepDepthCopy{}; // optional FG capture witness, never bound to SR/FG
+    D3D12_RESOURCE_STATES       prepCopyState{D3D12_RESOURCE_STATE_COMMON};
+#endif
     ID3D12Resource*             mvRg32{}; ///< R16G16_FLOAT: DLSS accepts this, not RG32F
     ID3D12Resource*             dlssOut{};
     ID3D12Resource*             sharpOut{}; ///< RCAS result, sampled by the arg10 PS
@@ -381,6 +391,13 @@ bool ensureResources(ID3D12Device* device, unsigned renderWidth, unsigned render
         && gPipeline.displayWidth == displayWidth && gPipeline.displayHeight == displayHeight) {
         return true;
     }
+#ifdef TEST
+    if (gPipeline.prepDepthCopy) {
+        gPipeline.prepDepthCopy->Release();
+        gPipeline.prepDepthCopy = nullptr;
+    }
+    gPipeline.prepCopyState = D3D12_RESOURCE_STATE_COMMON;
+#endif
     for (ID3D12Resource** resource :
          {&gPipeline.colorHalf, &gPipeline.depthR32, &gPipeline.mvRg32, &gPipeline.dlssOut, &gPipeline.sharpOut}) {
         if (*resource) {
@@ -390,6 +407,16 @@ bool ensureResources(ID3D12Device* device, unsigned renderWidth, unsigned render
     }
     gPipeline.colorHalf   = createTexture(device, renderWidth, renderHeight, DXGI_FORMAT_R16G16B16A16_FLOAT);
     gPipeline.depthR32    = createTexture(device, renderWidth, renderHeight, DXGI_FORMAT_R32_FLOAT);
+#ifdef TEST
+    static bool const witness = [] {
+        std::error_code error;
+        return std::filesystem::exists(std::filesystem::path(utils::applicationDirectory()) / "fg_prep_depth.flag", error);
+    }();
+    if (witness) {
+        gPipeline.prepDepthCopy = createTexture(device, renderWidth, renderHeight, DXGI_FORMAT_R32_FLOAT);
+        if (!gPipeline.prepDepthCopy) utils::logger().warn("[fg] prep depth witness unavailable");
+    }
+#endif
     gPipeline.mvRg32      = createTexture(device, renderWidth, renderHeight, DXGI_FORMAT_R16G16_FLOAT);
     gPipeline.dlssOut     = createTexture(device, displayWidth, displayHeight, DXGI_FORMAT_R16G16B16A16_FLOAT);
     // RCAS lands here when sr.sharpening is on; the arg10 write then samples this
@@ -691,6 +718,30 @@ bool pickInputs(void** colorOut, unsigned* colorFormat, void** depthOut, unsigne
         }
     }
     gDepthCandidates = depthsCount;
+#ifdef TEST
+    static thread_local void* lastPick{};
+    static thread_local unsigned lastCount{}, lastGen{};
+    auto* chosen = depthsCount ? depths[0].resource : nullptr;
+    auto const genNow = probe::vv::renderGeneration();
+    if (chosen != lastPick || depthsCount != lastCount || genNow != lastGen) {
+        lastPick = chosen; lastCount = depthsCount; lastGen = genNow;
+        // Only explicit diagnostic sessions; at most two automatic captures per launch.
+        static bool const trace = std::filesystem::exists("fg_depth_trace.flag");
+        static std::atomic<unsigned> seen{0};
+        if (trace && depthsCount >= 2) {
+            unsigned milestone = depthsCount >= 3 ? 3 : 2;
+            if (!(seen.fetch_or(1u << milestone) & (1u << milestone))) {
+                probe::vv::beginDepthWindow(milestone);
+                fg::inputs::requestMatrixPair();
+                utils::logger().info("[fg] depth auto: window={} gen={} candidates={} delayMs=3000", milestone, genNow, depthsCount);
+            }
+        }
+        static std::atomic<unsigned> changes{0};
+        if (changes.fetch_add(1, std::memory_order_relaxed) < 128)
+            ND_DEBUG("[fg] depth pick: gen={} color={:#x} selected={:#x} candidates={}",
+                genNow, reinterpret_cast<std::uintptr_t>(*colorOut), reinterpret_cast<std::uintptr_t>(chosen), depthsCount);
+    }
+#endif
     if (depthsCount) {
         *depthOut    = depths[0].resource;
         *depthFormat = depths[0].format;
@@ -1149,6 +1200,17 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
     D3D12_RESOURCE_STATES const srInputState = D3D12_RESOURCE_STATE_ALL_SHADER_RESOURCE;
     transition(list, gPipeline.colorHalf, gPipeline.colorState, srInputState);
     gPipeline.colorState = srInputState;
+#ifdef TEST
+    if (gPipeline.prepDepthCopy) {
+        // Both resources are ours; never guess a StateBefore on an engine DSV.
+        transition(list, gPipeline.depthR32, gPipeline.depthState, D3D12_RESOURCE_STATE_COPY_SOURCE);
+        gPipeline.depthState = D3D12_RESOURCE_STATE_COPY_SOURCE;
+        transition(list, gPipeline.prepDepthCopy, gPipeline.prepCopyState, D3D12_RESOURCE_STATE_COPY_DEST);
+        list->CopyResource(gPipeline.prepDepthCopy, gPipeline.depthR32);
+        transition(list, gPipeline.prepDepthCopy, D3D12_RESOURCE_STATE_COPY_DEST, srInputState);
+        gPipeline.prepCopyState = srInputState;
+    }
+#endif
     transition(list, gPipeline.depthR32, gPipeline.depthState, srInputState);
     gPipeline.depthState = srInputState;
     transition(list, gPipeline.mvRg32, gPipeline.mvState, srInputState);
@@ -1341,6 +1403,23 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
             setDiagFail(6);
             return false;
         }
+        void* fgMotion = gPipeline.mvRg32;
+        {
+            // DLSS-G gets a copy without the engine's wrong vectors (ridden minecart, see
+            // MotionSanitize.h); DLSS-SR above already used the raw MV.
+            FrameSnapshot matrices{};
+            matrices.matrices = mv.valid;
+            std::memcpy(matrices.current, mv.current, sizeof(matrices.current));
+            std::memcpy(matrices.previous, mv.previous, sizeof(matrices.previous));
+            std::memcpy(matrices.camera, mv.camera, sizeof(matrices.camera));
+            float      reprojection[16]{};
+            bool const haveMatrix = mv.valid && fg::inputs::reprojection(matrices, reprojection);
+            fgMotion = fg::sanitize::record(list, fgMotion, gPipeline.depthR32, haveMatrix ? reprojection : nullptr,
+                                            renderWidth, renderHeight, descriptorSlot);
+        }
+#ifdef TEST
+        fgMotion = fg::diagnostic::record(list, fgMotion, renderWidth, renderHeight, descriptorSlot);
+#endif
         // Stage A proved arg10 is left in RENDER_TARGET by its writer list, so this
         // pass only binds it and leaves the state alone. The source texture was last
         // in a compute-read state; a pixel shader needs its own - except when RCAS
@@ -1428,7 +1507,7 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
         snapshot.displayWidth  = displayWidth;
         snapshot.displayHeight = displayHeight;
         snapshot.depth         = gPipeline.depthR32;
-        snapshot.motion        = gPipeline.mvRg32;
+        snapshot.motion        = fgMotion;
         snapshot.depthFormat   = static_cast<unsigned>(DXGI_FORMAT_R32_FLOAT);
         snapshot.motionFormat  = static_cast<unsigned>(DXGI_FORMAT_R16G16_FLOAT);
         snapshot.depthState    = static_cast<unsigned>(gPipeline.depthState);
@@ -1441,6 +1520,11 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
         std::memcpy(snapshot.camera, mv.camera, sizeof(snapshot.camera));
         snapshot.jitter[0] = jitterX;
         snapshot.jitter[1] = jitterY;
+#ifdef TEST
+        snapshot.capturePrepDepth = gPipeline.prepDepthCopy;
+        snapshot.captureColor = gPipeline.colorHalf;
+        snapshot.captureMotion = gPipeline.mvRg32;
+#endif
         gSnapshot = snapshot;
         gSnapshotValid.store(true, std::memory_order_release);
         return true;
@@ -1457,6 +1541,13 @@ Stats stats() {
     std::lock_guard lock(gMutex);
     return gStats;
 }
+
+#ifdef TEST
+void noteCaptureSubmission(void* queue) {
+    std::lock_guard lock(gMutex);
+    gSnapshot.captureQueue = queue;
+}
+#endif
 
 bool frameSnapshot(FrameSnapshot* out) {
     if (!out || !gSnapshotValid.load(std::memory_order_acquire)) {
@@ -1477,8 +1568,19 @@ void release() {
     // resource if it slipped in between (review finding).
     gSnapshotValid.store(false, std::memory_order_release);
     std::lock_guard recordLock(gRecordMutex);
+    fg::sanitize::release();
+#ifdef TEST
+    fg::diagnostic::release();
+#endif
     std::lock_guard lock(gMutex);
     gSnapshot = FrameSnapshot{};
+#ifdef TEST
+    if (gPipeline.prepDepthCopy) {
+        gPipeline.prepDepthCopy->Release();
+        gPipeline.prepDepthCopy = nullptr;
+    }
+    gPipeline.prepCopyState = D3D12_RESOURCE_STATE_COMMON;
+#endif
     for (ID3D12Resource** resource :
          {&gPipeline.colorHalf, &gPipeline.depthR32, &gPipeline.mvRg32, &gPipeline.dlssOut, &gPipeline.sharpOut}) {
         if (*resource) {

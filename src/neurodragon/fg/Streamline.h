@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 
 namespace neurodragon::fg::streamline {
@@ -34,10 +35,15 @@ bool ensureDevice(void* device);
 /// returned eErrorUnsupportedInterface).
 void noteDevice(void* device);
 
-/// Count flips and log the DLSS-G chain state at 1/600/1200… frames. The eOff
-/// options are set once before the chain is created; repeating them on every flip
-/// raced SL's own Present bookkeeping and brought the exit hang back (EXP-0143).
-void presentFrame();
+struct FrameState {
+    int result{-1};
+    unsigned status{};
+    unsigned presented{};
+    void* fence{};
+    uint64_t fenceValue{};
+};
+
+FrameState queryFrameState(unsigned frame);
 
 /// F2: the per-frame exports a frame-input submission needs, resolved here and cast back
 /// by fg/FrameInputs.cpp. Opaque on purpose - this header is included by files that must
@@ -61,12 +67,22 @@ struct FrameFunctions {
 /// True when the last accepted DLSS-G mode is `eOff`.
 [[nodiscard]] bool dlssgOff();
 
-/// True only when DLSS-G and Reflex were both accepted with fixed-2x generation on.
+/// True only when DLSS-G and Reflex were both accepted with generation on.
 [[nodiscard]] bool dlssgOn();
 
-/// F3: change DLSS-G and Reflex modes only when the requested state differs from the
-/// last accepted one. This never repeats options frame-by-frame (EXP-0143).
-bool setDlssgEnabled(bool enabled);
+struct DlssgStatus {
+    unsigned maxMultiplier{};
+    unsigned activeMultiplier{};
+    bool     available{};
+    bool     enabled{};
+};
+
+/// Thread-safe snapshot for the panel. Multipliers count rendered + generated frames.
+[[nodiscard]] DlssgStatus dlssgStatus();
+
+/// Change DLSS-G and Reflex only when the requested mode or multiplier differs from
+/// the last accepted options. This never repeats options frame-by-frame (EXP-0143).
+bool setDlssgEnabled(bool enabled, unsigned multiplier = 2);
 
 /// Log a non-S_OK removed reason for the native game device.
 void logDeviceRemovedReason(char const* when);

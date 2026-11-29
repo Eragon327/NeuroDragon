@@ -99,9 +99,15 @@
         "fg": {
             "unavailable": "Not connected yet",
             "enable": "Enable DLSS Frame Generation",
-            "enableTip": "Apply to toggle fixed 2x DLSS-G. Menu, loading, resize and invalid-input frames pass through.",
-            "fixed2x": "Fixed 2x · DLSS-G + Reflex Low Latency",
-            "description": "Uses the verified VV depth, motion vectors, pre-UI hudless colour and TAA snapshot. Disable to restore the original Present path immediately."
+            "enableTip": "Apply to toggle DLSS-G. Menu, loading, resize and invalid-input frames pass through.",
+            "multiplier": "Frame generation multiplier",
+            "multiplierTip": "2x presents 2 frames per rendered frame, including 1 generated frame. Supported choices go up to 6x.",
+            "maximum": "Device maximum",
+            "active": "Active (applied)",
+            "off": "Off",
+            "sanitize": "MV sanitize (session A/B, default off)",
+            "sanitizeTip": "Diagnostic: zeroes entity MVs that disagree with camera reprojection, to test whether turn ghosting still comes from entity MVs. Not saved; a restart returns to the default off.",
+            "description": "DLSS-G + Reflex Low Latency. Multipliers are limited by device capability; disabling restores the original Present path immediately."
         },
         "stats": {
             "frames": "Frame stats",

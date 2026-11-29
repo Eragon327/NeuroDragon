@@ -34,8 +34,10 @@ double msSinceProcessStart() {
 
 } // namespace neurodragon::fg::probe
 
-#ifdef TEST
-
+// The functional part below (DXGI factory/device hooks, Streamline bootstrap, SL proxy
+// chain Present) is a product path, not a diagnostic: it is compiled into release as
+// well. The F0 observations around it (timestamps, caller stacks, request descriptions)
+// only go through ND_DEBUG, which a release build compiles out.
 #include <MinHook.h>
 #include <dxgi1_4.h>
 
@@ -232,6 +234,12 @@ void* maybeUpgradeFactory(void* native) {
             reinterpret_cast<std::uintptr_t>(native)
         );
         return proxy;
+    }
+    // slInit succeeded but the factory could not be swapped: the game keeps its native
+    // chain, so FG cannot dispatch. One release-visible line; never per frame.
+    static std::atomic<bool> loggedUpgradeFailure{false};
+    if (!loggedUpgradeFailure.exchange(true, std::memory_order_relaxed)) {
+        utils::logger().warn("[fg] streamline: factory upgrade failed; FG stays on the native chain");
     }
     return native;
 }
@@ -645,10 +653,15 @@ HRESULT STDMETHODCALLTYPE proxyResizeBuffers1Detour(
 void installSwapChainHook(void* swapChain) {
     if (!swapChain) return;
     if (neurodragon::fg::streamline::nativeInterface(swapChain) == swapChain) {
-        ND_DEBUG(
-            "[fg] native swapchain left to overlay 0x{:x}",
-            reinterpret_cast<std::uintptr_t>(swapChain)
-        );
+        // Native chain (runtime missing or factory upgrade failed): the overlay keeps
+        // its own Present hook and FG never dispatches. One line explains the panel.
+        static std::atomic<bool> loggedNative{false};
+        if (!loggedNative.exchange(true, std::memory_order_relaxed)) {
+            utils::logger().warn(
+                "[fg] streamline: native swapchain 0x{:x}; FG stays on the native present",
+                reinterpret_cast<std::uintptr_t>(swapChain)
+            );
+        }
         return;
     }
     if (gProxyChainHooked.exchange(true, std::memory_order_acq_rel)) return;
@@ -679,7 +692,12 @@ void installSwapChainHook(void* swapChain) {
         reinterpret_cast<void**>(&gProxyResizeBuffers1)
     );
     chain3->Release();
-    if (!ok) gProxyChainHooked.store(false, std::memory_order_release);
+    if (!ok) {
+        gProxyChainHooked.store(false, std::memory_order_release);
+        utils::logger().warn("[fg] streamline: SL proxy Present hooks failed; FG present gating is off");
+        return;
+    }
+    utils::logger().info("[fg] streamline: SL proxy chain hooked");
 }
 
 void install(std::wstring const& modDir) {
@@ -689,7 +707,7 @@ void install(std::wstring const& modDir) {
 
     MH_STATUS status = ::MH_Initialize();
     if (status != MH_OK && status != MH_ERROR_ALREADY_INITIALIZED) {
-        ND_DEBUG("[fg] MinHook initialization failed ({})", static_cast<int>(status));
+        utils::logger().warn("[fg] MinHook initialization failed ({})", static_cast<int>(status));
         gInstalled.store(false, std::memory_order_release);
         return;
     }
@@ -697,7 +715,7 @@ void install(std::wstring const& modDir) {
     HMODULE dxgi = ::GetModuleHandleW(L"dxgi.dll");
     if (!dxgi) dxgi = ::LoadLibraryW(L"dxgi.dll");
     if (!dxgi) {
-        ND_DEBUG("[fg] dxgi.dll not loaded");
+        utils::logger().warn("[fg] dxgi.dll not loaded; FG cannot hook factory creation");
         gInstalled.store(false, std::memory_order_release);
         return;
     }
@@ -750,7 +768,12 @@ void install(std::wstring const& modDir) {
         any ? 1 : 0,
         reinterpret_cast<std::uintptr_t>(dxgi)
     );
-    if (!any) gInstalled.store(false, std::memory_order_release);
+    if (!any) {
+        utils::logger().warn("[fg] no DXGI/D3D12 entry point could be hooked; FG is unavailable");
+        gInstalled.store(false, std::memory_order_release);
+        return;
+    }
+    utils::logger().info("[fg] streamline: DXGI factory/device hooks installed (release bootstrap)");
 }
 
 void uninstall() {
@@ -766,15 +789,3 @@ void uninstall() {
 }
 
 } // namespace neurodragon::fg::probe
-
-#else
-
-namespace neurodragon::fg::probe {
-
-void install(std::wstring const&) {}
-void installSwapChainHook(void*) {}
-void uninstall() {}
-
-} // namespace neurodragon::fg::probe
-
-#endif
