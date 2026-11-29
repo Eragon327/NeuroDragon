@@ -1,0 +1,212 @@
+{
+  "whole": {
+    "frames": [
+      10421,
+      10422
+    ],
+    "render": [
+      1920,
+      1080
+    ],
+    "roiXYXY": [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    "roiPixels": 2073600,
+    "commonPixels": 1036800,
+    "commonCoverage": 0.5,
+    "validPixels": {
+      "inPlace": 2073600,
+      "matrix": 1036800,
+      "rawMv": 2073600,
+      "fgMv": 2073600
+    },
+    "commonLinearRgbMAE": {
+      "inPlace": 0.008749064059905064,
+      "matrix": 0.008732327418169634,
+      "rawMv": 0.003875164775895779,
+      "fgMv": 0.003875164775895779
+    },
+    "jitterPixels": [
+      [
+        0.125,
+        0.2777778
+      ],
+      [
+        -0.125,
+        -0.2777778
+      ]
+    ],
+    "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause.",
+    "directionSensitivity": {
+      "common": 53,
+      "meanErrors": {
+        "matrix": 0.021218513604723842,
+        "inverseMatrix": 0.02091401490037372,
+        "inPlace": 0.02093697793828617,
+        "mv": 0.01002825805975956,
+        "negatedMv": 0.033685582801231045
+      },
+      "medianMvMagnitude": 25.125919458067226,
+      "medianFgMvXY": [
+        -3.28515625,
+        -20.640625
+      ],
+      "medianMatrixDispXY": [
+        -0.004657499468294191,
+        -0.02904312394821318
+      ]
+    }
+  },
+  "lower_object": {
+    "frames": [
+      10421,
+      10422
+    ],
+    "render": [
+      1920,
+      1080
+    ],
+    "roiXYXY": [
+      1100,
+      903,
+      1430,
+      1040
+    ],
+    "roiPixels": 45210,
+    "commonPixels": 0,
+    "commonCoverage": 0.0,
+    "validPixels": {
+      "inPlace": 45210,
+      "matrix": 0,
+      "rawMv": 45210,
+      "fgMv": 45210
+    },
+    "commonLinearRgbMAE": {
+      "inPlace": null,
+      "matrix": null,
+      "rawMv": null,
+      "fgMv": null
+    },
+    "jitterPixels": [
+      [
+        0.125,
+        0.2777778
+      ],
+      [
+        -0.125,
+        -0.2777778
+      ]
+    ],
+    "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause."
+  },
+  "lower_boundary": {
+    "frames": [
+      10421,
+      10422
+    ],
+    "render": [
+      1920,
+      1080
+    ],
+    "roiXYXY": [
+      1070,
+      830,
+      1430,
+      930
+    ],
+    "roiPixels": 36000,
+    "commonPixels": 0,
+    "commonCoverage": 0.0,
+    "validPixels": {
+      "inPlace": 36000,
+      "matrix": 0,
+      "rawMv": 36000,
+      "fgMv": 36000
+    },
+    "commonLinearRgbMAE": {
+      "inPlace": null,
+      "matrix": null,
+      "rawMv": null,
+      "fgMv": null
+    },
+    "jitterPixels": [
+      [
+        0.125,
+        0.2777778
+      ],
+      [
+        -0.125,
+        -0.2777778
+      ]
+    ],
+    "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause."
+  },
+  "upper_background": {
+    "frames": [
+      10421,
+      10422
+    ],
+    "render": [
+      1920,
+      1080
+    ],
+    "roiXYXY": [
+      240,
+      320,
+      780,
+      520
+    ],
+    "roiPixels": 108000,
+    "commonPixels": 75967,
+    "commonCoverage": 0.7033981481481482,
+    "validPixels": {
+      "inPlace": 108000,
+      "matrix": 75967,
+      "rawMv": 108000,
+      "fgMv": 108000
+    },
+    "commonLinearRgbMAE": {
+      "inPlace": 0.003700643038088633,
+      "matrix": 0.0036846789563050476,
+      "rawMv": 0.001763617582267913,
+      "fgMv": 0.001763617582267913
+    },
+    "jitterPixels": [
+      [
+        0.125,
+        0.2777778
+      ],
+      [
+        -0.125,
+        -0.2777778
+      ]
+    ],
+    "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause.",
+    "directionSensitivity": {
+      "common": 16,
+      "meanErrors": {
+        "matrix": 0.0030549171856738364,
+        "inverseMatrix": 0.0030543699292846045,
+        "inPlace": 0.00305938720703125,
+        "mv": 0.001436782069504261,
+        "negatedMv": 0.0033319129919012385
+      },
+      "medianMvMagnitude": 19.628313733788225,
+      "medianFgMvXY": [
+        14.87890625,
+        -12.59765625
+      ],
+      "medianMatrixDispXY": [
+        0.028055457685809415,
+        -0.023271512659363225
+      ]
+    }
+  },
+  "rawFgByteIdentical": [
+    true,
+    true
+  ]
+}

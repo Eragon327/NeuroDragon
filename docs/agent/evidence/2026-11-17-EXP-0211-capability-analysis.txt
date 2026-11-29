@@ -1,0 +1,21 @@
+EXP-0211 capability probe review
+================================
+
+Raw log: docs/agent/evidence/2026-11-17-EXP-0211-capability-menu.log
+Source: E:/LeviLauncher/versions/1.26.51.01/logs/2026-11-17.7.log
+Deployed DLL: sha256 1af514538f27c5d6
+
+Confirmed:
+- 14:38:54.023 DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0.
+- Streamline version SL=2.14.1.
+- numFramesToGenerateMax=5 means the public runtime supports up to 6 total presented frames per rendered frame on this machine.
+- No DLSS-G option failure or device error was found during the capability query.
+
+Not exercised:
+- The automated client remained on the main menu until the 240-second smoke deadline.
+- No world FG transition, presented=2 sample, valid world input, or SR world heartbeat was triggered.
+- Therefore the smoke failure is a missing-test-trigger result, not evidence of a fixed-2x runtime regression.
+
+Next:
+- Use an explicitly observed world entry before starting a no-launch anchored smoke.
+- Keep the same capability-only DLL and assertions; do not change runtime behavior before the fixed-2x baseline is confirmed.

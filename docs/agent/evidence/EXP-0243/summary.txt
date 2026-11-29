@@ -1,0 +1,21 @@
+windows 6489 from 16 logs, 2026-11-24 12:08:10.207 .. 2026-11-29 02:44:34.011
+onlyA 8442253704 onlyB 70531550 ratio 119.7
+turning windows 399: onlyA > 10*onlyB in 388, onlyB > onlyA in 0
+windows with maxFlaggedPx >= 1e6: 8
+  2026-11-24.3.log.gz 17:03:46.313 max_px=1034974 flagged_frames=17/92 motion=jump peak_delta=17.7837 only_a=9906966
+  2026-11-24.5.log.gz 17:48:58.684 max_px=1160306 flagged_frames=1/98 motion=still peak_delta=0.0 only_a=0
+  2026-11-24.log.gz 10:22:40.017 max_px=2053727 flagged_frames=1/62 motion=jump peak_delta=114.9934 only_a=0
+  2026-11-27.1.log.gz 20:27:02.707 max_px=1082563 flagged_frames=10/99 motion=walk peak_delta=0.0969 only_a=276
+  2026-11-27.3.log 22:47:12.905 max_px=1338402 flagged_frames=4/31 motion=jump peak_delta=66.6234 only_a=0
+  2026-11-28.1.log 00:08:22.012 max_px=1234422 flagged_frames=1/77 motion=jump peak_delta=110.5151 only_a=0
+  2026-11-29.log 02:43:13.690 max_px=1196130 flagged_frames=46/89 motion=jump peak_delta=1.5919 only_a=26710373
+  2026-11-29.log 02:43:15.706 max_px=1303391 flagged_frames=58/93 motion=ride peak_delta=0.1587 only_a=31907098
+by camera motion: windows / with any flag / with >30% of frames flagged / largest single-frame flag
+  jump    norot      36     17      1   2053727
+  jump    rot         4      3      1   1196130
+  ride    norot      42     20     12    455630
+  ride    rot        98     47     23   1303391
+  still   norot    5636    387    295   1160306
+  still   rot        47     28     11    725955
+  walk    norot     376    172     80   1082563
+  walk    rot       250    150     76    524762

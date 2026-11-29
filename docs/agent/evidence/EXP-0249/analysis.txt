@@ -1,0 +1,7 @@
+EXP-0249 (build b8935b42, log 2026-11-29.6.log, recording strafe-fix = FGRec/33368-144088281)
+source check: verified=1 from the second log line on; at the end moved=2943 posMatch=2942 stepMatch=2932; rejected=0 always;
+  applied ~180 per frame. GameplayRelatedRenderData+8 is the camera position (= -TAA origin) and generateFrame runs once
+  per frame; sample PrevWorld rows are basis vectors scaled 1/16 with the translation in 12..14.
+recording: camera step is 0 in all 407 fitted frames (the camera did not move), so k cannot be measured from it.
+  39 frames with |yaw| > 150 (EXP-0247 still: 39/417). Colour error on cart px: engine MV 0.0105 | not moving 0.0494.
+log: sanitize was switched off 10:05:52 and on again 10:06:10; the recording (10:06:23..33) ran with it on.

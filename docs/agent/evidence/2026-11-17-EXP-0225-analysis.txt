@@ -1,0 +1,20 @@
+EXP-0225 one-shot Depth / MV / hudless readback at 4x (build f019c294, smoke world, player riding a minecart)
+raw: <instance>/fg-dump/f2418|f3018|f3618_{depth,mv,hud}.bin (sha256 in 2026-11-17-EXP-0225-dump-sha256.txt)
+formats: depth R32_FLOAT 1920x1080, MV R16G16_FLOAT 1920x1080 (render px, current->previous), hudless R8G8B8A8 2560x1440
+stats: 2026-11-17-EXP-0225-dump-stats.txt; visual: -f3018-vis.png (hud | depth | MV hue=direction | arm mask)
+
+1) First-person arm: MV exactly 0 on 41k-54k pixels in all three frames, depth 0.963-0.986 (inside the scene's
+   0.962-0.9997 range). -> REFUTED: the arm's motion vectors/depth are not the problem.
+2) The white object at the bottom of every ghost recording is the MINECART the player is riding
+   (hudless shows the cart rim + rail; the ghosts in 17.37/18.25/20.57 are this cart, the salmon edge is the arm).
+   Cart pixels (depth<0.975, lower 40%, MV>0) vs. the ground ring around them:
+     f2418 cart MV p50 (58.2,-123.1) |MV| p95 241.7  | ground (9.4,-55.6)
+     f3018 cart MV p50 (100.3,-121.1) |MV| p95 266.2 | ground (-2.7,-47.7)
+     f3618 cart MV p50 (-85.1,1.0) |MV| p95 137.5    | ground (-61.0,18.2)
+   A ridden cart moves with the camera, so its screen motion should be at most the rotation part (smaller than
+   the ground's). The engine writes 2-4x the ground's motion -> the engine's entity motion vectors for the ridden
+   minecart are wrong. DLSS-SR survives through history rejection; DLSS-G warps the cart by them -> displaced cart
+   ghost in generated frames.
+Open: the 0.8 s wall-clock period (16 ticks at 20 Hz) suggests the error peaks on tick-aligned frames
+  (entity position sync); not yet measured frame by frame. Whether 2x is truly clean or just less visible is open.
+Discriminating next step: same 4x run off the minecart (standing on the ground) - ghost should disappear.

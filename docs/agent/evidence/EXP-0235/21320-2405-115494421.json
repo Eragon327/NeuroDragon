@@ -1,0 +1,22 @@
+[
+  {
+    "frame": 2405,
+    "pixels": 2073600,
+    "earlyFar": 1918394,
+    "lateFar": 1918394,
+    "earlyInvalid": 0,
+    "lateInvalid": 0,
+    "bitDifferences": 0,
+    "outcome": "late-not-all-far"
+  },
+  {
+    "frame": 2406,
+    "pixels": 2073600,
+    "earlyFar": 1918843,
+    "lateFar": 1918843,
+    "earlyInvalid": 0,
+    "lateInvalid": 0,
+    "bitDifferences": 0,
+    "outcome": "late-not-all-far"
+  }
+]

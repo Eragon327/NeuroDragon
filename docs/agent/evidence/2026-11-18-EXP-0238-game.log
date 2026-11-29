@@ -1,0 +1,1200 @@
+[2026-11-18 21:41:03.157 DBG][NeuroDragon] [fg] hook CreateDXGIFactory at 0x7ff9b6901590
+[2026-11-18 21:41:03.213 DBG][NeuroDragon] [fg] hook CreateDXGIFactory1 at 0x7ff9b69003e0
+[2026-11-18 21:41:03.266 DBG][NeuroDragon] [fg] hook CreateDXGIFactory2 at 0x7ff9b6948d50
+[2026-11-18 21:41:03.315 DBG][NeuroDragon] [fg] hook D3D12CreateDevice at 0x7ff9008b6b50
+[2026-11-18 21:41:03.315 DBG][NeuroDragon] [fg] swapchain probe installed t=9438.3ms hooks=1 dxgi=0x7ff9b68f0000
+[2026-11-18 21:41:05.450 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=11573.6ms tid=8628 hr=0x00000000 factory=0x251c3c9d390 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c933 <- Minecraft.Windows.exe +0xe00f420 <- Minecraft.Windows.exe +0xdf90ef7 <- Minecraft.Windows.exe +0xdfc61ce <- Minecraft.Windows.exe +0xdfc4991
+[2026-11-18 21:41:05.499 DBG][NeuroDragon] [fg] hook IDXGIFactory::CreateSwapChain at 0x7ff9b691a8f0
+[2026-11-18 21:41:05.553 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForHwnd at 0x7ff9b691c430
+[2026-11-18 21:41:05.607 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForCoreWindow at 0x7ff9b6983f20
+[2026-11-18 21:41:05.664 DBG][NeuroDragon] [fg] hook IDXGIFactory2::CreateSwapChainForComposition at 0x7ff9b691c5b0
+[2026-11-18 21:41:05.664 DBG][NeuroDragon] [fg] streamline: init attempt
+[2026-11-18 21:41:05.903 DBG][NeuroDragon] [fg] streamline: signature E:\LeviLauncher\versions\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.interposer.dll status=0x00000000
+[2026-11-18 21:41:05.905 DBG][NeuroDragon] [fg] streamline: shared NGX search E:\LeviLauncher\versions\1.26.51.01\
+[2026-11-18 21:41:05.906 DBG][NeuroDragon] [fg] streamline: nvngx search C:\Windows\system32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73
+[2026-11-18 21:41:06.070 DBG][NeuroDragon] [fg] factory CreateDXGIFactory t=12193.9ms tid=8628 hr=0x00000000 factory=0x251c5f96930 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c8b3 <- sl.common.dll +0x46fe0 <- sl.common.dll +0x42921 <- sl.common.dll +0x36a18 <- sl.interposer.dll +0x5caab
+[2026-11-18 21:41:07.488 DBG][NeuroDragon] [fg] streamline: slInit 0 (runtime=E:\LeviLauncher\versions\1.26.51.01\mods\NeuroDragon\fg-runtime)
+[2026-11-18 21:41:07.488 DBG][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0 (feature load deferred until the device exists)
+[2026-11-18 21:41:07.488 DBG][NeuroDragon] [fg] streamline: slUpgradeInterface 0x251c3c9d390 -> 0x251c5b74350 result=0
+[2026-11-18 21:41:07.488 DBG][NeuroDragon] [fg] factory upgraded to SL proxy 0x251c5b74350 (native 0x251c3c9d390)
+[2026-11-18 21:41:07.500 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=13623.4ms tid=8628 hr=0x00000000 factory=0x251d98f8bf0 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c9b3 <- D3D12Core.dll +0x324a4 <- D3D12Core.dll +0x30ffc <- D3D12Core.dll +0x2f596 <- D3D12Core.dll +0x2f388
+[2026-11-18 21:41:07.826 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=13950.0ms tid=8628 hr=0x00000000 factory=0x251d98f8bf0 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c933 <- NvCamera64.dll +0x1eace1 <- NvCamera64.dll +0x6d762 <- NvCamera64.dll +0x6d071 <- NvCamera64.dll +0x2e4ff
+[2026-11-18 21:41:07.897 DBG][NeuroDragon] [fg] device created 0x251c57f0ad0 caller=NeuroDragon.dll +0x3ca64 <- Minecraft.Windows.exe +0xdf911e6 <- Minecraft.Windows.exe +0xdfc61ce <- Minecraft.Windows.exe +0xdfc4991 <- Minecraft.Windows.exe +0xb72a8c8 <- Minecraft.Windows.exe +0xb72c440
+[2026-11-18 21:41:07.897 DBG][NeuroDragon] [fg] streamline: slUpgradeInterface device 0x251c57f0ad0 -> 0x251dad31aa0 result=0
+[2026-11-18 21:41:07.897 DBG][NeuroDragon] [fg] device upgraded to SL proxy 0x251dad31aa0 (native 0x251c57f0ad0)
+[2026-11-18 21:41:09.634 DBG][NeuroDragon] [fg] factory CreateDXGIFactory t=15758.0ms tid=8628 hr=0x00000000 factory=0x25268840890 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c8b3 <- nvapi64_impl.dll +0x344f9b <- nvapi64_impl.dll +0x343feb <- nvapi64_impl.dll +0x365e99 <- nvngx_dlss.dll +0x1ec5
+[2026-11-18 21:41:10.490 DBG][NeuroDragon] [fg] streamline: slSetD3DDevice 0x251c57f0ad0 result=0
+[2026-11-18 21:41:10.490 DBG][NeuroDragon] [fg] streamline: DLSS_G load-after-device result=0 loaded=1
+[2026-11-18 21:41:10.490 DBG][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-11-18 21:41:10.490 DBG][NeuroDragon] [fg] streamline: version SL=2.14.1 NGX=0.0.0
+[2026-11-18 21:41:10.710 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd req t=16833.7ms tid=8628 factory=0x251c3c9d390 device=0x251826e88b0 hwnd=0x41008 2560x1369 fmt=28 buffers=6 usage=0x20 flags=0x842 effect=3 scaling=0 caller=NeuroDragon.dll +0x3e840 <- NeuroDragon.dll +0x3e5c8 <- sl.dlss_g.dll +0x672cc <- sl.dlss_g.dll +0x4fc45 <- sl.dlss_g.dll +0x54fbb <- sl.interposer.dll +0x29158
+[2026-11-18 21:41:10.718 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd done t=16841.8ms hr=0x00000000 chain=0x251b6000ad0
+[2026-11-18 21:41:10.786 DBG][NeuroDragon] [fg] first flip t=16910.0ms context=0x251d2fd7040 swapChain=0x251b56314b0
+[2026-11-18 21:41:10.786 DBG][NeuroDragon] [fg] streamline: native swapchain 0x251b6000ad0 <- proxy 0x251b56314b0
+[2026-11-18 21:41:10.859 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain::Present at 0x7ff919c5a830
+[2026-11-18 21:41:10.935 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain1::Present1 at 0x7ff919c5c210
+[2026-11-18 21:41:11.006 DBG][NeuroDragon] [fg] hook SL proxy IDXGISwapChain3::ResizeBuffers1 at 0x7ff919c5c860
+[2026-11-18 21:41:11.006 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-11-18 21:41:11.006 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-11-18 21:41:11.006 DBG][NeuroDragon] [fg] inputs: dlssg state frame=1 result=0 status=0x0 presented=0
+[2026-11-18 21:41:11.006 WRN][NeuroDragon] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:11.025 WRN][NeuroDragon] [fg] inputs: frame=2 token=2 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:11.028 WRN][NeuroDragon] [fg] inputs: frame=3 token=3 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:11.770 DBG][NeuroDragon] [fg] proxy ResizeBuffers1 fallback buffers=3 2560x1440 flags=0x42->0x842 hr=0x00000000
+[2026-11-18 21:41:12.779 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-11-18 21:41:12.779 WRN][NeuroDragon] [fg] inputs: frame=140 token=140 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:13.072 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=19195.6ms tid=47200 hr=0x00000000 factory=0x2548b9876c0 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c9b3 <- D3D12Core.dll +0x324a4 <- D3D12Core.dll +0x30ffc <- D3D12Core.dll +0x2f596 <- D3D12Core.dll +0x2f388
+[2026-11-18 21:41:13.072 DBG][NeuroDragon] [fg] device created 0x251c57f0ad0 caller=NeuroDragon.dll +0x3ca64 <- NeuroDragon.dll +0x8d229 <- NeuroDragon.dll +0x5811c <- ucrtbase.dll +0x2cd30 <- KERNEL32.DLL +0x2dda7 <- ntdll.dll +0xc9c5c
+[2026-11-18 21:41:13.169 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=19292.2ms tid=47200 hr=0x00000000 factory=0x2548b9876c0 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c933 <- NeuroDragon.dll +0x8d342 <- NeuroDragon.dll +0x5811c <- ucrtbase.dll +0x2cd30 <- KERNEL32.DLL +0x2dda7
+[2026-11-18 21:41:13.169 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd req t=19292.2ms tid=47200 factory=0x2548b9876c0 device=0x2549eb44750 hwnd=0x111b4 8x8 fmt=28 buffers=2 usage=0x20 flags=0x0 effect=4 scaling=0 caller=NeuroDragon.dll +0x3e840 <- NeuroDragon.dll +0x3e5c8 <- NeuroDragon.dll +0x8d3cd <- NeuroDragon.dll +0x5811c <- ucrtbase.dll +0x2cd30 <- KERNEL32.DLL +0x2dda7
+[2026-11-18 21:41:13.171 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd done t=19294.2ms hr=0x00000000 chain=0x2548a8fd790
+[2026-11-18 21:41:13.612 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=19735.8ms tid=8628 hr=0x00000000 factory=0x2548b986360 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c9b3 <- D3D12Core.dll +0x324a4 <- D3D12Core.dll +0x30ffc <- D3D12Core.dll +0x2f596 <- D3D12Core.dll +0x2f388
+[2026-11-18 21:41:13.613 DBG][NeuroDragon] [fg] device created 0x251c57f0ad0 caller=NeuroDragon.dll +0x3ca64 <- NeuroDragon.dll +0x8d229 <- NeuroDragon.dll +0x420be <- NeuroDragon.dll +0x42b4d <- LeviLamina.dll +0xa376c <- LeviLamina.dll +0xa53d8
+[2026-11-18 21:41:13.648 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=19771.5ms tid=8628 hr=0x00000000 factory=0x2548b986740 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c933 <- NeuroDragon.dll +0x8d342 <- NeuroDragon.dll +0x420be <- NeuroDragon.dll +0x42b4d <- LeviLamina.dll +0xa376c
+[2026-11-18 21:41:13.648 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd req t=19771.5ms tid=8628 factory=0x2548b986740 device=0x2549e672dc0 hwnd=0x240e12 8x8 fmt=28 buffers=2 usage=0x20 flags=0x0 effect=4 scaling=0 caller=NeuroDragon.dll +0x3e840 <- NeuroDragon.dll +0x3e5c8 <- NeuroDragon.dll +0x8d3cd <- NeuroDragon.dll +0x420be <- NeuroDragon.dll +0x42b4d <- LeviLamina.dll +0xa376c
+[2026-11-18 21:41:13.650 DBG][NeuroDragon] [fg] CreateSwapChainForHwnd done t=19773.5ms hr=0x00000000 chain=0x2548a8fb170
+[2026-11-18 21:41:14.323 DBG][NeuroDragon] [fg] cadence: frame=141 enabled=0 multiplier=2 queries=140 presented=140 errors=0 elapsedMs=3328
+[2026-11-18 21:41:14.324 DBG][NeuroDragon] [fg] factory CreateDXGIFactory2 t=20447.2ms tid=13648 hr=0x00000000 factory=0x2548b9876c0 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c9b3 <- d3d11.dll +0xac650 <- d3d11.dll +0xaee06 <- NeuroDragon.dll +0x8c78a <- NeuroDragon.dll +0x952cd
+[2026-11-18 21:41:14.906 DBG][NeuroDragon] [fg] hudless scan m0 world=0 lists=47 arg10w=0 tail= 36:- 37:- 38:- 39:- 40:- 41:- 42:- 43:- 44:- 45:- 46:- 47:-
+[2026-11-18 21:41:14.906 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-11-18 21:41:15.076 DBG][NeuroDragon] [fg] hudless scan m1 world=0 lists=47 arg10w=26 tail= 36:d0:r1:h251b63b08e0 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08e0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08e0 46:d0:r1:h251b63b08e0 47:-
+[2026-11-18 21:41:15.076 DBG][NeuroDragon] [fg] hudless cut: none lists=47
+[2026-11-18 21:41:15.087 DBG][NeuroDragon] [fg] depth pick: gen=1 color=0x2548c4b5380 selected=0x0 candidates=0
+[2026-11-18 21:41:15.092 DBG][NeuroDragon] [fg] hudless scan m2 world=0 lists=47 arg10w=26 tail= 36:d0:r1:h251b63b0900 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b0900 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b0900 46:d0:r1:h251b63b0900 47:-
+[2026-11-18 21:41:15.092 DBG][NeuroDragon] [fg] hudless cut: none lists=47
+[2026-11-18 21:41:15.097 DBG][NeuroDragon] [fg] hudless scan m3 world=0 lists=47 arg10w=26 tail= 36:d0:r1:h251b63b08c0 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08c0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08c0 46:d0:r1:h251b63b08c0 47:-
+[2026-11-18 21:41:15.097 DBG][NeuroDragon] [fg] depth pick: gen=1 color=0x2548c4b5380 selected=0x0 candidates=0
+[2026-11-18 21:41:15.106 DBG][NeuroDragon] [fg] hudless scan m4 world=0 lists=47 arg10w=26 tail= 36:d0:r1:h251b63b08e0 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08e0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08e0 46:d0:r1:h251b63b08e0 47:-
+[2026-11-18 21:41:15.114 DBG][NeuroDragon] [fg] hudless scan m5 world=0 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b0900 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b0900 46:d1:r1:h251b63b0900 47:d0:r1:h251b63b0900 48:-
+[2026-11-18 21:41:15.114 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:15.425 DBG][NeuroDragon] [fg] hudless cut: split=46/49 world=46 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:15.429 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:16.325 DBG][NeuroDragon] [fg] cadence: frame=355 enabled=0 multiplier=2 queries=214 presented=214 errors=0 elapsedMs=2000
+[2026-11-18 21:41:17.550 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:17.550 WRN][NeuroDragon] [fg] inputs: frame=600 token=600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:18.261 IFO][NeuroDragon] [vv] heartbeat: 600 presents, injected +0 skipped +601 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=600 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:18.326 DBG][NeuroDragon] [fg] cadence: frame=755 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:20.326 DBG][NeuroDragon] [fg] cadence: frame=1155 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:20.550 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:20.550 WRN][NeuroDragon] [fg] inputs: frame=1200 token=1200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:21.261 IFO][NeuroDragon] [vv] heartbeat: 1200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1200 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:22.325 DBG][NeuroDragon] [fg] cadence: frame=1555 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:23.551 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:23.551 WRN][NeuroDragon] [fg] inputs: frame=1800 token=1800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:24.261 IFO][NeuroDragon] [vv] heartbeat: 1800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1800 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:24.326 DBG][NeuroDragon] [fg] cadence: frame=1955 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:26.326 DBG][NeuroDragon] [fg] cadence: frame=2355 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:26.551 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=2400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:26.551 WRN][NeuroDragon] [fg] inputs: frame=2400 token=2400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:27.261 IFO][NeuroDragon] [vv] heartbeat: 2400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=2400 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:28.327 DBG][NeuroDragon] [fg] cadence: frame=2755 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:29.552 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=3000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:29.552 WRN][NeuroDragon] [fg] inputs: frame=3000 token=3000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:30.261 IFO][NeuroDragon] [vv] heartbeat: 3000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=3000 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:30.322 DBG][NeuroDragon] [fg] cadence: frame=3154 enabled=0 multiplier=2 queries=399 presented=399 errors=0 elapsedMs=2000
+[2026-11-18 21:41:32.322 DBG][NeuroDragon] [fg] cadence: frame=3554 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:32.551 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=3600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:32.551 WRN][NeuroDragon] [fg] inputs: frame=3600 token=3600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:32.620 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548a600d90
+[2026-11-18 21:41:32.622 DBG][NeuroDragon] [fg] hudless cut: split=47/50 world=47 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:32.635 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:32.638 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x2548a600d90
+[2026-11-18 21:41:32.640 DBG][NeuroDragon] [fg] hudless cut: split=47/50 world=47 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:32.645 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:32.786 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548a600d90
+[2026-11-18 21:41:32.787 DBG][NeuroDragon] [fg] hudless cut: split=47/50 world=47 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:32.984 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:33.304 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:33.325 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548a600d90
+[2026-11-18 21:41:33.326 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:33.622 IFO][NeuroDragon] [vv] heartbeat: 3600 presents, injected +0 skipped +600 | reason=record-failed split=0/51 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=3600 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:33.829 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:34.323 DBG][NeuroDragon] [fg] cadence: frame=3882 enabled=0 multiplier=2 queries=328 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:41:35.911 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=4200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:35.911 WRN][NeuroDragon] [fg] inputs: frame=4200 token=4200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:36.321 DBG][NeuroDragon] [fg] cadence: frame=4282 enabled=0 multiplier=2 queries=400 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:41:36.622 IFO][NeuroDragon] [vv] heartbeat: 4200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4200 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:38.326 DBG][NeuroDragon] [fg] cadence: frame=4683 enabled=0 multiplier=2 queries=401 presented=401 errors=0 elapsedMs=2000
+[2026-11-18 21:41:38.912 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=4800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:41:38.912 WRN][NeuroDragon] [fg] inputs: frame=4800 token=4800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:38.969 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e18 resource=0x2548a600d90
+[2026-11-18 21:41:38.970 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:38.975 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:39.071 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x2548a600d90
+[2026-11-18 21:41:39.075 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:39.080 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:39.082 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e18 resource=0x2548a600d90
+[2026-11-18 21:41:39.085 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:39.090 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:39.418 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548a600d90
+[2026-11-18 21:41:39.420 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:39.425 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:39.530 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x2548a600d90
+[2026-11-18 21:41:39.532 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:39.536 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:39.587 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x2548a600d90
+[2026-11-18 21:41:39.588 DBG][NeuroDragon] [fg] hudless cut: split=48/51 world=48 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:39.638 IFO][NeuroDragon] [vv] heartbeat: 4800 presents, injected +0 skipped +600 | reason=record-failed split=0/51 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4800 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-11-18 21:41:39.880 DBG][NeuroDragon] [fg] hudless cut: split=47/50 world=47 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:39.985 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:39.988 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x2548a600d90
+[2026-11-18 21:41:39.990 DBG][NeuroDragon] [fg] hudless cut: split=47/50 world=47 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:39.995 DBG][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:40.322 DBG][NeuroDragon] [fg] cadence: frame=5079 enabled=0 multiplier=2 queries=396 presented=396 errors=0 elapsedMs=2000
+[2026-11-18 21:41:42.134 DBG][NeuroDragon] [fg] hudless scan w0 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08e0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08e0 46:d31:r1:h251b63b08e0 47:d0:r1:h251b63b08e0 48:-
+[2026-11-18 21:41:42.134 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.134 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.134 DBG][NeuroDragon] [fg] hudless: gate split=45/48 mode=tracked-full-copy
+[2026-11-18 21:41:42.135 DBG][NeuroDragon] [fg] hudless: device objects ready (tracked-full-copy, 3 slots)
+[2026-11-18 21:41:42.136 DBG][NeuroDragon] [fg] hudless: tracked-copy split=45/48 resource=0x251b51cd7b0 listIndex=47 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.137 DBG][NeuroDragon] [fg] hudless: published serial=1 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.141 WRN][NeuroDragon] [fg] inputs: frame=5198 token=5198 skip=3 reason=no-sr-snapshot const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:42.144 DBG][NeuroDragon] [fg] hudless scan w1 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b0900 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b0900 46:d31:r1:h251b63b0900 47:d0:r1:h251b63b0900 48:-
+[2026-11-18 21:41:42.144 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.144 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.144 DBG][NeuroDragon] [fg] hudless: gate split=45/48 mode=tracked-full-copy
+[2026-11-18 21:41:42.145 DBG][NeuroDragon] [fg] hudless: tracked-copy split=45/48 resource=0x251b51d1110 listIndex=47 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.145 DBG][NeuroDragon] [fg] hudless: published serial=2 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.150 DBG][NeuroDragon] [fg] hudless scan w2 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08c0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08c0 46:d31:r1:h251b63b08c0 47:d0:r1:h251b63b08c0 48:-
+[2026-11-18 21:41:42.150 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.150 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.150 DBG][NeuroDragon] [fg] hudless: gate split=45/48 mode=tracked-full-copy
+[2026-11-18 21:41:42.151 DBG][NeuroDragon] [fg] hudless: tracked-copy split=45/48 resource=0x251b51d0780 listIndex=47 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.151 DBG][NeuroDragon] [fg] hudless: published serial=3 size=2560x1440 fmt=28
+[2026-11-18 21:41:42.159 DBG][NeuroDragon] [fg] hudless scan w3 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08e0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08e0 46:d31:r1:h251b63b08e0 47:d0:r1:h251b63b08e0 48:-
+[2026-11-18 21:41:42.159 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.159 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.163 DBG][NeuroDragon] [fg] hudless scan w4 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b0900 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b0900 46:d31:r1:h251b63b0900 47:d0:r1:h251b63b0900 48:-
+[2026-11-18 21:41:42.163 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.163 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.186 DBG][NeuroDragon] [fg] hudless scan w5 world=1 lists=48 arg10w=26 tail= 37:d1:r1:h251b63b1c20 38:d1:r1:h251b63b1920 39:d1:r1:h251b63b1820 40:d1:r1:h251b63b1720 41:d1:r1:h251b63b1620 42:d0:r1:h251b63b08c0 43:d1:r1:h251b63b1d20 44:d1:r1:h251b63b1e20 45:d1:r1:h251b63b08c0 46:d31:r1:h251b63b08c0 47:d0:r1:h251b63b08c0 48:-
+[2026-11-18 21:41:42.186 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.186 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.192 DBG][NeuroDragon] [fg] submit split=45/48 world=1
+[2026-11-18 21:41:42.192 DBG][NeuroDragon] [fg] prepare split=45/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.198 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.198 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.203 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.203 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.209 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.209 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.343 DBG][NeuroDragon] [fg] cadence: frame=5207 enabled=0 multiplier=2 queries=128 presented=128 errors=0 elapsedMs=2016
+[2026-11-18 21:41:42.346 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.346 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.354 DBG][NeuroDragon] [fg] hudless cut: split=46/50 world=46 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:42.354 DBG][NeuroDragon] [fg] submit split=46/50 world=1
+[2026-11-18 21:41:42.354 DBG][NeuroDragon] [fg] prepare split=46/50 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.359 DBG][NeuroDragon] [fg] hudless cut: split=45/49 world=45 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:42.359 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.359 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.364 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.364 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.406 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.406 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.412 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.412 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.417 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.417 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.422 DBG][NeuroDragon] [fg] submit split=45/49 world=1
+[2026-11-18 21:41:42.422 DBG][NeuroDragon] [fg] prepare split=45/49 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.469 DBG][NeuroDragon] [fg] hudless cut: split=43/48 world=43 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:42.469 DBG][NeuroDragon] [fg] submit split=43/48 world=1
+[2026-11-18 21:41:42.469 DBG][NeuroDragon] [fg] prepare split=43/48 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x2548b6621f0
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e28 resource=0x2548b662b80
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e30 resource=0x2548b663510
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e38 resource=0x2548b591d00
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e40 resource=0x2548b591d00
+[2026-11-18 21:41:42.498 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e48 resource=0x2548b591d00
+[2026-11-18 21:41:42.501 DBG][NeuroDragon] [fg] submit split=0/55 world=1
+[2026-11-18 21:41:42.501 DBG][NeuroDragon] [fg] prepare split=0/55 world=1 queue=0x251826e91b0
+[2026-11-18 21:41:42.602 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x2548b6621f0
+[2026-11-18 21:41:42.602 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2548c4af3e0
+[2026-11-18 21:41:42.605 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2548c4b5380 selected=0x2548c4af3e0 candidates=1
+[2026-11-18 21:41:42.994 DBG][NeuroDragon] [fg] factory CreateDXGIFactory1 t=49117.6ms tid=13648 hr=0x00000000 factory=0x254ddca6a00 caller=NeuroDragon.dll +0x3ce6b <- NeuroDragon.dll +0x3c933 <- NeuroDragon.dll +0x46b20 <- NeuroDragon.dll +0x45053 <- NeuroDragon.dll +0x54cfb <- NeuroDragon.dll +0xa595a
+[2026-11-18 21:41:43.218 IFO][NeuroDragon] [fg] inputs: frame=5218 token=5218 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254b6733f80 const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:43.218 DBG][NeuroDragon] [fg] inputs: constants frame=5218 near=0.0250 far=inf fov=1.2099 aspect=1.7778 scaleZ=1.000010 jitter=0.1875,-0.0185 bbi=0 reset=1 gen=2
+[2026-11-18 21:41:43.219 DBG][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-11-18 21:41:43.654 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548b6621f0
+[2026-11-18 21:41:43.654 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e70 resource=0x2548c4ae0c0
+[2026-11-18 21:41:43.656 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.658 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2548c4b5380 selected=0x2548c4ae0c0 candidates=2
+[2026-11-18 21:41:43.663 IFO][NeuroDragon] [fg] inputs: frame=5219 token=5219 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x0 const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:43.663 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=5219 count=1
+[2026-11-18 21:41:43.663 DBG][NeuroDragon] [fg] inputs: constants frame=5219 near=0.0250 far=inf fov=1.2424 aspect=1.7778 scaleZ=1.000010 jitter=-0.0625,0.3148 bbi=1 reset=1 gen=2
+[2026-11-18 21:41:43.663 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.665 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2548c4b5380 selected=0x2548c4ae0c0 candidates=2
+[2026-11-18 21:41:43.670 IFO][NeuroDragon] [fg] inputs: frame=5220 token=5220 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x0 const=0 tag=0 status=0x0 fence=1/0
+[2026-11-18 21:41:43.670 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=5220 count=2
+[2026-11-18 21:41:43.670 DBG][NeuroDragon] [fg] inputs: constants frame=5220 near=0.0250 far=inf fov=1.2609 aspect=1.7778 scaleZ=1.000010 jitter=0.4375,-0.2407 bbi=2 reset=0 gen=2
+[2026-11-18 21:41:43.674 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x2548b6621f0
+[2026-11-18 21:41:43.675 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.679 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=5221 count=3
+[2026-11-18 21:41:43.681 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x2548b6621f0
+[2026-11-18 21:41:43.707 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.711 DBG][NeuroDragon] [fg] hudless cut: split=96/99 world=96 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:43.720 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef8 resource=0x2548c4b2d40
+[2026-11-18 21:41:43.721 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.723 DBG][NeuroDragon] [fg] hudless cut: split=104/107 world=104 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:43.723 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2548c4b5380 selected=0x2548c4b2d40 candidates=3
+[2026-11-18 21:41:43.734 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.737 DBG][NeuroDragon] [fg] hudless cut: split=105/108 world=105 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:43.737 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2548c4b5380 selected=0x2548c4b2d40 candidates=3
+[2026-11-18 21:41:43.747 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.751 DBG][NeuroDragon] [fg] hudless cut: split=104/107 world=104 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:43.759 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.763 DBG][NeuroDragon] [fg] hudless cut: split=105/108 world=105 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:43.772 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.797 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.801 DBG][NeuroDragon] [fg] hudless cut: split=79/82 world=79 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:43.833 IFO][NeuroDragon] [fg] inputs: queue wait on the DLSS-G fence value=5229 completed=5228
+[2026-11-18 21:41:43.947 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:43.949 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:43.966 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.205 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.207 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:44.227 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.268 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.270 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:44.289 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.355 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:44.441 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e70
+[2026-11-18 21:41:44.445 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:44.606 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:44.821 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x2548c4af3e0
+[2026-11-18 21:41:44.826 DBG][NeuroDragon] [fg] hudless cut: split=66/69 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:45.218 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:45.224 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=74 moving=32 meanDelta=0.0647 peakDelta=0.2085
+[2026-11-18 21:41:45.578 IFO][NeuroDragon] [vv] heartbeat: 5400 presents, injected +91 skipped +275 | reason=none split=48/70 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=333 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=91 err=0x00000000 | fence=30/31 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:41:45.673 DBG][NeuroDragon] [fg] cadence: frame=5312 enabled=1 multiplier=4 queries=93 presented=345 errors=0 elapsedMs=2015
+[2026-11-18 21:41:45.796 DBG][NeuroDragon] [fg] hudless scan L0 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b08c0 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b08c0 68:d51:r1:h251b63b08c0 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:45.822 DBG][NeuroDragon] [fg] hudless scan L1 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b08e0 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b08e0 68:d51:r1:h251b63b08e0 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:45.849 DBG][NeuroDragon] [fg] hudless scan L2 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b0900 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b0900 68:d51:r1:h251b63b0900 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:45.875 DBG][NeuroDragon] [fg] hudless scan L3 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b08c0 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b08c0 68:d51:r1:h251b63b08c0 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:45.900 DBG][NeuroDragon] [fg] hudless scan L4 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b08e0 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b08e0 68:d51:r1:h251b63b08e0 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:45.927 DBG][NeuroDragon] [fg] hudless scan L5 world=1 lists=70 arg10w=48 tail= 59:d1:r1:h251b63b1c20 60:d1:r1:h251b63b1920 61:d1:r1:h251b63b1820 62:d1:r1:h251b63b1720 63:d1:r1:h251b63b1620 64:d0:r1:h251b63b0900 65:d1:r1:h251b63b1d20 66:d1:r1:h251b63b1e20 67:d1:r1:h251b63b0900 68:d51:r1:h251b63b0900 69:d170:r1:h251b63b1f20 70:-
+[2026-11-18 21:41:46.391 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:47.089 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:47.114 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:47.215 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=73 meanDelta=0.2394 peakDelta=0.4307
+[2026-11-18 21:41:47.345 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:47.504 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:47.676 DBG][NeuroDragon] [fg] cadence: frame=5395 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:41:47.801 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=5400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:41:47.801 IFO][NeuroDragon] [fg] inputs: frame=5400 token=5400 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/5399
+[2026-11-18 21:41:47.801 DBG][NeuroDragon] [fg] inputs: constants frame=5400 near=0.0250 far=inf fov=1.2680 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:41:48.247 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:49.122 IFO][NeuroDragon] [vv] heartbeat: 6000 presents, injected +150 skipped +0 | reason=none split=46/69 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=933 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=241 err=0x00000000 | fence=80/81 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:41:49.234 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=67 meanDelta=0.1244 peakDelta=0.4014
+[2026-11-18 21:41:49.506 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:49.549 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:49.665 DBG][NeuroDragon] [fg] cadence: frame=5483 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:41:49.765 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:49.787 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:49.919 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:50.152 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:50.486 DBG][NeuroDragon] [fg] hudless cut: split=70/74 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:50.596 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:50.864 DBG][NeuroDragon] [fg] hudless cut: split=70/74 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:51.238 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=90 moving=90 meanDelta=0.1899 peakDelta=0.2371
+[2026-11-18 21:41:51.648 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:51.675 DBG][NeuroDragon] [fg] cadence: frame=5573 enabled=1 multiplier=4 queries=90 presented=360 errors=0 elapsedMs=2000
+[2026-11-18 21:41:51.735 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:51.758 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:52.067 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:52.454 IFO][NeuroDragon] [vv] heartbeat: 6600 presents, injected +150 skipped +0 | reason=none split=50/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=1533 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=391 err=0x00000000 | fence=130/131 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:41:53.248 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=92 moving=76 meanDelta=0.1745 peakDelta=0.3327
+[2026-11-18 21:41:53.284 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:53.689 DBG][NeuroDragon] [fg] cadence: frame=5665 enabled=1 multiplier=4 queries=92 presented=368 errors=0 elapsedMs=2016
+[2026-11-18 21:41:53.746 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:53.787 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2548c4af3e0
+[2026-11-18 21:41:53.790 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:53.854 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:55.054 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:55.263 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=37 meanDelta=0.0947 peakDelta=2.0391
+[2026-11-18 21:41:55.297 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:55.358 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:55.442 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:55.635 IFO][NeuroDragon] [vv] heartbeat: 7200 presents, injected +150 skipped +0 | reason=none split=50/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=2133 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=541 err=0x00000000 | fence=180/181 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:41:55.695 DBG][NeuroDragon] [fg] cadence: frame=5761 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2000
+[2026-11-18 21:41:56.858 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.858 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea0 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.861 DBG][NeuroDragon] [fg] hudless cut: split=76/80 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:56.878 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.899 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea0 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.923 DBG][NeuroDragon] [fg] hudless cut: split=74/78 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:56.942 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea0 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.944 DBG][NeuroDragon] [fg] hudless cut: split=76/80 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:41:56.963 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed8 resource=0x254b5ba6ea0
+[2026-11-18 21:41:56.987 DBG][NeuroDragon] [fg] hudless cut: split=109/113 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:57.110 DBG][NeuroDragon] [fg] hudless cut: split=83/87 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:57.271 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:57.278 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=97 moving=97 meanDelta=0.1619 peakDelta=0.2001
+[2026-11-18 21:41:57.681 DBG][NeuroDragon] [fg] cadence: frame=5856 enabled=1 multiplier=4 queries=95 presented=380 errors=0 elapsedMs=2000
+[2026-11-18 21:41:58.796 IFO][NeuroDragon] [vv] heartbeat: 7800 presents, injected +150 skipped +0 | reason=none split=52/75 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=2733 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=691 err=0x00000000 | fence=230/231 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:41:59.000 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:59.283 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=94 moving=68 meanDelta=0.1252 peakDelta=0.3421
+[2026-11-18 21:41:59.318 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:59.339 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:59.402 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b0900 target=handle
+[2026-11-18 21:41:59.442 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x2548c4af3e0
+[2026-11-18 21:41:59.444 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:41:59.683 DBG][NeuroDragon] [fg] cadence: frame=5950 enabled=1 multiplier=4 queries=94 presented=376 errors=0 elapsedMs=2000
+[2026-11-18 21:42:00.713 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=6000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:42:00.713 IFO][NeuroDragon] [fg] inputs: frame=6000 token=6000 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/5999
+[2026-11-18 21:42:00.713 DBG][NeuroDragon] [fg] inputs: constants frame=6000 near=0.0250 far=inf fov=1.4744 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:42:01.293 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=97 moving=81 meanDelta=0.2267 peakDelta=0.4246
+[2026-11-18 21:42:01.700 DBG][NeuroDragon] [fg] cadence: frame=6048 enabled=1 multiplier=4 queries=98 presented=392 errors=0 elapsedMs=2015
+[2026-11-18 21:42:01.911 IFO][NeuroDragon] [vv] heartbeat: 8400 presents, injected +150 skipped +0 | reason=none split=48/70 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=3333 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=841 err=0x00000000 | fence=280/281 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:02.561 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:02.969 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:03.301 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=85 meanDelta=0.3071 peakDelta=0.4984
+[2026-11-18 21:42:03.615 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x2548c4af3e0
+[2026-11-18 21:42:03.618 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:03.710 DBG][NeuroDragon] [fg] cadence: frame=6142 enabled=1 multiplier=4 queries=94 presented=376 errors=0 elapsedMs=2000
+[2026-11-18 21:42:04.953 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:04.997 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:05.090 IFO][NeuroDragon] [vv] heartbeat: 9000 presents, injected +150 skipped +0 | reason=none split=46/69 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=3933 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=991 err=0x00000000 | fence=330/331 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:05.293 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=90 meanDelta=0.3120 peakDelta=0.4558
+[2026-11-18 21:42:05.713 DBG][NeuroDragon] [fg] cadence: frame=6238 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2016
+[2026-11-18 21:42:07.291 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=92 moving=92 meanDelta=0.4290 peakDelta=0.5466
+[2026-11-18 21:42:07.730 DBG][NeuroDragon] [fg] cadence: frame=6330 enabled=1 multiplier=4 queries=92 presented=368 errors=0 elapsedMs=2016
+[2026-11-18 21:42:08.331 IFO][NeuroDragon] [vv] heartbeat: 9600 presents, injected +150 skipped +0 | reason=none split=46/69 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=4533 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1141 err=0x00000000 | fence=380/381 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:08.383 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:09.313 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=95 meanDelta=0.2675 peakDelta=0.3970
+[2026-11-18 21:42:09.536 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x2548c4af3e0
+[2026-11-18 21:42:09.538 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:09.559 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x254e484fbb0
+[2026-11-18 21:42:09.559 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x254e484fbb0
+[2026-11-18 21:42:09.561 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:09.579 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x254e484fbb0
+[2026-11-18 21:42:09.601 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x254e484fbb0
+[2026-11-18 21:42:09.627 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:09.646 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x254e484fbb0
+[2026-11-18 21:42:09.648 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:09.669 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x254e484fbb0
+[2026-11-18 21:42:09.695 DBG][NeuroDragon] [fg] hudless cut: split=105/108 world=105 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:09.745 DBG][NeuroDragon] [fg] cadence: frame=6425 enabled=1 multiplier=4 queries=95 presented=380 errors=0 elapsedMs=2015
+[2026-11-18 21:42:09.823 DBG][NeuroDragon] [fg] hudless cut: split=79/82 world=79 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:09.987 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:10.850 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:11.264 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x2548c4af3e0
+[2026-11-18 21:42:11.267 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:11.312 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=95 meanDelta=0.4072 peakDelta=0.6240
+[2026-11-18 21:42:11.431 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:11.479 IFO][NeuroDragon] [vv] heartbeat: 10200 presents, injected +150 skipped +0 | reason=none split=50/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=5133 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1291 err=0x00000000 | fence=430/431 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:11.512 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:11.744 DBG][NeuroDragon] [fg] cadence: frame=6521 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2000
+[2026-11-18 21:42:11.780 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:12.265 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x2548c4af3e0
+[2026-11-18 21:42:12.268 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:13.321 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=6600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:42:13.321 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=100 moving=42 meanDelta=0.1246 peakDelta=1.7130
+[2026-11-18 21:42:13.321 IFO][NeuroDragon] [fg] inputs: frame=6600 token=6600 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/6599
+[2026-11-18 21:42:13.321 DBG][NeuroDragon] [fg] inputs: constants frame=6600 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:42:13.598 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:13.660 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:13.680 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:13.749 DBG][NeuroDragon] [fg] cadence: frame=6621 enabled=1 multiplier=4 queries=100 presented=400 errors=0 elapsedMs=2000
+[2026-11-18 21:42:13.912 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x2548c4af3e0
+[2026-11-18 21:42:13.914 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:14.528 IFO][NeuroDragon] [vv] heartbeat: 10800 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=5733 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1441 err=0x00000000 | fence=480/481 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:14.731 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:15.320 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=96 moving=96 meanDelta=0.1345 peakDelta=0.1681
+[2026-11-18 21:42:15.759 DBG][NeuroDragon] [fg] cadence: frame=6717 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2016
+[2026-11-18 21:42:17.324 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=96 moving=96 meanDelta=0.1382 peakDelta=0.1709
+[2026-11-18 21:42:17.659 IFO][NeuroDragon] [vv] heartbeat: 11400 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=6333 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1591 err=0x00000000 | fence=530/531 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:17.778 DBG][NeuroDragon] [fg] cadence: frame=6814 enabled=1 multiplier=4 queries=97 presented=388 errors=0 elapsedMs=2016
+[2026-11-18 21:42:19.331 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=96 moving=96 meanDelta=0.1302 peakDelta=0.1587
+[2026-11-18 21:42:19.791 DBG][NeuroDragon] [fg] cadence: frame=6910 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2015
+[2026-11-18 21:42:20.774 IFO][NeuroDragon] [vv] heartbeat: 12000 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=6933 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1741 err=0x00000000 | fence=580/581 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:21.328 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=97 moving=24 meanDelta=0.0474 peakDelta=0.8820
+[2026-11-18 21:42:21.793 DBG][NeuroDragon] [fg] cadence: frame=7007 enabled=1 multiplier=4 queries=97 presented=388 errors=0 elapsedMs=2000
+[2026-11-18 21:42:21.989 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x254e4c803b0
+[2026-11-18 21:42:21.989 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x254e4c803b0
+[2026-11-18 21:42:21.991 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.008 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x254e4c803b0
+[2026-11-18 21:42:22.030 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x254e4c803b0
+[2026-11-18 21:42:22.053 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.072 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x254e4c803b0
+[2026-11-18 21:42:22.074 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:22.093 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x254e4c803b0
+[2026-11-18 21:42:22.118 DBG][NeuroDragon] [fg] hudless cut: split=104/108 world=104 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.246 DBG][NeuroDragon] [fg] hudless cut: split=78/82 world=78 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.373 DBG][NeuroDragon] [fg] hudless cut: split=77/81 world=77 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.395 DBG][NeuroDragon] [fg] hudless cut: split=78/82 world=78 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:22.418 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:22.552 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x2548c4af3e0
+[2026-11-18 21:42:22.555 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:22.646 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.896 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.938 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:22.959 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:22.980 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:23.023 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:23.206 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:23.225 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x2548c4ae0c0
+[2026-11-18 21:42:23.226 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.229 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:23.249 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.272 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.274 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:23.295 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.317 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.325 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=93 moving=55 meanDelta=0.1426 peakDelta=0.5149
+[2026-11-18 21:42:23.361 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.385 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.406 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.429 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.450 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.557 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.601 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:23.663 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.707 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.750 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:23.800 DBG][NeuroDragon] [fg] cadence: frame=7100 enabled=1 multiplier=4 queries=93 presented=372 errors=0 elapsedMs=2000
+[2026-11-18 21:42:23.969 IFO][NeuroDragon] [vv] heartbeat: 12600 presents, injected +150 skipped +0 | reason=none split=46/69 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=7533 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=1891 err=0x00000000 | fence=630/631 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:24.112 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:24.570 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:24.632 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:24.780 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:42:25.335 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=94 moving=89 meanDelta=0.1956 peakDelta=0.3589
+[2026-11-18 21:42:25.648 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:25.801 DBG][NeuroDragon] [fg] cadence: frame=7194 enabled=1 multiplier=4 queries=94 presented=376 errors=0 elapsedMs=2000
+[2026-11-18 21:42:25.931 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=7200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:42:25.931 IFO][NeuroDragon] [fg] inputs: frame=7200 token=7200 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/7199
+[2026-11-18 21:42:25.931 DBG][NeuroDragon] [fg] inputs: constants frame=7200 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:42:26.259 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:26.364 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:26.482 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:26.521 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:26.603 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e70 resource=0x2548c4af3e0
+[2026-11-18 21:42:26.604 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:26.776 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:26.862 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:26.884 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:27.151 IFO][NeuroDragon] [vv] heartbeat: 13200 presents, injected +150 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=8133 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=2041 err=0x00000000 | fence=680/681 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:27.329 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=81 meanDelta=0.1535 peakDelta=0.2131
+[2026-11-18 21:42:27.809 DBG][NeuroDragon] [fg] cadence: frame=7290 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2016
+[2026-11-18 21:42:27.954 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:28.681 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:29.329 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=97 moving=17 meanDelta=0.0179 peakDelta=0.1316
+[2026-11-18 21:42:29.808 DBG][NeuroDragon] [fg] cadence: frame=7387 enabled=1 multiplier=4 queries=97 presented=388 errors=0 elapsedMs=2000
+[2026-11-18 21:42:30.252 IFO][NeuroDragon] [vv] heartbeat: 13800 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=8733 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=2191 err=0x00000000 | fence=730/731 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:31.248 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:31.341 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=96 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:31.807 DBG][NeuroDragon] [fg] cadence: frame=7481 enabled=1 multiplier=4 queries=94 presented=376 errors=0 elapsedMs=2000
+[2026-11-18 21:42:33.350 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=95 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:33.412 IFO][NeuroDragon] [vv] heartbeat: 14400 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=9333 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=2341 err=0x00000000 | fence=780/781 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:33.807 DBG][NeuroDragon] [fg] cadence: frame=7577 enabled=1 multiplier=4 queries=96 presented=384 errors=0 elapsedMs=2000
+[2026-11-18 21:42:34.353 DBG][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=3 requested=4 max=6 accepted=0 rollback=0 restored=0
+[2026-11-18 21:42:34.780 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x25653f886b0
+[2026-11-18 21:42:34.780 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x25653f886b0
+[2026-11-18 21:42:34.786 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:34.791 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x25653f886b0
+[2026-11-18 21:42:34.806 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x25653f886b0
+[2026-11-18 21:42:34.825 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:34.831 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x25653f886b0
+[2026-11-18 21:42:34.837 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:34.844 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee8 resource=0x25653f886b0
+[2026-11-18 21:42:34.864 DBG][NeuroDragon] [fg] hudless cut: split=108/111 world=108 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:34.954 DBG][NeuroDragon] [fg] hudless cut: split=82/85 world=82 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:35.044 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:35.341 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=104 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:36.635 DBG][NeuroDragon] [fg] cadence: frame=7751 enabled=0 multiplier=4 queries=147 presented=147 errors=0 elapsedMs=2000
+[2026-11-18 21:42:37.289 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:37.323 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=7800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:42:37.323 IFO][NeuroDragon] [fg] inputs: frame=7800 token=7800 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/7602
+[2026-11-18 21:42:37.323 DBG][NeuroDragon] [fg] inputs: constants frame=7800 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:42:37.337 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=142 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:38.639 DBG][NeuroDragon] [fg] cadence: frame=7894 enabled=0 multiplier=4 queries=143 presented=143 errors=0 elapsedMs=2000
+[2026-11-18 21:42:39.347 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=131 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:40.645 DBG][NeuroDragon] [fg] cadence: frame=8023 enabled=0 multiplier=4 queries=129 presented=129 errors=0 elapsedMs=2000
+[2026-11-18 21:42:40.661 IFO][NeuroDragon] [vv] heartbeat: 15000 presents, injected +466 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=9932 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=2807 err=0x00000000 | fence=935/936 rebuilds=0 queues=0 slots=3 inFlight=3
+[2026-11-18 21:42:41.341 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=141 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:42.641 DBG][NeuroDragon] [fg] cadence: frame=8164 enabled=0 multiplier=4 queries=141 presented=141 errors=0 elapsedMs=2000
+[2026-11-18 21:42:43.338 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=140 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:43.386 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed0 resource=0x254e4c87670
+[2026-11-18 21:42:43.386 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x254e4c87670
+[2026-11-18 21:42:43.393 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:43.400 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x254e4c87670
+[2026-11-18 21:42:43.414 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x254e4c87670
+[2026-11-18 21:42:43.437 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:43.445 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb0 resource=0x254e4c87670
+[2026-11-18 21:42:43.454 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:43.461 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x254e4c87670
+[2026-11-18 21:42:43.484 DBG][NeuroDragon] [fg] hudless cut: split=109/112 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:43.584 DBG][NeuroDragon] [fg] hudless cut: split=83/86 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:43.684 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:44.640 DBG][NeuroDragon] [fg] cadence: frame=8304 enabled=0 multiplier=4 queries=140 presented=140 errors=0 elapsedMs=2000
+[2026-11-18 21:42:44.902 DBG][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-11-18 21:42:45.633 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=110 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:47.224 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=8400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:42:47.224 IFO][NeuroDragon] [fg] inputs: frame=8400 token=8400 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/8399
+[2026-11-18 21:42:47.224 DBG][NeuroDragon] [fg] inputs: constants frame=8400 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:42:47.330 IFO][NeuroDragon] [vv] heartbeat: 15600 presents, injected +381 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=10541 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3188 err=0x00000000 | fence=1062/1063 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:47.632 DBG][NeuroDragon] [fg] cadence: frame=8419 enabled=1 multiplier=4 queries=96 presented=363 errors=0 elapsedMs=2000
+[2026-11-18 21:42:47.632 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=96 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:49.630 DBG][NeuroDragon] [fg] cadence: frame=8510 enabled=1 multiplier=4 queries=91 presented=364 errors=0 elapsedMs=2000
+[2026-11-18 21:42:49.630 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=91 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:50.636 IFO][NeuroDragon] [vv] heartbeat: 16200 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=11141 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3338 err=0x00000000 | fence=1112/1113 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:51.623 DBG][NeuroDragon] [fg] cadence: frame=8600 enabled=1 multiplier=4 queries=90 presented=360 errors=0 elapsedMs=2000
+[2026-11-18 21:42:51.623 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=90 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:52.873 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:53.626 DBG][NeuroDragon] [fg] cadence: frame=8693 enabled=1 multiplier=4 queries=93 presented=372 errors=0 elapsedMs=2000
+[2026-11-18 21:42:53.626 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=93 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:53.904 IFO][NeuroDragon] [vv] heartbeat: 16800 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=11741 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3488 err=0x00000000 | fence=1162/1163 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:55.620 DBG][NeuroDragon] [fg] cadence: frame=8783 enabled=1 multiplier=4 queries=90 presented=360 errors=0 elapsedMs=2000
+[2026-11-18 21:42:55.620 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=90 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:55.799 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:56.371 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea0 resource=0x25653ef7d50
+[2026-11-18 21:42:56.371 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x25653ef7d50
+[2026-11-18 21:42:56.374 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:56.393 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x25653ef7d50
+[2026-11-18 21:42:56.416 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x25653ef7d50
+[2026-11-18 21:42:56.441 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:56.463 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x25653ef7d50
+[2026-11-18 21:42:56.465 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:42:56.485 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x25653ef7d50
+[2026-11-18 21:42:56.512 DBG][NeuroDragon] [fg] hudless cut: split=109/112 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:56.645 DBG][NeuroDragon] [fg] hudless cut: split=83/86 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:42:56.813 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:42:57.207 IFO][NeuroDragon] [vv] heartbeat: 17400 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=12341 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3638 err=0x00000000 | fence=1212/1213 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:42:57.621 DBG][NeuroDragon] [fg] cadence: frame=8874 enabled=1 multiplier=4 queries=91 presented=364 errors=0 elapsedMs=2000
+[2026-11-18 21:42:57.621 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=91 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:42:59.635 DBG][NeuroDragon] [fg] cadence: frame=8964 enabled=1 multiplier=4 queries=90 presented=360 errors=0 elapsedMs=2016
+[2026-11-18 21:42:59.635 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=90 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:00.230 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:00.320 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:00.434 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=9000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:43:00.434 IFO][NeuroDragon] [fg] inputs: frame=9000 token=9000 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/8999
+[2026-11-18 21:43:00.434 DBG][NeuroDragon] [fg] inputs: constants frame=9000 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:43:00.493 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:00.541 IFO][NeuroDragon] [vv] heartbeat: 18000 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=12941 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3788 err=0x00000000 | fence=1262/1263 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:01.644 DBG][NeuroDragon] [fg] cadence: frame=9053 enabled=1 multiplier=4 queries=89 presented=356 errors=0 elapsedMs=2000
+[2026-11-18 21:43:01.644 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=89 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:03.036 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:03.640 DBG][NeuroDragon] [fg] cadence: frame=9141 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:43:03.640 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:03.947 IFO][NeuroDragon] [vv] heartbeat: 18600 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=13541 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=3938 err=0x00000000 | fence=1312/1313 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:05.638 DBG][NeuroDragon] [fg] cadence: frame=9230 enabled=1 multiplier=4 queries=89 presented=356 errors=0 elapsedMs=2000
+[2026-11-18 21:43:05.638 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=89 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:07.351 IFO][NeuroDragon] [vv] heartbeat: 19200 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=14141 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4088 err=0x00000000 | fence=1362/1363 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:07.654 DBG][NeuroDragon] [fg] cadence: frame=9318 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2016
+[2026-11-18 21:43:07.654 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:09.663 DBG][NeuroDragon] [fg] cadence: frame=9408 enabled=1 multiplier=4 queries=90 presented=360 errors=0 elapsedMs=2000
+[2026-11-18 21:43:09.663 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=90 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:09.849 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x25184f986e0
+[2026-11-18 21:43:09.849 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x25184f986e0
+[2026-11-18 21:43:09.851 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:09.870 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x25184f986e0
+[2026-11-18 21:43:09.891 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x25184f986e0
+[2026-11-18 21:43:09.916 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:09.936 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x25184f986e0
+[2026-11-18 21:43:09.939 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:09.958 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x25184f986e0
+[2026-11-18 21:43:09.984 DBG][NeuroDragon] [fg] hudless cut: split=109/112 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:10.111 DBG][NeuroDragon] [fg] hudless cut: split=83/86 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:10.290 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:10.706 IFO][NeuroDragon] [vv] heartbeat: 19800 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=14741 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4238 err=0x00000000 | fence=1412/1413 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:11.649 DBG][NeuroDragon] [fg] cadence: frame=9496 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:43:11.649 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:13.657 DBG][NeuroDragon] [fg] cadence: frame=9583 enabled=1 multiplier=4 queries=87 presented=348 errors=0 elapsedMs=2000
+[2026-11-18 21:43:13.657 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=87 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:14.049 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=9600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:43:14.049 IFO][NeuroDragon] [fg] inputs: frame=9600 token=9600 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/9599
+[2026-11-18 21:43:14.049 DBG][NeuroDragon] [fg] inputs: constants frame=9600 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:43:14.169 IFO][NeuroDragon] [vv] heartbeat: 20400 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=15341 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4388 err=0x00000000 | fence=1462/1463 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:15.664 DBG][NeuroDragon] [fg] cadence: frame=9672 enabled=1 multiplier=4 queries=89 presented=356 errors=0 elapsedMs=2000
+[2026-11-18 21:43:15.664 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=89 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:17.545 IFO][NeuroDragon] [vv] heartbeat: 21000 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=15941 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4538 err=0x00000000 | fence=1512/1513 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:17.660 DBG][NeuroDragon] [fg] cadence: frame=9760 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:43:17.660 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:19.651 DBG][NeuroDragon] [fg] cadence: frame=9844 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:43:19.651 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=84 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:21.081 IFO][NeuroDragon] [vv] heartbeat: 21600 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=16541 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4688 err=0x00000000 | fence=1562/1563 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:21.661 DBG][NeuroDragon] [fg] cadence: frame=9931 enabled=1 multiplier=4 queries=87 presented=348 errors=0 elapsedMs=2000
+[2026-11-18 21:43:21.661 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=87 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:23.627 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x25627599360
+[2026-11-18 21:43:23.627 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x25627599360
+[2026-11-18 21:43:23.629 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:23.648 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x25627599360
+[2026-11-18 21:43:23.656 DBG][NeuroDragon] [fg] cadence: frame=10018 enabled=1 multiplier=4 queries=87 presented=348 errors=0 elapsedMs=2000
+[2026-11-18 21:43:23.656 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=87 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:23.670 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed8 resource=0x25627599360
+[2026-11-18 21:43:23.694 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:23.713 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed8 resource=0x25627599360
+[2026-11-18 21:43:23.716 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:23.735 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea0 resource=0x25627599360
+[2026-11-18 21:43:23.763 DBG][NeuroDragon] [fg] hudless cut: split=109/112 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:23.900 DBG][NeuroDragon] [fg] hudless cut: split=83/86 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:24.105 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:24.556 IFO][NeuroDragon] [vv] heartbeat: 22200 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=17141 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4838 err=0x00000000 | fence=1612/1613 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:25.651 DBG][NeuroDragon] [fg] cadence: frame=10104 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2000
+[2026-11-18 21:43:25.651 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:27.650 DBG][NeuroDragon] [fg] cadence: frame=10192 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:43:27.650 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:27.829 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=10200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:43:27.829 IFO][NeuroDragon] [fg] inputs: frame=10200 token=10200 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/10199
+[2026-11-18 21:43:27.829 DBG][NeuroDragon] [fg] inputs: constants frame=10200 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:43:27.950 IFO][NeuroDragon] [vv] heartbeat: 22800 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=17741 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=4988 err=0x00000000 | fence=1662/1663 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:29.652 DBG][NeuroDragon] [fg] cadence: frame=10278 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2000
+[2026-11-18 21:43:29.652 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:31.444 IFO][NeuroDragon] [vv] heartbeat: 23400 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=18341 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=5138 err=0x00000000 | fence=1712/1713 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:31.651 DBG][NeuroDragon] [fg] cadence: frame=10364 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2000
+[2026-11-18 21:43:31.651 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:33.651 DBG][NeuroDragon] [fg] cadence: frame=10450 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2000
+[2026-11-18 21:43:33.651 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:33.745 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:34.926 IFO][NeuroDragon] [vv] heartbeat: 24000 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=18941 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=5288 err=0x00000000 | fence=1762/1763 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:35.297 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:35.665 DBG][NeuroDragon] [fg] cadence: frame=10537 enabled=1 multiplier=4 queries=87 presented=348 errors=0 elapsedMs=2015
+[2026-11-18 21:43:35.665 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=87 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:37.502 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x2564f576340
+[2026-11-18 21:43:37.502 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x2564f576340
+[2026-11-18 21:43:37.506 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:37.524 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec0 resource=0x2564f576340
+[2026-11-18 21:43:37.547 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x2564f576340
+[2026-11-18 21:43:37.574 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:37.594 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x2564f576340
+[2026-11-18 21:43:37.596 DBG][NeuroDragon] [fg] hudless cut: split=76/79 world=76 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:37.618 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec0 resource=0x2564f576340
+[2026-11-18 21:43:37.647 DBG][NeuroDragon] [fg] hudless cut: split=109/112 world=109 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:37.679 DBG][NeuroDragon] [fg] cadence: frame=10624 enabled=1 multiplier=4 queries=87 presented=348 errors=0 elapsedMs=2000
+[2026-11-18 21:43:37.679 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=87 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:37.798 DBG][NeuroDragon] [fg] hudless cut: split=83/86 world=83 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:37.994 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:38.413 IFO][NeuroDragon] [vv] heartbeat: 24600 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=19541 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=5438 err=0x00000000 | fence=1812/1813 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:39.896 DBG][NeuroDragon] [fg] cadence: frame=10710 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2219
+[2026-11-18 21:43:39.896 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:41.904 DBG][NeuroDragon] [fg] cadence: frame=10796 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2016
+[2026-11-18 21:43:41.904 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:41.996 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=10800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:43:41.997 IFO][NeuroDragon] [fg] inputs: frame=10800 token=10800 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/10799
+[2026-11-18 21:43:41.997 DBG][NeuroDragon] [fg] inputs: constants frame=10800 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:43:42.121 IFO][NeuroDragon] [vv] heartbeat: 25200 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=20141 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=5588 err=0x00000000 | fence=1862/1863 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:43.917 DBG][NeuroDragon] [fg] cadence: frame=10882 enabled=1 multiplier=4 queries=86 presented=344 errors=0 elapsedMs=2015
+[2026-11-18 21:43:43.917 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=86 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:44.112 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:44.131 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e80 resource=0x2548c4ae0c0
+[2026-11-18 21:43:44.132 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.135 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:44.154 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.177 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.200 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.245 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.268 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.290 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.313 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.336 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.359 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e80
+[2026-11-18 21:43:44.434 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:45.594 IFO][NeuroDragon] [vv] heartbeat: 25800 presents, injected +150 skipped +0 | reason=none split=50/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=20741 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=5738 err=0x00000000 | fence=1912/1913 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:45.930 DBG][NeuroDragon] [fg] cadence: frame=10970 enabled=1 multiplier=4 queries=88 presented=352 errors=0 elapsedMs=2000
+[2026-11-18 21:43:45.930 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=88 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:45.990 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:47.928 DBG][NeuroDragon] [fg] cadence: frame=11072 enabled=1 multiplier=4 queries=102 presented=153 errors=0 elapsedMs=2000
+[2026-11-18 21:43:47.928 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=102 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:49.930 DBG][NeuroDragon] [fg] cadence: frame=11199 enabled=1 multiplier=4 queries=127 presented=127 errors=0 elapsedMs=2016
+[2026-11-18 21:43:49.930 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=127 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:50.212 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x251854719a0
+[2026-11-18 21:43:50.212 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed0 resource=0x251854719a0
+[2026-11-18 21:43:50.214 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:50.227 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x251854719a0
+[2026-11-18 21:43:50.244 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed0 resource=0x251854719a0
+[2026-11-18 21:43:50.261 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:50.276 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x251854719a0
+[2026-11-18 21:43:50.277 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:43:50.291 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43f00 resource=0x251854719a0
+[2026-11-18 21:43:50.312 DBG][NeuroDragon] [fg] hudless cut: split=106/109 world=106 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:50.405 DBG][NeuroDragon] [fg] hudless cut: split=80/83 world=80 handle=0x251b63b0900 target=handle
+[2026-11-18 21:43:50.530 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:51.944 DBG][NeuroDragon] [fg] cadence: frame=11328 enabled=1 multiplier=4 queries=129 presented=129 errors=0 elapsedMs=2000
+[2026-11-18 21:43:51.944 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=129 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:53.058 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=11400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:43:53.059 IFO][NeuroDragon] [fg] inputs: frame=11400 token=11400 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/10986
+[2026-11-18 21:43:53.059 DBG][NeuroDragon] [fg] inputs: constants frame=11400 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:43:53.930 DBG][NeuroDragon] [fg] cadence: frame=11456 enabled=1 multiplier=4 queries=128 presented=128 errors=0 elapsedMs=2000
+[2026-11-18 21:43:53.930 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=128 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:54.005 IFO][NeuroDragon] [vv] heartbeat: 26400 presents, injected +506 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=21340 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=6244 err=0x00000000 | fence=2081/2082 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:55.947 DBG][NeuroDragon] [fg] cadence: frame=11585 enabled=1 multiplier=4 queries=129 presented=129 errors=0 elapsedMs=2015
+[2026-11-18 21:43:55.947 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=129 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:57.947 DBG][NeuroDragon] [fg] cadence: frame=11692 enabled=1 multiplier=4 queries=107 presented=224 errors=0 elapsedMs=2000
+[2026-11-18 21:43:57.947 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=107 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:43:59.464 IFO][NeuroDragon] [vv] heartbeat: 27000 presents, injected +295 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=21947 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=6539 err=0x00000000 | fence=2179/2180 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:43:59.876 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:43:59.950 DBG][NeuroDragon] [fg] cadence: frame=11777 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2000
+[2026-11-18 21:43:59.950 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=85 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:00.825 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:00.892 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43d68 resource=0x254ed5796f0
+[2026-11-18 21:44:00.892 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x254ed5796f0
+[2026-11-18 21:44:00.895 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:00.912 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x254ed5796f0
+[2026-11-18 21:44:00.935 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x254ed5796f0
+[2026-11-18 21:44:00.960 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:00.980 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec0 resource=0x254ed5796f0
+[2026-11-18 21:44:00.983 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:01.004 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43f00 resource=0x254ed5796f0
+[2026-11-18 21:44:01.031 DBG][NeuroDragon] [fg] hudless cut: split=106/109 world=106 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:01.176 DBG][NeuroDragon] [fg] hudless cut: split=80/83 world=80 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:01.365 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:01.635 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:01.683 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:01.968 DBG][NeuroDragon] [fg] cadence: frame=11862 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2016
+[2026-11-18 21:44:01.968 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=85 moving=12 meanDelta=0.0419 peakDelta=2.0350
+[2026-11-18 21:44:02.034 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:02.059 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:03.013 IFO][NeuroDragon] [vv] heartbeat: 27600 presents, injected +150 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=22547 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=6689 err=0x00000000 | fence=2229/2230 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:03.458 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:03.970 DBG][NeuroDragon] [fg] cadence: frame=11947 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2000
+[2026-11-18 21:44:03.970 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=85 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:05.206 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=12000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:44:05.206 IFO][NeuroDragon] [fg] inputs: frame=12000 token=12000 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/11999
+[2026-11-18 21:44:05.206 DBG][NeuroDragon] [fg] inputs: constants frame=12000 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:44:05.986 DBG][NeuroDragon] [fg] cadence: frame=12032 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2016
+[2026-11-18 21:44:05.986 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=85 moving=57 meanDelta=0.1156 peakDelta=0.2328
+[2026-11-18 21:44:06.545 IFO][NeuroDragon] [vv] heartbeat: 28200 presents, injected +150 skipped +0 | reason=none split=48/70 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=23147 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=6839 err=0x00000000 | fence=2279/2280 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:07.706 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2548c4af3e0
+[2026-11-18 21:44:07.709 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:07.977 DBG][NeuroDragon] [fg] cadence: frame=12116 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:44:07.977 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=84 moving=84 meanDelta=0.1903 peakDelta=0.2282
+[2026-11-18 21:44:09.281 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:09.985 DBG][NeuroDragon] [fg] cadence: frame=12200 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:44:09.985 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=84 moving=84 meanDelta=0.1912 peakDelta=0.2221
+[2026-11-18 21:44:10.124 IFO][NeuroDragon] [vv] heartbeat: 28800 presents, injected +150 skipped +0 | reason=none split=48/70 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=23747 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=6989 err=0x00000000 | fence=2329/2330 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:10.373 DBG][NeuroDragon] [fg] hudless cut: split=66/69 world=66 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:11.765 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:11.814 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:11.987 DBG][NeuroDragon] [fg] cadence: frame=12283 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:44:11.987 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=83 meanDelta=0.1929 peakDelta=0.2314
+[2026-11-18 21:44:13.787 IFO][NeuroDragon] [vv] heartbeat: 29400 presents, injected +150 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=24347 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7139 err=0x00000000 | fence=2379/2380 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:13.875 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:14.000 DBG][NeuroDragon] [fg] cadence: frame=12365 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2015
+[2026-11-18 21:44:14.000 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=82 meanDelta=0.1952 peakDelta=0.2310
+[2026-11-18 21:44:14.113 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:14.644 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:15.269 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e70 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.269 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.272 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:15.291 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.314 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.341 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:15.361 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.364 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:15.384 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb0 resource=0x25184f9c9d0
+[2026-11-18 21:44:15.410 DBG][NeuroDragon] [fg] hudless cut: split=106/109 world=106 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:15.555 DBG][NeuroDragon] [fg] hudless cut: split=80/83 world=80 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:15.756 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:15.944 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x2548c4ae0c0
+[2026-11-18 21:44:15.945 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e58
+[2026-11-18 21:44:15.947 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:15.972 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:15.991 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x2548c4ae0c0
+[2026-11-18 21:44:15.994 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:16.000 DBG][NeuroDragon] [fg] cadence: frame=12447 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:44:16.000 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=30 meanDelta=0.0530 peakDelta=0.3899
+[2026-11-18 21:44:16.015 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.210 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.236 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.364 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.467 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.492 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.543 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.642 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:16.984 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:17.224 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:17.468 IFO][NeuroDragon] [vv] heartbeat: 30000 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=24947 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7289 err=0x00000000 | fence=2429/2430 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:17.715 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:17.994 DBG][NeuroDragon] [fg] cadence: frame=12527 enabled=1 multiplier=4 queries=80 presented=320 errors=0 elapsedMs=2000
+[2026-11-18 21:44:17.994 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=80 moving=80 meanDelta=0.2805 peakDelta=0.4970
+[2026-11-18 21:44:18.078 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e90
+[2026-11-18 21:44:18.104 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:18.175 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:18.222 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x2548c4af3e0
+[2026-11-18 21:44:18.224 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:18.299 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:18.377 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:18.452 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:19.782 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=12600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:44:19.782 IFO][NeuroDragon] [fg] inputs: frame=12600 token=12600 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/12599
+[2026-11-18 21:44:19.782 DBG][NeuroDragon] [fg] inputs: constants frame=12600 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:44:19.994 DBG][NeuroDragon] [fg] cadence: frame=12609 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:44:19.994 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=57 meanDelta=0.1866 peakDelta=0.5047
+[2026-11-18 21:44:21.104 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:21.137 IFO][NeuroDragon] [vv] heartbeat: 30600 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=25547 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7439 err=0x00000000 | fence=2479/2480 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:22.014 DBG][NeuroDragon] [fg] cadence: frame=12692 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2016
+[2026-11-18 21:44:22.014 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=1 meanDelta=0.0229 peakDelta=1.9043
+[2026-11-18 21:44:24.027 DBG][NeuroDragon] [fg] cadence: frame=12776 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2016
+[2026-11-18 21:44:24.027 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=84 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:24.052 IFO][NeuroDragon] [fg] diag shift: requested mode=1 scale=-1
+[2026-11-18 21:44:24.076 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=2 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:24.758 IFO][NeuroDragon] [vv] heartbeat: 31200 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=26147 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7589 err=0x00000000 | fence=2529/2530 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:26.035 DBG][NeuroDragon] [fg] cadence: frame=12861 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2000
+[2026-11-18 21:44:26.083 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=85 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:28.043 DBG][NeuroDragon] [fg] cadence: frame=12943 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2015
+[2026-11-18 21:44:28.092 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=82 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:28.375 IFO][NeuroDragon] [vv] heartbeat: 31800 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=26747 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7739 err=0x00000000 | fence=2579/2580 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:29.196 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x2548c4af3e0
+[2026-11-18 21:44:29.199 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:29.846 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e70 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.846 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.848 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:29.868 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.891 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.917 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:29.937 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.940 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:29.960 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x25184fa0cc0
+[2026-11-18 21:44:29.987 DBG][NeuroDragon] [fg] hudless cut: split=108/111 world=108 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:30.060 DBG][NeuroDragon] [fg] cadence: frame=13026 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2016
+[2026-11-18 21:44:30.109 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=83 moving=77 meanDelta=0.1638 peakDelta=0.2243
+[2026-11-18 21:44:30.127 DBG][NeuroDragon] [fg] hudless cut: split=82/85 world=82 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:30.325 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:31.998 IFO][NeuroDragon] [vv] heartbeat: 32400 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=27347 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=7889 err=0x00000000 | fence=2629/2630 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:32.065 DBG][NeuroDragon] [fg] cadence: frame=13109 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:44:32.114 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=83 moving=83 meanDelta=0.1934 peakDelta=0.2395
+[2026-11-18 21:44:34.065 DBG][NeuroDragon] [fg] cadence: frame=13192 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:44:34.111 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=83 moving=83 meanDelta=0.1929 peakDelta=0.2247
+[2026-11-18 21:44:34.256 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=13200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:44:34.256 IFO][NeuroDragon] [fg] inputs: frame=13200 token=13200 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/13199
+[2026-11-18 21:44:34.256 DBG][NeuroDragon] [fg] inputs: constants frame=13200 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:44:35.596 IFO][NeuroDragon] [vv] heartbeat: 33000 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=27947 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8039 err=0x00000000 | fence=2679/2680 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:36.056 DBG][NeuroDragon] [fg] cadence: frame=13274 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:44:36.105 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=82 moving=82 meanDelta=0.1935 peakDelta=0.2334
+[2026-11-18 21:44:36.965 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:37.891 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:38.062 DBG][NeuroDragon] [fg] cadence: frame=13355 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:44:38.109 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=81 moving=81 meanDelta=0.1992 peakDelta=0.2385
+[2026-11-18 21:44:39.269 IFO][NeuroDragon] [vv] heartbeat: 33600 presents, injected +150 skipped +0 | reason=none split=48/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=28547 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8189 err=0x00000000 | fence=2729/2730 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:39.286 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:40.078 DBG][NeuroDragon] [fg] cadence: frame=13439 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2015
+[2026-11-18 21:44:40.102 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=83 moving=83 meanDelta=0.1921 peakDelta=0.2186
+[2026-11-18 21:44:41.940 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:42.082 DBG][NeuroDragon] [fg] cadence: frame=13523 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:44:42.104 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=84 moving=65 meanDelta=0.1498 peakDelta=0.3470
+[2026-11-18 21:44:42.855 IFO][NeuroDragon] [vv] heartbeat: 34200 presents, injected +150 skipped +0 | reason=none split=47/70 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=29147 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8339 err=0x00000000 | fence=2779/2780 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:43.248 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x2548c4af3e0
+[2026-11-18 21:44:43.250 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:43.298 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:43.347 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:43.420 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:43.519 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:43.923 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:44.080 DBG][NeuroDragon] [fg] cadence: frame=13607 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:44:44.107 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=84 moving=52 meanDelta=0.0808 peakDelta=0.2046
+[2026-11-18 21:44:44.316 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec8 resource=0x254e4872fe0
+[2026-11-18 21:44:44.316 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x254e4872fe0
+[2026-11-18 21:44:44.319 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:44.339 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x254e4872fe0
+[2026-11-18 21:44:44.363 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x254e4872fe0
+[2026-11-18 21:44:44.366 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:44.390 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:44.411 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x254e4872fe0
+[2026-11-18 21:44:44.414 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:44.435 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x254e4872fe0
+[2026-11-18 21:44:44.463 DBG][NeuroDragon] [fg] hudless cut: split=106/109 world=106 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:44.602 DBG][NeuroDragon] [fg] hudless cut: split=80/83 world=80 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:44.782 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:46.011 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:46.089 DBG][NeuroDragon] [fg] cadence: frame=13691 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2016
+[2026-11-18 21:44:46.116 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=84 moving=0 meanDelta=0.0000 peakDelta=0.0007
+[2026-11-18 21:44:46.463 IFO][NeuroDragon] [vv] heartbeat: 34800 presents, injected +150 skipped +0 | reason=none split=50/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=29747 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8489 err=0x00000000 | fence=2829/2830 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:47.288 IFO][NeuroDragon] [fg] diag shift: requested mode=2 scale=-8
+[2026-11-18 21:44:47.310 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=50 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:48.105 DBG][NeuroDragon] [fg] cadence: frame=13775 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2016
+[2026-11-18 21:44:48.246 DBG][NeuroDragon] [fg] hudless cut: split=67/71 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:48.343 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x2548c4af3e0
+[2026-11-18 21:44:48.344 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:48.708 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=13800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:44:48.708 IFO][NeuroDragon] [fg] inputs: frame=13800 token=13800 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/13799
+[2026-11-18 21:44:48.708 DBG][NeuroDragon] [fg] inputs: constants frame=13800 near=0.0250 far=inf fov=1.2671 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:44:49.004 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:49.315 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=84 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:49.430 DBG][NeuroDragon] [fg] inputs: cleared tags frame=13831 ret=0
+[2026-11-18 21:44:49.430 WRN][NeuroDragon] [fg] inputs: frame=13831 token=13831 skip=5 reason=reprojection-inconsistent const=0 tag=0 status=0x0 fence=1/13830
+[2026-11-18 21:44:49.685 IFO][NeuroDragon] [fg] inputs: frame=13832 token=13832 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254b6733f80 const=0 tag=0 status=0x0 fence=1/13830
+[2026-11-18 21:44:49.685 DBG][NeuroDragon] [fg] inputs: constants frame=13832 near=0.0250 far=inf fov=1.2268 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=1 reset=0 gen=2
+[2026-11-18 21:44:50.122 DBG][NeuroDragon] [fg] cadence: frame=13835 enabled=1 multiplier=4 queries=60 presented=228 errors=0 elapsedMs=2015
+[2026-11-18 21:44:50.140 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:50.165 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:50.188 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:50.742 IFO][NeuroDragon] [vv] heartbeat: 35400 presents, injected +156 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=30350 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8645 err=0x00000000 | fence=2881/2882 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:51.270 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:51.324 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=61 moving=1 meanDelta=0.0476 peakDelta=2.9046
+[2026-11-18 21:44:51.724 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:51.746 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x2548c4ae0c0
+[2026-11-18 21:44:51.746 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.748 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:51.771 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.772 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:51.796 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.821 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.846 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.870 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.895 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e68
+[2026-11-18 21:44:51.922 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:52.137 DBG][NeuroDragon] [fg] cadence: frame=13921 enabled=1 multiplier=4 queries=86 presented=335 errors=0 elapsedMs=2016
+[2026-11-18 21:44:53.324 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=84 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:44:53.714 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed8 resource=0x2548c4ae0c0
+[2026-11-18 21:44:53.715 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.717 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:53.737 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.760 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.783 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.806 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.878 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:53.903 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.004 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.028 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.135 DBG][NeuroDragon] [fg] cadence: frame=14005 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2000
+[2026-11-18 21:44:54.151 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.152 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:54.174 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.268 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.302 IFO][NeuroDragon] [vv] heartbeat: 36000 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=30950 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8795 err=0x00000000 | fence=2931/2932 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:54.338 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.361 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.432 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.727 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:54.802 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:55.168 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43ed8
+[2026-11-18 21:44:55.340 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=85 moving=6 meanDelta=0.0056 peakDelta=0.0809
+[2026-11-18 21:44:55.455 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:55.655 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:44:55.680 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:56.155 DBG][NeuroDragon] [fg] cadence: frame=14090 enabled=1 multiplier=4 queries=85 presented=340 errors=0 elapsedMs=2016
+[2026-11-18 21:44:57.348 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=83 moving=83 meanDelta=0.1865 peakDelta=0.2280
+[2026-11-18 21:44:57.933 IFO][NeuroDragon] [vv] heartbeat: 36600 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=31550 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=8945 err=0x00000000 | fence=2981/2982 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:44:58.151 DBG][NeuroDragon] [fg] cadence: frame=14171 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:44:59.289 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x254ed583980
+[2026-11-18 21:44:59.289 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x254ed583980
+[2026-11-18 21:44:59.292 DBG][NeuroDragon] [fg] hudless cut: split=73/77 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:59.312 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee0 resource=0x254ed583980
+[2026-11-18 21:44:59.336 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x254ed583980
+[2026-11-18 21:44:59.349 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=80 moving=80 meanDelta=0.1992 peakDelta=0.2257
+[2026-11-18 21:44:59.364 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:59.386 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x254ed583980
+[2026-11-18 21:44:59.388 DBG][NeuroDragon] [fg] hudless cut: split=73/77 world=73 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:44:59.410 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed0 resource=0x254ed583980
+[2026-11-18 21:44:59.438 DBG][NeuroDragon] [fg] hudless cut: split=106/110 world=106 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:59.585 DBG][NeuroDragon] [fg] hudless cut: split=80/84 world=80 handle=0x251b63b0900 target=handle
+[2026-11-18 21:44:59.784 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:00.159 DBG][NeuroDragon] [fg] cadence: frame=14252 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:45:01.355 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=83 moving=83 meanDelta=0.1939 peakDelta=0.2288
+[2026-11-18 21:45:01.608 IFO][NeuroDragon] [vv] heartbeat: 37200 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=32150 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9095 err=0x00000000 | fence=3031/3032 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:02.154 DBG][NeuroDragon] [fg] cadence: frame=14334 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:45:02.596 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x2548c4af3e0
+[2026-11-18 21:45:02.598 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:02.624 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:03.358 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=81 moving=81 meanDelta=0.1975 peakDelta=0.2276
+[2026-11-18 21:45:03.760 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=14400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:45:03.760 IFO][NeuroDragon] [fg] inputs: frame=14400 token=14400 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/14399
+[2026-11-18 21:45:03.760 DBG][NeuroDragon] [fg] inputs: constants frame=14400 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:45:04.150 DBG][NeuroDragon] [fg] cadence: frame=14417 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:04.364 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:05.232 IFO][NeuroDragon] [vv] heartbeat: 37800 presents, injected +150 skipped +0 | reason=none split=49/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=32750 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9245 err=0x00000000 | fence=3081/3082 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:05.352 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=84 moving=84 meanDelta=0.1904 peakDelta=0.2219
+[2026-11-18 21:45:05.552 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x2548c4af3e0
+[2026-11-18 21:45:05.554 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:05.714 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:05.841 DBG][NeuroDragon] [fg] hudless cut: split=70/74 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:05.893 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:05.944 DBG][NeuroDragon] [fg] hudless cut: split=70/74 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:06.160 DBG][NeuroDragon] [fg] cadence: frame=14500 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:06.551 DBG][NeuroDragon] [fg] hudless cut: split=71/75 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:07.367 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=81 moving=76 meanDelta=0.1903 peakDelta=0.4640
+[2026-11-18 21:45:07.548 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:08.074 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:08.098 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:08.155 DBG][NeuroDragon] [fg] cadence: frame=14580 enabled=1 multiplier=4 queries=80 presented=320 errors=0 elapsedMs=2000
+[2026-11-18 21:45:08.387 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:08.529 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ea8 resource=0x2548c4af3e0
+[2026-11-18 21:45:08.531 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:08.632 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:08.683 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:08.864 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:08.952 IFO][NeuroDragon] [vv] heartbeat: 38400 presents, injected +150 skipped +0 | reason=none split=52/74 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=33350 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9395 err=0x00000000 | fence=3131/3132 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:09.018 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:09.069 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:09.191 DBG][NeuroDragon] [fg] hudless cut: split=69/73 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:09.358 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=81 moving=51 meanDelta=0.0882 peakDelta=0.2119
+[2026-11-18 21:45:09.717 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:10.099 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x2548c4af3e0
+[2026-11-18 21:45:10.101 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:10.155 DBG][NeuroDragon] [fg] cadence: frame=14662 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:45:10.198 DBG][NeuroDragon] [fg] hudless cut: split=71/74 world=71 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:10.601 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:11.354 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=82 moving=67 meanDelta=0.1972 peakDelta=0.4577
+[2026-11-18 21:45:12.173 DBG][NeuroDragon] [fg] cadence: frame=14746 enabled=1 multiplier=4 queries=84 presented=336 errors=0 elapsedMs=2015
+[2026-11-18 21:45:12.569 IFO][NeuroDragon] [vv] heartbeat: 39000 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=33950 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9545 err=0x00000000 | fence=3181/3182 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:13.177 IFO][NeuroDragon] [fg] diag shift: requested mode=0 scale=1
+[2026-11-18 21:45:13.194 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=78 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:13.890 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb8 resource=0x25654db5b90
+[2026-11-18 21:45:13.890 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x25654db5b90
+[2026-11-18 21:45:13.892 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:13.912 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee8 resource=0x25654db5b90
+[2026-11-18 21:45:13.936 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x25654db5b90
+[2026-11-18 21:45:13.962 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:13.981 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x25654db5b90
+[2026-11-18 21:45:13.984 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:14.004 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e50 resource=0x25654db5b90
+[2026-11-18 21:45:14.030 DBG][NeuroDragon] [fg] hudless cut: split=108/111 world=108 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:14.172 DBG][NeuroDragon] [fg] hudless cut: split=82/85 world=82 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:14.178 DBG][NeuroDragon] [fg] cadence: frame=14829 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:14.366 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:15.208 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:16.188 DBG][NeuroDragon] [fg] cadence: frame=14911 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2016
+[2026-11-18 21:45:16.215 IFO][NeuroDragon] [vv] heartbeat: 39600 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=34550 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9695 err=0x00000000 | fence=3231/3232 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:16.256 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:17.215 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=54 meanDelta=0.2300 peakDelta=0.4844
+[2026-11-18 21:45:17.260 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:17.312 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:17.364 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:17.391 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:17.661 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:17.807 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:17.906 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:18.110 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:18.198 DBG][NeuroDragon] [fg] cadence: frame=14993 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2015
+[2026-11-18 21:45:18.377 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=15000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:45:18.377 IFO][NeuroDragon] [fg] inputs: frame=15000 token=15000 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/14999
+[2026-11-18 21:45:18.377 DBG][NeuroDragon] [fg] inputs: constants frame=15000 near=0.0250 far=inf fov=1.4745 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:45:18.518 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:19.233 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=81 moving=81 meanDelta=0.5134 peakDelta=0.6562
+[2026-11-18 21:45:19.806 DBG][NeuroDragon] [fg] hudless cut: split=65/69 world=65 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:19.852 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee8 resource=0x2548c4af3e0
+[2026-11-18 21:45:19.855 DBG][NeuroDragon] [fg] hudless cut: split=67/70 world=67 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:19.880 DBG][NeuroDragon] [fg] hudless cut: split=68/71 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:19.913 IFO][NeuroDragon] [vv] heartbeat: 40200 presents, injected +150 skipped +0 | reason=none split=49/71 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=35150 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9845 err=0x00000000 | fence=3281/3282 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:20.198 DBG][NeuroDragon] [fg] cadence: frame=15074 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:45:20.265 DBG][NeuroDragon] [fg] hudless cut: split=66/70 world=66 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:20.852 DBG][NeuroDragon] [fg] hudless cut: split=68/72 world=68 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:21.233 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=81 moving=48 meanDelta=0.3320 peakDelta=3.2350
+[2026-11-18 21:45:22.209 DBG][NeuroDragon] [fg] cadence: frame=15157 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:23.248 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=84 moving=60 meanDelta=0.0983 peakDelta=0.1987
+[2026-11-18 21:45:23.368 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e88 resource=0x2548c4af3e0
+[2026-11-18 21:45:23.370 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:23.555 IFO][NeuroDragon] [vv] heartbeat: 40800 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=35750 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=9995 err=0x00000000 | fence=3331/3332 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:24.200 DBG][NeuroDragon] [fg] cadence: frame=15239 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2000
+[2026-11-18 21:45:25.262 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=82 meanDelta=0.1646 peakDelta=0.2213
+[2026-11-18 21:45:26.218 DBG][NeuroDragon] [fg] cadence: frame=15321 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2016
+[2026-11-18 21:45:27.220 IFO][NeuroDragon] [vv] heartbeat: 41400 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=36350 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=10145 err=0x00000000 | fence=3381/3382 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:27.267 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=82 moving=82 meanDelta=0.1591 peakDelta=0.2137
+[2026-11-18 21:45:28.214 DBG][NeuroDragon] [fg] cadence: frame=15404 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:28.528 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee8 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.528 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e58 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.531 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:28.551 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e20 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.575 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee0 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.602 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:28.623 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ee0 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.626 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:28.646 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e90 resource=0x254a40eb3d0
+[2026-11-18 21:45:28.673 DBG][NeuroDragon] [fg] hudless cut: split=108/111 world=108 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:28.807 DBG][NeuroDragon] [fg] hudless cut: split=82/85 world=82 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:29.010 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:29.275 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=83 meanDelta=0.1503 peakDelta=0.1847
+[2026-11-18 21:45:30.230 DBG][NeuroDragon] [fg] cadence: frame=15486 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2016
+[2026-11-18 21:45:30.866 IFO][NeuroDragon] [vv] heartbeat: 42000 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=36950 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=10295 err=0x00000000 | fence=3431/3432 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:31.289 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=83 moving=83 meanDelta=0.1521 peakDelta=0.1938
+[2026-11-18 21:45:31.492 IFO][NeuroDragon] [fg] diag shift: requested mode=1 scale=-1
+[2026-11-18 21:45:31.517 IFO][NeuroDragon] [fg] diag shift: window mode=0 scale=1 frames=10 moving=10 meanDelta=0.1438 peakDelta=0.1679
+[2026-11-18 21:45:32.228 DBG][NeuroDragon] [fg] cadence: frame=15569 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:32.991 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=15600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-11-18 21:45:32.991 IFO][NeuroDragon] [fg] inputs: frame=15600 token=15600 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/15599
+[2026-11-18 21:45:32.991 DBG][NeuroDragon] [fg] inputs: constants frame=15600 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.3125,0.2037 bbi=2 reset=0 gen=2
+[2026-11-18 21:45:33.513 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=82 moving=82 meanDelta=0.1517 peakDelta=0.1867
+[2026-11-18 21:45:34.246 DBG][NeuroDragon] [fg] cadence: frame=15651 enabled=1 multiplier=4 queries=82 presented=328 errors=0 elapsedMs=2015
+[2026-11-18 21:45:34.509 IFO][NeuroDragon] [vv] heartbeat: 42600 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=37550 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=10445 err=0x00000000 | fence=3481/3482 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:35.515 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=82 moving=82 meanDelta=0.1524 peakDelta=0.1931
+[2026-11-18 21:45:36.248 DBG][NeuroDragon] [fg] cadence: frame=15734 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:37.522 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=81 moving=81 meanDelta=0.1553 peakDelta=0.1955
+[2026-11-18 21:45:38.176 IFO][NeuroDragon] [vv] heartbeat: 43200 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=38150 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=10595 err=0x00000000 | fence=3531/3532 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:38.242 DBG][NeuroDragon] [fg] cadence: frame=15815 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:45:38.372 IFO][NeuroDragon] [fg] diag shift: requested mode=2 scale=-8
+[2026-11-18 21:45:38.397 IFO][NeuroDragon] [fg] diag shift: window mode=1 scale=-1 frames=36 moving=36 meanDelta=0.1509 peakDelta=0.1834
+[2026-11-18 21:45:40.256 DBG][NeuroDragon] [fg] cadence: frame=15896 enabled=1 multiplier=4 queries=81 presented=324 errors=0 elapsedMs=2000
+[2026-11-18 21:45:40.407 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=81 moving=81 meanDelta=0.1538 peakDelta=0.1899
+[2026-11-18 21:45:40.996 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:41.021 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:41.852 IFO][NeuroDragon] [vv] heartbeat: 43800 presents, injected +150 skipped +0 | reason=none split=51/73 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=38750 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=10745 err=0x00000000 | fence=3581/3582 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:42.263 DBG][NeuroDragon] [fg] cadence: frame=15979 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2016
+[2026-11-18 21:45:42.410 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=83 moving=83 meanDelta=0.1523 peakDelta=0.2034
+[2026-11-18 21:45:43.185 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x25644e2a680
+[2026-11-18 21:45:43.185 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43dc8 resource=0x25644e2a680
+[2026-11-18 21:45:43.187 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:43.206 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed0 resource=0x25644e2a680
+[2026-11-18 21:45:43.230 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb0 resource=0x25644e2a680
+[2026-11-18 21:45:43.257 DBG][NeuroDragon] [fg] hudless cut: split=73/76 world=73 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:43.277 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43eb0 resource=0x25644e2a680
+[2026-11-18 21:45:43.279 DBG][NeuroDragon] [fg] hudless cut: split=75/78 world=75 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:43.300 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec0 resource=0x25644e2a680
+[2026-11-18 21:45:43.330 DBG][NeuroDragon] [fg] hudless cut: split=108/111 world=108 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:43.476 DBG][NeuroDragon] [fg] hudless cut: split=82/85 world=82 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:43.673 DBG][NeuroDragon] [fg] hudless cut: split=70/73 world=70 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:44.263 DBG][NeuroDragon] [fg] cadence: frame=16062 enabled=1 multiplier=4 queries=83 presented=332 errors=0 elapsedMs=2000
+[2026-11-18 21:45:44.326 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:44.409 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=83 moving=81 meanDelta=0.1464 peakDelta=0.2475
+[2026-11-18 21:45:46.262 DBG][NeuroDragon] [fg] cadence: frame=16161 enabled=1 multiplier=4 queries=99 presented=138 errors=0 elapsedMs=2000
+[2026-11-18 21:45:46.400 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=100 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:46.935 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=16200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:45:46.935 IFO][NeuroDragon] [fg] inputs: frame=16200 token=16200 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254abd6ee10 const=0 tag=0 status=0x0 fence=1/16074
+[2026-11-18 21:45:46.935 DBG][NeuroDragon] [fg] inputs: constants frame=16200 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.2500,-0.3889 bbi=2 reset=0 gen=2
+[2026-11-18 21:45:47.330 IFO][NeuroDragon] [vv] heartbeat: 44400 presents, injected +263 skipped +0 | reason=none split=50/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=39349 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=11008 err=0x00000000 | fence=3669/3670 rebuilds=0 queues=0 slots=3 inFlight=2
+[2026-11-18 21:45:48.269 DBG][NeuroDragon] [fg] cadence: frame=16282 enabled=1 multiplier=4 queries=121 presented=121 errors=0 elapsedMs=2000
+[2026-11-18 21:45:48.400 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=122 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:50.270 DBG][NeuroDragon] [fg] cadence: frame=16405 enabled=1 multiplier=4 queries=123 presented=123 errors=0 elapsedMs=2000
+[2026-11-18 21:45:50.401 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=123 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:52.258 DBG][NeuroDragon] [fg] cadence: frame=16531 enabled=1 multiplier=4 queries=126 presented=126 errors=0 elapsedMs=2000
+[2026-11-18 21:45:52.400 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=127 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:53.636 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef0 resource=0x2564590fa20
+[2026-11-18 21:45:53.636 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2564590fa20
+[2026-11-18 21:45:53.638 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:53.650 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e68 resource=0x2564590fa20
+[2026-11-18 21:45:53.667 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2564590fa20
+[2026-11-18 21:45:53.685 DBG][NeuroDragon] [fg] hudless cut: split=72/75 world=72 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:53.699 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e60 resource=0x2564590fa20
+[2026-11-18 21:45:53.700 DBG][NeuroDragon] [fg] hudless cut: split=74/77 world=74 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:53.714 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ec0 resource=0x2564590fa20
+[2026-11-18 21:45:53.734 DBG][NeuroDragon] [fg] hudless cut: split=107/110 world=107 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:53.833 DBG][NeuroDragon] [fg] hudless cut: split=81/84 world=81 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:53.956 DBG][NeuroDragon] [fg] hudless cut: split=69/72 world=69 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:54.264 DBG][NeuroDragon] [fg] cadence: frame=16656 enabled=1 multiplier=4 queries=125 presented=125 errors=0 elapsedMs=2000
+[2026-11-18 21:45:54.412 IFO][NeuroDragon] [fg] diag shift: window mode=2 scale=-8 frames=125 moving=0 meanDelta=0.0000 peakDelta=0.0000
+[2026-11-18 21:45:55.744 IFO][NeuroDragon] [vv] heartbeat: 45000 presents, injected +504 skipped +0 | reason=none split=50/72 render=1920x1080 display=2560x1440 | sr colours=1 depths=3 mv=1920x1080 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=39956 nrOn=true evalNr=true gate=0x10 params=true tried=true attempted=true created=true nrEval=11512 err=0x00000000 | fence=3837/3838 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-11-18 21:45:55.961 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e98 resource=0x2566220ed60
+[2026-11-18 21:45:55.985 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x2548c4ae0c0
+[2026-11-18 21:45:55.985 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e78
+[2026-11-18 21:45:56.010 DBG][NeuroDragon] [fg] inputs: cleared tags frame=16740 ret=0
+[2026-11-18 21:45:56.010 WRN][NeuroDragon] [fg] inputs: frame=16740 token=16740 skip=3 reason=sr-not-recorded-this-frame const=0 tag=0 status=0x0 fence=1/16739
+[2026-11-18 21:45:56.280 DBG][NeuroDragon] [fg] cadence: frame=16741 enabled=1 multiplier=4 queries=85 presented=220 errors=0 elapsedMs=2016
+[2026-11-18 21:45:56.329 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e78
+[2026-11-18 21:45:56.379 IFO][NeuroDragon] [fg] inputs: frame=16743 token=16743 size=1920x1080 depth=0x254a28f46d0 mv=0x254a28f2090 hud=0x254b6733f80 const=0 tag=0 status=0x0 fence=1/16739
+[2026-11-18 21:45:56.379 DBG][NeuroDragon] [fg] inputs: constants frame=16743 near=0.0250 far=inf fov=1.1519 aspect=1.7778 scaleZ=1.000010 jitter=0.4375,-0.2407 bbi=2 reset=0 gen=2
+[2026-11-18 21:45:56.945 DBG][NeuroDragon] [fg] scene color bind: gen=2 color=0x2548c4b5380 dsv=0x251b5d43e78
+[2026-11-18 21:45:56.947 DBG][NeuroDragon] [fg] hudless cut: split=61/64 world=61 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:56.954 DBG][NeuroDragon] [fg] inputs: cleared tags frame=16744 ret=0
+[2026-11-18 21:45:56.954 WRN][NeuroDragon] [fg] inputs: frame=16744 token=16744 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/16739
+[2026-11-18 21:45:57.252 DBG][NeuroDragon] [fg] hudless cut: split=44/47 world=44 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:57.512 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ed8 resource=0x256615256b0
+[2026-11-18 21:45:57.514 DBG][NeuroDragon] [fg] hudless cut: split=46/49 world=46 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:57.622 DBG][NeuroDragon] [fg] hudless cut: split=48/50 world=48 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:57.759 DBG][NeuroDragon] [fg] hudless cut: split=46/48 world=46 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:58.274 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43e78 resource=0x256615256b0
+[2026-11-18 21:45:58.275 DBG][NeuroDragon] [fg] hudless cut: split=48/50 world=48 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:58.281 DBG][NeuroDragon] [fg] cadence: frame=16784 enabled=1 multiplier=4 queries=43 presented=43 errors=0 elapsedMs=2000
+[2026-11-18 21:45:58.300 DBG][NeuroDragon] [fg] hudless cut: split=49/51 world=49 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:58.494 DBG][NeuroDragon] [fg] streamline: DLSS_G state frame=16800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-11-18 21:45:58.494 WRN][NeuroDragon] [fg] inputs: frame=16800 token=16800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/16739
+[2026-11-18 21:45:58.680 DBG][NeuroDragon] [fg] hudless cut: split=48/50 world=48 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:58.797 DBG][NeuroDragon] [fg] hudless cut: split=46/48 world=46 handle=0x251b63b0900 target=handle
+[2026-11-18 21:45:58.809 DBG][NeuroDragon] [fg] depth view: handle=0x251b5d43ef8 resource=0x256615256b0
+[2026-11-18 21:45:58.810 DBG][NeuroDragon] [fg] hudless cut: split=48/50 world=48 handle=0x251b63b08c0 target=handle
+[2026-11-18 21:45:58.824 DBG][NeuroDragon] [fg] hudless cut: split=46/48 world=46 handle=0x251b63b08e0 target=handle
+[2026-11-18 21:45:59.313 DBG][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-11-18 21:45:59.313 DBG][NeuroDragon] [fg] inputs: invalidated (uninstall)
+[2026-11-18 21:46:00.207 DBG][NeuroDragon] [fg] hudless: inputs invalidated (uninstall)
+[2026-11-18 21:46:01.712 DBG][NeuroDragon] [fg] streamline: DLSS_G unload begin
+[2026-11-18 21:46:01.712 DBG][NeuroDragon] [fg] streamline: DLSS_G unload result=0
+[2026-11-18 21:46:01.712 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload begin
+[2026-11-18 21:46:02.524 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload result=0

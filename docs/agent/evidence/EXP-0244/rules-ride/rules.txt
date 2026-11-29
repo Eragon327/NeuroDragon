@@ -1,0 +1,8 @@
+docs/agent/evidence/EXP-0244/ride  pairs=407
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched
+  raw                   0     29446         0   29446          0        0
+  current         4680326     29446      1774   27672       1997     8502
+  nonfinite         45131     29446        15   29431         21       52
+  offscreen       3199254     29446       738   28708       1234     4556
+  colour          8555710     29446      3471   25975       1877    13934
+  colour-cam      8555710     29446      1580   27866       1722    13934

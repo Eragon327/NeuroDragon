@@ -1,0 +1,30 @@
+[
+  {
+    "frame": 2405,
+    "pixels": 2073600,
+    "invalid": 0,
+    "nonFar": 155206,
+    "bboxXYXY": [
+      1257,
+      787,
+      1920,
+      1080
+    ],
+    "upperHalf": 0,
+    "rightLowerQuadrant": 155206
+  },
+  {
+    "frame": 2406,
+    "pixels": 2073600,
+    "invalid": 0,
+    "nonFar": 154757,
+    "bboxXYXY": [
+      1256,
+      788,
+      1920,
+      1080
+    ],
+    "upperHalf": 0,
+    "rightLowerQuadrant": 154757
+  }
+]

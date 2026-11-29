@@ -1,0 +1,5 @@
+draws with both spans 915 half-turn 87
+build applied 41 old guard 87 structural guard 87
+guard disagreements 0
+arm 0: structural-selected 46, compensation absent 46, predicted matches logged sentPrev 0
+arm 1: structural-selected 41, compensation absent 0, predicted matches logged sentPrev 41

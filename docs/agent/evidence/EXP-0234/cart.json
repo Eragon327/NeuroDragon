@@ -1,0 +1,50 @@
+{
+  "sampleMask": "current non-far and valid for every method",
+  "commonMedianFgSpeedPx": null,
+  "cartCriterion": "inconclusive",
+  "nonFarDepthPixels": [
+    0,
+    0
+  ],
+  "hasCurrentSceneDepth": false,
+  "frames": [
+    4958,
+    4959
+  ],
+  "render": [
+    1920,
+    1080
+  ],
+  "roiXYXY": [
+    1100,
+    903,
+    1430,
+    1040
+  ],
+  "roiPixels": 45210,
+  "commonPixels": 0,
+  "commonCoverage": 0.0,
+  "validPixels": {
+    "inPlace": 45210,
+    "matrix": 45210,
+    "rawMv": 45210,
+    "fgMv": 45210
+  },
+  "commonLinearRgbMAE": {
+    "inPlace": null,
+    "matrix": null,
+    "rawMv": null,
+    "fgMv": null
+  },
+  "jitterPixels": [
+    [
+      0.0625,
+      -0.46296296
+    ],
+    [
+      -0.1875,
+      -0.12962961
+    ]
+  ],
+  "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause."
+}

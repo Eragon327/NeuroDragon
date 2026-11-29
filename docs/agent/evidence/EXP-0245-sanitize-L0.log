@@ -1,0 +1,6 @@
+'vswhere.exe' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+sanitize_test.cpp
+INFO  [fg] mv sanitize: active size=1920x1080 floor=96
+expectBad=30010 zeroed=30010 kept=2043590 wrong=0 counter(frame6)=30010 removed=0x00000000 debugErrors=0 loggerErrors=0
+PASS

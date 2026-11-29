@@ -1,0 +1,47 @@
+{
+  "nonFarDepthPixels": [
+    1800006,
+    1800181
+  ],
+  "hasCurrentSceneDepth": true,
+  "frames": [
+    3081,
+    3082
+  ],
+  "render": [
+    1920,
+    1080
+  ],
+  "roiXYXY": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "roiPixels": 2073600,
+  "commonPixels": 1799405,
+  "commonCoverage": 0.8677686149691358,
+  "validPixels": {
+    "inPlace": 2073600,
+    "matrix": 1799405,
+    "rawMv": 2073071,
+    "fgMv": 2073071
+  },
+  "commonLinearRgbMAE": {
+    "inPlace": 0.0010015670835147083,
+    "matrix": 0.0010016066800271988,
+    "rawMv": 0.0010015670835147083,
+    "fgMv": 0.0010015670835147083
+  },
+  "jitterPixels": [
+    [
+      0,
+      -0.16666666
+    ],
+    [
+      -0.25,
+      0.16666669
+    ]
+  ],
+  "interpretation": "Current -> previous, bilinear RGB; no added jitter correction or occlusion rejection. Residuals alone do not identify a cause."
+}

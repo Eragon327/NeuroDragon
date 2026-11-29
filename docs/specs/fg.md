@@ -1,8 +1,15 @@
 # FG：VV 线 DLSS-G 帧生成
 
-> **状态**：F0–F4 实施与实机回归完成（2026-11-17，EXP-0206/0207/0209/0210）。
+> **状态**：F0–F4 与正式 2–6x 曾完成接口/回归实跑（EXP-0214/0215/0216/0217）；
+> 当前仍有矿车相关鬼影待定位，验收记录尚未收口，不能视为画质问题已解决。
 >
-> **路线选择**：先做 **VV + DLSS-G 固定 2x + Streamline**，RT 线后排。
+> **EXP-0229（待实机）**：TEST 面板提供 FG-only MV 诊断，默认 Original，切换立即生效、
+> 不保存、30 秒自动恢复。Copy control 全图原样复制；Zero/Negate/+32px X/+32px Y 只改变
+> 屏幕下方 40% 的 FG MV，SR 输入不变。该区域不是矿车分割。先验 Copy，再验 Zero；
+> 不能将 smoke 跑通当作鬼影根因已确认。每帧状态查询统一后每两秒汇总呈现计数；
+> 旧的自动同步 dump 与逐帧遥测已移除，连续输入捕获尚待后续实现。
+>
+> **路线选择**：**VV + DLSS-G + Streamline**，公开接口提供 2–6x，实际可选范围受运行时上限约束；RT 线后排。
 > **呈现语义**：按用户决定，**FG dispatch 放在全部游戏 UI 合成之后、原始 Present 之前**。
 > pre-UI 只负责保存 hudless 与准备 Depth/MV，不在那里执行生成或呈现。
 >
@@ -13,7 +20,7 @@
 
 复用 VV 已验证的 Depth/MV 与 D3D12 注入链，在 P3/P5 保存最终 LDR hudless，
 在 **P6 `flip()` / DXGI `Present`** 执行 DLSS-G dispatch；先解决交换链创建时机，
-再标记输入，最后才开启固定 2x。
+再标记输入，先验证固定 2x，再开放运行时支持的 2–6x 倍率。
 
 ## 1. 决策与边界
 
@@ -29,15 +36,17 @@
 
 RT 的“资源更直接”不足以抵消新的帧渲染器和 UI 边界 RE；两条线最困难的交换链与帧节奏工作相同。
 
-### 1.2 第一版范围
+### 1.2 基础范围与正式倍率
 
-- DLSS-G 固定 2x：`numFramesToGenerate = 1`。
+- 固定 2x 基线：`numFramesToGenerate = 1`。
+- 正式功能开放 2–6x：总呈现倍率为 N 时 `numFramesToGenerate = N - 1`；默认 2x，
+  配置随“保存为默认”持久化，运行时按 `numFramesToGenerateMax + 1` 限制实际可选范围。
 - Streamline 加载 DLSS-G、Reflex、PCL；Reflex Low Latency 随 FG 开启。
 - 先支持 VV 世界内渲染；菜单、加载帧和无有效世界输入时直通。
-- 失败时关闭 FG 并走原始 Present，不以黑屏、重复帧或旧输入继续运行。
+- 失败时恢复上一组已接受的模式与倍率，或关闭 FG 走原始 Present，不以黑屏、重复帧或旧输入继续运行。
 
-**不在第一版**：MFG/多倍帧、动态倍率、FSR-FG、XeFG、RT 线、驱动内核补丁、
-`.trpk`/INT8 解锁。既有禁令见 [decisions/0002](../decisions/0002-no-kernel-patching.md)。
+**仍不在范围**：动态自动倍率、FSR-FG、XeFG、RT 线、绕过运行时上限的驱动内核补丁、
+`.trpk`/INT8/MFG 解锁。既有禁令见 [decisions/0002](../decisions/0002-no-kernel-patching.md)。
 
 ## 2. 外部代码给出的契约
 
@@ -127,6 +136,21 @@ P6 flip / Present：FG dispatch → 原始 Present
   `DLSS_G loaded=1`；`nvngx_dlssg` 用驱动仓库的 310.2.1（`versionNGX=0.0.0` 是该版本不回报）。
   **`slInit` 不能在 `load()` 里调用**：LoadLibrary/WinVerifyTrust 在 LeviLamina 的加载上下文
   死锁（0 字节日志、无窗口）；改到第一次游戏 factory 调用（loader lock 之外）后正常。
+- 2026-11-29（EXP-0255–0259）：4x 骑乘拐弯的「第二个矿车」残影来源是**半圈翻转帧的上一帧
+  变换**，不是新显露背景或清理窗。原始帧对里同一车体纹理的四个位置双向对应、原始 MV 端点偏
+  283–335 存储像素（EXP-0255）；近景主刚体场拟合 88.62%，四点 model-to-raw ≤0.067 存储像素，
+  即偏差来自**一个刚体整体的三维位移**（EXP-0256）；把 description 自带的当前/上一骨骼 span 与
+  World 组合可定量复现端点——普通 156/156、留出普通 160/160、留出翻转 22/22，翻转中位 0.231
+  存储像素而 world-only 为 360.6（EXP-0258）；翻转帧误差的平移项就是骨矩阵的水平偏移，把它
+  补回 PrevWorld 后同弯 A/B：关有鬼影、开无肉眼可见，可对齐翻转帧近景回投颜色+深度一致率中位
+  0→23.26%、屏内率 3.09→40.75%，两段自身普通帧不变（EXP-0259）。
+- 2026-11-29（EXP-0260）：补偿**已进 release 路径**（[PrevWorldProbe.cpp](../../src/neurodragon/probe/PrevWorldProbe.cpp)
+  的 `compensateOffset`/`rigidTranslation` 在 `#ifdef` 深度 0），守卫不再用机型魔数，改看骨骼
+  数据本身（两段 span 都是纯平移、共用水平偏移、1–8 根）；同一录制回放显示新旧守卫选中的绘制
+  完全一致（87/87）。release `--test=n` 构建含 `pivots=`/`unmapped=` 标记、不含 TEST 标记；
+  实机 19:15:54 requested=4 accepted=1 到 19:18:22 requested=2 之间持续 4x（约 148 s），计数窗口
+  覆盖 140 s 内翻转 584 次、补偿 583 次、守卫未命中 0 次；无 crash 文件、`shutdown result=0`，用户结论词
+  「好了，看不出鬼影」。
 
 ### 4.2 未解决，不能当事实写死
 
@@ -216,15 +240,17 @@ fg/HudlessProbe.*    世界写入后、UI 前的最终 LDR hudless
 
 **通过**：标记持续成功，SR 输出不变，无 D3D12 错误、陈旧帧号或资源竞争。
 
-### F3：开启固定 2x
+### F3：开启 FG 与倍率切换
 
-- `DLSSGMode::eOn`、`numFramesToGenerate=1`、Reflex Low Latency。
+- 基线为 `DLSSGMode::eOn`、`numFramesToGenerate=1`、Reflex Low Latency。
+- 正式倍率为 `fg.multiplier = 2..6`，选项只在开关或倍率变化时调用一次；
+  请求失败时恢复上一组已接受选项，日志分别记录 `accepted` 与 `restored`，不把回退冒充新请求成功。
 - FG 开启时关闭普通 Vsync/FPS limiter。
 - 顺序固定为：游戏 UI → NeuroDragon 面板 → FG dispatch → 原始 Present。
 - 无有效世界输入、菜单、加载、Resize 或标记失败时直通。
 
-**通过**：日志显示实际呈现 2 帧、真实帧持续推进、无 stale tag/设备错误；
-HUD 不随生成帧扭曲，FG 关闭立即恢复原呈现。
+**通过**：固定 2x 日志显示实际呈现 2 帧、真实帧持续推进、无 stale tag/设备错误；
+HUD 不随生成帧扭曲，FG 关闭立即恢复原呈现。正式 2–6x 验收见下节。
 
 ### F4：回归与交付
 
@@ -236,12 +262,38 @@ EXP-0205/0206 证明缺失运行库时原生直通且面板/SR 恢复；EXP-0209
 13:48:41–13:55:56 的连续 soak 与 `shutdown result=0`；EXP-0210 对最终重建 DLL
 再次通过代理链、固定 2x、输入和 SR 启动回归。
 
+### 正式 2–6x：C0–C4
+
+- **C0 能力**：本机 Streamline 2.14.1 返回 `numFramesToGenerateMax=5`，即总呈现倍率最高 6x；
+  TEST 记录能力，release `--test=n` 不含 F0 探针标记。
+- **C1 配置**：配置版本升级为 9，新增 `fg.multiplier`，默认 2x，非法值回退 2x；
+  旧版本文件由现有加载路径补齐。EXP-0213 保存 `multiplier=4`，EXP-0215 重启后首次世界切换即请求 4x。
+- **C2 面板**：中英文下拉框只列出运行时支持的倍率，显示设备上限和当前生效值；
+  未接入或能力不足时禁用选择并显示状态。EXP-0216 面板截图与逐档实际操作证明该路径。
+- **C3 倍率**：EXP-0214 的完整日志 replay 证明 2x/3x/4x/5x/6x 均为
+  `options=0 reflex=0 accepted=1`，`numFramesActuallyPresented` 分别为 2/3/4/5/6；
+  返回 4x 后实际呈现重新为 4。该运行时的 options readback 可保持 `frames=1`，
+  因此接受日志与实际呈现是判据，readback 不是。
+- **C4 回归**：EXP-0215 原始日志覆盖 4x 持久化、2x 关闭/恢复、F11/拖窗和正常退出；
+  EXP-0216 在 16:45:27–16:50:58 保持 4x 超过五分钟，输入与 SR 持续，
+  随后 `shutdown result=0`；EXP-0217 证明缺失运行库时原生直通、面板和 SR 正常，
+  且运行库目录已恢复。最终 TEST DLL 为 `96a254aecf0705bf`。
+- **C5 画质**（2026-11-29）：4x 矿车直行与拐弯、站立快速转视角、低头近景无可见鬼影/拖影/HUD
+  扭曲。拐弯残影由帧对 MV/颜色重投影定位到翻转帧的上一帧变换（EXP-0255/0256），用骨骼+World
+  组合定量复现（EXP-0258），补偿经同弯 A/B 验证（EXP-0259）后**进 release 路径**并用骨骼结构
+  守卫取代机型魔数（EXP-0260）；release `--test=n` 与 TEST 双构建通过。实机跑的是同一源码的
+  TEST 构建（补偿函数与 release 相同，TEST 只多一个默认为开的会话开关；`--test=n` 仅构建与标记
+  扫描、未单独上机）：4x 持续约 148 s，计数窗口覆盖 140 s 内翻转 584 次、补偿 583 次（差 1 次在
+  19:15:55.186 源验证完成前，按设计跳过）、守卫未命中 0；无 crash 文件、`shutdown result=0`，
+  用户结论词「好了，看不出鬼影」。不是置零/固定区域掩盖：补偿量由数据自身的骨骼水平偏移算出。
+
 ## 7. 验收矩阵
 
 | 场景 | 必须确认 |
 |---|---|
 | FG 开 / 关 | 实际倍率切换；关闭后原始 Present，无残留 FG 帧 |
 | 静止 / 移动 / 快速转视角 | Depth/MV 新鲜，无持续旧输入；HUD/文字不变形 |
+| 4x 骑乘直行 / 拐弯 | 翻转帧近景 MV 从正确位置出发，无旧车体残影；补偿次数与翻转次数相符、未命中为 0 |
 | 进出世界 / 菜单 / 加载 | 无有效输入时直通，不用菜单资源创建世界 FG |
 | F11 / 拖窗 / 全屏 | tearing 标志一致；旧引用释放；Resize 不触发引擎 abort |
 | 面板与截图 | 面板位于游戏 UI 后；截图语义明确，不把诊断面板当 hudless |

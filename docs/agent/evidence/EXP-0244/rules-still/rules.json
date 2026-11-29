@@ -1,0 +1,56 @@
+[
+ {
+  "run": "docs/agent/evidence/EXP-0244/still",
+  "pairs": 449,
+  "rules": {
+   "raw": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "current": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "nonfinite": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "offscreen": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "colour": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "colour-cam": {
+    "flaggedPx": 0,
+    "rawWrong": 28,
+    "repaired": 0,
+    "left": 28,
+    "falseKill": 0,
+    "touched": 0
+   }
+  }
+ }
+]

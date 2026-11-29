@@ -1,0 +1,244 @@
+{
+  "frame": 4958,
+  "captureLine": 17453,
+  "observedMatchingDsvs": [
+    {
+      "line": 2808,
+      "resource": "0x2c88a544140",
+      "format": 44
+    },
+    {
+      "line": 6559,
+      "resource": "0x2c88a546780",
+      "format": 44
+    },
+    {
+      "line": 7173,
+      "resource": "0x2c88a53eb30",
+      "format": 44
+    }
+  ],
+  "lastPick": {
+    "line": 7243,
+    "gen": 2,
+    "color": "0x2c88a547aa0",
+    "resource": "0x2c88a53eb30",
+    "count": 3
+  },
+  "recordedSceneBinds": [
+    {
+      "line": 7175,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7186,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7195,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7210,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7220,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7232,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7252,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7262,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5898",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7283,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7294,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7305,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7314,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7325,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7335,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7345,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7354,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7394,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7410,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7447,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7536,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7562,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7619,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7650,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7775,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    },
+    {
+      "line": 8121,
+      "gen": 2,
+      "color": "0x2c88a547aa0",
+      "handle": "0x2c86b8d5840",
+      "observedResource": "0x2c88a53eb30"
+    }
+  ],
+  "observedHandleReassignments": [
+    {
+      "line": 7281,
+      "handle": "0x2c86b8d5840",
+      "previous": "0x2c88a544140",
+      "resource": "0x2c88a53eb30"
+    },
+    {
+      "line": 7506,
+      "handle": "0x2c86b8d5898",
+      "previous": "0x2c88a53eb30",
+      "resource": "0x2c88a544140"
+    },
+    {
+      "line": 12167,
+      "handle": "0x2c86b8d57a8",
+      "previous": "0x2c8b67cff40",
+      "resource": "0x2c8f33ffd60"
+    },
+    {
+      "line": 17106,
+      "handle": "0x2c86b8d57f8",
+      "previous": "0x2c8b67cff40",
+      "resource": "0x2ca4c0c1e90"
+    },
+    {
+      "line": 17108,
+      "handle": "0x2c86b8d5838",
+      "previous": "0x2c8b67cff40",
+      "resource": "0x2ca4c0c1e90"
+    },
+    {
+      "line": 17119,
+      "handle": "0x2c86b8d57a8",
+      "previous": "0x2c8f33ffd60",
+      "resource": "0x2ca4c0c1e90"
+    }
+  ],
+  "note": "Mappings apply at the logged bind, not necessarily at execution or capture. Missing binds are unknown."
+}

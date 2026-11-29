@@ -1,0 +1,20 @@
+strafe-fix frames 407 ordinary 362
+  mean world step (x,z) [-0.008  0.033]  mean camera step [0. 0.]  |camera step| median 0.000
+C:\Users\Eragon\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\lib\_function_base_impl.py:576: RuntimeWarning: Mean of empty slice
+  avg = a.mean(axis, **keepdims_kw)
+C:\Users\Eragon\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\_core\_methods.py:134: RuntimeWarning: invalid value encountered in divide
+  ret = um.true_divide(
+C:\Users\Eragon\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\lib\_function_base_impl.py:3015: RuntimeWarning: Degrees of freedom <= 0 for slice
+  c = cov(x, y, rowvar, dtype=dtype)
+C:\Users\Eragon\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\lib\_function_base_impl.py:2888: RuntimeWarning: divide by zero encountered in divide
+  c *= np.true_divide(1, fact)
+C:\Users\Eragon\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\lib\_function_base_impl.py:2888: RuntimeWarning: invalid value encountered in multiply
+  c *= np.true_divide(1, fact)
+===== strafe-fix frames fitted 407 exact rigid & >90% explained: 407
+  yaw/frame: median 8.4 p10 -144.3 p90 19.6 ; |yaw|>150: 39 ; tilt<1deg: 407/407
+  horizontal world step/frame (blocks): median 0.158 p10 0.078 p90 0.410 std 0.205 ; vertical median 0.0000
+  camera step median 0.000
+  colour error on cart px: through engine MV 0.0105 | not moving 0.0494 | camera-only 0.0494  (medians over frames)
+  frames where engine MV explains the cart better than "not moving": 374/407
+  while strafing: corr(step length, cos(angle step vs camera step)) = nan over 0 frames
+  half-turn frames seq: [7242, 7250, 7251, 7259, 7276, 7293, 7308, 7324, 7339, 7348, 7349, 7372, 7380, 7381, 7405, 7413, 7414, 7422, 7438, 7445, 7446, 7454, 7469, 7478, 7479, 7501, 7510, 7511, 7519, 7535]

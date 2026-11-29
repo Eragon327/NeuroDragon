@@ -1,0 +1,4177 @@
+[
+{
+"seq": 7952,
+"big": 0,
+"mid": 1098,
+"nonfinite": 0,
+"p99": 117.02049255371094,
+"max": 135.65469360351562,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7953,
+"big": 0,
+"mid": 19922,
+"nonfinite": 0,
+"p99": 159.4227294921875,
+"max": 179.19985961914062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7954,
+"big": 45047,
+"mid": 0,
+"nonfinite": 0,
+"p99": 10800.3671875,
+"max": 92636.6484375,
+"bigDepthMed": 0.9732908010482788,
+"bigBox": [
+506,
+870,
+1854,
+1078
+]
+},
+{
+"seq": 7955,
+"big": 7166,
+"mid": 208902,
+"nonfinite": 0,
+"p99": 494.8046569824219,
+"max": 679.2894287109375,
+"bigDepthMed": 0.9697837829589844,
+"bigBox": [
+542,
+954,
+1108,
+1078
+]
+},
+{
+"seq": 7956,
+"big": 0,
+"mid": 8388,
+"nonfinite": 0,
+"p99": 153.00755310058594,
+"max": 254.27427673339844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7957,
+"big": 0,
+"mid": 27710,
+"nonfinite": 0,
+"p99": 228.85791015625,
+"max": 380.2305908203125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7958,
+"big": 6034,
+"mid": 40793,
+"nonfinite": 0,
+"p99": 506.17816162109375,
+"max": 885.054931640625,
+"bigDepthMed": 0.9693336486816406,
+"bigBox": [
+376,
+968,
+750,
+1078
+]
+},
+{
+"seq": 7959,
+"big": 0,
+"mid": 1339,
+"nonfinite": 0,
+"p99": 115.48648834228516,
+"max": 142.726318359375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7960,
+"big": 0,
+"mid": 941,
+"nonfinite": 0,
+"p99": 116.57422637939453,
+"max": 136.6793670654297,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7961,
+"big": 95,
+"mid": 1343,
+"nonfinite": 0,
+"p99": 111.34729766845703,
+"max": 508.3995666503906,
+"bigDepthMed": 0.9677966833114624,
+"bigBox": [
+1058,
+1058,
+1090,
+1078
+]
+},
+{
+"seq": 7962,
+"big": 0,
+"mid": 2167,
+"nonfinite": 0,
+"p99": 112.77748107910156,
+"max": 227.05154418945312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7963,
+"big": 0,
+"mid": 1694,
+"nonfinite": 0,
+"p99": 108.59638977050781,
+"max": 164.90115356445312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7964,
+"big": 0,
+"mid": 1581,
+"nonfinite": 0,
+"p99": 108.27522277832031,
+"max": 313.44091796875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7965,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 86.66841125488281,
+"max": 101.39996337890625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7966,
+"big": 0,
+"mid": 442,
+"nonfinite": 0,
+"p99": 89.5863037109375,
+"max": 140.6794891357422,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7967,
+"big": 0,
+"mid": 55,
+"nonfinite": 0,
+"p99": 77.53177642822266,
+"max": 135.10296630859375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7968,
+"big": 0,
+"mid": 1164,
+"nonfinite": 0,
+"p99": 80.71435546875,
+"max": 147.30528259277344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7969,
+"big": 0,
+"mid": 514,
+"nonfinite": 0,
+"p99": 77.85895538330078,
+"max": 141.341064453125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7970,
+"big": 0,
+"mid": 135,
+"nonfinite": 0,
+"p99": 77.77613067626953,
+"max": 132.08534240722656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7971,
+"big": 0,
+"mid": 3,
+"nonfinite": 0,
+"p99": 87.10013580322266,
+"max": 143.40036010742188,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7972,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 99.29811096191406,
+"max": 118.24176025390625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7973,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 90.7376480102539,
+"max": 109.40467834472656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7974,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 88.79986572265625,
+"max": 108.79714965820312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7975,
+"big": 1674,
+"mid": 0,
+"nonfinite": 0,
+"p99": 88.07637023925781,
+"max": 1814.0455322265625,
+"bigDepthMed": 0.9681105017662048,
+"bigBox": [
+778,
+1030,
+1040,
+1078
+]
+},
+{
+"seq": 7976,
+"big": 39392,
+"mid": 0,
+"nonfinite": 0,
+"p99": 8971.06640625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9715143442153931,
+"bigBox": [
+150,
+876,
+1240,
+1078
+]
+},
+{
+"seq": 7977,
+"big": 0,
+"mid": 15676,
+"nonfinite": 0,
+"p99": 188.88034057617188,
+"max": 275.5168151855469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7978,
+"big": 0,
+"mid": 13475,
+"nonfinite": 0,
+"p99": 171.8993682861328,
+"max": 260.6148986816406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7979,
+"big": 0,
+"mid": 7935,
+"nonfinite": 0,
+"p99": 132.6868133544922,
+"max": 180.40548706054688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7980,
+"big": 0,
+"mid": 557,
+"nonfinite": 0,
+"p99": 107.96098327636719,
+"max": 142.9281463623047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7981,
+"big": 0,
+"mid": 226,
+"nonfinite": 0,
+"p99": 112.96039581298828,
+"max": 130.93374633789062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7982,
+"big": 0,
+"mid": 17649,
+"nonfinite": 0,
+"p99": 156.2451934814453,
+"max": 177.37522888183594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7983,
+"big": 8216,
+"mid": 35033,
+"nonfinite": 0,
+"p99": 593.3525390625,
+"max": 1112.9493408203125,
+"bigDepthMed": 0.9690085053443909,
+"bigBox": [
+102,
+968,
+556,
+1078
+]
+},
+{
+"seq": 7984,
+"big": 40627,
+"mid": 0,
+"nonfinite": 0,
+"p99": 11340.146484375,
+"max": 92636.6484375,
+"bigDepthMed": 0.9723777770996094,
+"bigBox": [
+508,
+860,
+1868,
+1078
+]
+},
+{
+"seq": 7985,
+"big": 0,
+"mid": 1629,
+"nonfinite": 0,
+"p99": 115.97506713867188,
+"max": 143.16595458984375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7986,
+"big": 0,
+"mid": 1090,
+"nonfinite": 0,
+"p99": 98.86349487304688,
+"max": 146.8126220703125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7987,
+"big": 0,
+"mid": 22600,
+"nonfinite": 0,
+"p99": 161.8370819091797,
+"max": 194.06829833984375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7988,
+"big": 0,
+"mid": 13711,
+"nonfinite": 0,
+"p99": 178.24241638183594,
+"max": 299.75897216796875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7989,
+"big": 0,
+"mid": 35552,
+"nonfinite": 0,
+"p99": 264.8437805175781,
+"max": 445.0408020019531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7990,
+"big": 0,
+"mid": 22200,
+"nonfinite": 0,
+"p99": 221.2522735595703,
+"max": 334.2799987792969,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7991,
+"big": 0,
+"mid": 2060,
+"nonfinite": 0,
+"p99": 116.17926788330078,
+"max": 145.47433471679688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7992,
+"big": 0,
+"mid": 113,
+"nonfinite": 0,
+"p99": 109.16690826416016,
+"max": 426.4898986816406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7993,
+"big": 0,
+"mid": 3384,
+"nonfinite": 0,
+"p99": 119.2221908569336,
+"max": 387.74639892578125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7994,
+"big": 0,
+"mid": 5938,
+"nonfinite": 0,
+"p99": 132.69818115234375,
+"max": 330.5242004394531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7995,
+"big": 0,
+"mid": 8588,
+"nonfinite": 0,
+"p99": 139.7080841064453,
+"max": 220.1880645751953,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7996,
+"big": 0,
+"mid": 11099,
+"nonfinite": 0,
+"p99": 142.64727783203125,
+"max": 425.8996276855469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7997,
+"big": 0,
+"mid": 504,
+"nonfinite": 0,
+"p99": 108.65657043457031,
+"max": 183.82269287109375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7998,
+"big": 0,
+"mid": 1915,
+"nonfinite": 0,
+"p99": 105.36219024658203,
+"max": 175.77774047851562,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 7999,
+"big": 0,
+"mid": 1648,
+"nonfinite": 0,
+"p99": 86.76045227050781,
+"max": 159.1460723876953,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8000,
+"big": 0,
+"mid": 1190,
+"nonfinite": 0,
+"p99": 89.5948257446289,
+"max": 164.08966064453125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8001,
+"big": 0,
+"mid": 505,
+"nonfinite": 0,
+"p99": 82.1666030883789,
+"max": 148.1595458984375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8002,
+"big": 0,
+"mid": 8,
+"nonfinite": 0,
+"p99": 90.01299285888672,
+"max": 147.8760528564453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8003,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.90733337402344,
+"max": 119.58940124511719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8004,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 103.98064422607422,
+"max": 126.27208709716797,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8005,
+"big": 3253,
+"mid": 0,
+"nonfinite": 0,
+"p99": 110.45980834960938,
+"max": 2057.179443359375,
+"bigDepthMed": 0.9684303998947144,
+"bigBox": [
+670,
+998,
+982,
+1078
+]
+},
+{
+"seq": 8006,
+"big": 43085,
+"mid": 0,
+"nonfinite": 0,
+"p99": 19230.052734375,
+"max": 92636.6484375,
+"bigDepthMed": 0.9721413254737854,
+"bigBox": [
+74,
+880,
+1156,
+1078
+]
+},
+{
+"seq": 8007,
+"big": 0,
+"mid": 23054,
+"nonfinite": 0,
+"p99": 225.43234252929688,
+"max": 302.99530029296875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8008,
+"big": 0,
+"mid": 20489,
+"nonfinite": 0,
+"p99": 195.011962890625,
+"max": 295.2562561035156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8009,
+"big": 0,
+"mid": 13379,
+"nonfinite": 0,
+"p99": 144.66343688964844,
+"max": 179.77593994140625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8010,
+"big": 0,
+"mid": 5124,
+"nonfinite": 0,
+"p99": 127.677978515625,
+"max": 173.79559326171875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8011,
+"big": 0,
+"mid": 2322,
+"nonfinite": 0,
+"p99": 106.24360656738281,
+"max": 174.67221069335938,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8012,
+"big": 0,
+"mid": 7276,
+"nonfinite": 0,
+"p99": 133.05703735351562,
+"max": 153.93310546875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8013,
+"big": 362,
+"mid": 31605,
+"nonfinite": 0,
+"p99": 286.99993896484375,
+"max": 581.5523681640625,
+"bigDepthMed": 0.9677876830101013,
+"bigBox": [
+310,
+1054,
+412,
+1078
+]
+},
+{
+"seq": 8014,
+"big": 41949,
+"mid": 0,
+"nonfinite": 0,
+"p99": 15715.931640625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9724842309951782,
+"bigBox": [
+494,
+880,
+1844,
+1078
+]
+},
+{
+"seq": 8015,
+"big": 0,
+"mid": 3470,
+"nonfinite": 0,
+"p99": 124.10343933105469,
+"max": 155.5324249267578,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8016,
+"big": 0,
+"mid": 2736,
+"nonfinite": 0,
+"p99": 103.65890502929688,
+"max": 195.47958374023438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8017,
+"big": 0,
+"mid": 25755,
+"nonfinite": 0,
+"p99": 189.58917236328125,
+"max": 218.21212768554688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8018,
+"big": 0,
+"mid": 32442,
+"nonfinite": 0,
+"p99": 222.289306640625,
+"max": 288.7635803222656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8019,
+"big": 3178,
+"mid": 38104,
+"nonfinite": 0,
+"p99": 408.62188720703125,
+"max": 792.9793701171875,
+"bigDepthMed": 0.9687052965164185,
+"bigBox": [
+508,
+984,
+754,
+1078
+]
+},
+{
+"seq": 8020,
+"big": 0,
+"mid": 24279,
+"nonfinite": 0,
+"p99": 230.94009399414062,
+"max": 369.8641052246094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8021,
+"big": 0,
+"mid": 4730,
+"nonfinite": 0,
+"p99": 126.14667510986328,
+"max": 159.4385223388672,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8022,
+"big": 99,
+"mid": 4320,
+"nonfinite": 0,
+"p99": 126.1384048461914,
+"max": 505.05035400390625,
+"bigDepthMed": 0.967711865901947,
+"bigBox": [
+826,
+1066,
+870,
+1078
+]
+},
+{
+"seq": 8023,
+"big": 72,
+"mid": 7160,
+"nonfinite": 0,
+"p99": 135.37522888183594,
+"max": 502.6769104003906,
+"bigDepthMed": 0.9677050709724426,
+"bigBox": [
+954,
+1064,
+982,
+1078
+]
+},
+{
+"seq": 8024,
+"big": 0,
+"mid": 12667,
+"nonfinite": 0,
+"p99": 152.73379516601562,
+"max": 257.4484558105469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8025,
+"big": 0,
+"mid": 13455,
+"nonfinite": 0,
+"p99": 148.34107971191406,
+"max": 392.607421875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8026,
+"big": 0,
+"mid": 6406,
+"nonfinite": 0,
+"p99": 130.78648376464844,
+"max": 364.474365234375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8027,
+"big": 0,
+"mid": 2214,
+"nonfinite": 0,
+"p99": 101.31426239013672,
+"max": 165.0599365234375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8028,
+"big": 0,
+"mid": 812,
+"nonfinite": 0,
+"p99": 84.03622436523438,
+"max": 137.2782440185547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8029,
+"big": 0,
+"mid": 796,
+"nonfinite": 0,
+"p99": 75.3423080444336,
+"max": 150.5384979248047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8030,
+"big": 0,
+"mid": 1373,
+"nonfinite": 0,
+"p99": 81.16404724121094,
+"max": 143.1551055908203,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8031,
+"big": 0,
+"mid": 1037,
+"nonfinite": 0,
+"p99": 89.43274688720703,
+"max": 204.34042358398438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8032,
+"big": 0,
+"mid": 9,
+"nonfinite": 0,
+"p99": 99.3710708618164,
+"max": 159.0741729736328,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8033,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 102.76782989501953,
+"max": 122.45560455322266,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8034,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 95.32849884033203,
+"max": 115.71776580810547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8035,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 95.5275650024414,
+"max": 117.00494384765625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8036,
+"big": 36255,
+"mid": 7998,
+"nonfinite": 0,
+"p99": 3661.90478515625,
+"max": 20045.9140625,
+"bigDepthMed": 0.9724311828613281,
+"bigBox": [
+46,
+884,
+936,
+1078
+]
+},
+{
+"seq": 8037,
+"big": 0,
+"mid": 24317,
+"nonfinite": 0,
+"p99": 227.0116424560547,
+"max": 296.1220703125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8038,
+"big": 0,
+"mid": 24781,
+"nonfinite": 0,
+"p99": 210.87515258789062,
+"max": 314.6911315917969,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8039,
+"big": 0,
+"mid": 13711,
+"nonfinite": 0,
+"p99": 146.1497802734375,
+"max": 178.33102416992188,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8040,
+"big": 0,
+"mid": 23704,
+"nonfinite": 0,
+"p99": 167.7334747314453,
+"max": 220.29257202148438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8041,
+"big": 0,
+"mid": 2953,
+"nonfinite": 0,
+"p99": 121.54597473144531,
+"max": 172.60780334472656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8042,
+"big": 0,
+"mid": 21980,
+"nonfinite": 0,
+"p99": 166.35406494140625,
+"max": 187.29110717773438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8043,
+"big": 48039,
+"mid": 0,
+"nonfinite": 0,
+"p99": 10667.0966796875,
+"max": 92636.6484375,
+"bigDepthMed": 0.9739716649055481,
+"bigBox": [
+518,
+862,
+1866,
+1078
+]
+},
+{
+"seq": 8044,
+"big": 0,
+"mid": 11717,
+"nonfinite": 0,
+"p99": 132.9904022216797,
+"max": 181.20220947265625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8045,
+"big": 0,
+"mid": 8418,
+"nonfinite": 0,
+"p99": 132.38641357421875,
+"max": 164.82586669921875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8046,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 99.03506469726562,
+"max": 126.56075286865234,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8047,
+"big": 0,
+"mid": 24794,
+"nonfinite": 0,
+"p99": 177.3813018798828,
+"max": 216.8058319091797,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8048,
+"big": 0,
+"mid": 16957,
+"nonfinite": 0,
+"p99": 199.39561462402344,
+"max": 350.8878173828125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8049,
+"big": 8126,
+"mid": 47997,
+"nonfinite": 0,
+"p99": 580.099609375,
+"max": 1100.8338623046875,
+"bigDepthMed": 0.9699161052703857,
+"bigBox": [
+412,
+944,
+834,
+1078
+]
+},
+{
+"seq": 8050,
+"big": 10,
+"mid": 26198,
+"nonfinite": 0,
+"p99": 207.8074951171875,
+"max": 497.8277893066406,
+"bigDepthMed": 0.9675406813621521,
+"bigBox": [
+556,
+1076,
+570,
+1078
+]
+},
+{
+"seq": 8051,
+"big": 0,
+"mid": 1883,
+"nonfinite": 0,
+"p99": 118.85481262207031,
+"max": 145.77732849121094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8052,
+"big": 0,
+"mid": 3786,
+"nonfinite": 0,
+"p99": 122.88453674316406,
+"max": 420.1105651855469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8053,
+"big": 0,
+"mid": 5712,
+"nonfinite": 0,
+"p99": 130.75624084472656,
+"max": 360.6628723144531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8054,
+"big": 0,
+"mid": 6925,
+"nonfinite": 0,
+"p99": 134.667236328125,
+"max": 207.3567657470703,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8055,
+"big": 0,
+"mid": 13984,
+"nonfinite": 0,
+"p99": 149.34280395507812,
+"max": 420.07037353515625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8056,
+"big": 0,
+"mid": 461,
+"nonfinite": 0,
+"p99": 113.36406707763672,
+"max": 192.60809326171875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8057,
+"big": 0,
+"mid": 1692,
+"nonfinite": 0,
+"p99": 105.1927261352539,
+"max": 178.0092315673828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8058,
+"big": 0,
+"mid": 1415,
+"nonfinite": 0,
+"p99": 89.27132415771484,
+"max": 163.53868103027344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8059,
+"big": 0,
+"mid": 966,
+"nonfinite": 0,
+"p99": 88.1513900756836,
+"max": 160.5185546875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8060,
+"big": 0,
+"mid": 371,
+"nonfinite": 0,
+"p99": 79.77413177490234,
+"max": 135.4014434814453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8061,
+"big": 0,
+"mid": 7,
+"nonfinite": 0,
+"p99": 91.68738555908203,
+"max": 150.75503540039062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8062,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 103.62261199951172,
+"max": 123.02700805664062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8063,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.15044403076172,
+"max": 121.62506103515625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8064,
+"big": 3181,
+"mid": 0,
+"nonfinite": 0,
+"p99": 104.51055145263672,
+"max": 2013.45703125,
+"bigDepthMed": 0.96843421459198,
+"bigBox": [
+670,
+1000,
+980,
+1078
+]
+},
+{
+"seq": 8065,
+"big": 43532,
+"mid": 0,
+"nonfinite": 0,
+"p99": 16883.099609375,
+"max": 92636.6484375,
+"bigDepthMed": 0.9721971750259399,
+"bigBox": [
+64,
+882,
+1142,
+1078
+]
+},
+{
+"seq": 8066,
+"big": 0,
+"mid": 24370,
+"nonfinite": 0,
+"p99": 229.8105926513672,
+"max": 304.94232177734375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8067,
+"big": 0,
+"mid": 22091,
+"nonfinite": 0,
+"p99": 197.37283325195312,
+"max": 297.7651062011719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8068,
+"big": 0,
+"mid": 12779,
+"nonfinite": 0,
+"p99": 143.86468505859375,
+"max": 176.3549346923828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8069,
+"big": 0,
+"mid": 23722,
+"nonfinite": 0,
+"p99": 165.94557189941406,
+"max": 216.3802032470703,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8070,
+"big": 0,
+"mid": 2029,
+"nonfinite": 0,
+"p99": 117.04743194580078,
+"max": 170.27743530273438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8071,
+"big": 0,
+"mid": 12111,
+"nonfinite": 0,
+"p99": 142.6310577392578,
+"max": 161.30487060546875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8072,
+"big": 6261,
+"mid": 35904,
+"nonfinite": 0,
+"p99": 521.4017333984375,
+"max": 1069.4942626953125,
+"bigDepthMed": 0.9687524437904358,
+"bigBox": [
+92,
+982,
+512,
+1078
+]
+},
+{
+"seq": 8073,
+"big": 42227,
+"mid": 0,
+"nonfinite": 0,
+"p99": 12668.1552734375,
+"max": 92636.6484375,
+"bigDepthMed": 0.972717821598053,
+"bigBox": [
+510,
+860,
+1866,
+1078
+]
+},
+{
+"seq": 8074,
+"big": 0,
+"mid": 5115,
+"nonfinite": 0,
+"p99": 127.95315551757812,
+"max": 161.14093017578125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8075,
+"big": 0,
+"mid": 1814,
+"nonfinite": 0,
+"p99": 102.44259643554688,
+"max": 160.63633728027344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8076,
+"big": 0,
+"mid": 24041,
+"nonfinite": 0,
+"p99": 184.03892517089844,
+"max": 196.79649353027344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8077,
+"big": 0,
+"mid": 31499,
+"nonfinite": 0,
+"p99": 244.2822723388672,
+"max": 413.3201599121094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8078,
+"big": 0,
+"mid": 35972,
+"nonfinite": 0,
+"p99": 264.9960632324219,
+"max": 444.520263671875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8079,
+"big": 0,
+"mid": 17490,
+"nonfinite": 0,
+"p99": 209.1785125732422,
+"max": 260.3376770019531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8080,
+"big": 0,
+"mid": 8556,
+"nonfinite": 0,
+"p99": 151.8845672607422,
+"max": 283.29205322265625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8081,
+"big": 0,
+"mid": 325,
+"nonfinite": 0,
+"p99": 106.6855697631836,
+"max": 134.6465606689453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8082,
+"big": 0,
+"mid": 2739,
+"nonfinite": 0,
+"p99": 100.6306381225586,
+"max": 352.2820129394531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8083,
+"big": 0,
+"mid": 5223,
+"nonfinite": 0,
+"p99": 243.45053100585938,
+"max": 394.42901611328125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8084,
+"big": 0,
+"mid": 6429,
+"nonfinite": 0,
+"p99": 149.74781799316406,
+"max": 200.2670440673828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8085,
+"big": 0,
+"mid": 7638,
+"nonfinite": 0,
+"p99": 139.11044311523438,
+"max": 219.63780212402344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8086,
+"big": 0,
+"mid": 5390,
+"nonfinite": 0,
+"p99": 128.7410430908203,
+"max": 409.2961120605469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8087,
+"big": 0,
+"mid": 5043,
+"nonfinite": 0,
+"p99": 122.17316436767578,
+"max": 216.97264099121094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8088,
+"big": 0,
+"mid": 4072,
+"nonfinite": 0,
+"p99": 120.077880859375,
+"max": 155.4319305419922,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8089,
+"big": 0,
+"mid": 5885,
+"nonfinite": 0,
+"p99": 135.0977020263672,
+"max": 183.77540588378906,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8090,
+"big": 0,
+"mid": 4504,
+"nonfinite": 0,
+"p99": 82.6128921508789,
+"max": 164.71775817871094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8091,
+"big": 0,
+"mid": 2658,
+"nonfinite": 0,
+"p99": 85.94766998291016,
+"max": 170.18211364746094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8092,
+"big": 0,
+"mid": 468,
+"nonfinite": 0,
+"p99": 93.27874755859375,
+"max": 241.71551513671875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8093,
+"big": 0,
+"mid": 738,
+"nonfinite": 0,
+"p99": 92.35857391357422,
+"max": 243.79624938964844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8094,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 101.52970123291016,
+"max": 121.60399627685547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8095,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 91.03421783447266,
+"max": 111.3084487915039,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8096,
+"big": 2063,
+"mid": 0,
+"nonfinite": 0,
+"p99": 101.1902847290039,
+"max": 1890.071533203125,
+"bigDepthMed": 0.9681908488273621,
+"bigBox": [
+730,
+1020,
+1000,
+1078
+]
+},
+{
+"seq": 8097,
+"big": 41987,
+"mid": 0,
+"nonfinite": 0,
+"p99": 10384.4345703125,
+"max": 92636.6484375,
+"bigDepthMed": 0.9719556570053101,
+"bigBox": [
+100,
+878,
+1184,
+1078
+]
+},
+{
+"seq": 8098,
+"big": 0,
+"mid": 20699,
+"nonfinite": 0,
+"p99": 215.7244415283203,
+"max": 298.67376708984375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8099,
+"big": 0,
+"mid": 20495,
+"nonfinite": 0,
+"p99": 192.48826599121094,
+"max": 288.7283935546875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8100,
+"big": 0,
+"mid": 13813,
+"nonfinite": 0,
+"p99": 141.125244140625,
+"max": 193.7847137451172,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8101,
+"big": 0,
+"mid": 1613,
+"nonfinite": 0,
+"p99": 115.1711654663086,
+"max": 154.89096069335938,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8102,
+"big": 0,
+"mid": 12133,
+"nonfinite": 0,
+"p99": 146.30343627929688,
+"max": 170.7209014892578,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8103,
+"big": 4310,
+"mid": 37800,
+"nonfinite": 0,
+"p99": 444.8774108886719,
+"max": 1052.672119140625,
+"bigDepthMed": 0.9685970544815063,
+"bigBox": [
+112,
+990,
+492,
+1078
+]
+},
+{
+"seq": 8104,
+"big": 45152,
+"mid": 0,
+"nonfinite": 0,
+"p99": 9870.26953125,
+"max": 92636.6484375,
+"bigDepthMed": 0.973374605178833,
+"bigBox": [
+518,
+854,
+1870,
+1078
+]
+},
+{
+"seq": 8105,
+"big": 0,
+"mid": 22469,
+"nonfinite": 0,
+"p99": 141.1695098876953,
+"max": 187.0028076171875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8106,
+"big": 0,
+"mid": 2880,
+"nonfinite": 0,
+"p99": 109.2038803100586,
+"max": 173.70669555664062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8107,
+"big": 0,
+"mid": 26082,
+"nonfinite": 0,
+"p99": 196.54037475585938,
+"max": 213.93980407714844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8108,
+"big": 0,
+"mid": 5805,
+"nonfinite": 0,
+"p99": 133.24745178222656,
+"max": 223.038330078125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8109,
+"big": 0,
+"mid": 17712,
+"nonfinite": 0,
+"p99": 191.46319580078125,
+"max": 314.1537780761719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8110,
+"big": 0,
+"mid": 22626,
+"nonfinite": 0,
+"p99": 221.74864196777344,
+"max": 345.6515808105469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8111,
+"big": 411,
+"mid": 18328,
+"nonfinite": 0,
+"p99": 261.2462158203125,
+"max": 559.2830810546875,
+"bigDepthMed": 0.9678733348846436,
+"bigBox": [
+550,
+1058,
+652,
+1078
+]
+},
+{
+"seq": 8112,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 103.38290405273438,
+"max": 125.44237518310547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8113,
+"big": 0,
+"mid": 4192,
+"nonfinite": 0,
+"p99": 123.77416229248047,
+"max": 421.0114440917969,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8114,
+"big": 0,
+"mid": 9284,
+"nonfinite": 0,
+"p99": 146.90745544433594,
+"max": 379.9894714355469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8115,
+"big": 0,
+"mid": 10383,
+"nonfinite": 0,
+"p99": 144.121337890625,
+"max": 230.47630310058594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8116,
+"big": 0,
+"mid": 5847,
+"nonfinite": 0,
+"p99": 130.04452514648438,
+"max": 387.9192199707031,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8117,
+"big": 0,
+"mid": 822,
+"nonfinite": 0,
+"p99": 116.22097778320312,
+"max": 251.6006622314453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8118,
+"big": 0,
+"mid": 1820,
+"nonfinite": 0,
+"p99": 101.24626159667969,
+"max": 189.50491333007812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8119,
+"big": 0,
+"mid": 1575,
+"nonfinite": 0,
+"p99": 79.87637329101562,
+"max": 166.87779235839844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8120,
+"big": 0,
+"mid": 1516,
+"nonfinite": 0,
+"p99": 84.88546752929688,
+"max": 180.02230834960938,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8121,
+"big": 0,
+"mid": 61,
+"nonfinite": 0,
+"p99": 74.49563598632812,
+"max": 158.546630859375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8122,
+"big": 0,
+"mid": 6,
+"nonfinite": 0,
+"p99": 76.49679565429688,
+"max": 128.3035430908203,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8123,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 88.9841079711914,
+"max": 104.96884155273438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8124,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 89.30708312988281,
+"max": 106.16171264648438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8125,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 89.00393676757812,
+"max": 108.72422790527344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8126,
+"big": 3564,
+"mid": 0,
+"nonfinite": 0,
+"p99": 103.1576156616211,
+"max": 2033.51904296875,
+"bigDepthMed": 0.9685107469558716,
+"bigBox": [
+678,
+996,
+1010,
+1078
+]
+},
+{
+"seq": 8127,
+"big": 42559,
+"mid": 0,
+"nonfinite": 0,
+"p99": 15311.5244140625,
+"max": 92636.6484375,
+"bigDepthMed": 0.971943736076355,
+"bigBox": [
+74,
+890,
+1152,
+1078
+]
+},
+{
+"seq": 8128,
+"big": 0,
+"mid": 17715,
+"nonfinite": 0,
+"p99": 190.54702758789062,
+"max": 248.19454956054688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8129,
+"big": 0,
+"mid": 12748,
+"nonfinite": 0,
+"p99": 173.05575561523438,
+"max": 265.5275573730469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8130,
+"big": 0,
+"mid": 10370,
+"nonfinite": 0,
+"p99": 158.89512634277344,
+"max": 240.80104064941406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8131,
+"big": 0,
+"mid": 18036,
+"nonfinite": 0,
+"p99": 152.38735961914062,
+"max": 206.20089721679688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8132,
+"big": 0,
+"mid": 1261,
+"nonfinite": 0,
+"p99": 107.85954284667969,
+"max": 156.42117309570312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8133,
+"big": 0,
+"mid": 6397,
+"nonfinite": 0,
+"p99": 130.92245483398438,
+"max": 151.7606201171875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8134,
+"big": 2477,
+"mid": 36366,
+"nonfinite": 0,
+"p99": 373.3830261230469,
+"max": 849.5750732421875,
+"bigDepthMed": 0.9683606028556824,
+"bigBox": [
+186,
+1012,
+468,
+1078
+]
+},
+{
+"seq": 8135,
+"big": 44926,
+"mid": 0,
+"nonfinite": 0,
+"p99": 10416.3330078125,
+"max": 92636.6484375,
+"bigDepthMed": 0.9732897281646729,
+"bigBox": [
+510,
+864,
+1860,
+1078
+]
+},
+{
+"seq": 8136,
+"big": 0,
+"mid": 23961,
+"nonfinite": 0,
+"p99": 141.5808563232422,
+"max": 187.1654815673828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8137,
+"big": 0,
+"mid": 1707,
+"nonfinite": 0,
+"p99": 94.54298400878906,
+"max": 169.83807373046875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8138,
+"big": 0,
+"mid": 28087,
+"nonfinite": 0,
+"p99": 181.79270935058594,
+"max": 214.8415985107422,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8139,
+"big": 0,
+"mid": 33548,
+"nonfinite": 0,
+"p99": 218.67123413085938,
+"max": 284.4702453613281,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8140,
+"big": 8212,
+"mid": 43587,
+"nonfinite": 0,
+"p99": 599.6885375976562,
+"max": 1281.494873046875,
+"bigDepthMed": 0.9702271819114685,
+"bigBox": [
+460,
+926,
+848,
+1078
+]
+},
+{
+"seq": 8141,
+"big": 0,
+"mid": 21557,
+"nonfinite": 0,
+"p99": 213.0968475341797,
+"max": 311.8599853515625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8142,
+"big": 0,
+"mid": 1901,
+"nonfinite": 0,
+"p99": 115.6723861694336,
+"max": 145.5283966064453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8143,
+"big": 0,
+"mid": 214,
+"nonfinite": 0,
+"p99": 107.43648529052734,
+"max": 396.0790100097656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8144,
+"big": 0,
+"mid": 5149,
+"nonfinite": 0,
+"p99": 127.8416519165039,
+"max": 463.5403137207031,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8145,
+"big": 0,
+"mid": 8800,
+"nonfinite": 0,
+"p99": 143.31283569335938,
+"max": 258.21868896484375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8146,
+"big": 0,
+"mid": 7347,
+"nonfinite": 0,
+"p99": 134.145263671875,
+"max": 234.31202697753906,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8147,
+"big": 447,
+"mid": 7314,
+"nonfinite": 0,
+"p99": 133.62294006347656,
+"max": 499.7301330566406,
+"bigDepthMed": 0.9680384993553162,
+"bigBox": [
+1280,
+1042,
+1352,
+1078
+]
+},
+{
+"seq": 8148,
+"big": 0,
+"mid": 814,
+"nonfinite": 0,
+"p99": 91.2982177734375,
+"max": 154.14813232421875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8149,
+"big": 0,
+"mid": 1764,
+"nonfinite": 0,
+"p99": 91.64100646972656,
+"max": 151.6819305419922,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8150,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 67.51905822753906,
+"max": 117.78006744384766,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8151,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 63.812355041503906,
+"max": 113.5578384399414,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8152,
+"big": 0,
+"mid": 923,
+"nonfinite": 0,
+"p99": 82.1067886352539,
+"max": 142.442138671875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8153,
+"big": 0,
+"mid": 242,
+"nonfinite": 0,
+"p99": 80.16865539550781,
+"max": 132.08963012695312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8154,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 89.37512969970703,
+"max": 105.7610092163086,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8155,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 96.33319091796875,
+"max": 114.70282745361328,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8156,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 93.29956817626953,
+"max": 113.99614715576172,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8157,
+"big": 3292,
+"mid": 0,
+"nonfinite": 0,
+"p99": 105.6765365600586,
+"max": 2030.0477294921875,
+"bigDepthMed": 0.9684363603591919,
+"bigBox": [
+688,
+1000,
+1012,
+1078
+]
+},
+{
+"seq": 8158,
+"big": 42079,
+"mid": 0,
+"nonfinite": 0,
+"p99": 15051.7099609375,
+"max": 92636.6484375,
+"bigDepthMed": 0.9718591570854187,
+"bigBox": [
+88,
+886,
+1168,
+1078
+]
+},
+{
+"seq": 8159,
+"big": 0,
+"mid": 16819,
+"nonfinite": 0,
+"p99": 188.82151794433594,
+"max": 249.0834503173828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8160,
+"big": 0,
+"mid": 24059,
+"nonfinite": 0,
+"p99": 211.51763916015625,
+"max": 316.8077087402344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8161,
+"big": 0,
+"mid": 7432,
+"nonfinite": 0,
+"p99": 132.37991333007812,
+"max": 172.67111206054688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8162,
+"big": 0,
+"mid": 21486,
+"nonfinite": 0,
+"p99": 159.96804809570312,
+"max": 214.84242248535156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8163,
+"big": 0,
+"mid": 798,
+"nonfinite": 0,
+"p99": 107.86839294433594,
+"max": 151.91751098632812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8164,
+"big": 0,
+"mid": 14506,
+"nonfinite": 0,
+"p99": 150.28834533691406,
+"max": 172.79110717773438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8165,
+"big": 8026,
+"mid": 37072,
+"nonfinite": 0,
+"p99": 594.4505004882812,
+"max": 1200.6539306640625,
+"bigDepthMed": 0.9689170122146606,
+"bigBox": [
+86,
+966,
+544,
+1078
+]
+},
+{
+"seq": 8166,
+"big": 42637,
+"mid": 0,
+"nonfinite": 0,
+"p99": 10150.2666015625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9728204011917114,
+"bigBox": [
+514,
+854,
+1872,
+1078
+]
+},
+{
+"seq": 8167,
+"big": 0,
+"mid": 8684,
+"nonfinite": 0,
+"p99": 131.41546630859375,
+"max": 167.438720703125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8168,
+"big": 0,
+"mid": 1314,
+"nonfinite": 0,
+"p99": 103.07716369628906,
+"max": 145.16297912597656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8169,
+"big": 0,
+"mid": 27386,
+"nonfinite": 0,
+"p99": 192.447021484375,
+"max": 244.43592834472656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8170,
+"big": 0,
+"mid": 19890,
+"nonfinite": 0,
+"p99": 225.3116455078125,
+"max": 398.575439453125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8171,
+"big": 5170,
+"mid": 49547,
+"nonfinite": 0,
+"p99": 479.37396240234375,
+"max": 867.4874877929688,
+"bigDepthMed": 0.9691616892814636,
+"bigBox": [
+404,
+974,
+748,
+1078
+]
+},
+{
+"seq": 8172,
+"big": 0,
+"mid": 23063,
+"nonfinite": 0,
+"p99": 196.6610107421875,
+"max": 344.7860412597656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8173,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.88492584228516,
+"max": 121.77824401855469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8174,
+"big": 0,
+"mid": 757,
+"nonfinite": 0,
+"p99": 100.1104736328125,
+"max": 351.39117431640625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8175,
+"big": 0,
+"mid": 5237,
+"nonfinite": 0,
+"p99": 128.24365234375,
+"max": 423.6534118652344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8176,
+"big": 0,
+"mid": 5873,
+"nonfinite": 0,
+"p99": 132.2965087890625,
+"max": 225.2225799560547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8177,
+"big": 0,
+"mid": 4386,
+"nonfinite": 0,
+"p99": 124.64987182617188,
+"max": 209.115478515625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8178,
+"big": 0,
+"mid": 3001,
+"nonfinite": 0,
+"p99": 120.53614807128906,
+"max": 431.03192138671875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8179,
+"big": 0,
+"mid": 972,
+"nonfinite": 0,
+"p99": 92.41246032714844,
+"max": 156.06752014160156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8180,
+"big": 0,
+"mid": 1950,
+"nonfinite": 0,
+"p99": 91.984375,
+"max": 151.07127380371094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8181,
+"big": 0,
+"mid": 293,
+"nonfinite": 0,
+"p99": 73.18778228759766,
+"max": 133.75051879882812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8182,
+"big": 0,
+"mid": 1572,
+"nonfinite": 0,
+"p99": 79.33659362792969,
+"max": 145.29287719726562,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8183,
+"big": 0,
+"mid": 578,
+"nonfinite": 0,
+"p99": 81.09017944335938,
+"max": 142.179443359375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8184,
+"big": 0,
+"mid": 209,
+"nonfinite": 0,
+"p99": 87.81829071044922,
+"max": 147.75555419921875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8185,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 105.7275161743164,
+"max": 126.25244903564453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8186,
+"big": 0,
+"mid": 964,
+"nonfinite": 0,
+"p99": 114.48070526123047,
+"max": 137.27561950683594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8187,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 96.23458099365234,
+"max": 118.46348571777344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8188,
+"big": 35985,
+"mid": 8456,
+"nonfinite": 0,
+"p99": 3517.222900390625,
+"max": 16216.931640625,
+"bigDepthMed": 0.9724696278572083,
+"bigBox": [
+32,
+890,
+916,
+1078
+]
+},
+{
+"seq": 8189,
+"big": 0,
+"mid": 22373,
+"nonfinite": 0,
+"p99": 208.2851104736328,
+"max": 266.93304443359375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8190,
+"big": 0,
+"mid": 15795,
+"nonfinite": 0,
+"p99": 188.9941864013672,
+"max": 276.8486022949219,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8191,
+"big": 0,
+"mid": 15582,
+"nonfinite": 0,
+"p99": 175.74520874023438,
+"max": 264.8217468261719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8192,
+"big": 0,
+"mid": 14171,
+"nonfinite": 0,
+"p99": 143.19093322753906,
+"max": 195.4002227783203,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8193,
+"big": 0,
+"mid": 3845,
+"nonfinite": 0,
+"p99": 124.67304229736328,
+"max": 162.4382781982422,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8194,
+"big": 0,
+"mid": 11319,
+"nonfinite": 0,
+"p99": 143.06982421875,
+"max": 165.48887634277344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8195,
+"big": 3224,
+"mid": 36564,
+"nonfinite": 0,
+"p99": 398.7077941894531,
+"max": 960.4522094726562,
+"bigDepthMed": 0.9684439897537231,
+"bigBox": [
+142,
+1004,
+472,
+1078
+]
+},
+{
+"seq": 8196,
+"big": 44654,
+"mid": 0,
+"nonfinite": 0,
+"p99": 12405.5888671875,
+"max": 92636.6484375,
+"bigDepthMed": 0.9732539057731628,
+"bigBox": [
+514,
+856,
+1868,
+1078
+]
+},
+{
+"seq": 8197,
+"big": 0,
+"mid": 23312,
+"nonfinite": 0,
+"p99": 143.03387451171875,
+"max": 188.91177368164062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8198,
+"big": 0,
+"mid": 2765,
+"nonfinite": 0,
+"p99": 108.43118286132812,
+"max": 172.6414794921875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8199,
+"big": 0,
+"mid": 26075,
+"nonfinite": 0,
+"p99": 200.01446533203125,
+"max": 219.6533966064453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8200,
+"big": 0,
+"mid": 7434,
+"nonfinite": 0,
+"p99": 147.71336364746094,
+"max": 250.1295928955078,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8201,
+"big": 0,
+"mid": 26218,
+"nonfinite": 0,
+"p99": 223.99378967285156,
+"max": 372.7729187011719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8202,
+"big": 0,
+"mid": 22048,
+"nonfinite": 0,
+"p99": 211.4027862548828,
+"max": 322.26702880859375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8203,
+"big": 85,
+"mid": 15230,
+"nonfinite": 0,
+"p99": 242.7852325439453,
+"max": 501.5965270996094,
+"bigDepthMed": 0.9677020907402039,
+"bigBox": [
+556,
+1062,
+586,
+1078
+]
+},
+{
+"seq": 8204,
+"big": 0,
+"mid": 26,
+"nonfinite": 0,
+"p99": 107.80111694335938,
+"max": 352.29046630859375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8205,
+"big": 0,
+"mid": 3386,
+"nonfinite": 0,
+"p99": 119.48286437988281,
+"max": 395.3684997558594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8206,
+"big": 0,
+"mid": 5067,
+"nonfinite": 0,
+"p99": 127.0788803100586,
+"max": 334.4305114746094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8207,
+"big": 0,
+"mid": 10000,
+"nonfinite": 0,
+"p99": 143.78961181640625,
+"max": 225.43714904785156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8208,
+"big": 0,
+"mid": 5967,
+"nonfinite": 0,
+"p99": 130.42562866210938,
+"max": 379.750244140625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8209,
+"big": 0,
+"mid": 145,
+"nonfinite": 0,
+"p99": 101.8642578125,
+"max": 345.905517578125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8210,
+"big": 0,
+"mid": 1451,
+"nonfinite": 0,
+"p99": 95.77359771728516,
+"max": 161.1959686279297,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8211,
+"big": 0,
+"mid": 1727,
+"nonfinite": 0,
+"p99": 84.36721801757812,
+"max": 148.8330078125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8212,
+"big": 0,
+"mid": 986,
+"nonfinite": 0,
+"p99": 77.31608581542969,
+"max": 141.38177490234375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8213,
+"big": 0,
+"mid": 991,
+"nonfinite": 0,
+"p99": 84.20750427246094,
+"max": 149.49053955078125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8214,
+"big": 0,
+"mid": 231,
+"nonfinite": 0,
+"p99": 90.58927917480469,
+"max": 151.6043243408203,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8215,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.12272644042969,
+"max": 118.46835327148438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8216,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 99.39936065673828,
+"max": 118.49817657470703,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8217,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 96.1097183227539,
+"max": 117.5528335571289,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8218,
+"big": 2592,
+"mid": 0,
+"nonfinite": 0,
+"p99": 98.39234161376953,
+"max": 1925.4749755859375,
+"bigDepthMed": 0.9683575630187988,
+"bigBox": [
+706,
+1012,
+1000,
+1078
+]
+},
+{
+"seq": 8219,
+"big": 42192,
+"mid": 0,
+"nonfinite": 0,
+"p99": 14578.390625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9719997644424438,
+"bigBox": [
+96,
+876,
+1180,
+1078
+]
+},
+{
+"seq": 8220,
+"big": 0,
+"mid": 22617,
+"nonfinite": 0,
+"p99": 223.5345458984375,
+"max": 310.8074035644531,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8221,
+"big": 0,
+"mid": 16588,
+"nonfinite": 0,
+"p99": 181.45689392089844,
+"max": 275.285888671875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8222,
+"big": 0,
+"mid": 13131,
+"nonfinite": 0,
+"p99": 144.48245239257812,
+"max": 178.25144958496094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8223,
+"big": 0,
+"mid": 1072,
+"nonfinite": 0,
+"p99": 118.84574890136719,
+"max": 138.5040740966797,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8224,
+"big": 0,
+"mid": 3798,
+"nonfinite": 0,
+"p99": 124.36590576171875,
+"max": 143.22520446777344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8225,
+"big": 0,
+"mid": 2567,
+"nonfinite": 0,
+"p99": 122.54214477539062,
+"max": 139.94223022460938,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8226,
+"big": 2763,
+"mid": 31971,
+"nonfinite": 0,
+"p99": 395.0193786621094,
+"max": 854.156005859375,
+"bigDepthMed": 0.968270480632782,
+"bigBox": [
+126,
+1016,
+464,
+1078
+]
+},
+{
+"seq": 8227,
+"big": 39213,
+"mid": 0,
+"nonfinite": 0,
+"p99": 15847.283203125,
+"max": 92636.6484375,
+"bigDepthMed": 0.9719308018684387,
+"bigBox": [
+492,
+880,
+1846,
+1078
+]
+},
+{
+"seq": 8228,
+"big": 0,
+"mid": 1801,
+"nonfinite": 0,
+"p99": 120.53430938720703,
+"max": 144.9431610107422,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8229,
+"big": 0,
+"mid": 955,
+"nonfinite": 0,
+"p99": 87.48126983642578,
+"max": 162.1447296142578,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8230,
+"big": 0,
+"mid": 23478,
+"nonfinite": 0,
+"p99": 165.7075653076172,
+"max": 183.3442840576172,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8231,
+"big": 0,
+"mid": 22183,
+"nonfinite": 0,
+"p99": 182.3073272705078,
+"max": 241.39231872558594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8232,
+"big": 0,
+"mid": 26782,
+"nonfinite": 0,
+"p99": 254.87283325195312,
+"max": 461.49932861328125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8233,
+"big": 3210,
+"mid": 44129,
+"nonfinite": 0,
+"p99": 418.0003356933594,
+"max": 743.4354248046875,
+"bigDepthMed": 0.9685666561126709,
+"bigBox": [
+424,
+998,
+708,
+1078
+]
+},
+{
+"seq": 8234,
+"big": 0,
+"mid": 19757,
+"nonfinite": 0,
+"p99": 213.315673828125,
+"max": 341.7186584472656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8235,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 101.84567260742188,
+"max": 126.73892211914062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8236,
+"big": 0,
+"mid": 1391,
+"nonfinite": 0,
+"p99": 115.09193420410156,
+"max": 429.0823059082031,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8237,
+"big": 0,
+"mid": 4320,
+"nonfinite": 0,
+"p99": 122.49781799316406,
+"max": 408.44378662109375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8238,
+"big": 0,
+"mid": 6261,
+"nonfinite": 0,
+"p99": 133.12831115722656,
+"max": 204.86337280273438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8239,
+"big": 0,
+"mid": 5485,
+"nonfinite": 0,
+"p99": 129.08946228027344,
+"max": 208.81703186035156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8240,
+"big": 0,
+"mid": 1733,
+"nonfinite": 0,
+"p99": 113.28919982910156,
+"max": 425.42706298828125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8241,
+"big": 0,
+"mid": 616,
+"nonfinite": 0,
+"p99": 98.80730438232422,
+"max": 164.00393676757812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8242,
+"big": 0,
+"mid": 1698,
+"nonfinite": 0,
+"p99": 92.72145080566406,
+"max": 156.82723999023438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8243,
+"big": 0,
+"mid": 229,
+"nonfinite": 0,
+"p99": 74.2323226928711,
+"max": 133.20779418945312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8244,
+"big": 0,
+"mid": 1487,
+"nonfinite": 0,
+"p99": 82.0023193359375,
+"max": 150.1288604736328,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8245,
+"big": 0,
+"mid": 659,
+"nonfinite": 0,
+"p99": 85.4000473022461,
+"max": 151.58665466308594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8246,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 87.43968200683594,
+"max": 102.13963317871094,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8247,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 104.96581268310547,
+"max": 124.64012908935547,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8248,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.3019027709961,
+"max": 121.23753356933594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8249,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 93.96018981933594,
+"max": 115.03413391113281,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8250,
+"big": 37034,
+"mid": 8320,
+"nonfinite": 0,
+"p99": 3898.093505859375,
+"max": 24805.015625,
+"bigDepthMed": 0.9727073907852173,
+"bigBox": [
+24,
+882,
+914,
+1078
+]
+},
+{
+"seq": 8251,
+"big": 0,
+"mid": 22618,
+"nonfinite": 0,
+"p99": 211.45753479003906,
+"max": 272.5450134277344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8252,
+"big": 0,
+"mid": 26025,
+"nonfinite": 0,
+"p99": 229.1051025390625,
+"max": 337.4817199707031,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8253,
+"big": 0,
+"mid": 15912,
+"nonfinite": 0,
+"p99": 151.90296936035156,
+"max": 185.06016540527344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8254,
+"big": 0,
+"mid": 16886,
+"nonfinite": 0,
+"p99": 149.682861328125,
+"max": 200.3854522705078,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8255,
+"big": 0,
+"mid": 1815,
+"nonfinite": 0,
+"p99": 115.431884765625,
+"max": 165.38331604003906,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8256,
+"big": 0,
+"mid": 16559,
+"nonfinite": 0,
+"p99": 155.15426635742188,
+"max": 177.7113494873047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8257,
+"big": 6308,
+"mid": 36522,
+"nonfinite": 0,
+"p99": 522.9938354492188,
+"max": 1112.7359619140625,
+"bigDepthMed": 0.9687637686729431,
+"bigBox": [
+82,
+980,
+520,
+1078
+]
+},
+{
+"seq": 8258,
+"big": 42731,
+"mid": 0,
+"nonfinite": 0,
+"p99": 11476.8056640625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9728115200996399,
+"bigBox": [
+512,
+856,
+1870,
+1078
+]
+},
+{
+"seq": 8259,
+"big": 0,
+"mid": 2871,
+"nonfinite": 0,
+"p99": 119.96192932128906,
+"max": 152.253173828125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8260,
+"big": 0,
+"mid": 2224,
+"nonfinite": 0,
+"p99": 104.86641693115234,
+"max": 166.3225860595703,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8261,
+"big": 0,
+"mid": 24652,
+"nonfinite": 0,
+"p99": 187.80821228027344,
+"max": 201.31594848632812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8262,
+"big": 69,
+"mid": 39328,
+"nonfinite": 0,
+"p99": 292.09722900390625,
+"max": 505.42803955078125,
+"bigDepthMed": 0.9676308035850525,
+"bigBox": [
+542,
+1066,
+578,
+1078
+]
+},
+{
+"seq": 8263,
+"big": 0,
+"mid": 18782,
+"nonfinite": 0,
+"p99": 205.13645935058594,
+"max": 337.2778015136719,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8264,
+"big": 0,
+"mid": 17502,
+"nonfinite": 0,
+"p99": 208.9667205810547,
+"max": 259.7143859863281,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8265,
+"big": 0,
+"mid": 8470,
+"nonfinite": 0,
+"p99": 151.45164489746094,
+"max": 283.6324157714844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8266,
+"big": 0,
+"mid": 5,
+"nonfinite": 0,
+"p99": 102.09536743164062,
+"max": 128.51910400390625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8267,
+"big": 0,
+"mid": 2538,
+"nonfinite": 0,
+"p99": 100.86736297607422,
+"max": 354.88372802734375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8268,
+"big": 0,
+"mid": 6254,
+"nonfinite": 0,
+"p99": 138.55810546875,
+"max": 423.6408386230469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8269,
+"big": 0,
+"mid": 5757,
+"nonfinite": 0,
+"p99": 142.08291625976562,
+"max": 190.31893920898438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8270,
+"big": 0,
+"mid": 5732,
+"nonfinite": 0,
+"p99": 131.69046020507812,
+"max": 203.77395629882812,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8271,
+"big": 0,
+"mid": 5013,
+"nonfinite": 0,
+"p99": 127.07701110839844,
+"max": 379.3999328613281,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8272,
+"big": 0,
+"mid": 4258,
+"nonfinite": 0,
+"p99": 113.75321960449219,
+"max": 248.60337829589844,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8273,
+"big": 0,
+"mid": 6937,
+"nonfinite": 0,
+"p99": 180.26089477539062,
+"max": 205.8673095703125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8274,
+"big": 0,
+"mid": 6226,
+"nonfinite": 0,
+"p99": 160.63975524902344,
+"max": 173.052490234375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8275,
+"big": 0,
+"mid": 5012,
+"nonfinite": 0,
+"p99": 87.7364273071289,
+"max": 195.11343383789062,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8276,
+"big": 0,
+"mid": 1011,
+"nonfinite": 0,
+"p99": 87.94458770751953,
+"max": 154.22467041015625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8277,
+"big": 0,
+"mid": 917,
+"nonfinite": 0,
+"p99": 92.7721939086914,
+"max": 260.1827697753906,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8278,
+"big": 0,
+"mid": 24,
+"nonfinite": 0,
+"p99": 109.05007934570312,
+"max": 129.15809631347656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8279,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 100.56493377685547,
+"max": 121.16627502441406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8280,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 97.65519714355469,
+"max": 119.15238189697266,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8281,
+"big": 36983,
+"mid": 9187,
+"nonfinite": 0,
+"p99": 3879.595458984375,
+"max": 23717.841796875,
+"bigDepthMed": 0.9729053378105164,
+"bigBox": [
+2,
+884,
+884,
+1078
+]
+},
+{
+"seq": 8282,
+"big": 0,
+"mid": 24996,
+"nonfinite": 0,
+"p99": 220.33126831054688,
+"max": 282.53900146484375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8283,
+"big": 0,
+"mid": 26553,
+"nonfinite": 0,
+"p99": 234.65097045898438,
+"max": 346.23431396484375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8284,
+"big": 0,
+"mid": 13371,
+"nonfinite": 0,
+"p99": 145.35382080078125,
+"max": 177.4979248046875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8285,
+"big": 0,
+"mid": 16820,
+"nonfinite": 0,
+"p99": 149.91380310058594,
+"max": 201.72889709472656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8286,
+"big": 0,
+"mid": 2010,
+"nonfinite": 0,
+"p99": 117.2535171508789,
+"max": 164.8793487548828,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8287,
+"big": 0,
+"mid": 7291,
+"nonfinite": 0,
+"p99": 132.72091674804688,
+"max": 152.36534118652344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8288,
+"big": 6143,
+"mid": 37419,
+"nonfinite": 0,
+"p99": 517.2183837890625,
+"max": 1156.98095703125,
+"bigDepthMed": 0.9687584638595581,
+"bigBox": [
+72,
+978,
+518,
+1078
+]
+},
+{
+"seq": 8289,
+"big": 44915,
+"mid": 0,
+"nonfinite": 0,
+"p99": 8970.9365234375,
+"max": 92636.6484375,
+"bigDepthMed": 0.973304808139801,
+"bigBox": [
+514,
+858,
+1866,
+1078
+]
+},
+{
+"seq": 8290,
+"big": 0,
+"mid": 4142,
+"nonfinite": 0,
+"p99": 123.50306701660156,
+"max": 160.56068420410156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8291,
+"big": 0,
+"mid": 1427,
+"nonfinite": 0,
+"p99": 89.60469055175781,
+"max": 167.6136932373047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8292,
+"big": 0,
+"mid": 26149,
+"nonfinite": 0,
+"p99": 180.92333984375,
+"max": 199.62313842773438,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8293,
+"big": 0,
+"mid": 20773,
+"nonfinite": 0,
+"p99": 172.89645385742188,
+"max": 221.84591674804688,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8294,
+"big": 0,
+"mid": 17257,
+"nonfinite": 0,
+"p99": 231.77647399902344,
+"max": 419.90185546875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8295,
+"big": 2226,
+"mid": 44388,
+"nonfinite": 0,
+"p99": 387.09527587890625,
+"max": 683.1290893554688,
+"bigDepthMed": 0.9682728052139282,
+"bigBox": [
+426,
+1014,
+676,
+1078
+]
+},
+{
+"seq": 8296,
+"big": 0,
+"mid": 19369,
+"nonfinite": 0,
+"p99": 189.28875732421875,
+"max": 270.7491149902344,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8297,
+"big": 0,
+"mid": 555,
+"nonfinite": 0,
+"p99": 108.72283935546875,
+"max": 136.947021484375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8298,
+"big": 0,
+"mid": 754,
+"nonfinite": 0,
+"p99": 99.13038635253906,
+"max": 362.14447021484375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8299,
+"big": 0,
+"mid": 3956,
+"nonfinite": 0,
+"p99": 118.61052703857422,
+"max": 433.79547119140625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8300,
+"big": 0,
+"mid": 5620,
+"nonfinite": 0,
+"p99": 131.6074981689453,
+"max": 211.8974609375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8301,
+"big": 0,
+"mid": 6397,
+"nonfinite": 0,
+"p99": 133.14788818359375,
+"max": 209.55078125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8302,
+"big": 0,
+"mid": 4136,
+"nonfinite": 0,
+"p99": 124.10272979736328,
+"max": 390.3475341796875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8303,
+"big": 0,
+"mid": 1016,
+"nonfinite": 0,
+"p99": 102.34725952148438,
+"max": 187.33331298828125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8304,
+"big": 0,
+"mid": 3023,
+"nonfinite": 0,
+"p99": 99.4854736328125,
+"max": 166.31629943847656,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8305,
+"big": 0,
+"mid": 1343,
+"nonfinite": 0,
+"p99": 75.98685455322266,
+"max": 158.49339294433594,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8306,
+"big": 0,
+"mid": 451,
+"nonfinite": 0,
+"p99": 74.8228759765625,
+"max": 137.0189208984375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8307,
+"big": 0,
+"mid": 1103,
+"nonfinite": 0,
+"p99": 86.99028778076172,
+"max": 153.32855224609375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8308,
+"big": 0,
+"mid": 476,
+"nonfinite": 0,
+"p99": 85.4532241821289,
+"max": 208.6533966064453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8309,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 102.78792572021484,
+"max": 121.93499755859375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8310,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 99.13314056396484,
+"max": 118.48487091064453,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8311,
+"big": 0,
+"mid": 0,
+"nonfinite": 0,
+"p99": 93.0165023803711,
+"max": 113.64000701904297,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8312,
+"big": 2716,
+"mid": 0,
+"nonfinite": 0,
+"p99": 94.00929260253906,
+"max": 1917.768798828125,
+"bigDepthMed": 0.9683471322059631,
+"bigBox": [
+696,
+1008,
+992,
+1078
+]
+},
+{
+"seq": 8313,
+"big": 42477,
+"mid": 0,
+"nonfinite": 0,
+"p99": 14308.9267578125,
+"max": 92636.6484375,
+"bigDepthMed": 0.9720150828361511,
+"bigBox": [
+88,
+880,
+1168,
+1078
+]
+},
+{
+"seq": 8314,
+"big": 0,
+"mid": 20099,
+"nonfinite": 0,
+"p99": 209.71043395996094,
+"max": 281.7821044921875,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8315,
+"big": 0,
+"mid": 22386,
+"nonfinite": 0,
+"p99": 195.96788024902344,
+"max": 294.77587890625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8316,
+"big": 0,
+"mid": 10262,
+"nonfinite": 0,
+"p99": 138.8471221923828,
+"max": 170.13327026367188,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8317,
+"big": 0,
+"mid": 14147,
+"nonfinite": 0,
+"p99": 143.10723876953125,
+"max": 190.9375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8318,
+"big": 0,
+"mid": 1108,
+"nonfinite": 0,
+"p99": 109.41658782958984,
+"max": 157.5143280029297,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8319,
+"big": 0,
+"mid": 10618,
+"nonfinite": 0,
+"p99": 140.77145385742188,
+"max": 161.86080932617188,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8320,
+"big": 4026,
+"mid": 35514,
+"nonfinite": 0,
+"p99": 437.2327575683594,
+"max": 980.0210571289062,
+"bigDepthMed": 0.9685152173042297,
+"bigBox": [
+122,
+998,
+504,
+1078
+]
+},
+{
+"seq": 8321,
+"big": 43342,
+"mid": 0,
+"nonfinite": 0,
+"p99": 11400.7197265625,
+"max": 92636.6484375,
+"bigDepthMed": 0.9729000329971313,
+"bigBox": [
+508,
+864,
+1858,
+1078
+]
+},
+{
+"seq": 8322,
+"big": 0,
+"mid": 3415,
+"nonfinite": 0,
+"p99": 120.93826293945312,
+"max": 155.88922119140625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8323,
+"big": 0,
+"mid": 1625,
+"nonfinite": 0,
+"p99": 92.58479309082031,
+"max": 171.6390838623047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8324,
+"big": 0,
+"mid": 25229,
+"nonfinite": 0,
+"p99": 182.8583221435547,
+"max": 199.0045623779297,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8325,
+"big": 0,
+"mid": 18767,
+"nonfinite": 0,
+"p99": 170.88682556152344,
+"max": 222.68099975585938,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8326,
+"big": 0,
+"mid": 24520,
+"nonfinite": 0,
+"p99": 256.027099609375,
+"max": 465.1439514160156,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8327,
+"big": 2018,
+"mid": 43581,
+"nonfinite": 0,
+"p99": 380.72003173828125,
+"max": 668.8616943359375,
+"bigDepthMed": 0.9682726860046387,
+"bigBox": [
+424,
+1016,
+666,
+1078
+]
+},
+{
+"seq": 8328,
+"big": 0,
+"mid": 19434,
+"nonfinite": 0,
+"p99": 189.00086975097656,
+"max": 273.20648193359375,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8329,
+"big": 0,
+"mid": 130,
+"nonfinite": 0,
+"p99": 104.65487670898438,
+"max": 132.01541137695312,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8330,
+"big": 0,
+"mid": 951,
+"nonfinite": 0,
+"p99": 107.31802368164062,
+"max": 400.3312683105469,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8331,
+"big": 0,
+"mid": 3940,
+"nonfinite": 0,
+"p99": 113.47958374023438,
+"max": 411.7178955078125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8332,
+"big": 0,
+"mid": 7857,
+"nonfinite": 0,
+"p99": 144.52984619140625,
+"max": 231.5537567138672,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8333,
+"big": 0,
+"mid": 5350,
+"nonfinite": 0,
+"p99": 128.77357482910156,
+"max": 206.8070526123047,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8334,
+"big": 0,
+"mid": 5988,
+"nonfinite": 0,
+"p99": 130.4339141845703,
+"max": 414.3434143066406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8335,
+"big": 0,
+"mid": 770,
+"nonfinite": 0,
+"p99": 104.51628112792969,
+"max": 175.9229736328125,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8336,
+"big": 0,
+"mid": 2512,
+"nonfinite": 0,
+"p99": 106.32308959960938,
+"max": 174.12359619140625,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8337,
+"big": 0,
+"mid": 1421,
+"nonfinite": 0,
+"p99": 78.64066314697266,
+"max": 143.40504455566406,
+"bigDepthMed": null,
+"bigBox": null
+},
+{
+"seq": 8338,
+"big": 0,
+"mid": 1703,
+"nonfinite": 0,
+"p99": 83.65995025634766,
+"max": 153.5684814453125,
+"bigDepthMed": null,
+"bigBox": null
+}
+]

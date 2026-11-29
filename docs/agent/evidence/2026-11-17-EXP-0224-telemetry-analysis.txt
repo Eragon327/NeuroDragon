@@ -1,0 +1,18 @@
+EXP-0224 per-frame FG input telemetry at 4x (build 41def90f, fence read restored to pre-Present)
+source: docs/agent/evidence/2026-11-17-EXP-0224-game.log ([fg] tel lines, 4000 tagged frames, 63.8 s)
+
+frame time ms p1/p50/p99/p99.9 = 11.99 / 15.20 / 21.79 / 154.84, 6 long frames (no 0.8 s spacing)
+SR serial step = +1 on 3998/4000 frames, TAA serial step = +1 on 3998/4000 (two steps at world entry)
+reset=1 on 2 frames (world entry only)
+near plane = 0.025 on 3987 frames, 0.1 on the first 13 (one switch at world entry, t=1.42 s)
+camera delta d vs actual cam(k)-cam(k-1): |error| p50 0.0005, p99 0.0011, one outlier at world entry
+-> no input anomaly with a 0.8 s wall-clock period: reset, matrix/serial freshness, near and
+   camera translation submitted to SL are consistent frame to frame.
+
+Context (from 2026-11-17-EXP-0219-ghost-frames.tsv / 2026-11-17-EXP-0223-ghost-frames.tsv):
+  17.37 recording: 20 arm ghosts, frame % 48 = 26..29 over 65 s
+  18.25 recording: upper-screen ghosts at 156/347/443/539, frame % 48 = 11..12
+  real fps varies 28..55/s, so a per-frame-count defect could not stay phase-locked to 0.8 s of wall time.
+Conclusion: the trigger is not in the per-frame constants we submit. Open: Depth/MV *content* near the camera,
+  and wall-clock sources outside the mod (SL/DLSS-G pacing, driver, recorder/overlay).
+Heartbeat real fps in this run (moving camera, no recording) used as stutter check: see game log.

@@ -1,0 +1,7 @@
+EXP-0240 offline analysis of FGRec run 48756-121060593 (387 real frames, 10 s, 4x, ridden cart on a small loop)
+- camera forward constant over the run; camera origin circles (radius ~0.8 block): the cart turns under a fixed view.
+- engine MV |mv|>480 px in 61/387 frames, in bursts every 7-8 frames (each loop corner); max 92636 px; on the cart (depth median ~0.97, bottom of screen). Quiet frames p99 = 120 px.
+- seq 8289: cart pixels MV e.g. (2768,2110), (-536,20840) px; block-search flow of the same tiles <= 56 px. Hand MV = 0.
+- static pixels (0.985<depth<0.999): |camMV - engineMV| median 0.023 px using inverse(clipToPrev as sent), 51.5 px using clipToPrev as sent -> the sent matrix is prevClipToClip.
+- rule resid > max(96, |camMV|): quiet frames far-pixel flags max 0; burst frames median 39540 px flagged.
+- replacement on flagged pixels (mean luminance warp error, 160 pairs): raw .1859, zero .1603, cam .1862, clamp480 .1918; best per pair zero 71 / cam 55 / raw 21 / clamp 13.

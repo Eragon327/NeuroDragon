@@ -1,0 +1,38 @@
+EXP-0229 supplemental video review, 2026-11-17
+
+Sources: 2026-11-17-EXP-0229-video-manifest.json; original videos remain at user-provided path.
+Runtime: 2026-11-17-EXP-0229-video-game.log (second session, .27.log, NOT .26.log).
+Candidate detector: _local/scratch/analyze_exp229.py. Scores are candidates, not a total artifact count.
+Frames are zero-based. Detector tests adjacent-frame brightening/desaturation on a 64x36 grid.
+It flags genuine moving cart edges too; do not interpret all hits as displaced ghosts.
+
+Confirmed visually from candidate triplets:
+- origin.mp4: displaced cart overlay at upper screen f25/f167/f213/f262 (4 candidates verified).
+- copy.mp4: same upper overlay f105/f199 (2 candidates verified).
+- zero.mp4: no upper-screen candidate of that morphology; local cart edge smearing remains (e.g. f313).
+- zero低头.mp4: no upper-screen candidate of that morphology; pronounced local cart distortions remain
+  (e.g. f49/f98/f146). Cart visibly straddles y=0.6H in sampled frames.
+- Counts are NOT normalized effectiveness estimates: clips differ in length and view/motion.
+
+Alignment: matched short-clip frame 30 to full-video frame by 160x90 mean absolute BGR error.
+origin -> full f1137 / 19.3831s (error 1.31/255)
+copy -> full f1727 / 29.2159s (error 1.40/255)
+zero -> full f2343 / 39.4835s (error 1.53/255)
+zero低头 -> full f2944 / 49.5005s (error 1.27/255)
+Full video shows Original menu at ~16s, Copy at ~27.6s, Zero at ~38.7s.
+Log: Zero timeout 23:37:48.940; Copy requested 23:37:59.697;
+Zero requested 23:38:10.798, recorded 23:38:10.815.
+Both zero clips fall in that last Zero interval, ending before its 30-second timeout.
+During representative interval 23:38:13..31 each cadence window is exactly 4 presented/query, errors=0.
+
+Correction to prior inference:
+The earlier user observation that the upper ghost returns as the cart crosses the 40% boundary
+is not reproduced by the supplemental clip. Do NOT use that boundary claim as an established fact.
+Retain: changing only bottom-40% FG MV suppresses the observed upper displaced overlay.
+Do NOT infer: all ghosts fixed, exact per-pixel locality, correct zero MV, or engine producer proven wrong.
+Possible explanations for nonlocal effect include affected source pixels still below boundary,
+warping/dilation/history interactions, or changed view-dependent trigger; these remain hypotheses.
+
+Next: synchronized short-window capture of actual pre-FG colors, depth, original MV, FG MV,
+current/previous matrices and frame/token identities; verify units/timing and cart reprojection
+against consecutive real frames. Keep Original default; no production zero-mask workaround.

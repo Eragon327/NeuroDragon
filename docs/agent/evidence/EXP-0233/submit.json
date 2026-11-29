@@ -1,0 +1,64 @@
+{
+  "windows": [
+    "2"
+  ],
+  "matchedRecordCounts": {
+    "unmapped": 126,
+    "0x252e8be3d10": 6,
+    "0x252e8be59c0": 6,
+    "0x2528cd40710": 18,
+    "0x2529ec65d40": 3,
+    "0x2529ec67060": 3
+  },
+  "firstMatches": {
+    "unmapped": {
+      "recordLine": 6566,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8580",
+      "rtvs": 1,
+      "batch": "8415",
+      "slot": 1
+    },
+    "0x252e8be3d10": {
+      "recordLine": 6603,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8648",
+      "rtvs": 1,
+      "batch": "8415",
+      "slot": 55
+    },
+    "0x252e8be59c0": {
+      "recordLine": 6587,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8650",
+      "rtvs": 1,
+      "batch": "8415",
+      "slot": 57
+    },
+    "0x2528cd40710": {
+      "recordLine": 6585,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8658",
+      "rtvs": 0,
+      "batch": "8415",
+      "slot": 59
+    },
+    "0x2529ec65d40": {
+      "recordLine": 6589,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8710",
+      "rtvs": 3,
+      "batch": "8415",
+      "slot": 71
+    },
+    "0x2529ec67060": {
+      "recordLine": 6598,
+      "submitLine": 6621,
+      "handle": "0x2526bdc8680",
+      "rtvs": 1,
+      "batch": "8415",
+      "slot": 80
+    }
+  },
+  "unmatched": 0
+}

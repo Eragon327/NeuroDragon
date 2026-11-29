@@ -1,0 +1,14 @@
+Row-0 / last-row blend (user report on Minecraft 2026.11.17 - 21.22.37.07.mp4: row0 change = 0.45 x last-row change, R^2 0.86)
+Checked against the EXP-0225 dumps (pre-UI, pre-FG hudless, 2560x1440 R8G8B8A8, and render-res depth/MV):
+
+hudless:  r0 = a*r1 + b*last (least squares)
+  f2418 a=0.646 b=0.327 resid 4.14 | |r0-r1| 13.42 vs |r1-r2| 3.72
+  f3018 a=0.622 b=0.343 resid 3.99 | |r0-r1| 15.84 vs |r1-r2| 3.23
+  f3618 a=0.661 b=0.308 resid 4.39 | |r0-r1| 10.41 vs |r1-r2| 3.56
+  columns: |c0-c1| 2.4-2.9 vs |c1-c2| 0.9-1.2 (no horizontal wrap)
+depth / MV (render res): |r0-r1| equal to |r1-r2| (5e-5 / 0.1 px), |r0-last| large -> clean, no wrap
+
+Conclusion: the vertical wrap blend is already in the pre-FG colour, so it is not the recorder and not DLSS-G.
+It is not in FG's depth/MV, so it does not cause the minecart ghost (separate defect, 1 row).
+Our own colour passes use CLAMP samplers or Load with clamped coordinates (VvSr.cpp:470-473, SrSharpening.cpp:100-109),
+so the wrap sampling is in an engine pass after arg10 (or inside DLSS-SR) - not localised yet.

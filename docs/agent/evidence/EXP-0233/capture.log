@@ -1,0 +1,260 @@
+[2026-11-18 20:05:21.241 DBG][NeuroDragon] [fg] depth pick: gen=1 color=0x2529ec679f0 selected=0x0 candidates=0
+[2026-11-18 20:05:21.247 DBG][NeuroDragon] [fg] depth pick: gen=1 color=0x2529ec679f0 selected=0x0 candidates=0
+[2026-11-18 20:05:30.211 DBG][NeuroDragon] [vv] dsv res=0x2528a88c7f0 2560x1440 fmt=44
+[2026-11-18 20:05:30.211 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8588 resource=0x2528a88c7f0
+[2026-11-18 20:05:30.227 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc85e8 resource=0x2528a88c7f0
+[2026-11-18 20:05:30.904 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:31.425 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:31.812 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:33.701 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:33.715 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:34.186 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:34.299 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:34.352 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2528a88c7f0
+[2026-11-18 20:05:34.755 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc85e8 resource=0x2528a88c7f0
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x252e8be2060
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8648 resource=0x252e8be3d10
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8650 resource=0x252e8be59c0
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [vv] dsv res=0x2528cd40710 2048x2048 fmt=53
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8658 resource=0x2528cd40710
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8660 resource=0x2528cd40710
+[2026-11-18 20:05:37.403 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8668 resource=0x2528cd40710
+[2026-11-18 20:05:37.432 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2529ec679f0 selected=0x0 candidates=0
+[2026-11-18 20:05:37.478 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8670 resource=0x252e8be2060
+[2026-11-18 20:05:37.478 DBG][NeuroDragon] [vv] dsv res=0x2529ec67060 1920x1080 fmt=44
+[2026-11-18 20:05:37.478 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8680 resource=0x2529ec67060
+[2026-11-18 20:05:37.480 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2529ec679f0 selected=0x2529ec67060 candidates=1
+[2026-11-18 20:05:38.505 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8678 resource=0x252e8be2060
+[2026-11-18 20:05:38.542 DBG][NeuroDragon] [vv] dsv res=0x2529ec65d40 1920x1080 fmt=44
+[2026-11-18 20:05:38.542 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8710 resource=0x2529ec65d40
+[2026-11-18 20:05:38.547 IFO][NeuroDragon] [fg] depth auto: window=2 gen=2 candidates=2 delayMs=3000
+[2026-11-18 20:05:38.547 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2529ec679f0 selected=0x2529ec65d40 candidates=2
+[2026-11-18 20:05:38.551 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8413 count=1 lists= 0x2526c012700
+[2026-11-18 20:05:38.551 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8414 count=1 lists= 0x2526c00eda0
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.552 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693b140 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed1a40 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b9c620 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526768e0a0 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264139830 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b9b300 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693cdf0 handle=0x2526bdc8710 rtvs=3
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266936e50 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b96680 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25267691070 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f8f10 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264edffc0 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264edcff0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b95360 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693c460 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252684030d0 handle=0x2526bdc8680 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b9a970 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b9ec60 handle=0x2526bdc8660 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b98330 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263435aa0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed7050 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252669440b0 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266942d90 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266938170 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693fdc0 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252676906e0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b91a00 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b92390 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b92d20 handle=0x2526bdc85c8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683f3830 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b9e2d0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266935b30 handle=0x2526bdc8598 rtvs=0
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264135540 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed8370 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526768f3c0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526413b4e0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693bad0 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.553 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266939e20 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.555 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8415 count=103 lists= 0x2525e4f8580 0x2526693e110 0x2526413b4e0 0x25264edbcd0 0x2525e4f8f10 0x25263435aa0 0x2525e4fc870 0x2525e4fd200 0x25265b94040 0x2526413f7d0 0x25264141e10 0x2526413ab50 0x25264134bb0 0x252641371f0 0x2526413e4b0 0x25263433460 0x25263432140 0x25264edeca0 0x25264ed79e0 0x25264eda020 0x25263436430 0x25264ed5d30 0x252641427a0 0x25264ed8d00 0x25264ed2d60 0x25264140160 0x25265b97010 0x25264ed4080 0x25265b979a0 0x25264ed66c0 0x25265b9ff80 0x2526342f170 0x252634380e0 0x25265b99650 0x25264edf630 0x2526343a720 0x25264ede310 0x25264ed9690 0x25264ed36f0 0x2526413d190 0x2526413be70 0x25265b98cc0 0x25264eda9b0 0x2526413c800 0x25266935b30 0x2526413db20 0x25265b95cf0 0x25265b92390 0x2526693bad0 0x25264135540 0x2526768e0a0 0x25264edffc0 0x2525e4fb550 0x25264ee0950 0x25265b92d20 0x25264ed7050 0x25265b96680 0x25264139830 0x2526693b140 0x25265b9c620 0x25266938170 0x25265b9a970 0x25265b9ec60 0x252669440b0 0x2526693c460 0x25265b9b300 0x25266942d90 0x25266936e50 0x25266938b00 0x252669351a0 0x25264ed1a40 0x2526693cdf0 0x25266939e20 0x25264ed8370 0x25264edcff0 0x252683f3830 0x25265b9f5f0 0x2526693fdc0 0x25267691070 0x25265b98330 0x252684030d0 0x25264edb340 0x252676906e0 0x252669377e0 0x25267699650 0x25265b9d940 0x2526693a7b0 0x25265b936b0 0x25267695cf0 0x252683fede0 0x25265b91a00 0x25265b9e2d0 0x2526768cd80 0x25265b9cfb0 0x252683fdac0 0x25267699fe0 0x252683f7190 0x25265b95360 0x2526768ea30 0x252683f6800 0x2526768f3c0 0x25268404d80 0x24fc10475d0
+[2026-11-18 20:05:38.560 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8416 count=1 lists= 0x2526c012700
+[2026-11-18 20:05:38.560 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8417 count=1 lists= 0x2526c00eda0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b99fe0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683f41c0 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc0f63150 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25268407d50 handle=0x2526bdc8680 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683f97d0 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f25e0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc05029e0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1052b80 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fe69f8e00 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526342d4c0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25267696680 handle=0x2526bdc85c8 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265ba0910 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252684060a0 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f7260 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683f4b50 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25268402740 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526768d710 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc104cbe0 handle=0x2526bdc8710 rtvs=3
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526840b6b0 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1050ed0 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1051860 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683ef540 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25266942400 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526768c3f0 handle=0x2526bdc8660 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc104e890 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f5f40 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683fd130 handle=0x2526bdc8598 rtvs=0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25268403a60 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25267697010 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc265ac40 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1047f60 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263435110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526840a390 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc2a1b4a0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683f8e40 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.562 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252683ff770 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc08d6df0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1049c10 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.563 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1053510 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.565 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8418 count=103 lists= 0x252683ee220 0x25265b99fe0 0x25265ba0910 0x252676936b0 0x252683f8e40 0x25266942400 0x25267692d20 0x2526693d780 0x2526768fd50 0x25266939490 0x252683f11f0 0x252683f7b20 0x25267698cc0 0x25267695360 0x252683efed0 0x2526693eaa0 0x252683eebb0 0x252684086e0 0x25266943720 0x25265b949d0 0x2526693f430 0x25267691a00 0x252669410e0 0x252683fe450 0x252683fbe10 0x25267692390 0x25268400100 0x252683f0860 0x25268409a00 0x25266940750 0x25268409070 0x252683f2510 0x24fd489e570 0x252676949d0 0x252683f5e70 0x2526768b0d0 0x252683f54e0 0x2526768ba60 0x25267694040 0x25267698330 0x2525e4fe520 0x25266941a70 0x252683ed890 0x24fc104c250 0x252683fd130 0x252683faaf0 0x252683f1b80 0x2526840b6b0 0x2526768d710 0x252683f41c0 0x25268403a60 0x24fc1052b80 0x252669364c0 0x24fc2a951d0 0x25267696680 0x24fc1050ed0 0x25267697010 0x24fc1047f60 0x252684060a0 0x252683ff770 0x252683f97d0 0x24fe69f8e00 0x2526768c3f0 0x25268402740 0x24fc1051860 0x25263435110 0x24fc08d6df0 0x2526840a390 0x2525e4f0930 0x252676979a0 0x2526342d4c0 0x24fc104cbe0 0x252683ef540 0x24fc104e890 0x24fc0f63150 0x2525e4f25e0 0x252683fc7a0 0x2525e4f7260 0x252683f4b50 0x24fc265ac40 0x25268407d50 0x2525e4f3900 0x24fc1049c10 0x25268400a90 0x25268401420 0x24fc104b8c0 0x24fc0957ef0 0x252683fa160 0x252683fb480 0x2526342cb30 0x24fc2a1b4a0 0x2525e4f5f40 0x252683f2ea0 0x2526342c1a0 0x252684043f0 0x24fc104f220 0x2525e4fdb90 0x24fc1053510 0x24fc104d570 0x2525e4f4290 0x24fc05029e0 0x24fc104fbb0 0x25268405710
+[2026-11-18 20:05:38.570 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8419 count=1 lists= 0x2526c012700
+[2026-11-18 20:05:38.570 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8420 count=1 lists= 0x2526c00eda0
+[2026-11-18 20:05:38.572 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263434780 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263439d90 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264138ea0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526342e7e0 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264edd980 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526413a1c0 handle=0x2526bdc8598 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263436dc0 handle=0x2526bdc8648 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263430e20 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263439400 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed4a10 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264138510 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f2f70 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1053ea0 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263438a70 handle=0x2526bdc8660 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed53a0 handle=0x2526bdc85b0 rtvs=3
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264140af0 handle=0x2526bdc85c8 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc1050540 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264edc660 handle=0x2526bdc8668 rtvs=0
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252684073c0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252634317b0 handle=0x2526bdc8650 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x24fc10521f0 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.573 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed23d0 handle=0x2526bdc8658 rtvs=0
+[2026-11-18 20:05:38.576 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f8580 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.576 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526693e110 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.576 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4f8f10 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4fd200 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526413ab50 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264134bb0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264140160 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25265b94040 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526413f7d0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x252641371f0 handle=0x2526bdc85d8 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264edf630 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.576 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263435aa0 handle=0x2526bdc8710 rtvs=3
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526413e4b0 handle=0x2526bdc8680 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25264ed2d60 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2525e4fc870 handle=0x2526bdc85b8 rtvs=0
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x25263432140 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.577 DBG][NeuroDragon] [fg] depth record: window=2 list=0x2526342f170 handle=0x2526bdc8580 rtvs=1
+[2026-11-18 20:05:38.582 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8421 count=103 lists= 0x2525e4f12c0 0x25263434780 0x24fc10521f0 0x24fc0ad7b20 0x252684073c0 0x24fc1050540 0x25268401db0 0x2525e4f1c50 0x25268406a30 0x25263437750 0x25264135ed0 0x24fc1049280 0x24fc1046c40 0x25264134220 0x252683f84b0 0x2525e4f98a0 0x25263432ad0 0x2526840ad20 0x2525e4ff840 0x24fc104a5a0 0x2525e4f4c20 0x24fc104af30 0x25264136860 0x24fc056e6d0 0x2525e4fa230 0x2525e4f55b0 0x2525e4feeb0 0x2526343b0b0 0x2526342fb00 0x25264137b80 0x24fc06028d0 0x2525e4f68d0 0x2526413ee40 0x24fc10551c0 0x2525e4fabc0 0x24fd48a0220 0x25264133890 0x25263433df0 0x24fc1054830 0x25265b9bc90 0x24fc1055b50 0x24fc10488f0 0x25263430490 0x2526342de50 0x2526413a1c0 0x25264141480 0x2525e4f7bf0 0x25263439400 0x25264ed53a0 0x2526342e7e0 0x24fc1053ea0 0x25264138510 0x24fc104df00 0x2525e4fbee0 0x25264140af0 0x25263439d90 0x25263436dc0 0x252634317b0 0x25263430e20 0x2525e4f2f70 0x25264ed4a10 0x25264ed23d0 0x25263438a70 0x25264edc660 0x25264edd980 0x25264138ea0 0x2525e4f8580 0x2526693e110 0x2526413b4e0 0x25264edbcd0 0x2525e4f8f10 0x25263435aa0 0x2525e4fc870 0x2525e4fd200 0x25265b94040 0x2526413f7d0 0x25264141e10 0x2526413ab50 0x25264134bb0 0x252641371f0 0x2526413e4b0 0x25263433460 0x25263432140 0x25264edeca0 0x25264ed79e0 0x25264eda020 0x25263436430 0x25264ed5d30 0x252641427a0 0x25264ed8d00 0x25264ed2d60 0x25264140160 0x25265b97010 0x25264ed4080 0x25265b979a0 0x25264ed66c0 0x25265b9ff80 0x2526342f170 0x252634380e0 0x25265b99650 0x25264edf630 0x2526343a720 0x25264ede310
+[2026-11-18 20:05:38.588 DBG][NeuroDragon] [fg] depth submit: window=2 batch=8422 count=1 lists= 0x2526c012700
+[2026-11-18 20:05:38.711 DBG][NeuroDragon] [fg] depth pick: gen=2 color=0x2529ec679f0 selected=0x2529ec65d40 candidates=2
+[2026-11-18 20:05:41.576 IFO][NeuroDragon] [fg] pair capture: manifest=true frames=3081,3082
+[2026-11-18 20:05:41.634 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\31440-3081-111840468 frame=3081
+[2026-11-18 20:05:41.675 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\31440-3081-111840468 frame=3082
+[2026-11-18 20:05:51.320 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86c8 resource=0x252d4d86050
+[2026-11-18 20:05:51.320 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x252d4d86050
+[2026-11-18 20:05:51.339 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86f8 resource=0x252d4d86050
+[2026-11-18 20:05:51.361 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x252d4d86050
+[2026-11-18 20:05:51.402 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86c0 resource=0x252d4d86050
+[2026-11-18 20:05:51.423 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8700 resource=0x252d4d86050
+[2026-11-18 20:06:03.850 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86f0 resource=0x2528e0129d0
+[2026-11-18 20:06:03.850 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b0 resource=0x2528e0129d0
+[2026-11-18 20:06:03.869 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86a0 resource=0x2528e0129d0
+[2026-11-18 20:06:03.889 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b0 resource=0x2528e0129d0
+[2026-11-18 20:06:03.931 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8708 resource=0x2528e0129d0
+[2026-11-18 20:06:03.951 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86e8 resource=0x2528e0129d0
+[2026-11-18 20:06:16.499 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b0 resource=0x252e7d48120
+[2026-11-18 20:06:16.499 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8640 resource=0x252e7d48120
+[2026-11-18 20:06:16.520 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8670 resource=0x252e7d48120
+[2026-11-18 20:06:16.544 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86c0 resource=0x252e7d48120
+[2026-11-18 20:06:16.589 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86c0 resource=0x252e7d48120
+[2026-11-18 20:06:16.611 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8588 resource=0x252e7d48120
+[2026-11-18 20:06:29.572 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86a0 resource=0x2528b757090
+[2026-11-18 20:06:29.572 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8700 resource=0x2528b757090
+[2026-11-18 20:06:29.591 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x2528b757090
+[2026-11-18 20:06:29.613 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8700 resource=0x2528b757090
+[2026-11-18 20:06:29.655 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8700 resource=0x2528b757090
+[2026-11-18 20:06:29.676 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8698 resource=0x2528b757090
+[2026-11-18 20:06:42.907 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86c8 resource=0x25455751240
+[2026-11-18 20:06:42.907 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x25455751240
+[2026-11-18 20:06:42.927 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8688 resource=0x25455751240
+[2026-11-18 20:06:42.949 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x25455751240
+[2026-11-18 20:06:42.991 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x25455751240
+[2026-11-18 20:06:43.013 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86d0 resource=0x25455751240
+[2026-11-18 20:06:56.195 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8698 resource=0x2529ec67060
+[2026-11-18 20:06:56.488 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86d8 resource=0x25455751bd0
+[2026-11-18 20:06:56.488 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b8 resource=0x25455751bd0
+[2026-11-18 20:06:56.509 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86f0 resource=0x25455751bd0
+[2026-11-18 20:06:56.530 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b8 resource=0x25455751bd0
+[2026-11-18 20:06:56.574 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b8 resource=0x25455751bd0
+[2026-11-18 20:06:56.596 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86e8 resource=0x25455751bd0
+[2026-11-18 20:06:59.483 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2529ec67060
+[2026-11-18 20:07:00.287 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8698 resource=0x2529ec67060
+[2026-11-18 20:07:01.875 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x2529ec67060
+[2026-11-18 20:07:05.892 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8638 resource=0x2529ec67060
+[2026-11-18 20:07:10.476 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8690 resource=0x252e7d5cfd0
+[2026-11-18 20:07:10.476 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86a8 resource=0x252e7d5cfd0
+[2026-11-18 20:07:10.496 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8670 resource=0x252e7d5cfd0
+[2026-11-18 20:07:10.518 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86a8 resource=0x252e7d5cfd0
+[2026-11-18 20:07:10.564 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86a8 resource=0x252e7d5cfd0
+[2026-11-18 20:07:10.587 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8680 resource=0x252e7d5cfd0
+[2026-11-18 20:07:18.209 DBG][NeuroDragon] [vv] dsv res=0x254231c5cb0 2560x1440 fmt=44
+[2026-11-18 20:07:18.209 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc8680 resource=0x254231c5cb0
+[2026-11-18 20:07:19.474 DBG][NeuroDragon] [vv] dsv res=0x25421b063f0 2560x1440 fmt=44
+[2026-11-18 20:07:19.474 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b0 resource=0x25421b063f0
+[2026-11-18 20:07:20.216 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86e0 resource=0x25421b063f0
+[2026-11-18 20:07:20.660 DBG][NeuroDragon] [fg] depth view: handle=0x2526bdc86b0 resource=0x25421b063f0

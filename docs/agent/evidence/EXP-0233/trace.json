@@ -1,0 +1,25 @@
+{
+  "frame": 3081,
+  "captureLine": 8143,
+  "observedMatchingDsvs": [
+    {
+      "line": 2822,
+      "resource": "0x2529ec67060",
+      "format": 44
+    },
+    {
+      "line": 6555,
+      "resource": "0x2529ec65d40",
+      "format": 44
+    }
+  ],
+  "lastPick": {
+    "line": 7116,
+    "gen": 2,
+    "color": "0x2529ec679f0",
+    "resource": "0x2529ec65d40",
+    "count": 2
+  },
+  "recordedSceneBinds": [],
+  "note": "Creation order is not proof of scene contents. Missing binds are unknown."
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "run": "docs/agent/evidence/EXP-0244/ride",
+  "pairs": 407,
+  "rules": {
+   "raw": {
+    "flaggedPx": 0,
+    "rawWrong": 29446,
+    "repaired": 0,
+    "left": 29446,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "current": {
+    "flaggedPx": 4680326,
+    "rawWrong": 29446,
+    "repaired": 1774,
+    "left": 27672,
+    "falseKill": 1997,
+    "touched": 8502
+   },
+   "nonfinite": {
+    "flaggedPx": 45131,
+    "rawWrong": 29446,
+    "repaired": 15,
+    "left": 29431,
+    "falseKill": 21,
+    "touched": 52
+   },
+   "offscreen": {
+    "flaggedPx": 3199254,
+    "rawWrong": 29446,
+    "repaired": 738,
+    "left": 28708,
+    "falseKill": 1234,
+    "touched": 4556
+   },
+   "colour": {
+    "flaggedPx": 8555710,
+    "rawWrong": 29446,
+    "repaired": 3471,
+    "left": 25975,
+    "falseKill": 1877,
+    "touched": 13934
+   },
+   "colour-cam": {
+    "flaggedPx": 8555710,
+    "rawWrong": 29446,
+    "repaired": 1580,
+    "left": 27866,
+    "falseKill": 1722,
+    "touched": 13934
+   }
+  }
+ }
+]

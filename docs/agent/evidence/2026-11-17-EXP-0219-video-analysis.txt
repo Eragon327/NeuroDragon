@@ -1,0 +1,15 @@
+EXP-0219 recorded cadence comparison
+====================================
+source=C:\Users\Eragon\Videos\NVIDIA\Minecraft\Minecraft 2026.11.17 - 17.37.35.02.mp4
+fps=59.999379 frames=4057 duration=67.617s
+No true FG-off segment exists in this recording: 17:37:23.415 eOff was a resize and 4x resumed 0.476s later.
+Segments exclude 1s around transitions and 0.5s at recording boundaries.
+4x-before-2x: t=1.000..46.500s samples=2730
+  near-duplicate(delta<0.1)=0.44% delta<0.05=0.40%
+  percentiles=p5=5.11121, p25=6.48141, p50=7.26621, p75=8.12424, p95=9.00352
+2x: t=48.000..60.500s samples=750
+  near-duplicate(delta<0.1)=0.53% delta<0.05=0.53%
+  percentiles=p5=4.25497, p25=5.40911, p50=6.59660, p75=7.72324, p95=9.16796
+4x-after-2x: t=61.500..67.117s samples=338
+  near-duplicate(delta<0.1)=0.00% delta<0.05=0.00%
+  percentiles=p5=5.87513, p25=6.73580, p50=7.38360, p75=8.15412, p95=8.99316

@@ -1,0 +1,94 @@
+0x5eaac40 sub rsp, 0x48
+0x5eaac44 mov rax, qword ptr [rip + 0xb92f435]
+0x5eaac4b xor rax, rsp
+0x5eaac4e mov qword ptr [rsp + 0x40], rax
+0x5eaac53 mov rax, qword ptr [rcx]
+0x5eaac56 test rax, rax
+0x5eaac59 js 0x5eaae50
+0x5eaac5f je 0x5eaad75
+0x5eaac65 mov r8d, 0x3c
+0x5eaac6b xor r9d, r9d
+0x5eaac6e nop 
+0x5eaac70 cmp r9, qword ptr [rcx]
+0x5eaac73 jae 0x5eaae4b
+0x5eaac79 mov r10, qword ptr [rcx + 8]
+0x5eaac7d movss xmm0, dword ptr [r10 + r8 - 0x3c]
+0x5eaac84 movss dword ptr [rdx + r8 - 0x3c], xmm0
+0x5eaac8b movss xmm0, dword ptr [r10 + r8 - 0x38]
+0x5eaac92 movss dword ptr [rdx + r8 - 0x38], xmm0
+0x5eaac99 movss xmm0, dword ptr [r10 + r8 - 0x34]
+0x5eaaca0 movss dword ptr [rdx + r8 - 0x34], xmm0
+0x5eaaca7 movss xmm0, dword ptr [r10 + r8 - 0x30]
+0x5eaacae movss dword ptr [rdx + r8 - 0x30], xmm0
+0x5eaacb5 movss xmm0, dword ptr [r10 + r8 - 0x2c]
+0x5eaacbc movss dword ptr [rdx + r8 - 0x2c], xmm0
+0x5eaacc3 movss xmm0, dword ptr [r10 + r8 - 0x28]
+0x5eaacca movss dword ptr [rdx + r8 - 0x28], xmm0
+0x5eaacd1 movss xmm0, dword ptr [r10 + r8 - 0x24]
+0x5eaacd8 movss dword ptr [rdx + r8 - 0x24], xmm0
+0x5eaacdf movss xmm0, dword ptr [r10 + r8 - 0x20]
+0x5eaace6 movss dword ptr [rdx + r8 - 0x20], xmm0
+0x5eaaced movss xmm0, dword ptr [r10 + r8 - 0x1c]
+0x5eaacf4 movss dword ptr [rdx + r8 - 0x1c], xmm0
+0x5eaacfb movss xmm0, dword ptr [r10 + r8 - 0x18]
+0x5eaad02 movss dword ptr [rdx + r8 - 0x18], xmm0
+0x5eaad09 movss xmm0, dword ptr [r10 + r8 - 0x14]
+0x5eaad10 movss dword ptr [rdx + r8 - 0x14], xmm0
+0x5eaad17 movss xmm0, dword ptr [r10 + r8 - 0x10]
+0x5eaad1e movss dword ptr [rdx + r8 - 0x10], xmm0
+0x5eaad25 movss xmm0, dword ptr [r10 + r8 - 0xc]
+0x5eaad2c movss dword ptr [rdx + r8 - 0xc], xmm0
+0x5eaad33 movss xmm0, dword ptr [r10 + r8 - 8]
+0x5eaad3a movss dword ptr [rdx + r8 - 8], xmm0
+0x5eaad41 movss xmm0, dword ptr [r10 + r8 - 4]
+0x5eaad48 movss dword ptr [rdx + r8 - 4], xmm0
+0x5eaad4f movss xmm0, dword ptr [r10 + r8]
+0x5eaad55 movss dword ptr [rdx + r8], xmm0
+0x5eaad5b inc r9
+0x5eaad5e add r8, 0x40
+0x5eaad62 cmp rax, r9
+0x5eaad65 jne 0x5eaac70
+0x5eaad6b cmp rax, 8
+0x5eaad6f je 0x5eaae2f
+0x5eaad75 mov rcx, rax
+0x5eaad78 test al, 1
+0x5eaad7a je 0x5eaadb8
+0x5eaad7c mov rcx, rax
+0x5eaad7f shl rcx, 6
+0x5eaad83 mov dword ptr [rdx + rcx], 0x3f800000
+0x5eaad8a xorps xmm0, xmm0
+0x5eaad8d movups xmmword ptr [rdx + rcx + 4], xmm0
+0x5eaad92 mov dword ptr [rdx + rcx + 0x14], 0x3f800000
+0x5eaad9a movups xmmword ptr [rdx + rcx + 0x18], xmm0
+0x5eaad9f mov dword ptr [rdx + rcx + 0x28], 0x3f800000
+0x5eaada7 movups xmmword ptr [rdx + rcx + 0x2c], xmm0
+0x5eaadac mov dword ptr [rdx + rcx + 0x3c], 0x3f800000
+0x5eaadb4 lea rcx, [rax + 1]
+0x5eaadb8 cmp rax, 7
+0x5eaadbc je 0x5eaae2f
+0x5eaadbe lea rax, [rcx - 8]
+0x5eaadc2 shl rcx, 6
+0x5eaadc6 add rdx, rcx
+0x5eaadc9 xorps xmm0, xmm0
+0x5eaadcc movabs rcx, 0x3f8000003f800000
+0x5eaadd6 nop word ptr cs:[rax + rax]
+0x5eaade0 mov dword ptr [rdx], 0x3f800000
+0x5eaade6 movups xmmword ptr [rdx + 4], xmm0
+0x5eaadea mov dword ptr [rdx + 0x14], 0x3f800000
+0x5eaadf1 movups xmmword ptr [rdx + 0x18], xmm0
+0x5eaadf5 mov dword ptr [rdx + 0x28], 0x3f800000
+0x5eaadfc movups xmmword ptr [rdx + 0x2c], xmm0
+0x5eaae00 mov qword ptr [rdx + 0x3c], rcx
+0x5eaae04 movups xmmword ptr [rdx + 0x44], xmm0
+0x5eaae08 mov dword ptr [rdx + 0x54], 0x3f800000
+0x5eaae0f movups xmmword ptr [rdx + 0x58], xmm0
+0x5eaae13 mov dword ptr [rdx + 0x68], 0x3f800000
+0x5eaae1a movups xmmword ptr [rdx + 0x6c], xmm0
+0x5eaae1e mov dword ptr [rdx + 0x7c], 0x3f800000
+0x5eaae25 sub rdx, -0x80
+0x5eaae29 add rax, 2
+0x5eaae2d jne 0x5eaade0
+0x5eaae2f mov rcx, qword ptr [rsp + 0x40]
+0x5eaae34 xor rcx, rsp
+0x5eaae37 cmp rcx, qword ptr [rip + 0xb92f242]
+0x5eaae3e jne 0x5eaae45

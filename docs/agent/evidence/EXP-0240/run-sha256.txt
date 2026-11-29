@@ -1,0 +1,4 @@
+3280aa4a5b88ff9452031dc9090b370e18c66339301ed13da8c907a0d0a4d357 *frames.bin
+286a777eedb53b7df9c32e8b43e6d7efae1d2f377a392c4ff1aae5e1e935d769 *index.jsonl
+2a918c0dea094d2b74e4d5724e7a1a5b5023819b0f218f8cb14edf9036f37a02 *header.json
+run dir: C:\Users\Eragon\AppData\Local/Temp/NeuroDragon/FGRec/48756-121060593

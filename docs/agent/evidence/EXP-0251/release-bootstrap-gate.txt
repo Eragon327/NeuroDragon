@@ -1,0 +1,32 @@
+# tree under test
+f34bda3c1a5a1566a5100b5d2ce509797282d2c2
+855bbac8f4262782831e9fafa7a88fd7dc4d37c1
+
+# whole functional implementation is inside #ifdef TEST; release gets stubs only
+37:#ifdef TEST
+645:void installSwapChainHook(void* swapChain) {
+685:void install(std::wstring const& modDir) {
+756:void uninstall() {
+770:#else
+774:void install(std::wstring const&) {}
+775:void installSwapChainHook(void*) {}
+776:void uninstall() {}
+780:#endif
+
+# release stub block
+#else
+
+namespace neurodragon::fg::probe {
+
+void install(std::wstring const&) {}
+void installSwapChainHook(void*) {}
+void uninstall() {}
+
+} // namespace neurodragon::fg::probe
+
+#endif
+
+# init call site
+src/neurodragon/NeuroDragon.cpp:65:    fg::probe::install(getSelf().getModDir().wstring());
+src/neurodragon/fg/Flip.cpp:35:    ::neurodragon::fg::probe::installSwapChainHook(this->m_swapChain);
+src/neurodragon/fg/SwapchainProbe.cpp:149:    return neurodragon::fg::streamline::init(gModDir);

@@ -1,0 +1,27 @@
+docs/agent/evidence/EXP-0244/ride  pairs=203
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched     error
+  raw                   0     14563         0   14563          0        0     26.61
+  current         2396838     14563       942   13621       1068     4306     25.84
+  nonfinite         20405     14563         7   14556          9       21     26.62
+  offscreen       1591884     14563       408   14155        618     2284     26.44
+  colour          4259708     14563      1793   12770        995     6897     24.00
+  colour-cam      4259708     14563       795   13768        907     6897     26.15
+  photo           4556406     14563      5114    9449        626     7898     20.96
+docs/agent/evidence/EXP-0244/flick  pairs=105
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched     error
+  raw                   0     10439         0   10439          0        0     46.09
+  current          145571     10439        60   10379        106      302     45.98
+  nonfinite        143003     10439        60   10379         99      295     45.97
+  offscreen        767316     10439       488    9951        571     1524     45.61
+  colour          6751272     10439       849    9590        847     5662     44.56
+  colour-cam      6751272     10439      1980    8459        630     5662     40.74
+  photo           1133732     10439      1053    9386        571     2084     45.00
+docs/agent/evidence/EXP-0244/still  pairs=55
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched     error
+  raw                   0        28         0      28          0        0      7.15
+  current               0        28         0      28          0        0      7.15
+  nonfinite             0        28         0      28          0        0      7.15
+  offscreen             0        28         0      28          0        0      7.15
+  colour                0        28         0      28          0        0      7.15
+  colour-cam            0        28         0      28          0        0      7.15
+  photo                 0        28         0      28          0        0      7.15

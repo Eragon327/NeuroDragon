@@ -1,0 +1,56 @@
+[
+ {
+  "run": "docs/agent/evidence/EXP-0244/flick",
+  "pairs": 418,
+  "rules": {
+   "raw": {
+    "flaggedPx": 0,
+    "rawWrong": 43102,
+    "repaired": 0,
+    "left": 43102,
+    "falseKill": 0,
+    "touched": 0
+   },
+   "current": {
+    "flaggedPx": 543908,
+    "rawWrong": 43102,
+    "repaired": 298,
+    "left": 42804,
+    "falseKill": 345,
+    "touched": 1201
+   },
+   "nonfinite": {
+    "flaggedPx": 541340,
+    "rawWrong": 43102,
+    "repaired": 298,
+    "left": 42804,
+    "falseKill": 338,
+    "touched": 1194
+   },
+   "offscreen": {
+    "flaggedPx": 3593130,
+    "rawWrong": 43102,
+    "repaired": 2724,
+    "left": 40378,
+    "falseKill": 2696,
+    "touched": 7870
+   },
+   "colour": {
+    "flaggedPx": 26242931,
+    "rawWrong": 43102,
+    "repaired": 4442,
+    "left": 38660,
+    "falseKill": 4096,
+    "touched": 24960
+   },
+   "colour-cam": {
+    "flaggedPx": 26242931,
+    "rawWrong": 43102,
+    "repaired": 8560,
+    "left": 34542,
+    "falseKill": 2918,
+    "touched": 24960
+   }
+  }
+ }
+]

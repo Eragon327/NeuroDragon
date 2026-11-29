@@ -1,0 +1,22 @@
+EXP-0219 4x ghost analysis (recording C:\Users\Eragon\Videos\NVIDIA\Minecraft\Minecraft 2026.11.17 - 17.37.35.02.mp4, 60 fps, 4057 frames)
+Detector: _local/scratch/find_ghosts.py (cell brighter AND less saturated than BOTH temporal neighbours); hits in 2026-11-17-EXP-0219-ghost-frames.tsv
+
+Segments (from 2026-11-17-EXP-0219-video-analysis.txt): 4x t=1..46.5s (f60..2790), 2x t=48..60.5s (f2880..3630), 4x t>=61.5s (f3690..)
+Hits: 124 603 699 795 843 892 941 987 1083 1466 1708 1805 1900 2139 2187 2236 2378 2524 | 3675 3723 3771 3915
+  -> 22 hits, all inside 4x segments; 0 hits in the 750-frame 2x segment (Poisson P(0 | 4x rate ~5 expected) ~0.7%)
+  -> frame mod 48 = 26..29 for every hit: phase-locked 0.8 s period, i.e. one fixed generated slot, sampled by the
+     60 fps recorder when its phase aligns. A systematic per-frame defect, not random content.
+Appearance: single isolated frame; whitish translucent quad with a salmon right edge (the first-person arm colour),
+  bbox x 1720..1960 y 320..640 at 2560x1440, ~700 px above the arm. Neither neighbour contains it -> generated-frame artefact.
+
+Code reading (main @87465ce + working tree):
+  fg/Flip.cpp: inputs::presentFrame() -> presentMarker -> origin() (SL proxy Present) -> ...
+  fg/FrameInputs.cpp presentFrame(): slDLSSGGetState BEFORE origin(); stores lastPresentInputsProcessingCompletionFenceValue.
+    At that moment the "last present" is N-1, so the cached value belongs to N-1.
+  ui/Overlay.cpp executeCommandListsHook: awaitInputsFence(queue) before frame N+1's injected SR prep rewrites the
+    shared Depth/MV -> waits only for N-1's consumption; frame N's eValidUntilPresent Depth/MV are unprotected.
+  Reference RTXPT Rtxpt/Sample.cpp:2414-2419 reads the same value at the start of the next frame (after Present N),
+  and waits on it before rewriting (2867-2873, "Streamline DLSS-G guide 15.1").
+Hypothesis: at 4x DLSS-G consumes frame N's inputs later on its own queue; frame N+1's prep overwrites Depth/MV
+  mid-consumption, so a late generated frame mixes the arm's near depth/MV between two frames -> displaced arm ghost.
+  At 2x consumption finishes before the overwrite, so no ghost.

@@ -1,0 +1,151 @@
+{
+  "frame": 1932,
+  "captureLine": 15252,
+  "observedMatchingDsvs": [
+    {
+      "line": 2799,
+      "resource": "0x1e5a476a030",
+      "format": 44
+    },
+    {
+      "line": 6553,
+      "resource": "0x1e5a476d000",
+      "format": 44
+    },
+    {
+      "line": 7104,
+      "resource": "0x1e5a476ecb0",
+      "format": 44
+    }
+  ],
+  "lastPick": {
+    "line": 7117,
+    "gen": 2,
+    "color": "0x1e5a476ffd0",
+    "resource": "0x1e5a476ecb0",
+    "count": 3
+  },
+  "recordedSceneBinds": [
+    {
+      "line": 2801,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6502,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6519,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6545,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6560,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6565,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6846,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6917,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6931,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6956,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6973,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 6982,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 7017,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 7057,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 7116,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 7195,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    },
+    {
+      "line": 7212,
+      "gen": 2,
+      "color": "0x1e5a476ffd0",
+      "handle": "0x1e56ae96c58",
+      "observedResource": "0x1e5a476a030"
+    }
+  ],
+  "observedHandleReassignments": [],
+  "note": "Mappings apply at the logged bind, not necessarily at execution or capture. Missing binds are unknown."
+}

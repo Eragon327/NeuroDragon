@@ -1,0 +1,57 @@
+# DataDrivenRendererV2::generateFrame (macOS edu 1.26.32, 0x103607250), from _local/tools/ida_ddrv2_disasm.py
+# Per actor present in both frames (ids merge-walked at 0x103615e50), the previous frame's stored world matrix
+# [var_4C0 + prevIndex*64] is copied float by float into this frame's PrevWorld array [var_2F8 + index*64]. No arithmetic on the translation row (+0x30..+0x38).
+# The two PreviousTransformationData locals are rbp-0x270 (built this frame) and rbp-0x170 (last frame's), see the landing pad at 0x10361ce41.
+0x103615e45  mov     rdx, [rbp+var_3E0]
+0x103615e4c  nop     dword ptr [rax+00h]
+0x103615e50  mov     rsi, [rbp+var_290]
+0x103615e57  cmp     [rcx+rax*8], rsi
+0x103615e5b  jnb     short loc_103615E74
+0x103615e5d  inc     ebx
+0x103615e5f  inc     rax
+0x103615e62  cmp     rdx, rax
+0x103615e65  jnz     short loc_103615E50
+0x103615e67  mov     eax, dword ptr [rbp+var_3C8]
+0x103615e6d  mov     ebx, eax
+0x103615e6f  jmp     loc_10361640B
+0x103615e74  jnz     loc_10361640B
+0x103615e7a  cmp     [rbp+var_2F0], r10
+0x103615e81  jbe     loc_10361A547
+0x103615e87  mov     eax, eax
+0x103615e89  mov     rcx, rax
+0x103615e8c  shl     rcx, 6
+0x103615e90  mov     rdx, r10
+0x103615e93  shl     rdx, 6
+0x103615e97  mov     rdi, [rbp+var_4C0]
+0x103615e9e  movss   xmm0, dword ptr [rdi+rcx]
+0x103615ea3  mov     rsi, [rbp+var_2F8]
+0x103615eaa  movss   dword ptr [rsi+rdx], xmm0
+0x103615eaf  movss   xmm0, dword ptr [rdi+rcx+4]
+0x103615eb5  movss   dword ptr [rsi+rdx+4], xmm0
+0x103615ebb  movss   xmm0, dword ptr [rdi+rcx+8]
+0x103615ec1  movss   dword ptr [rsi+rdx+8], xmm0
+0x103615ec7  movss   xmm0, dword ptr [rdi+rcx+0Ch]
+0x103615ecd  movss   dword ptr [rsi+rdx+0Ch], xmm0
+0x103615ed3  movss   xmm0, dword ptr [rdi+rcx+10h]
+0x103615ed9  movss   dword ptr [rsi+rdx+10h], xmm0
+0x103615edf  movss   xmm0, dword ptr [rdi+rcx+14h]
+0x103615ee5  movss   dword ptr [rsi+rdx+14h], xmm0
+0x103615eeb  movss   xmm0, dword ptr [rdi+rcx+18h]
+0x103615ef1  movss   dword ptr [rsi+rdx+18h], xmm0
+0x103615ef7  movss   xmm0, dword ptr [rdi+rcx+1Ch]
+0x103615efd  movss   dword ptr [rsi+rdx+1Ch], xmm0
+0x103615f03  movss   xmm0, dword ptr [rdi+rcx+20h]
+0x103615f09  movss   dword ptr [rsi+rdx+20h], xmm0
+0x103615f0f  movss   xmm0, dword ptr [rdi+rcx+24h]
+0x103615f15  movss   dword ptr [rsi+rdx+24h], xmm0
+0x103615f1b  movss   xmm0, dword ptr [rdi+rcx+28h]
+0x103615f21  movss   dword ptr [rsi+rdx+28h], xmm0
+0x103615f27  movss   xmm0, dword ptr [rdi+rcx+2Ch]
+0x103615f2d  movss   dword ptr [rsi+rdx+2Ch], xmm0
+0x103615f33  movss   xmm0, dword ptr [rdi+rcx+30h]
+0x103615f39  movss   dword ptr [rsi+rdx+30h], xmm0
+0x103615f3f  movss   xmm0, dword ptr [rdi+rcx+34h]
+0x103615f45  movss   dword ptr [rsi+rdx+34h], xmm0
+0x103615f4b  movss   xmm0, dword ptr [rdi+rcx+38h]
+0x103615f51  movss   dword ptr [rsi+rdx+38h], xmm0
+0x103615f57  movss   xmm0, dword ptr [rdi+rcx+3Ch]

@@ -1,0 +1,34 @@
+EXP-0213 full-log review
+========================
+
+User result (verbatim): 好了
+Runtime DLL: sha256 6836eecf3080c95e
+Full raw log: docs/agent/evidence/2026-11-17-EXP-0213-multiplier-matrix-full.log
+Saved config: docs/agent/evidence/2026-11-17-EXP-0213-config.json
+
+Confirmed by the full raw log:
+- 16:25:21.031 requested 2x: frames=1, max=6, options=0, reflex=0, accepted=1.
+- 16:25:26.273 actual presented=2.
+- 16:25:43.019 requested 3x: frames=2, accepted=1.
+- 16:25:48.373 actual presented=3.
+- 16:25:55.241 requested 4x: frames=3, accepted=1.
+- 16:26:02.785 actual presented=4.
+- 16:26:33.770 requested 5x: frames=4, accepted=1.
+- 16:26:35.247 actual presented=5.
+- 16:26:48.663 requested 6x: frames=5, accepted=1.
+- 16:26:53.753 actual presented=6.
+- 16:27:17.591 returned to 4x: frames=3, accepted=1.
+- 16:27:30.563 actual presented=4.
+- 16:27:39.491 normal eOff transition: accepted=0, restored=0.
+- Valid Depth/MV input and SR heartbeat continue throughout the matrix.
+- Saved config is version 9 with fg.enabled=true and fg.multiplier=4.
+
+Why the automated run failed:
+1. The anchored smoke did not switch to 2026-11-17.10.log until 16:26:10, so its saved increment omitted the earlier 2x/3x/first-4x transitions. The complete raw file contains all of them.
+2. The profile incorrectly used max=5 for the multiplier cap. The transition field is a total multiplier, so numFramesToGenerateMax=5 correctly becomes max=6.
+3. The profile required the options-readback frames field to change. This Streamline version leaves that readback at frames=1; accepted transitions and numFramesActuallyPresented are the authoritative checks, as they already were for mode readback.
+4. The forbidden accepted=0 pattern also matched the intended eOff transition. It is now limited to mode=1 failures.
+
+Next:
+- Replay the complete raw log against the corrected profile.
+- Do not change runtime code and do not ask the user to repeat the matrix.

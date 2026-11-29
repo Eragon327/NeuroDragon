@@ -1,0 +1,3 @@
+[2026-11-18 18:59:25.559 IFO][NeuroDragon] [fg] pair capture: manifest=true frames=2556,2557
+[2026-11-18 18:59:25.631 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\20492-2556-107864375 frame=2556
+[2026-11-18 18:59:25.690 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\20492-2556-107864375 frame=2557

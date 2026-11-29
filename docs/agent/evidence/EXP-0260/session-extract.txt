@@ -1,0 +1,30 @@
+# EXP-0260 in-game session, derived from 2026-11-29.17.log sha256 a505746b88f8c3f310cce9536516ac9ec1bcacc824c59c768d6a9224e4aa424b
+# kept verbatim: build load line, DLSS_G transitions, prevworld summary series, shutdown
+[2026-11-29 19:15:28.962 IFO][CrashLogger] CrashLogger 启用成功
+[2026-11-29 19:15:29.157 IFO][LeviLamina] 正在加载 NeuroDragon v0.1.0
+[2026-11-29 19:15:40.614 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-11-29 19:15:41.452 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-29 19:15:41.457 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-29 19:15:41.474 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-29 19:15:41.480 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-29 19:15:41.641 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-29 19:15:50.610 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-11-29 19:15:54.118 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-11-29 19:16:00.614 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1043 flips=20 moved=265 stepMatch=263 applied=1471 rejected=0 pivots=19 unmapped=0
+[2026-11-29 19:16:10.621 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1287 flips=51 moved=740 stepMatch=736 applied=2253 rejected=0 pivots=51 unmapped=0
+[2026-11-29 19:16:20.622 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=977 flips=43 moved=1228 stepMatch=1224 applied=1953 rejected=0 pivots=43 unmapped=0
+[2026-11-29 19:16:30.626 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=975 flips=50 moved=1716 stepMatch=1712 applied=1951 rejected=0 pivots=50 unmapped=0
+[2026-11-29 19:16:40.644 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=972 flips=47 moved=2202 stepMatch=2198 applied=1944 rejected=0 pivots=47 unmapped=0
+[2026-11-29 19:16:50.649 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=967 flips=49 moved=2641 stepMatch=2636 applied=1933 rejected=0 pivots=49 unmapped=0
+[2026-11-29 19:17:00.645 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1015 flips=46 moved=3068 stepMatch=3062 applied=1973 rejected=0 pivots=46 unmapped=0
+[2026-11-29 19:17:10.640 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=748 flips=47 moved=3236 stepMatch=3230 applied=2051 rejected=0 pivots=47 unmapped=0
+[2026-11-29 19:17:20.646 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1043 flips=45 moved=3635 stepMatch=3627 applied=2899 rejected=0 pivots=45 unmapped=0
+[2026-11-29 19:17:30.653 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1584 flips=44 moved=4092 stepMatch=4084 applied=3412 rejected=0 pivots=44 unmapped=0
+[2026-11-29 19:17:40.657 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1443 flips=41 moved=4544 stepMatch=4536 applied=3251 rejected=0 pivots=41 unmapped=0
+[2026-11-29 19:17:50.673 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1607 flips=43 moved=4987 stepMatch=4979 applied=3375 rejected=0 pivots=43 unmapped=0
+[2026-11-29 19:18:00.672 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=1780 flips=47 moved=5432 stepMatch=5424 applied=3560 rejected=0 pivots=47 unmapped=0
+[2026-11-29 19:18:10.680 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=480 flips=11 moved=5552 stepMatch=5543 applied=960 rejected=0 pivots=11 unmapped=0
+[2026-11-29 19:18:20.684 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=0 flips=0 moved=5552 stepMatch=5543 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-11-29 19:18:22.053 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-11-29 19:18:23.713 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload begin
+[2026-11-29 19:18:24.453 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload result=0

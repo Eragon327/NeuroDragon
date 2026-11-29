@@ -1,0 +1,15 @@
+EXP-0247 offline analysis (scripts: exp247.py, exp247k.py next to this file; fits by scripts/analysis/fg_actor_pose.py,
+depth 0.985..0.9985, stored rows 100..300 to keep the held item out). Empty minecart on the small loop, ~4.5 blocks away.
+
+still  (camera step 0): 417/417 frames one exact rigid transform, all pure yaw (tilt < 1 deg)
+  yaw/frame median 8.2 (p90 18.4); |yaw| > 150 in 39 frames (pairs every ~32 frames plus singles)
+  world step/frame median 0.154 block
+  colour error on cart px: through engine MV 0.0115 | not moving 0.0480 ; engine MV better in 393/417 frames
+strafe (camera step median 0.097): 315/402 frames exact rigid & >90% explained, all pure yaw
+  yaw/frame median 8.7 ; |yaw| > 150 in 38 frames
+  world step/frame median 0.190 (camera moving 0.189, n=217 | camera still 0.152, n=62)
+  colour error on cart px: through engine MV 0.0447 | not moving 0.0537 | camera-only 0.0479
+  regression over 279 ordinary frames, engine-implied world step = true step + k * cameraStep (true step is
+  independent of the strafing): k = 1.063, bootstrap 5-95% 0.852 .. 1.270
+For comparison, EXP-0244 ride: 47 no-rotation frames, engine-implied world step = 0 where the true step equals the
+camera's, i.e. the same one-camera-step error (advance median -0.03).

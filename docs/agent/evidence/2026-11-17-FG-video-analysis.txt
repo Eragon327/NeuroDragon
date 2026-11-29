@@ -1,0 +1,29 @@
+FG recording cadence analysis
+===========================
+source=C:\Users\Eragon\Videos\NVIDIA\Minecraft\Minecraft 2026.11.17 - 16.46.57.01.mp4
+fps=60.001686 frames=3749 duration=62.482s
+metric=mean absolute luma delta on a 248x128 crop excluding HUD/top/bottom bars
+percentiles=p1=0.00049, p5=0.00357, p10=0.01266, p25=0.06172, p50=3.63907, p75=4.51271, p90=5.28995, p95=5.61944, p99=6.27951
+below-threshold-percent=0.01=8.80%, 0.05=23.05%, 0.1=33.80%, 0.25=33.88%, 0.5=35.09%
+longest runs with delta<0.1 (near-duplicate frames):
+  12 frames, 0.200s, frames 2994..3005, t=49.899..50.082s
+  12 frames, 0.200s, frames 2257..2268, t=37.616..37.799s
+  12 frames, 0.200s, frames 918..929, t=15.300..15.483s
+  12 frames, 0.200s, frames 411..422, t=6.850..7.033s
+  12 frames, 0.200s, frames 7..18, t=0.117..0.300s
+  11 frames, 0.183s, frames 3580..3590, t=59.665..59.832s
+  11 frames, 0.183s, frames 3497..3507, t=58.282..58.448s
+  11 frames, 0.183s, frames 3411..3421, t=56.848..57.015s
+  11 frames, 0.183s, frames 3247..3257, t=54.115..54.282s
+  11 frames, 0.183s, frames 3223..3233, t=53.715..53.882s
+  11 frames, 0.183s, frames 3162..3172, t=52.699..52.865s
+  11 frames, 0.183s, frames 2833..2843, t=47.215..47.382s
+  11 frames, 0.183s, frames 2587..2597, t=43.115..43.282s
+  11 frames, 0.183s, frames 2564..2574, t=42.732..42.899s
+  11 frames, 0.183s, frames 2174..2184, t=36.232..36.399s
+  11 frames, 0.183s, frames 2092..2102, t=34.866..35.032s
+  11 frames, 0.183s, frames 1674..1684, t=27.899..28.066s
+  11 frames, 0.183s, frames 1339..1349, t=22.316..22.483s
+  11 frames, 0.183s, frames 1005..1015, t=16.750..16.916s
+  11 frames, 0.183s, frames 982..992, t=16.366..16.533s
+This metric measures recorded visual cadence, not the game's Present counter or FG quality by itself.

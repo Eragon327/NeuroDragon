@@ -1,0 +1,22 @@
+User run on build 41def90f (EXP-0223 fence change rolled back), 4x, recording
+C:\Users\Eragon\Videos\NVIDIA\Minecraft\Minecraft 2026.11.17 - 20.57.21.06 - Trim.mp4 (58.3 fps, 573 frames)
+User: "已完成，录屏卡顿已消失，鬼影还在"
+On-screen FPS overlay: 168 / 100 (1%L) -> recording stutter gone after the rollback, so the EXP-0221/0223
+post-Present fence read was the stutter source (confirmed both ways).
+
+find_ghosts.py (same parameters as the EXP-0219 baseline): 2026-11-17-41def90f-ghost-frames.tsv
+  strong hits, all in the upper screen: f26 (score 1096), f445 (931), f491 (957); 445->491 = 46 frames ~0.79 s
+What the frames show (2026-11-17-41def90f-ghost-445-zoom.png, -491-bottom.png):
+  - ghost frame i: a large whitish, translucent smear in the upper half of the screen
+  - real frames i+1.. : a white block next to the player's feet slides in from the lower-left edge
+    (f492..497), i.e. the ghost is that near-camera geometry drawn ~900 px too high one frame early
+  - same pattern as 17.37 (first-person arm copied ~700 px up) and 18.25 (rail at the feet copied to the top left)
+Common factor across all three recordings: only geometry very close to the camera (arm, blocks at the feet,
+  geometry entering from the bottom edge) is displaced; far scenery is fine.
+
+Code fact: FG Depth/MV = VvSr prep output; MV = engine arg11 .zw (negated x, * render size), not reconstructed.
+Hypothesis for the next experiment: the engine's motion vectors (and/or depth) for near-camera / first-person
+  geometry are not valid camera->previous vectors (the hand pass does not write them, or they are huge/clamped
+  for near-plane geometry). DLSS-SR tolerates this through history rejection; DLSS-G warps by them.
+Next evidence: one-shot readback of depthR32 + mvRg32 on a tagged 4x frame; compare MV/depth statistics in the
+  arm region (screen-static, expected MV ~0) against the background.

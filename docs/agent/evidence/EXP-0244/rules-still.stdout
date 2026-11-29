@@ -1,0 +1,9 @@
+docs/agent/evidence/EXP-0244/still  pairs=55
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched     error
+  raw                   0        28         0      28          0        0      7.15
+  current               0        28         0      28          0        0      7.15
+  nonfinite             0        28         0      28          0        0      7.15
+  offscreen             0        28         0      28          0        0      7.15
+  colour                0        28         0      28          0        0      7.15
+  colour-cam            0        28         0      28          0        0      7.15
+  photo                 0        28         0      28          0        0      7.15

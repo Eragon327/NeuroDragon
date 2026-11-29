@@ -1,0 +1,9 @@
+../../docs/agent/evidence/EXP-0250/strafe-fix  pairs=152
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched     error
+  raw                   0      4075         0    4075          0        0     17.85
+  current          117791      4075        45    4030        161      363     17.88
+  nonfinite             0      4075         0    4075          0        0     17.85
+  offscreen             0      4075         0    4075          0        0     17.85
+  colour           250008      4075       268    3807          3      359     17.71
+  colour-cam       250008      4075       389    3686          7      359     17.65
+  photo            337377      4075       815    3260          0      402     17.30

@@ -1,0 +1,8 @@
+docs/agent/evidence/EXP-0244/flick  pairs=418
+  rule          flaggedPx  rawWrong  repaired    left  falseKill  touched
+  raw                   0     43102         0   43102          0        0
+  current          543908     43102       298   42804        345     1201
+  nonfinite        541340     43102       298   42804        338     1194
+  offscreen       3593130     43102      2724   40378       2696     7870
+  colour         26242931     43102      4442   38660       4096    24960
+  colour-cam     26242931     43102      8560   34542       2918    24960

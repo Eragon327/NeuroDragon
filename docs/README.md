@@ -43,7 +43,7 @@ docs/
 | [specs/sr.md](specs/sr.md) | SR | 引擎 DLSS 的三层分辨率、内部分辨率、模型预设与重建、RCAS 锐化、截图、读数与待办 |
 | [specs/ui.md](specs/ui.md) | UI / 设置 | Present 钩子 + D3D11On12 面板、输入吞噬、draft 配置语义、监控与拆分计划；§8.1 为 VV 线 UI 收口的短期清单 |
 | [specs/trp.md](specs/trp.md) | 对照与选型 | TRP 0.5.3 的 SR/NR 功能全表、我们已有/缺什么、代价、不做与原因 |
-| [specs/fg.md](specs/fg.md) | FG（阶段 3） | VV + DLSS-G 固定 2x；pre-UI 输入、UI 后 P6 dispatch、交换链与 F0–F4 实施验收 |
+| [specs/fg.md](specs/fg.md) | FG（阶段 3） | VV + DLSS-G 2–6x；pre-UI 输入、UI 后 P6 dispatch、倍率配置与 F0–F4/C0–C5 验收 |
 | [decisions/0001-taau-insertion-point.md](decisions/0001-taau-insertion-point.md) | ADR | 接入点选「包住 `taau`」，不是「在帧图里找缝」 |
 | [decisions/0002-no-kernel-patching.md](decisions/0002-no-kernel-patching.md) | ADR | 不做 `.trpk` / INT8 / MFG 这类对驱动内核的逆向 patch |
 | [decisions/0003-docs-layout.md](decisions/0003-docs-layout.md) | ADR | 文档改版：specs / decisions / research / archive 与六条规则 |

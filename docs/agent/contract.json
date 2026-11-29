@@ -1,52 +1,46 @@
 {
-  "goal": "FG：VV + DLSS-G 固定 2x（Streamline，UI 后 dispatch，F0→F4）",
+  "goal": "FG 正式功能：公开 Streamline 接口下的 2–6x 倍率选择、运行时切换、配置持久化、无明显画质 bug（含 4x 矿车拐弯鬼影）与完整回归",
   "criteria": [
     {
-      "id": "FG-S0",
+      "id": "FG-C0",
       "stage": 2,
       "kind": "stage",
-      "text": "F0 探针在 TEST 构建中编译并安装，release 不含该探针；flow.py verify 通过"
+      "text": "C0：TEST 构建记录 DLSS-G numFramesToGenerateMax、运行库版本和当前倍率，release 行为不回退，flow.py verify 通过"
     },
     {
-      "id": "FG-F0a",
+      "id": "FG-C1",
       "stage": 3,
       "kind": "stage",
-      "text": "F0-a：latest.log 证明 factory 钩子先于游戏第一次 CreateDXGIFactory/CreateSwapChainForHwnd 命中，且记录完整 desc 与调用模块"
+      "text": "C1：FG 倍率配置默认 2x，合法范围 2–6x，旧配置兼容；应用与保存默认的语义和现有面板一致"
     },
     {
-      "id": "FG-F0b",
-      "stage": 3,
-      "kind": "stage",
-      "text": "F0-b：同帧两张 dump 证明取得 tonemap 后、全部 UI 前的最终 LDR hudless（无 HUD/文字，色彩与最终帧一致）"
-    },
-    {
-      "id": "FG-F1",
-      "stage": 3,
-      "kind": "stage",
-      "text": "F1：Streamline 初始化并包装游戏交换链（DLSSG=eOff），面板/截图/F11/Resize/全屏无新错误，VV SR 输出不变"
-    },
-    {
-      "id": "FG-F2",
+      "id": "FG-C2",
       "stage": 4,
       "kind": "stage",
-      "text": "F2：Depth/MV/Hudless 每帧 tag 成功，SL 常量来自 TAA 快照，FG 仍关闭，SR 输出不变"
+      "text": "C2：面板提供中英文倍率选择，只启用运行时支持的倍率，并显示设备上限、当前生效倍率和不可用状态；面板显示由 [ui] fg panel 日志断言，不靠截图"
     },
     {
-      "id": "FG-F3",
+      "id": "FG-C3",
       "stage": 5,
       "kind": "stage",
-      "text": "F3：固定 2x 开启，日志显示实际呈现 2 帧；HUD 不随生成帧扭曲；关闭后立即恢复原始 Present"
+      "text": "C3：无需重启即可在本机支持的各倍率间切换；日志确认请求值、Streamline 接受值和实际呈现帧数一致，失败时回退而不伪报成功"
     },
     {
-      "id": "FG-F4",
+      "id": "FG-C5",
+      "stage": 5,
+      "kind": "stage",
+      "text": "C5：无明显画质 bug：4x 下坐矿车直行与拐弯、站立快速转视角、低头近景均无可见鬼影/拖影/HUD 扭曲；根因须由帧对 MV/颜色重投影或等价原始证据定位，修复进 release 路径，不靠固定区域置零等掩盖手段"
+    },
+    {
+      "id": "FG-C4",
       "stage": 6,
       "kind": "final",
-      "text": "F4：fg.md §7 验收矩阵全部通过，直通/回退路径有日志证据"
+      "text": "C4：正式 FG 功能通过倍率切换、2x 回归、FG 开关、菜单直通、Resize、截图、缺失运行库回退、持续运行与正常退出验收，且 C5 的画质场景复核无明显 bug，文档和交付状态同步"
     }
   ],
   "out_of_scope": [
-    "MFG/多倍帧|动态倍率|FSR-FG/XeFG|RT 线|驱动内核补丁/.trpk/INT8|除用户明确要求的 jitter 持久化与默认 Engine 外的 NR/SR 功能改动|发布与打包"
+    "驱动内核补丁/.trpk/INT8/MFG解锁|绕过numFramesToGenerateMax|动态自动倍率|FSR-FG/XeFG|RT线|除FG正式功能外的NR/SR改动|发布与打包"
   ],
   "stage": 6,
-  "updated": "2026-11-15T19:47:14.281+08:00"
+  "updated": "2026-11-18T21:52:29.635+08:00"
 }

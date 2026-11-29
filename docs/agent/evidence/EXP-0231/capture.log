@@ -1,0 +1,8 @@
+[2026-11-18 19:36:00.696 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-18 19:36:00.702 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-18 19:36:00.710 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-18 19:36:00.714 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-18 19:36:00.719 DBG][NeuroDragon] [vvsr] sr pick: render=1920x1080 colourTargets=0 fmt26=0 depthTargets=0
+[2026-11-18 19:39:27.376 IFO][NeuroDragon] [fg] pair capture: manifest=true frames=10421,10422
+[2026-11-18 19:39:27.457 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\25968-10421-110266250 frame=10421
+[2026-11-18 19:39:27.520 IFO][NeuroDragon] [fg] pair readback: complete=1 directory=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\FGPairs\25968-10421-110266250 frame=10422

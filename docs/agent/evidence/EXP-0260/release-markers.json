@@ -1,0 +1,59 @@
+{
+  "source": {
+    "bool compensateOffset(": [
+      {
+        "line": 272,
+        "depth": 0
+      }
+    ],
+    "bool rigidTranslation(": [
+      {
+        "line": 231,
+        "depth": 0
+      }
+    ],
+    "bool pivotOn()": [
+      {
+        "line": 282,
+        "depth": 0
+      }
+    ],
+    "compensateOffset(w, saved, m)": [
+      {
+        "line": 372,
+        "depth": 0
+      }
+    ]
+  },
+  "builds": {
+    "test": {
+      "path": "docs/agent/evidence/EXP-0260/NeuroDragon-test.dll",
+      "size": 1502720,
+      "sha256": "9a949518e93d2331e3c947d435fa3b6de474fe593bfde9d8e79332a3494ceab5",
+      "release_markers": {
+        "pivots=": 1,
+        "unmapped=": 1
+      },
+      "test_markers": {
+        "turnPose:": 1,
+        "turnPalette:": 1,
+        "prevworld offset: applied": 1
+      }
+    },
+    "release": {
+      "path": "docs/agent/evidence/EXP-0260/NeuroDragon-release.dll",
+      "size": 1273344,
+      "sha256": "b9b75e4d442932235dddb40ba3a1cca892d4b58758968e65810d471277245800",
+      "release_markers": {
+        "pivots=": 1,
+        "unmapped=": 1
+      },
+      "test_markers": {
+        "turnPose:": 0,
+        "turnPalette:": 0,
+        "prevworld offset: applied": 0
+      }
+    }
+  },
+  "failures": []
+}

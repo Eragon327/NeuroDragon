@@ -1,0 +1,12 @@
+strafe-fix frames 454 ordinary 450
+  mean world step (x,z) [0.0034 0.0035]  mean camera step [ 0.0001 -0.0027]  |camera step| median 0.088
+  k = sum(step.delta)/sum(delta.delta) = -0.013  (bootstrap 5-95%: -0.165 .. 0.134)
+  step length: camera moving median 0.129 (n=377) | camera still median 0.129 (n=73)
+===== strafe-fix frames fitted 454 exact rigid & >90% explained: 454
+  yaw/frame: median 7.9 p10 -0.0 p90 19.9 ; |yaw|>150: 0 ; tilt<1deg: 454/454
+  horizontal world step/frame (blocks): median 0.129 p10 0.073 p90 0.397 std 0.164 ; vertical median -0.0017
+  camera step median 0.089
+  colour error on cart px: through engine MV 0.0208 | not moving 0.0627 | camera-only 0.0590  (medians over frames)
+  frames where engine MV explains the cart better than "not moving": 412/454
+  while strafing: corr(step length, cos(angle step vs camera step)) = 0.05 over 378 frames
+  half-turn frames seq: []

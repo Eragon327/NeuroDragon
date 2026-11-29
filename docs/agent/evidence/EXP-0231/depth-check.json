@@ -1,0 +1,30 @@
+[
+  {
+    "frame": 2556,
+    "min": 0.969330906867981,
+    "max": 1.0,
+    "nonFar": 1905034,
+    "nearRoiMedianMotion": 52.77809067258247
+  },
+  {
+    "frame": 2557,
+    "min": 0.9693239331245422,
+    "max": 1.0,
+    "nonFar": 1902275,
+    "nearRoiMedianMotion": 58.54853672244796
+  },
+  {
+    "frame": 10421,
+    "min": 1.0,
+    "max": 1.0,
+    "nonFar": 0,
+    "nearRoiMedianMotion": 145.89272767437524
+  },
+  {
+    "frame": 10422,
+    "min": 1.0,
+    "max": 1.0,
+    "nonFar": 0,
+    "nearRoiMedianMotion": 162.13578324055368
+  }
+]

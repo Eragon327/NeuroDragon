@@ -1,0 +1,71 @@
+[
+ {
+  "run": "../../docs/agent/evidence/EXP-0250/strafe-fix",
+  "pairs": 152,
+  "rules": {
+   "raw": {
+    "flaggedPx": 0,
+    "rawWrong": 4075,
+    "repaired": 0,
+    "left": 4075,
+    "falseKill": 0,
+    "touched": 0,
+    "error": 2713.4736767803543
+   },
+   "current": {
+    "flaggedPx": 117791,
+    "rawWrong": 4075,
+    "repaired": 45,
+    "left": 4030,
+    "falseKill": 161,
+    "touched": 363,
+    "error": 2718.2199997408643
+   },
+   "nonfinite": {
+    "flaggedPx": 0,
+    "rawWrong": 4075,
+    "repaired": 0,
+    "left": 4075,
+    "falseKill": 0,
+    "touched": 0,
+    "error": 2713.4736767803543
+   },
+   "offscreen": {
+    "flaggedPx": 0,
+    "rawWrong": 4075,
+    "repaired": 0,
+    "left": 4075,
+    "falseKill": 0,
+    "touched": 0,
+    "error": 2713.4736767803543
+   },
+   "colour": {
+    "flaggedPx": 250008,
+    "rawWrong": 4075,
+    "repaired": 268,
+    "left": 3807,
+    "falseKill": 3,
+    "touched": 359,
+    "error": 2692.250508853868
+   },
+   "colour-cam": {
+    "flaggedPx": 250008,
+    "rawWrong": 4075,
+    "repaired": 389,
+    "left": 3686,
+    "falseKill": 7,
+    "touched": 359,
+    "error": 2682.402963727171
+   },
+   "photo": {
+    "flaggedPx": 337377,
+    "rawWrong": 4075,
+    "repaired": 815,
+    "left": 3260,
+    "falseKill": 0,
+    "touched": 402,
+    "error": 2630.0932557981
+   }
+  }
+ }
+]
