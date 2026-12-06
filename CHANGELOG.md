@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 功能（2026-11-29：DLSS 帧生成 2–6x）
+
+- **帧生成正式可用**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 合成之后、原始 Present 之前
+  dispatch；菜单、加载、Resize、缺有效世界输入的帧一律直通。日志逐次记录
+  `requested/accepted/rollback/restored` 与实际呈现帧数（`presented=`），本次运行 2x/3x/4x/5x/6x
+  全部 `accepted=1`、`presented` 分别为 2/3/4/5/6（EXP-0214）。
+- **面板与配置**：新增「帧生成」页——开关、倍率下拉（只列运行时支持的档位，`max` 由
+  `numFramesToGenerateMax+1` 决定，本机 6x）、设备上限与当前生效值；未接入时下拉禁用并显示
+  `unavailable`。配置升到 v9，新增 `fg.multiplier`（默认 2x，越界回退 2x，旧文件由现有加载路径
+  补齐），「保存为默认」后重启仍生效（EXP-0213/0215）。
+- **缺运行库时直通**：没有 `fg-runtime/sl.interposer.dll` 时面板显示「未接入」、日志标
+  `reason=exports-missing`，游戏与超分照常，不伪报已生效（EXP-0217/0251）。
+- **4x 骑乘拐弯残影已修**：根因是半圈翻转帧用了**上一帧**的车体变换，MV 端点偏 283–335 存储像素；
+  用骨骼两段 span + World 组合定量复现后，把骨矩阵的水平偏移补回 `PrevWorld`，同弯 A/B 无可见残影
+  （EXP-0255/0256/0258/0259）。补偿在 release 路径（不是 TEST-only），守卫按骨骼结构判定，
+  不用机型魔数；实机 4x 约 148 s、翻转 584 次补偿 583 次、守卫未命中 0（EXP-0260）。
+- 已知：请求被运行时**拒绝**后的回退路径在本机没有实机样本——能力上限内 2–6x 全部被接受，
+  `rollback=1` 只有代码路径，日志字段按原样记录（[spec §4.2](docs/specs/fg.md)）。
+
 ### 修复（2026-10-29：VV 画面抖动 = 喂给 DLSS 的 jitter）
 
 - **VV 下不再把 TAA 的亚像素 jitter 交给 DLSS**（默认 0）。世界帧**没有**按

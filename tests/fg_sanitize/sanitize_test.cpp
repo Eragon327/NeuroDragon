@@ -130,6 +130,9 @@ int main() {
 
     // Row vectors: clip' = clip * M shifts NDC x by 0.3125 = 300 px at W = 1920.
     float pan[16] = {1,0,0,0, 0,1,0,0, 0,0,1,0, 300.0f * 2.0f / W,0,0,1};
+    // EXP-0251 made the pass opt-in, so a harness that never enables it would read the
+    // untouched input back and "fail" forever. Enable it for this run.
+    s::setEnabled(true);
     void* out = nullptr;
     for (unsigned frame = 0; frame < 7; ++frame) {
         alloc->Reset();

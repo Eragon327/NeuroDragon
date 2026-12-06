@@ -24,6 +24,10 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
   或**放大后**（处理输出分辨率，约 9.8 ms @2560×1440，画面更完整但更贵）。
 - **超分控制**：内部分辨率 33 / 50 / 58 / 66 / 100（跟随引擎或指定），DLSS 模型预设
   默认 / E / F / J / K / L / M，应用即重建，不需要重进世界。
+- **帧生成（FG）**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 之后、原始 Present 之前 dispatch。
+  面板「帧生成」页可选 **2–6x**（只列运行时实际支持的档位），显示设备上限与当前生效倍率，
+  未接入时置灰显示 `unavailable`。菜单、加载、Resize、缺有效世界输入时直通。
+  需要自备 Streamline 运行时（见「安装」第 5 步）。
 - **RCAS 锐化**：在引擎 DLSS 之后、调色与 UI 之前做锐化，HUD 与文字不受影响。
 - **游戏内面板**：`End` 打开，四个页签（神经渲染 / 超分 / 诊断 / 高级），改完按「应用」生效
   （需要重启才生效的项，面板会标注）。
@@ -48,7 +52,12 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    （`Minecraft.Windows.exe` 同级）——NGX 从应用目录取它。NGX 核心 `_nvngx.dll` 由 NVIDIA 驱动
    提供，模组依次从驱动目录（`DriverStore\FileRepository\nv*.inf_amd64_*`，多个命中取最新一份）、
    `System32`、模组自己的目录里找，不需要手动放，也不需要动系统目录。
-5. 启动游戏。模组会在加载时把模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
+5. **（可选，帧生成）放入 Streamline 运行时**：在 `mods/NeuroDragon/fg-runtime/` 放
+   `sl.interposer.dll`（Streamline **2.14.x**，必须带有效签名——未签名会被拒绝加载）以及同目录的
+   `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll`。`nvngx_dlssg.dll` 由驱动目录
+   （`DriverStore\FileRepository`）自动查找，不需要手放。缺这个目录时游戏与超分照常，帧生成页显示
+   「未接入」。
+6. 启动游戏。模组会在加载时把模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
    跨卷则复制）。若游戏目录不可写，日志会打印目标路径，手动复制即可。
 
 > 模型文件名**必须是 `nvngx_dlssnr.dll`**——NGX 核心按这个名字找它，带版本号的名字会被拒绝。
@@ -62,6 +71,8 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
   合成仍在全分辨率做——省 GPU，画面损失用分屏对比判断。
 - **热键**：`[` 开/关 NR，`]` 重置 NR 与 DLSS 的历史（擦掉残影），`F2` 截图。
   `F11`（切全屏）始终放行，面板画歪时用它恢复。
+- **帧生成**：`帧生成` 页勾选「启用 DLSS 帧生成」、选倍率 → 按「应用」立即切换（不需要重进世界）；
+  「保存为默认」后重启仍按保存的倍率请求。倍率切换即时生效，不需要重进世界。
 - **保存**：面板的「应用」只改本次运行；「保存为默认」才写入
   `mods/NeuroDragon/config/config.json`。
   关闭 NR 时，只有「保存为默认」会真正卸载模型与显存（重新启用会再载入，约 0.3 s）。
@@ -74,7 +85,12 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **NR 报 `0xBAD0000C`（FAIL_OutOfDate）**：驱动低于 615.64，或 core 太旧；与显卡代数无关。
 - **「放大后」位置较贵**：100% 时约 9.8 ms（1440p），66/50 的降本档还没做。
 - **75% / 78% 内部分辨率不提供**：DLSS 没有对应的原生质量槽，强行借用会被动态范围夹住。
-- **mip LOD 偏置、帧生成、光线重建**：未实现。
+- **mip LOD 偏置、光线重建**：未实现。
+- **帧生成需要自备 Streamline 运行时**（`mods/NeuroDragon/fg-runtime/`）；缺 `sl.interposer.dll`
+  时游戏按原样呈现、面板显示「未接入」。倍率上限由运行时上报（本机 6x），超过上限的档位不会列出。
+- **FG 的「请求被拒 → 回退」路径没有实机样本**：本机 2–6x 全部被接受（`accepted=1 rollback=0`），
+  `rollback=1` 只是代码路径；日志会如实记录，但不把「未触发」当作已验证。
+- **FG 只在世界内生效**：菜单、加载、Resize 与无有效输入时直通原始 Present。
 - **NR 只在 50 系实测**：20/30/40 系没有验证；TRP 那套在这些卡上要 `.trpk` 内核包，本模组不带，
   也不做这类内核 patch（`decisions/0002`）。DLSS 超分不受此限——20 系起就能跑。
 - 只在 **RTX 5070 Laptop + 1.26.5101.0 + LeviLamina 26.51** 上实测；其他组合未验证。
@@ -102,6 +118,7 @@ xmake build -y
 src/neurodragon/
 ├── nr/       # NR：NGX feature 生命周期、编码/合成、位置轴
 ├── sr/       # 超分：内部分辨率、模型预设、RCAS 锐化
+├── fg/       # 帧生成：Streamline/DLSS-G、代理交换链、hudless 与帧输入
 ├── ui/       # 游戏内面板：Present 钩子、D3D11On12、输入、截图
 ├── probe/    # 渲染探针：taau / NGX / 帧统计
 ├── input/    # 热键
