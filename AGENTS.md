@@ -111,7 +111,7 @@ python scripts/agentflow/flow.py exp close EXP-xxxx --pass|--fail --result "<原
 
 - Hook 用 LeviLamina 的 8 个 Hook 宏，不手写 MinHook 注册（热函数会在 `enable()` 里死锁）。
 - 测试实例只由本检出的 `scripts/agentflow/config.local.json`（git-ignored，`instance` 字段）给出：
-  `main` → `E:\LeviLauncher\versions\1.26.51.01`，`agent2` → `E:\LeviLauncher\versions\1.26.51.01-agent2`。
+  `main` → `E:\LeviLauncher\Instances\1.26.51.01`，`agent2` → `E:\LeviLauncher\Instances\1.26.51.01-agent2`。
   不写回 tracked 的 `config.json`，不用 `--instance` 指向别人的实例。
 - 引擎渲染目标在模组加载前就建好：RTV/DSV 清单要等一次 F11 重建才有渲染分辨率资源。
 - `scripts/agentflow/` 是 `sys.path[0]`：里面的文件不能和标准库同名（`re`/`json`/`types`/`code`/`copy`/`io`/`abc`…）。
