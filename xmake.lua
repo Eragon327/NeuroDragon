@@ -105,7 +105,7 @@ target("NeuroDragon") -- Change this to your mod name.
     after_build(function (target)
         local mod_packer = import("scripts.after_build")
 
-        local tag = os.iorun("git describe --tags --abbrev=0 --always")
+        local tag = os.iorun("git describe --tags --abbrev=0 --always --match=v*")
         local major, minor, patch = tag:match("v(%d+)%.(%d+)%.(%d+)")
         if not major then
             print("Failed to parse version tag, using 0.0.0")
