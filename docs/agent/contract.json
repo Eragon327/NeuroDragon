@@ -39,8 +39,8 @@
     }
   ],
   "out_of_scope": [
-    "驱动内核补丁/.trpk/INT8/MFG解锁|绕过numFramesToGenerateMax|动态自动倍率|FSR-FG/XeFG|RT线|除FG正式功能外的NR/SR改动|发布与打包"
+    "驱动内核补丁/.trpk/INT8/MFG解锁|绕过numFramesToGenerateMax|动态自动倍率|FSR-FG/XeFG|RT线|除FG正式功能外的NR/SR改动|发布到平台或商店（本地打包、自测包与安装说明在范围内）"
   ],
   "stage": 6,
-  "updated": "2026-11-29T23:13:29.750+08:00"
+  "updated": "2026-12-07T07:41:04.359+08:00"
 }

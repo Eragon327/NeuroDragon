@@ -549,6 +549,8 @@ fabric.properties
 # Project specific ignores
 /.idea/
 /bin/
+# release packages: `scripts/release.py` writes the player-facing folder + zip here.
+/dist/
 
 .ida/
 .dsh/
