@@ -1,0 +1,17 @@
+{
+  "name": "fg-config-v8",
+  "tier": "L1",
+  "timeout_s": 120,
+  "dwell_s": 0,
+  "why": "EXP-0261: a version-8 config (no fg.multiplier) must be reported as incomplete, upgraded through LeviLamina's default updater and written back as version 9 with the new key at its default. The mod's own line is the log assertion; the written file is kept as a copy.",
+  "requires": [
+    "正在加载 NeuroDragon v",
+    "config\\.json is incomplete, saving defaults"
+  ],
+  "forbids": [
+    "config\\.json is malformed",
+    "config\\.json could not be written",
+    "Unhandled exception",
+    "Panic:"
+  ]
+}
