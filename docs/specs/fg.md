@@ -166,6 +166,9 @@ P6 flip / Present：FG dispatch → 原始 Present
 - ~~SL 常量与 VV 矩阵、MV 坐标、reversed-Z 的完整对应~~ **已答（F2/F3）**：
   常量来自同帧 TAA 快照并携带引擎 jitter；实际 `presented=2` 与新鲜输入已验证。
 - MPO/DWM、VRR 与输入延迟仍是观察项；F11、全屏和拖窗回归已通过，不扩大为新的画质或延迟承诺。
+- 倍率切换**被拒**的路径（Streamline 拒绝 transition 后的回退）在 26.51 + 2.14.1 本机没有实机样本：
+  能力上限 6x 以内 2–6 全部 `accepted=1 rollback=0`，现有日志里没有 `rollback=1`。代码与日志字段
+  按「接受值/rollback 原样记录」实现，但不能把「未触发」当作已验证。
 
 IDB 工作遵守现有协议：主 agent 使用 canon/已服务反编译快照；新函数由锚点会话服务，
 不为 FG 单独并发打开库。
@@ -268,12 +271,17 @@ EXP-0205/0206 证明缺失运行库时原生直通且面板/SR 恢复；EXP-0209
   TEST 记录能力，release `--test=n` 不含 F0 探针标记。
 - **C1 配置**：配置版本升级为 9，新增 `fg.multiplier`，默认 2x，非法值回退 2x；
   旧版本文件由现有加载路径补齐。EXP-0213 保存 `multiplier=4`，EXP-0215 重启后首次世界切换即请求 4x。
-- **C2 面板**：中英文下拉框只列出运行时支持的倍率，显示设备上限和当前生效值；
-  未接入或能力不足时禁用选择并显示状态。EXP-0216 面板截图与逐档实际操作证明该路径。
+- **C2 面板**：下拉框只列出运行时支持的倍率（`count = min(maxMultiplier,6)-1`），显示设备上限和
+  当前生效值；未接入或能力不足时禁用选择并显示 `unavailable`。判据是每次变化的
+  `[ui] fg panel: node=… row=… max=… enabled=…` 一行（EXP-0240/0242 记录 4x/off/max=6，
+  EXP-0251 记录 `node=unavailable row=off max=0`），不靠截图；中英文文案由 `src/lang/*.json` 的
+  同名键核对，日志不承载语言信息。
 - **C3 倍率**：EXP-0214 的完整日志 replay 证明 2x/3x/4x/5x/6x 均为
-  `options=0 reflex=0 accepted=1`，`numFramesActuallyPresented` 分别为 2/3/4/5/6；
+  `options=0 reflex=0 accepted=1 rollback=0`，`numFramesActuallyPresented` 分别为 2/3/4/5/6；
   返回 4x 后实际呈现重新为 4。该运行时的 options readback 可保持 `frames=1`，
-  因此接受日志与实际呈现是判据，readback 不是。
+  因此接受日志与实际呈现是判据，readback 不是。请求被拒的切换在本机没有样本：能力上限内的
+  2–6 全部 `accepted=1`，唯一 `accepted=0` 是 `mode=0` 的关闭（EXP-0213）；缺运行库时走直通并
+  如实标记 `reason=exports-missing` / `unavailable`（EXP-0217），不伪报已生效。
 - **C4 回归**：EXP-0215 原始日志覆盖 4x 持久化、2x 关闭/恢复、F11/拖窗和正常退出；
   EXP-0216 在 16:45:27–16:50:58 保持 4x 超过五分钟，输入与 SR 持续，
   随后 `shutdown result=0`；EXP-0217 证明缺失运行库时原生直通、面板和 SR 正常，
