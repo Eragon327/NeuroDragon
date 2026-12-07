@@ -55,7 +55,9 @@
    | 7 | 跨 TU 复制的 `readable` / `transition` / `halfToFloat` 收敛到 `utils/`（可选，改调用点，单独一批） | 待 |
    | — | `ui/Overlay.cpp`、`ui/Menu.cpp`、`ui/Widgets.cpp` | **2026-12-07 用户指示：UI 暂不动** |
 
-6. **验证协议**（每批都跑，缺一不算完成）：
+6. **每批落地后同步文件地图**：已拆完的模块在对应 spec 里加一节「代码结构」，
+   写下每个文件负责什么、状态归谁、新代码该放哪。已落地：`specs/nr.md` §5.5（2026-12-07）。
+7. **验证协议**（每批都跑，缺一不算完成）：
    - `flow.py verify`（门禁：NGX 参数名、DLSS-SR 必需参数、`vv/`+`fg/` 内联 HLSL 编译）；
    - `xmake -y` 的 `--test=y` 与 `--test=n` **两套配置**都必须 `build ok`；
    - **多重集比对**：拆分前后对 `src/` 求 HLSL 字面量分块与 C 字符串字面量的多重集，

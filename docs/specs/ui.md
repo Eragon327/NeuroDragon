@@ -34,7 +34,7 @@
 | `ui/GameNotice.cpp` | 聊天栏通知 |
 | `sr/SrStatus.{h,cpp}` | 后端判定与共用快照：尺寸、特征、新鲜度 |
 | `src/lang/*.json` | `zh_CN` / `en_US` 面板文案，键与占位符保持一致 |
-| `nr/D3D12Bridge` | 只读 `nrPanelStats()`：尺寸、状态、错误码与 GPU 中位数 |
+| `nr/`（`D3D12Bridge.h` + `NrStats.cpp`） | 只读 `nrPanelStats()`/`nrFrameParams()`：尺寸、状态、错误码与 GPU 中位数 |
 
 只有 `Overlay.cpp` 碰 D3D12；`Menu/Widgets/Theme` 只碰 ImGui。
 
