@@ -34,6 +34,7 @@ struct State {
     PFun_slInit*                   init{};
     PFun_slShutdown*               shutdown{};
     PFun_slIsFeatureLoaded*        isLoaded{};
+    PFun_slIsFeatureSupported*     isSupported{}; ///< optional; names an adapter/OS/HAGS refusal
     PFun_slGetFeatureVersion*      featureVersion{};
     PFun_slGetFeatureRequirements* featureRequirements{};
     PFun_slUpgradeInterface*       upgrade{};
@@ -66,6 +67,35 @@ State g;
 std::atomic<unsigned> gMaxMultiplier{};
 std::atomic<unsigned> gActiveMultiplier{2};
 std::atomic<bool>     gDlssgAccepted{};
+// Panel read-back (2026-12-07 audit): what actually happened, not what was requested.
+std::atomic<unsigned> gUnavailable{static_cast<unsigned>(Unavailable::NotStarted)};
+std::atomic<int>      gUnavailableCode{};
+std::atomic<bool>     gReflexOn{};
+std::atomic<unsigned> gPresented{};
+std::atomic<unsigned> gStatusFlags{};
+std::atomic<unsigned> gTransition{};
+std::atomic<int>      gTransitionCode{};
+
+void setUnavailable(Unavailable reason, int code = 0) {
+    gUnavailableCode.store(code, std::memory_order_relaxed);
+    gUnavailable.store(static_cast<unsigned>(reason), std::memory_order_release);
+}
+
+// slInit / slIsFeatureSupported report an unsupported system through these codes; they
+// deserve their own reason because the player can act on them (driver, HAGS, OS).
+bool systemRefusal(sl::Result result) {
+    switch (result) {
+    case sl::Result::eErrorDriverOutOfDate:
+    case sl::Result::eErrorOSOutOfDate:
+    case sl::Result::eErrorOSDisabledHWS:
+    case sl::Result::eErrorNoSupportedAdapterFound:
+    case sl::Result::eErrorAdapterNotSupported:
+    case sl::Result::eErrorFeatureNotSupported:
+        return true;
+    default:
+        return false;
+    }
+}
 
 void logMessage(sl::LogType type, char const* msg) {
     ND_DEBUG("[sl] lv={} {}", static_cast<int>(type), msg ? msg : "");
@@ -188,10 +218,12 @@ bool init(std::wstring const& modDir) {
         // Release needs a reason line: without this the panel only ever says "未接入"
         // and nothing in the log says the runtime directory is missing (EXP-0251).
         utils::logger().warn("[fg] streamline: runtime not found at {}", std::string(runtime.begin(), runtime.end()));
+        setUnavailable(Unavailable::RuntimeMissing);
         return false;
     }
     if (!verifySignature(interposer)) {
         utils::logger().warn("[fg] streamline: refusing to load an unsigned sl.interposer.dll");
+        setUnavailable(Unavailable::Unsigned);
         return false;
     }
 
@@ -205,7 +237,9 @@ bool init(std::wstring const& modDir) {
         LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_USER_DIRS | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
     );
     if (!g.module) {
-        utils::logger().warn("[fg] streamline: LoadLibrary failed {}", ::GetLastError());
+        DWORD const error = ::GetLastError();
+        utils::logger().warn("[fg] streamline: LoadLibrary failed {}", error);
+        setUnavailable(Unavailable::LoadFailed, static_cast<int>(error));
         return false;
     }
     if (!resolve("slInit", g.init) || !resolve("slShutdown", g.shutdown)
@@ -215,6 +249,7 @@ bool init(std::wstring const& modDir) {
         || !resolve("slSetD3DDevice", g.setDevice) || !resolve("slSetFeatureLoaded", g.setFeatureLoaded)
         || !resolve("slGetFeatureFunction", g.getFeatureFunction)) {
         utils::logger().warn("[fg] streamline: a required export is missing from sl.interposer.dll");
+        setUnavailable(Unavailable::ExportMissing);
         return false;
     }
     // F2's three per-frame exports are core ones, so they can be resolved before the
@@ -225,6 +260,7 @@ bool init(std::wstring const& modDir) {
         g.setConstants   = nullptr;
         g.setTagForFrame = nullptr;
     }
+    resolve("slIsFeatureSupported", g.isSupported); // optional: only sharpens the reason
 
     g.paths.push_back(runtime);
     std::wstring const gameDir = utils::applicationDirectory();
@@ -267,6 +303,7 @@ bool init(std::wstring const& modDir) {
         std::string(runtime.begin(), runtime.end())
     );
     if (result != sl::Result::eOk) {
+        setUnavailable(systemRefusal(result) ? Unavailable::Unsupported : Unavailable::InitFailed, static_cast<int>(result));
         return false;
     }
 
@@ -354,6 +391,7 @@ bool ensureDevice(void* device) {
     );
     g.deviceSet = result == sl::Result::eOk;
     if (!g.deviceSet) {
+        setUnavailable(Unavailable::DeviceFailed, static_cast<int>(result));
         // slSetD3DDevice failing keeps DLSS-G unloaded; say so in release.
         utils::logger().warn(
             "[fg] streamline: slSetD3DDevice failed result={} device=0x{:x}",
@@ -392,6 +430,25 @@ bool ensureDevice(void* device) {
             );
         }
     }
+    if (g.deviceSet && g.isSupported) {
+        // Ask before loading: an adapter / driver / HAGS refusal is a reason the player
+        // can act on, whereas "DLSS_G loaded=0" alone is not.
+        LUID const     luid = static_cast<ID3D12Device*>(device)->GetAdapterLuid();
+        sl::AdapterInfo adapter{};
+        adapter.deviceLUID            = reinterpret_cast<uint8_t*>(const_cast<LUID*>(&luid));
+        adapter.deviceLUIDSizeInBytes = sizeof(LUID);
+        sl::Result const supported    = g.isSupported(sl::kFeatureDLSS_G, adapter);
+        utils::logger().info("[fg] streamline: DLSS_G supported result={}", static_cast<int>(supported));
+        if (supported != sl::Result::eOk && systemRefusal(supported)) {
+            // A hard refusal: DLSS-G is never loaded on this system. The device itself is
+            // set (Reflex/PCL still resolve above), but generation is not usable, so the
+            // caller is told false; dlssgMode records "off" so dlssgOff() stays truthful.
+            setUnavailable(Unavailable::Unsupported, static_cast<int>(supported));
+            g.dlssgMode   = static_cast<int>(sl::DLSSGMode::eOff);
+            g.dlssgFrames = 1;
+            return false;
+        }
+    }
     if (g.deviceSet && g.setFeatureLoaded) {
         sl::Result const loadResult = g.setFeatureLoaded(sl::kFeatureDLSS_G, true);
         bool              loaded     = false;
@@ -403,6 +460,13 @@ bool ensureDevice(void* device) {
             loaded ? 1 : 0,
             static_cast<int>(loadResult)
         );
+        if (!loaded) {
+            setUnavailable(
+                systemRefusal(loadResult) ? Unavailable::Unsupported : Unavailable::NotLoaded,
+                static_cast<int>(loadResult)
+            );
+        }
+        if (loaded && !g.getFeatureFunction) setUnavailable(Unavailable::OptionsMissing);
         if (loaded && g.getFeatureFunction) {
             void* setOptionsFn = nullptr;
             void* getStateFn   = nullptr;
@@ -427,6 +491,13 @@ bool ensureDevice(void* device) {
                 sl::DLSSGOptions current{};
                 sl::Result const stateResult = g.dlssgGetState(viewport, state, &current);
                 if (stateResult == sl::Result::eOk) publishState(state, current);
+                // Usable only once the initial "off" options were accepted; a refused
+                // call leaves DLSS-G loaded but not controllable (review 2026-12-07 #1).
+                if (optionsResult == sl::Result::eOk) {
+                    setUnavailable(Unavailable::None);
+                } else {
+                    setUnavailable(Unavailable::OptionsMissing, static_cast<int>(optionsResult));
+                }
                 utils::logger().info(
                     "[fg] streamline: DLSS_G options set={} state={} mode={} frames={} status=0x{:x} maxFrames={} presented={}",
                     static_cast<int>(optionsResult),
@@ -438,6 +509,7 @@ bool ensureDevice(void* device) {
                     state.numFramesActuallyPresented
                 );
             } else {
+                setUnavailable(Unavailable::OptionsMissing, static_cast<int>(setResolve != sl::Result::eOk ? setResolve : getResolve));
                 utils::logger().warn(
                     "[fg] streamline: DLSS_G options unavailable set={} get={} loaded={}",
                     static_cast<int>(setResolve),
@@ -481,10 +553,18 @@ FrameState queryFrameState(unsigned frame) {
     sl::DLSSGState state{};
     sl::DLSSGOptions current{};
     out.result = static_cast<int>(g.dlssgGetState(viewport, state, &current));
+    if (out.result != 0) {
+        // A failed query says nothing about this frame: do not let the last good
+        // presented=4 keep the frame clock counting generated frames (review #8).
+        gPresented.store(0, std::memory_order_relaxed);
+        gStatusFlags.store(0, std::memory_order_relaxed);
+    }
     if (out.result == 0) {
         publishState(state, current);
         out.status = static_cast<unsigned>(state.status);
         out.presented = state.numFramesActuallyPresented;
+        gPresented.store(out.presented, std::memory_order_relaxed);
+        gStatusFlags.store(out.status, std::memory_order_relaxed);
         out.fence = state.inputsProcessingCompletionFence;
         out.fenceValue = out.fence ? state.lastPresentInputsProcessingCompletionFenceValue : 0;
     }
@@ -581,6 +661,10 @@ bool unloadDlssg() {
         g.dlssgGetState    = nullptr;
         gDlssgAccepted.store(false, std::memory_order_relaxed);
         gActiveMultiplier.store(0, std::memory_order_relaxed);
+        gReflexOn.store(false, std::memory_order_relaxed);
+        gPresented.store(0, std::memory_order_relaxed);
+        gStatusFlags.store(0, std::memory_order_relaxed);
+        setUnavailable(Unavailable::Unloaded);
     }
     return result == sl::Result::eOk;
 }
@@ -616,12 +700,56 @@ bool dlssgOff() { return g.dlssgMode == static_cast<int>(sl::DLSSGMode::eOff); }
 bool dlssgOn() { return g.dlssgRunAccepted; }
 
 DlssgStatus dlssgStatus() {
-    return {
-        gMaxMultiplier.load(std::memory_order_relaxed),
-        gActiveMultiplier.load(std::memory_order_relaxed),
-        g.dlssgGetState != nullptr,
-        gDlssgAccepted.load(std::memory_order_relaxed),
-    };
+    DlssgStatus out;
+    out.unavailable      = static_cast<Unavailable>(gUnavailable.load(std::memory_order_acquire));
+    out.code             = gUnavailableCode.load(std::memory_order_relaxed);
+    out.available        = out.unavailable == Unavailable::None;
+    out.maxMultiplier    = gMaxMultiplier.load(std::memory_order_relaxed);
+    out.activeMultiplier = gActiveMultiplier.load(std::memory_order_relaxed);
+    out.enabled          = gDlssgAccepted.load(std::memory_order_relaxed);
+    out.reflex           = gReflexOn.load(std::memory_order_relaxed);
+    out.presented        = gPresented.load(std::memory_order_relaxed);
+    out.statusFlags      = gStatusFlags.load(std::memory_order_relaxed);
+    out.transition       = static_cast<Transition>(gTransition.load(std::memory_order_relaxed));
+    out.transitionCode   = gTransitionCode.load(std::memory_order_relaxed);
+    return out;
+}
+
+char const* unavailableToken(Unavailable reason, int code) {
+    switch (reason) {
+    case Unavailable::None:           return "ok";
+    case Unavailable::NotStarted:     return "not-started";
+    case Unavailable::RuntimeMissing: return "runtime-missing";
+    case Unavailable::Unsigned:       return "unsigned";
+    case Unavailable::LoadFailed:     return "load-failed";
+    case Unavailable::ExportMissing:  return "export-missing";
+    case Unavailable::DeviceFailed:   return "device-failed";
+    case Unavailable::NotLoaded:      return "not-loaded";
+    case Unavailable::OptionsMissing: return "options-missing";
+    case Unavailable::Unloaded:       return "unloaded";
+    case Unavailable::InitFailed:
+    case Unavailable::Unsupported:
+        switch (static_cast<sl::Result>(code)) {
+        case sl::Result::eErrorOSDisabledHWS:   return "hags-off";
+        case sl::Result::eErrorDriverOutOfDate: return "driver-outdated";
+        case sl::Result::eErrorOSOutOfDate:     return "os-outdated";
+        case sl::Result::eErrorNoSupportedAdapterFound:
+        case sl::Result::eErrorAdapterNotSupported:
+        case sl::Result::eErrorFeatureNotSupported: return "gpu-unsupported";
+        default: return reason == Unavailable::InitFailed ? "init-failed" : "gpu-unsupported";
+        }
+    }
+    return "unknown";
+}
+
+char const* statusFlagToken(unsigned flags) {
+    using S = sl::DLSSGStatus;
+    if (flags & static_cast<unsigned>(S::eFailResolutionTooLow)) return "resolution-too-low";
+    if (flags & static_cast<unsigned>(S::eFailReflexNotDetectedAtRuntime)) return "reflex-not-detected";
+    if (flags & static_cast<unsigned>(S::eFailHDRFormatNotSupported)) return "hdr-format";
+    if (flags & static_cast<unsigned>(S::eFailCommonConstantsInvalid)) return "constants-invalid";
+    if (flags & static_cast<unsigned>(S::eFailGetCurrentBackBufferIndexNotCalled)) return "backbuffer-index";
+    return flags ? "status-other" : nullptr;
 }
 
 bool setDlssgEnabled(bool enabled, unsigned multiplier) {
@@ -667,6 +795,9 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier) {
         reflex.mode         = enabled ? sl::ReflexMode::eLowLatency : sl::ReflexMode::eOff;
         reflex.frameLimitUs = 0;
         reflexResult        = g.reflexSetOptions(reflex);
+        if (reflexResult == sl::Result::eOk) {
+            gReflexOn.store(reflex.mode == sl::ReflexMode::eLowLatency, std::memory_order_relaxed);
+        }
     }
 
     bool const requestSucceeded = optionsResult == sl::Result::eOk && reflexResult == sl::Result::eOk;
@@ -689,11 +820,21 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier) {
                             ? sl::ReflexMode::eLowLatency
                             : sl::ReflexMode::eOff;
             reflex.frameLimitUs = 0;
-            g.reflexSetOptions(reflex);
+            if (g.reflexSetOptions(reflex) == sl::Result::eOk) {
+                gReflexOn.store(reflex.mode == sl::ReflexMode::eLowLatency, std::memory_order_relaxed);
+            }
         }
     }
     g.dlssgRunAccepted = accepted || (!requestSucceeded && previousAccepted && rollbackResult == sl::Result::eOk);
     gDlssgAccepted.store(g.dlssgRunAccepted, std::memory_order_relaxed);
+    gTransitionCode.store(
+        static_cast<int>(optionsResult != sl::Result::eOk ? optionsResult : reflexResult),
+        std::memory_order_relaxed
+    );
+    gTransition.store(
+        static_cast<unsigned>(!enabled ? Transition::None : accepted ? Transition::Accepted : Transition::Rejected),
+        std::memory_order_relaxed
+    );
     // The spec's C3 criterion: a release log must show the requested multiplier, the
     // accepted/restored state and the rollback, not only a TEST build.
     utils::logger().info(

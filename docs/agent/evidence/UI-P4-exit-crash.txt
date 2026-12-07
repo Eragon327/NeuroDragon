@@ -1,0 +1,37 @@
+# 退出卸载崩溃现状（EXP-0191~0193 → 由 EXP-0198/0200 修复：先 slSetFeatureLoaded(DLSS_G,false) 再 slShutdown）
+## LeviLamina crash 目录（最新）
+total 6928
+-rwxrwxrwx 1 Eragon Eragon   28108 2026-11-29 07:56:50.692800600 +0800 trace_2026-11-29_07-56-49.log
+-rwxrwxrwx 1 Eragon Eragon 1040410 2026-11-29 07:56:49.583779800 +0800 minidump_2026-11-29_07-56-49.dmp
+-rwxrwxrwx 1 Eragon Eragon   28108 2026-11-29 03:41:00.303265200 +0800 trace_2026-11-29_03-40-58.log
+## WER CrashDumps 中 Minecraft 条目
+Minecraft.Windows.exe.31724.dmp
+Minecraft.Windows.exe.49028.dmp
+Minecraft.Windows.exe.7904.dmp
+## docs/agent/evidence/EXP-0266/latest-1302.log：FG 激活行数 / 结尾
+14
+[2026-12-07 13:05:25.565 IFO][LeviLamina] 正在禁用 NeuroDragon v0.2.0
+[2026-12-07 13:05:25.565 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-12-07 13:05:27.526 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)
+[2026-12-07 13:05:28.183 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）
+## docs/agent/evidence/EXP-0269/latest-1319.log：FG 激活行数 / 结尾
+14
+[2026-12-07 13:18:30.460 IFO][LeviLamina] 正在禁用 OreUIGuard v0.0.0
+[2026-12-07 13:18:30.636 IFO][LeviLamina] 正在禁用 NeuroDragon v0.2.0
+[2026-12-07 13:18:31.842 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)
+[2026-12-07 13:18:32.249 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）
+## docs/agent/evidence/EXP-0270/latest.log：FG 激活行数 / 结尾
+20
+[2026-12-07 13:26:59.716 IFO][LeviLamina] 正在禁用 OreUIGuard v0.0.0
+[2026-12-07 13:26:59.894 IFO][LeviLamina] 正在禁用 NeuroDragon v0.2.0
+[2026-12-07 13:27:01.487 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)
+[2026-12-07 13:27:02.093 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）
+-rwxrwxrwx 1 Eragon Eragon 175347161 2026-11-15 21:04:20.690224500 +0800 C:\Users\Eragon\AppData\Local\CrashDumps\Minecraft.Windows.exe.31724.dmp
+-rwxrwxrwx 1 Eragon Eragon 170616098 2026-11-15 18:51:50.242965600 +0800 C:\Users\Eragon\AppData\Local\CrashDumps\Minecraft.Windows.exe.49028.dmp
+-rwxrwxrwx 1 Eragon Eragon 66794752 2026-10-30 23:57:09.945730900 +0800 C:\Users\Eragon\AppData\Local\CrashDumps\Minecraft.Windows.exe.7904.dmp
+## EXP-0271 退出后崩溃目录
+total 6928
+-rwxrwxrwx 1 Eragon Eragon  956512 2026-11-15 18:51:41.185580900 +0800 minidump_2026-11-15_18-51-40.dmp
+Minecraft.Windows.exe.31724.dmp
+Minecraft.Windows.exe.49028.dmp
+Minecraft.Windows.exe.7904.dmp

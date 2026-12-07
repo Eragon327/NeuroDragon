@@ -184,15 +184,8 @@ std::mutex  gToastMutex;
 std::string gToastText;
 ULONGLONG   gToastExpireAt{};
 
-// Frame timing (published to the panel).
-std::mutex                 gFrameHistoryMutex;
-std::vector<float>         gFrameHistory;
-double                     gLastPresentSeconds{};
-double                     gAccumulatedSeconds{};
-unsigned                   gAccumulatedFrames{};
-std::atomic<double>        gFps{0.0};
-std::atomic<double>        gFrameMs{0.0};
-std::atomic<std::uint64_t> gFrameCount{0};
+// Frame timing moved to fg/FrameClock (per engine flip, 2026-12-07): a per-native-Present
+// timer here ticked once per generated frame and drew a saw-tooth with DLSS-G on.
 
 auto& logger() { return neurodragon::utils::logger(); }
 
@@ -1041,38 +1034,6 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
 // Frame timing
 // ---------------------------------------------------------------------------
 
-double nowSeconds() {
-    LARGE_INTEGER counter{};
-    LARGE_INTEGER frequency{};
-    QueryPerformanceCounter(&counter);
-    QueryPerformanceFrequency(&frequency);
-    return static_cast<double>(counter.QuadPart) / static_cast<double>(frequency.QuadPart);
-}
-
-void updateFrameStats() {
-    double const now = nowSeconds();
-    if (gLastPresentSeconds > 0.0) {
-        double const delta = now - gLastPresentSeconds;
-        if (delta > 0.0 && delta < 1.0) {
-            {
-                std::lock_guard lock(gFrameHistoryMutex);
-                gFrameHistory.push_back(static_cast<float>(delta * 1000.0));
-                if (gFrameHistory.size() > 240) gFrameHistory.erase(gFrameHistory.begin());
-            }
-            gAccumulatedSeconds += delta;
-            ++gAccumulatedFrames;
-            if (gAccumulatedSeconds >= 0.5) {
-                gFps.store(static_cast<double>(gAccumulatedFrames) / gAccumulatedSeconds);
-                gFrameMs.store(gAccumulatedSeconds * 1000.0 / static_cast<double>(gAccumulatedFrames));
-                gAccumulatedSeconds = 0.0;
-                gAccumulatedFrames  = 0;
-            }
-        }
-    }
-    gLastPresentSeconds = now;
-    gFrameCount.fetch_add(1, std::memory_order_relaxed);
-}
-
 // ---------------------------------------------------------------------------
 // ImGui init / rendering
 // ---------------------------------------------------------------------------
@@ -1375,7 +1336,6 @@ void render(IDXGISwapChain* swapChain) {
         ~RenderingReset() { gRendering.store(false, std::memory_order_release); }
     } renderingReset;
 
-    updateFrameStats();
 
     std::lock_guard lock(gResourceMutex);
     if (!initializeGraphics(swapChain)) return;
@@ -2304,19 +2264,6 @@ std::optional<input::KeyBind> Overlay::takeCapturedKeys() {
     }
 #endif
     return result;
-}
-
-FrameStats Overlay::frameStats() const {
-    FrameStats stats;
-    stats.fps     = gFps.load(std::memory_order_relaxed);
-    stats.frameMs = gFrameMs.load(std::memory_order_relaxed);
-    stats.frames  = gFrameCount.load(std::memory_order_relaxed);
-    return stats;
-}
-
-std::vector<float> Overlay::recentFrameMs() const {
-    std::lock_guard lock(gFrameHistoryMutex);
-    return gFrameHistory;
 }
 
 } // namespace neurodragon::ui

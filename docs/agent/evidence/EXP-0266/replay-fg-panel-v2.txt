@@ -1,0 +1,2 @@
+agentflow smoke replay fg-panel-v2 on latest-1302.log: PASS
+  (replay only proves the profile's regexes; it says nothing about this build)

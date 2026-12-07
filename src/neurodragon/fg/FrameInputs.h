@@ -1,5 +1,7 @@
 #pragma once
 
+#include "neurodragon/fg/Streamline.h"
+
 namespace neurodragon::vv::sr {
 struct FrameSnapshot;
 }
@@ -65,6 +67,28 @@ void reflexSleep();
 /// be cut and the SR prep pass will rewrite the shared Depth/MV textures. A no-op when
 /// DLSS-G never reported a fence or its value is 0.
 void awaitInputsFence(void* queue);
+
+/// What the panel and its `[ui] fg panel` log line show. Computed from read-backs only:
+/// the Streamline status and this module's last per-flip outcome - never the draft.
+enum class FgState : unsigned {
+    Unavailable = 0, ///< DLSS-G cannot run on this system/install; `reason` says why
+    Off,             ///< not requested
+    Waiting,         ///< requested, available, but this frame is not generating; `reason` says why
+    Active,          ///< generating: accepted, fresh inputs, presented >= 2
+};
+
+struct PanelState {
+    FgState               state{FgState::Unavailable};
+    char const*           reason{"not-started"}; ///< stable token; text is `ui.fg.why.<token>`
+    bool                  requested{};
+    unsigned              requestedMultiplier{};
+    streamline::DlssgStatus dlssg{};
+};
+
+[[nodiscard]] char const* stateToken(FgState state);
+
+/// Thread-safe; cheap enough for once per panel frame.
+[[nodiscard]] PanelState panelState();
 
 /// resize / disable: drop the cached fence and any pending input *before* the
 /// resources they name are released.

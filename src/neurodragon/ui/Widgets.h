@@ -74,22 +74,33 @@ bool button(char const* label, ImVec2 size = ImVec2(0, 0), bool primary = false)
 // need the number before the item exists.
 [[nodiscard]] float buttonWidth(char const* label);
 
-// Warning marker for the element submitted immediately before: an orange "!" on the
-// same line, vertically centred on that element. Hovering it shows `text` in a
-// bordered box of fixed width (280 logical px, scaled by theme::scale()) whose height
-// follows the wrapped paragraph; the box sits beside the cursor, flips to the other
-// side when it would not fit and stays on screen near an edge.
+// Risk warning for the next labelled control (toggle / combo / segmented): an amber "!"
+// right after that control's label text, with `text` shown while it is hovered.
 //
-// When the element leaves no room after itself - the label-above combo spans the whole
-// column - the marker moves inside the element's right end, left of a combo's
-// drop-down arrow. Either way the marker is placed by hand and the caller's cursor is
-// left where it was, so a hint never shifts the layout around it.
-//
-// It is a marker, not a control: it stays hoverable while that element is disabled,
-// which is when a hint is needed.
-//
-// The panel ships without hints - this is kept for the ones the user asks for.
-void tip(char const* text);
+// Rule (2026-12-07, user): only for a choice that has a serious, non-obvious cost in the
+// release build - e.g. NR after upscaling causes large performance swings - and only
+// while that choice is the one selected. Explanations, units and how-to text are not
+// warnings: they go in a hint line or nowhere. Diagnostics/TEST rows never get one.
+void warnNext(char const* text);
+
+// "label ....... (dot) value": a state read-back. The dot and the value share `color`
+// (green running / amber waiting / red error / faint off), so the state reads without
+// the text. The value is the conclusion; reasons go on the line below, not in it.
+void statusRow(char const* label, char const* value, ImU32 color);
+
+// Label on the left and a row of equal-width segments on the right - the choice for a
+// short list (multipliers). `enabled[i] == false` greys segment i out and hovering it
+// shows `disabledWhy[i]`; `allDisabled` greys the whole row (the label too). Disabled
+// segments are shown, never hidden. Returns true on the frame the selection changed.
+bool segmented(
+    char const*        label,
+    int*               current,
+    char const* const* items,
+    int                count,
+    bool const*        enabled     = nullptr,
+    char const* const* disabledWhy = nullptr,
+    bool               allDisabled = false
+);
 
 // Footer action button: kept as the name the footer used; identical to button().
 bool footerButton(char const* label, ImVec2 size, bool primary);

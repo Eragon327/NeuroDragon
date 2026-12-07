@@ -1,3 +1,4 @@
+#include "neurodragon/fg/FrameClock.h"
 #include "neurodragon/fg/FrameInputs.h"
 #include "neurodragon/fg/Streamline.h"
 #include "neurodragon/fg/SwapchainProbe.h"
@@ -45,5 +46,10 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     // EXP-0192: same order as the working reference integration - the present has
     // returned, so Reflex can pace the next frame.
     ::neurodragon::fg::inputs::reflexSleep();
+    // Panel timing: one tick per rendered frame, with the runtime's own count of frames
+    // it presented for it (1 unless DLSS-G is on and generating).
+    ::neurodragon::fg::clock::onFlip(
+        ::neurodragon::fg::streamline::dlssgOn() ? ::neurodragon::fg::streamline::dlssgStatus().presented : 1u
+    );
     ::neurodragon::fg::streamline::logDeviceRemovedReason("flip");
 }

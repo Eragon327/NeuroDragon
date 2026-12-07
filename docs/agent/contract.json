@@ -1,46 +1,40 @@
 {
-  "goal": "FG 正式功能：公开 Streamline 接口下的 2–6x 倍率选择、运行时切换、配置持久化、无明显画质 bug（含 4x 矿车拐弯鬼影）与完整回归",
+  "goal": "FG 面板产品化：状态数据如实（不可用/未生效原因、实际倍率、Reflex）、帧统计按渲染帧与运行时输出计、FG 页左右两栏+分段倍率按钮，诊断项移出功能页",
   "criteria": [
     {
-      "id": "FG-C0",
+      "id": "UI-P0",
+      "stage": 1,
+      "kind": "stage",
+      "text": "P0：EXP-0264 以 cancel 收口；未提交 diff 拆分（FG 页丢弃，帧统计留待 P2 重写），flow.py verify 通过"
+    },
+    {
+      "id": "UI-P1",
       "stage": 2,
       "kind": "stage",
-      "text": "C0：TEST 构建记录 DLSS-G numFramesToGenerateMax、运行库版本和当前倍率，release 行为不回退，flow.py verify 通过"
+      "text": "P1：Streamline/FrameInputs 发布真实状态——不可用原因（缺 DLL/签名或初始化失败/显卡不支持/HAGS/DLSS_G 未加载）、未生效原因（无超分快照/不在世界/切换被拒等）、实际倍率取 numFramesActuallyPresented、Reflex 取设置结果；[ui] fg panel 日志带原因字段，L1 smoke 断言通过"
     },
     {
-      "id": "FG-C1",
+      "id": "UI-P2",
       "stage": 3,
       "kind": "stage",
-      "text": "C1：FG 倍率配置默认 2x，合法范围 2–6x，旧配置兼容；应用与保存默认的语义和现有面板一致"
+      "text": "P2：帧时间图在 Flip 钩子按渲染帧间隔采样（漏帧按差值计）；输出帧率取运行时报告的呈现计数（1 s 窗口），不用渲染×倍率；直通帧不标呈现帧率"
     },
     {
-      "id": "FG-C2",
+      "id": "UI-P3",
       "stage": 4,
       "kind": "stage",
-      "text": "C2：面板提供倍率选择（中英文文案来自 src/lang 资源），只启用运行时支持的倍率，并显示设备上限、当前生效倍率和不可用状态；面板状态由 [ui] fg panel 日志断言，不靠截图，文案由语言资源核对"
+      "text": "P3：FG 页左右两栏（左状态/测量，右设置）；倍率改 2x–6x 分段按钮，超上限变灰并悬停写原因；不可用时开关禁用并写原因；草稿与生效不一致就地标未应用；每控件一句说明；TEST 控件与 MV 清理移入诊断页折叠区（立即生效·不保存）；中英文键对齐、删死键"
     },
     {
-      "id": "FG-C3",
+      "id": "UI-P4",
       "stage": 5,
-      "kind": "stage",
-      "text": "C3：无需重启即可在本机支持的各倍率间切换；日志确认请求值、Streamline 接受值和实际呈现帧数一致，并原样记录 accepted/rollback；无法提供帧生成时（缺运行库）如实标记不可用并直通，不伪报已生效"
-    },
-    {
-      "id": "FG-C5",
-      "stage": 5,
-      "kind": "stage",
-      "text": "C5：无明显画质 bug：4x 下坐矿车直行与拐弯、站立快速转视角、低头近景均无可见鬼影/拖影/HUD 扭曲；根因须由帧对 MV/颜色重投影或等价原始证据定位，修复进 release 路径，不靠固定区域置零等掩盖手段"
-    },
-    {
-      "id": "FG-C4",
-      "stage": 6,
       "kind": "final",
-      "text": "C4：正式 FG 功能通过倍率切换、2x 回归、FG 开关、菜单直通、Resize、截图、缺失运行库回退、持续运行与正常退出验收，且 C5 的画质场景复核无明显 bug，文档和交付状态同步"
+      "text": "P4：感知型 L2：4x 走动 10 s 帧时间图稳定、FG 页一眼可读；制造一个未生效场景（如关超分）页面说清原因；退出卸载崩溃（EXP-0191~0193）现状确认；CHANGELOG 同步"
     }
   ],
   "out_of_scope": [
-    "驱动内核补丁/.trpk/INT8/MFG解锁|绕过numFramesToGenerateMax|动态自动倍率|FSR-FG/XeFG|RT线|除FG正式功能外的NR/SR改动|发布到平台或商店（本地打包、自测包与安装说明在范围内）"
+    "概览页改版、SR/NR 页设置区改版（只加左栏帧率表）|FG 渲染输入与画质算法改动|驱动补丁/MFG 解锁/动态倍率|发布到平台商店等"
   ],
-  "stage": 6,
-  "updated": "2026-12-07T07:41:04.359+08:00"
+  "stage": 4,
+  "updated": "2026-12-07T13:32:18.990+08:00"
 }

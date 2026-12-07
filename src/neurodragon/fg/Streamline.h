@@ -70,15 +70,54 @@ struct FrameFunctions {
 /// True only when DLSS-G and Reflex were both accepted with generation on.
 [[nodiscard]] bool dlssgOn();
 
+/// Why DLSS-G cannot be used at all. One value per step that can stop it, so the panel
+/// names the actual cause instead of always blaming a missing DLL (2026-12-07 audit A5b).
+enum class Unavailable : unsigned {
+    None = 0,       ///< DLSS-G options are resolved; usable
+    NotStarted,     ///< no swap chain has reached Streamline yet
+    RuntimeMissing, ///< <mod>\fg-runtime\sl.interposer.dll not found
+    Unsigned,       ///< sl.interposer.dll present but its signature does not verify
+    LoadFailed,     ///< LoadLibrary failed (code = GetLastError)
+    ExportMissing,  ///< interposer lacks a core export (wrong Streamline version)
+    InitFailed,     ///< slInit failed (code = sl::Result)
+    Unsupported,    ///< OS / driver / adapter / HAGS refused (code = sl::Result)
+    DeviceFailed,   ///< slSetD3DDevice failed (code = sl::Result)
+    NotLoaded,      ///< DLSS_G feature did not load (code = sl::Result of the load)
+    OptionsMissing, ///< DLSS_G loaded but its option functions did not resolve
+    Unloaded,       ///< unloaded on purpose (shutdown path)
+};
+
+/// Stable token for logs and the panel's text lookup (`ui.fg.why.<token>`). For
+/// Unsupported / InitFailed the sl::Result picks the more specific token
+/// (hags-off, driver-outdated, os-outdated, gpu-unsupported).
+[[nodiscard]] char const* unavailableToken(Unavailable reason, int code);
+
+/// Result of the last *enabling* request: whether Streamline took it.
+enum class Transition : unsigned {
+    None = 0, ///< no enabling request yet, or the last request was "off"
+    Accepted,
+    Rejected, ///< setOptions or Reflex refused; not retried until the request changes
+};
+
 struct DlssgStatus {
-    unsigned maxMultiplier{};
-    unsigned activeMultiplier{};
-    bool     available{};
-    bool     enabled{};
+    unsigned    maxMultiplier{};    ///< device maximum (rendered + generated); 0 = not reported yet
+    unsigned    activeMultiplier{}; ///< multiplier of the last accepted options
+    bool        available{};        ///< == (unavailable == None)
+    bool        enabled{};          ///< last accepted options are eOn (with Reflex)
+    bool        reflex{};           ///< Reflex low-latency actually set (from slReflexSetOptions' result)
+    unsigned    presented{};        ///< numFramesActuallyPresented of the last state query (1 = pass-through)
+    unsigned    statusFlags{};      ///< DLSSGStatus fail bits of the last state query
+    Unavailable unavailable{Unavailable::NotStarted};
+    int         code{};             ///< code of the failing step (see Unavailable)
+    Transition  transition{};
+    int         transitionCode{};   ///< sl::Result of the refused call when Rejected
 };
 
 /// Thread-safe snapshot for the panel. Multipliers count rendered + generated frames.
 [[nodiscard]] DlssgStatus dlssgStatus();
+
+/// Stable token for the first set DLSSGStatus fail bit, or nullptr when none is set.
+[[nodiscard]] char const* statusFlagToken(unsigned flags);
 
 /// Change DLSS-G and Reflex only when the requested mode or multiplier differs from
 /// the last accepted options. This never repeats options frame-by-frame (EXP-0143).

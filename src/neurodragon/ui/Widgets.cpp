@@ -128,7 +128,42 @@ std::string ellipsize(char const* text, float maxWidth) {
     return out;
 }
 
+// Pending risk warning for the next labelled control (warnNext). Consumed - drawn right
+// after that control's label text - and cleared by the control, so it never leaks onto
+// a later row.
+char const* gNextWarning{};
+
+float warningRoom() {
+    if (!gNextWarning) return 0.0f;
+    return scaled(kTipGap) + std::max(lineHeight(), scaled(kTipMinSize));
+}
+
+void tipBoxAt(char const* text); // below
+
+// Draw the pending "!" just after a label that ends at `labelEndX` (screen) on a line
+// centred at `centerY`, and show the warning while it is hovered. Hover is tested by
+// rectangle instead of an item, so it works on top of a row-wide hit target (toggle)
+// without stealing that row's click.
+void drawPendingWarning(float labelEndX, float centerY) {
+    char const* const text = gNextWarning;
+    gNextWarning           = nullptr;
+    if (!text || !*text) return;
+    float const  box = std::max(lineHeight(), scaled(kTipMinSize));
+    ImVec2 const min{labelEndX + scaled(kTipGap), centerY - box * 0.5f};
+    ImVec2 const max{min.x + box, min.y + box};
+    bool const   hovered = ImGui::IsWindowHovered()  // AllowWhenDisabled is an item-only flag; asserts here
+                      && ImGui::IsMouseHoveringRect(min, max);
+    auto*        drawList = ImGui::GetWindowDrawList();
+    ImVec2 const center{min.x + box * 0.5f, min.y + box * 0.5f};
+    if (hovered) drawList->AddCircleFilled(center, box * 0.5f, kAccentSoft);
+    ImVec2 const glyph = ImGui::CalcTextSize("!");
+    drawList->AddText(ImVec2(center.x - glyph.x * 0.5f, center.y - glyph.y * 0.5f), kAccent, "!");
+    if (hovered) tipBoxAt(text);
+}
+
 } // namespace
+
+void warnNext(char const* text) { gNextWarning = text && *text ? text : nullptr; }
 
 void beginRow() {
     ImGui::AlignTextToFramePadding();
@@ -210,12 +245,13 @@ bool toggle(char const* label, bool* value) {
     float const knobX  = *value ? boxMax.x - radius - scaled(3.0f) : boxMin.x + radius + scaled(3.0f);
     drawList->AddCircleFilled(ImVec2(knobX, centerY), radius, *value ? kAccentText : kTextDim);
 
-    auto const labelText = ellipsize(label, width - switchW - scaled(16.0f));
+    auto const labelText = ellipsize(label, width - switchW - scaled(16.0f) - warningRoom());
     drawList->AddText(
         ImVec2(pos.x, centerY - lineHeight() * 0.5f),
         ImGui::GetColorU32(toColor(kText)),
         labelText.c_str()
     );
+    drawPendingWarning(pos.x + textWidth(labelText.c_str()), centerY);
 
     ImGui::PopID();
     return changed;
@@ -394,9 +430,10 @@ bool combo(char const* label, int* current, char const* const* items, int count)
     beginRow();
     float const totalWidth = gRowRight - gRowLeft;
     float const labelWidth = std::clamp(totalWidth * 0.26f, scaled(130.0f), scaled(180.0f));
-    auto const  labelText  = ellipsize(label, labelWidth - scaled(12.0f));
+    auto const  labelText  = ellipsize(label, labelWidth - scaled(12.0f) - warningRoom());
     ImGui::AlignTextToFramePadding();
     ImGui::TextColored(toColor(kTextDim), "%s", labelText.c_str());
+    drawPendingWarning(ImGui::GetItemRectMax().x, (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) * 0.5f);
     ImGui::SameLine(0.0f, 0.0f);
     ImGui::SetCursorPosX(gRowLeft + labelWidth + scaled(16.0f));
     ImGui::SetNextItemWidth(std::max(scaled(80.0f), gRowRight - ImGui::GetCursorPosX()));
@@ -586,65 +623,10 @@ bool button(char const* label, ImVec2 size, bool primary) {
     return pressed;
 }
 
-void tip(char const* text) {
+namespace {
+void tipBoxAt(char const* text) {
     if (!text || !*text) return;
-
-    ImVec2 const prevMin = ImGui::GetItemRectMin();
-    ImVec2 const prevMax = ImGui::GetItemRectMax();
-    if (prevMax.x <= prevMin.x || prevMax.y <= prevMin.y) return; // nothing submitted before
-
-    auto const  s   = theme::scale();
-    float const box = std::max(lineHeight(), scaled(kTipMinSize));
-
-    ImVec2 const cursorBefore = ImGui::GetCursorScreenPos();
-    // Screen X of the content region's right edge. The cursor is on the line after the
-    // element, so its X plus the width still available is that edge.
-    float const contentRight = cursorBefore.x + ImGui::GetContentRegionAvail().x;
-    float const centerY      = (prevMin.y + prevMax.y) * 0.5f;
-
-    // There is normally room after the element for the marker. A full-width element -
-    // the label-above combo spans the whole column - has none, so the marker moves
-    // inside its right end instead. A combo's drop-down arrow lives in the last
-    // frame-height square of its frame (ImGui draws it FramePadding.x inside the right
-    // edge), so an inside marker stays to the left of that square rather than on it.
-    float const arrowRoom = ImGui::GetFrameHeight() + ImGui::GetStyle().FramePadding.x;
-    ImVec2      markerPos{};
-    if (prevMax.x + scaled(kTipGap) + box <= contentRight) {
-        markerPos = ImVec2(prevMax.x + scaled(kTipGap), centerY - box * 0.5f);
-    } else {
-        markerPos = ImVec2(
-            std::max(prevMin.x, prevMax.x - arrowRoom - box),
-            // Centred on the element, but never hanging out of it: a marker taller than
-            // the element it annotates would otherwise stick out above or below.
-            std::clamp(centerY - box * 0.5f, prevMin.y, std::max(prevMin.y, prevMax.y - box))
-        );
-    }
-
-    // The marker is positioned by hand on the element's line and the caller's cursor is
-    // put back afterwards: it is a marker, not a control, so it must not move whatever
-    // the caller submits next (a hint after a full-width combo would break the column).
-    ImGui::SetCursorScreenPos(markerPos);
-
-    // The id comes from where the marker sits, so several hints in one window cannot
-    // collide and each keeps a stable id from frame to frame.
-    ImGui::PushID(static_cast<int>(std::lround(prevMin.y)));
-    ImGui::PushID(static_cast<int>(std::lround(prevMin.x)));
-    ImGui::InvisibleButton("##tip", ImVec2(box, box));
-    bool const hovered = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
-    ImGui::PopID();
-    ImGui::PopID();
-
-    auto*        drawList = ImGui::GetWindowDrawList();
-    ImVec2 const center{markerPos.x + box * 0.5f, markerPos.y + box * 0.5f};
-    if (hovered) drawList->AddCircleFilled(center, box * 0.5f, kAccentSoft);
-    // The glyph comes from the font rather than from hand-built rectangles, so the
-    // marker keeps the same weight as the labels around it.
-    ImVec2 const glyph = ImGui::CalcTextSize("!");
-    drawList->AddText(ImVec2(center.x - glyph.x * 0.5f, center.y - glyph.y * 0.5f), kAccent, "!");
-
-    ImGui::SetCursorScreenPos(cursorBefore);
-
-    if (!hovered) return;
+    auto const s = theme::scale();
 
     // Size the box here, before Begin(), from the text itself.
     //
@@ -705,7 +687,111 @@ void tip(char const* text) {
     ImGui::PopStyleVar(3);
     ImGui::PopStyleColor(3);
 }
+} // namespace
 
 bool footerButton(char const* label, ImVec2 size, bool primary) { return button(label, size, primary); }
+
+void statusRow(char const* label, char const* value, ImU32 color) {
+    beginRow();
+    float const radius     = scaled(4.0f);
+    float const dotRoom    = radius * 2.0f + scaled(8.0f);
+    auto const  valueWidth = ImGui::CalcTextSize(value).x;
+    float const gap        = scaled(10.0f);
+    float const labelRoom  = std::max(0.0f, (gRowRight - gRowLeft) - valueWidth - dotRoom - gap);
+
+    std::string const labelText = ellipsize(label, labelRoom);
+    ImGui::TextColored(toColor(kTextDim), "%s", labelText.c_str());
+    ImGui::SameLine();
+    float const  valueX = std::max(ImGui::GetCursorPosX() + dotRoom, gRowRight - valueWidth);
+    ImVec2 const lineMin = ImGui::GetItemRectMin();
+    ImVec2 const lineMax = ImGui::GetItemRectMax();
+    ImGui::SetCursorPosX(valueX);
+    ImGui::GetWindowDrawList()->AddCircleFilled(
+        ImVec2(ImGui::GetCursorScreenPos().x - radius - scaled(8.0f), (lineMin.y + lineMax.y) * 0.5f),
+        radius,
+        color
+    );
+    ImGui::TextColored(toColor(color), "%s", value);
+}
+
+bool segmented(
+    char const*        label,
+    int*               current,
+    char const* const* items,
+    int                count,
+    bool const*        enabled,
+    char const* const* disabledWhy,
+    bool               allDisabled
+) {
+    if (!current || !items || count <= 0) return false;
+
+    ImGui::PushID(label);
+    beginRow();
+    float const totalWidth = gRowRight - gRowLeft;
+    float const labelWidth = std::clamp(totalWidth * 0.26f, scaled(130.0f), scaled(180.0f));
+    auto const  labelText  = ellipsize(label, labelWidth - scaled(12.0f) - warningRoom());
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextColored(toColor(allDisabled ? kTextFaint : kTextDim), "%s", labelText.c_str());
+    drawPendingWarning(ImGui::GetItemRectMax().x, (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) * 0.5f);
+    ImGui::SameLine(0.0f, 0.0f);
+    ImGui::SetCursorPosX(gRowLeft + labelWidth + scaled(16.0f));
+
+    float const  width    = std::max(scaled(80.0f), gRowRight - ImGui::GetCursorPosX());
+    float const  height   = ImGui::GetFrameHeight();
+    float const  segment  = width / static_cast<float>(count);
+    float const  rounding = scaled(kButtonRounding);
+    float const  border   = std::max(1.0f, std::round(theme::scale()));
+    ImVec2 const origin   = ImGui::GetCursorScreenPos();
+    auto*        drawList = ImGui::GetWindowDrawList();
+
+    drawList->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + height), kPanelDeep, rounding);
+
+    bool        changed   = false;
+    char const* hoverText = nullptr;
+    for (int index = 0; index < count; ++index) {
+        bool const   usable = !allDisabled && (!enabled || enabled[index]);
+        ImVec2 const min{origin.x + segment * static_cast<float>(index), origin.y};
+        ImVec2 const max{min.x + segment, origin.y + height};
+        ImGui::SetCursorScreenPos(min);
+        ImGui::PushID(index);
+        ImGui::InvisibleButton("##segment", ImVec2(segment, height));
+        ImGui::PopID();
+        bool const hovered = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
+        if (usable && ImGui::IsItemClicked() && *current != index) {
+            *current = index;
+            changed  = true;
+        }
+        bool const selected = *current == index;
+        if (hovered && usable) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        if (hovered && !usable && disabledWhy && disabledWhy[index]) hoverText = disabledWhy[index];
+
+        ImDrawFlags const corners = index == 0           ? ImDrawFlags_RoundCornersLeft
+                                  : index == count - 1   ? ImDrawFlags_RoundCornersRight
+                                                         : ImDrawFlags_RoundCornersNone;
+        if (selected) {
+            drawList->AddRectFilled(min, max, usable ? kAccentSoft : kFrame, rounding, corners);
+        } else if (hovered && usable) {
+            drawList->AddRectFilled(min, max, kFrame, rounding, corners);
+        }
+        if (index > 0) {
+            drawList->AddLine(ImVec2(min.x, min.y + scaled(5.0f)), ImVec2(min.x, max.y - scaled(5.0f)), kBorderSoft, border);
+        }
+        ImU32 const  color = !usable ? kTextFaint : selected ? kAccent : kText;
+        ImVec2 const size  = ImGui::CalcTextSize(items[index]);
+        drawList->AddText(
+            ImVec2((min.x + max.x - size.x) * 0.5f, (min.y + max.y - size.y) * 0.5f),
+            color,
+            items[index]
+        );
+    }
+    drawList->AddRect(origin, ImVec2(origin.x + width, origin.y + height), kBorder, rounding, 0, border);
+    // One item spanning the whole control, so a following tip() anchors on it (inside
+    // its right end, like the full-width combo) instead of a zero-width dummy.
+    ImGui::SetCursorScreenPos(origin);
+    ImGui::Dummy(ImVec2(width, height));
+    ImGui::PopID();
+    if (hoverText) tipBoxAt(hoverText);
+    return changed;
+}
 
 } // namespace neurodragon::ui::widgets

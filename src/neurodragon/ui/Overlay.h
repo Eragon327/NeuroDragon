@@ -9,13 +9,6 @@
 
 namespace neurodragon::ui {
 
-// Present-hook frame timing, published for the panel.
-struct FrameStats {
-    double        fps{};
-    double        frameMs{};
-    std::uint64_t frames{};
-};
-
 // The game's D3D12 direct queue, captured by the present hook's
 // ExecuteCommandLists detour (the same queue D3D11On12 renders through). Null until
 // the first submitted frame and again after uninstall(). NR reads it once per frame
@@ -130,8 +123,6 @@ public:
     //   - engaged, not empty the new combination.
     [[nodiscard]] std::optional<input::KeyBind> takeCapturedKeys();
 
-    [[nodiscard]] FrameStats         frameStats() const;
-    [[nodiscard]] std::vector<float> recentFrameMs() const;
 
 private:
     Overlay() = default;

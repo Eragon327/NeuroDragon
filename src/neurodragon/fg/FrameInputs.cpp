@@ -276,6 +276,20 @@ struct State {
 
 State g;
 
+// Last per-flip outcome, published for panelState(). Reasons are string literals, so a
+// pointer is a complete, race-free copy.
+std::atomic<char const*> gLastReason{"no-frame-yet"};
+std::atomic<unsigned>    gLastValidSequence{0};
+
+void noteOutcome(unsigned sequence, bool valid, char const* reason) {
+    if (valid) {
+        gLastValidSequence.store(sequence, std::memory_order_relaxed);
+        gLastReason.store("ok", std::memory_order_relaxed);
+    } else {
+        gLastReason.store(reason ? reason : "?", std::memory_order_relaxed);
+    }
+}
+
 Api refreshApi() {
     Api api{};
     streamline::FrameFunctions functions{};
@@ -861,6 +875,9 @@ bool logFrame(
     char const*       detail = nullptr,
     bool              force  = false
 ) {
+    // Published before the log gate: the panel needs every frame's outcome, the log
+    // only the changes.
+    noteOutcome(sequence, valid, valid ? nullptr : (detail ? detail : skipReason(skip)));
     if (!shouldLog(sequence, valid, static_cast<unsigned>(skip), constantsResult, tagResult, force)) {
         return false;
     }
@@ -926,6 +943,13 @@ struct ModeUpdate {
     ~ModeUpdate() { updateMode(valid); }
 };
 
+void publishState(unsigned sequence); // defined with panelState() below
+
+struct StatePublish {
+    unsigned sequence{};
+    ~StatePublish() { publishState(sequence); }
+};
+
 } // namespace
 
 bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out) {
@@ -966,8 +990,10 @@ void presentFrame(void* swapChain) {
     // A failed token this flip must not leave the previous frame's token for the
     // markers; presentMarker() is called after this function returns.
     g.lastToken.store(nullptr, std::memory_order_release);
+    StatePublish statePublish; // destroyed last: sees this flip's mode update
     ModeUpdate   modeUpdate;
     unsigned const sequence = g.presentSequence.fetch_add(1, std::memory_order_relaxed) + 1;
+    statePublish.sequence   = sequence;
 #ifdef TEST
     recorder::noteSequence(sequence); // the overlay stamp drawn inside this flip's Present
 #endif
@@ -978,6 +1004,7 @@ void presentFrame(void* swapChain) {
     Api const api = refreshApi();
 
     if (!ready(api)) {
+        noteOutcome(sequence, false, "exports-missing");
         if (shouldLog(sequence, false, static_cast<unsigned>(Skip::NotReady), 0, 0, false)) {
             utils::logger().info(
                 "[fg] inputs: ready=0 frame={} reason={}",
@@ -1275,6 +1302,127 @@ bool frameReady() {
     std::lock_guard lock(g.stateMutex);
     return g.requestedEnabled.load(std::memory_order_relaxed) && streamline::dlssgOn()
         && g.validSequence == g.presentSequence.load(std::memory_order_relaxed);
+}
+
+char const* stateToken(FgState state) {
+    switch (state) {
+    case FgState::Unavailable: return "unavailable";
+    case FgState::Off:         return "off";
+    case FgState::Waiting:     return "waiting";
+    case FgState::Active:      return "active";
+    }
+    return "?";
+}
+
+namespace {
+
+PanelState computeState() {
+    PanelState out;
+    out.dlssg               = streamline::dlssgStatus();
+    out.requested           = g.requestedEnabled.load(std::memory_order_relaxed);
+    out.requestedMultiplier = g.requestedMultiplier.load(std::memory_order_relaxed);
+    auto const& d           = out.dlssg;
+
+    if (!d.available) {
+        out.state  = FgState::Unavailable;
+        out.reason = streamline::unavailableToken(d.unavailable, d.code);
+        return out;
+    }
+    if (!out.requested) {
+        out.state  = FgState::Off;
+        out.reason = "off";
+        return out;
+    }
+    out.state = FgState::Waiting;
+    // Fresh = this flip or the previous one was tagged; the panel draws between flips.
+    unsigned const sequence  = g.presentSequence.load(std::memory_order_relaxed);
+    unsigned const lastValid = gLastValidSequence.load(std::memory_order_relaxed);
+    bool const     fresh     = lastValid != 0 && sequence - lastValid <= 2;
+    if (!fresh) {
+        out.reason = gLastReason.load(std::memory_order_relaxed);
+        return out;
+    }
+    if (!d.enabled) {
+        out.reason = d.transition == streamline::Transition::Rejected ? "transition-rejected" : "pending";
+        return out;
+    }
+    if (char const* flag = streamline::statusFlagToken(d.statusFlags)) {
+        out.reason = flag;
+        return out;
+    }
+    if (d.presented < 2) {
+        out.reason = "not-presenting";
+        return out;
+    }
+    out.state  = FgState::Active;
+    out.reason = "ok";
+    return out;
+}
+
+// Debounced copy shown by the panel and logged. Off / Unavailable / Active apply at
+// once (they follow a user action or a hard fact); a change *into* Waiting must hold for
+// kWaitingHold flips, so an F11 rebuild or one dropped frame does not flash the state
+// row (2026-12-07 audit C8). Written on the flip thread only.
+constexpr unsigned       kWaitingHold = 30;
+std::atomic<unsigned>    gShownState{static_cast<unsigned>(FgState::Unavailable)};
+std::atomic<char const*> gShownReason{"not-started"};
+unsigned                 gCandidateState{~0u};
+unsigned                 gCandidateFlips{};
+
+void logShown(unsigned sequence, PanelState const& now) {
+    utils::logger().info(
+        "[fg] state: frame={} state={} reason={} requested={} req={} max={} active={} presented={} reflex={} code={}",
+        sequence,
+        stateToken(now.state),
+        now.reason,
+        now.requested ? 1 : 0,
+        now.requestedMultiplier,
+        now.dlssg.maxMultiplier,
+        now.dlssg.enabled ? now.dlssg.activeMultiplier : 0u,
+        now.dlssg.presented,
+        now.dlssg.reflex ? 1 : 0,
+        now.dlssg.available ? now.dlssg.transitionCode : now.dlssg.code
+    );
+}
+
+void publishState(unsigned sequence) {
+    PanelState const now        = computeState();
+    unsigned const   state      = static_cast<unsigned>(now.state);
+    unsigned const   shownState = gShownState.load(std::memory_order_relaxed);
+    char const*      shown      = gShownReason.load(std::memory_order_relaxed);
+    if (state == shownState && std::strcmp(now.reason, shown) == 0) {
+        gCandidateFlips = 0;
+        // Heartbeat while nothing changes (every 1800 flips): a run that reaches 4x after the
+        // transition line still logs the settled presented count (review #6).
+        if (sequence % 1800 == 0) logShown(sequence, now);
+        return;
+    }
+    // The hold counts flips spent *away* from what is shown in the same computed state;
+    // the reason may alternate meanwhile (no-world / no-sr-snapshot right after a join)
+    // and the latest one is published when the hold expires (review #7).
+    if (state != gCandidateState) {
+        gCandidateState = state;
+        gCandidateFlips = 0;
+    }
+    ++gCandidateFlips;
+    if (now.state == FgState::Waiting && gCandidateFlips < kWaitingHold) {
+        return;
+    }
+    gShownReason.store(now.reason, std::memory_order_relaxed);
+    gShownState.store(state, std::memory_order_release);
+    gCandidateFlips = 0;
+    // Release log: one line per shown change. This is what an L1 smoke asserts for the
+    // panel's state row, without the panel being open.
+    logShown(sequence, now);
+}
+
+} // namespace
+
+PanelState panelState() {
+    PanelState out = computeState();
+    out.state      = static_cast<FgState>(gShownState.load(std::memory_order_acquire));
+    out.reason     = gShownReason.load(std::memory_order_relaxed);
+    return out;
 }
 
 void invalidate(char const* why) {

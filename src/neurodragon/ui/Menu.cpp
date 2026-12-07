@@ -3,6 +3,7 @@
 #include "neurodragon/Config.h"
 #include "neurodragon/Log.h"
 #include "neurodragon/Test.h"
+#include "neurodragon/fg/FrameClock.h"
 #include "neurodragon/fg/FrameInputs.h"
 #include "neurodragon/fg/FrameRecorder.h"
 #include "neurodragon/fg/MotionSanitize.h"
@@ -29,6 +30,7 @@
 #include <cmath>
 #include <cstdio>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace neurodragon::ui::menu {
@@ -225,6 +227,7 @@ CounterWatch gSrFailures;
 
 struct Live {
     fg::streamline::DlssgStatus frameGen{};
+    fg::inputs::PanelState      fgPanel{}; ///< debounced state + reason; frameGen == fgPanel.dlssg
     nr::PanelStats      stats{};
     sr::Status          backend{};
     nr::SrStats         srStats{};
@@ -247,7 +250,8 @@ Live sampleLive() {
     double const now = liveNow();
 
     Live live;
-    live.frameGen = fg::streamline::dlssgStatus();
+    live.fgPanel  = fg::inputs::panelState();
+    live.frameGen = live.fgPanel.dlssg;
     live.stats   = nr::nrPanelStats();
     live.backend = sr::status();
     live.srStats = nr::srPanelStats();
@@ -665,23 +669,30 @@ void drawPipeline(Layout const& layout, Live const& live) {
     std::string const outTitle   = "ui.pipeline.output"_tr();
     std::string const fgTitle    = "ui.pipeline.fg"_tr();
     auto const& fgState = live.frameGen;
-    bool const fgActive = fgState.available && fgState.enabled && fgState.activeMultiplier >= 2;
-    std::string const fgDetail = !fgState.available ? "ui.pipeline.fgUnavailable"_tr()
-                               : fgActive ? std::to_string(fgState.activeMultiplier) + "x"
-                                          : "ui.fg.off"_tr();
+    auto const  fgShown = live.fgPanel.state;
+    // The node follows the debounced read-back (fg::inputs::panelState), never the draft:
+    // "4x" only while frames are really being generated.
+    bool const        fgActive = fgShown == fg::inputs::FgState::Active;
+    std::string const fgDetail = fgShown == fg::inputs::FgState::Unavailable ? "ui.pipeline.fgUnavailable"_tr()
+                               : fgActive                                    ? std::to_string(fgState.activeMultiplier) + "x"
+                               : fgShown == fg::inputs::FgState::Waiting     ? "ui.fg.stateWaiting"_tr()
+                                                                             : "ui.fg.off"_tr();
     {
-        // EXP-0239: what the pipeline node and the FG tab's "active" row will render,
-        // from this frame's one snapshot; one line per change so a log can assert it.
-        unsigned const node   = !fgState.available ? 0u : fgActive ? fgState.activeMultiplier : 1u;
-        unsigned const row    = fgState.enabled && fgState.activeMultiplier >= 2 ? fgState.activeMultiplier : 1u;
+        // EXP-0239: what the pipeline node and the FG page's state row render, from this
+        // frame's one snapshot; one line per change so a log can assert it.
+        unsigned const node   = fgShown == fg::inputs::FgState::Unavailable ? 0u : fgActive ? fgState.activeMultiplier : 1u;
+        unsigned const row    = fgActive ? fgState.activeMultiplier : 1u;
         unsigned const packed = (node << 16) | (row << 8) | fgState.maxMultiplier;
-        static unsigned lastPacked = ~0u;
-        if (packed != lastPacked) {
+        static unsigned    lastPacked = ~0u;
+        static char const* lastReason = nullptr;
+        if (packed != lastPacked || live.fgPanel.reason != lastReason) {
             lastPacked = packed;
-            char line[128]{};
-            std::snprintf(line, sizeof(line), "[ui] fg panel: node=%s row=%s max=%u enabled=%d",
+            lastReason = live.fgPanel.reason;
+            char line[192]{};
+            std::snprintf(line, sizeof(line), "[ui] fg panel: node=%s row=%s max=%u enabled=%d state=%s reason=%s",
                 node == 0 ? "unavailable" : node == 1 ? "off" : (std::to_string(node) + "x").c_str(),
-                row == 1 ? "off" : (std::to_string(row) + "x").c_str(), fgState.maxMultiplier, fgState.enabled ? 1 : 0);
+                row == 1 ? "off" : (std::to_string(row) + "x").c_str(), fgState.maxMultiplier, fgState.enabled ? 1 : 0,
+                fg::inputs::stateToken(live.fgPanel.state), live.fgPanel.reason);
             utils::logger().info("{}", line);
         }
     }
@@ -722,7 +733,10 @@ void drawPipeline(Layout const& layout, Live const& live) {
         bool active = false;
         if (index == 0) active = nrFirst ? nrNode.active : srNode.active;
         else if (index == 1) active = nrFirst ? srNode.active : nrNode.active;
-        else if (index == 2 || index == 3) active = fgNode.active;
+        // With FG off the frame still reaches the output: the last two arrows then
+        // follow the upscaling stage instead of greying the whole tail (audit B).
+        else if (index == 2 || index == 3)
+            active = fgNode.active || (fgShown != fg::inputs::FgState::Active && (nrFirst ? srNode.active : nrNode.active));
         float const fromX = slotX(index) + nodeWidth + 4.0f * s;
         float const toX   = slotX(index) + nodeWidth + arrowWidth - 2.0f * s;
         widgets::nodeArrow(ImVec2(fromX, midY), ImVec2(toX, midY), active);
@@ -789,46 +803,73 @@ void drawTabs(Layout const& layout) {
 // per-feature counters moved to the diagnostics page (and most of them were deleted,
 // 2026-10-29).
 
-void drawPerformanceColumn(Layout const& layout, Live const& live) {
-    auto const s       = layout.scale;
-    auto const frame   = Overlay::getInstance().frameStats();
-    auto const history = Overlay::getInstance().recentFrameMs();
+// Frame rate + frame-time graph, shared by the overview and the FG page. Everything comes
+// from fg::clock (one tick per engine flip). With DLSS-G generating, the big number is
+// the runtime-reported output rate and the rendered rate is a second row; otherwise the
+// two are the same and only one is shown. The graph is always rendered frame time.
+void drawFrameTiming(float s) {
+    auto const clock   = fg::clock::stats();
+    auto const history = fg::clock::history();
 
-    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kTextDim), "%s", "ui.stats.fps"_tr().c_str());
+    ImGui::TextColored(
+        ImGui::ColorConvertU32ToFloat4(kTextDim),
+        "%s",
+        (clock.generating ? "ui.stats.fpsOutput"_tr() : "ui.stats.fps"_tr()).c_str()
+    );
     ImGui::PushFont(theme::titleFont());
-    ImGui::Text("%.1f", frame.fps);
+    ImGui::Text("%.0f", clock.generating ? clock.outputFps : clock.renderedFps);
     ImGui::PopFont();
     ImGui::SameLine();
     ImGui::TextUnformatted("FPS");
 
     char buffer[96]{};
-    std::snprintf(buffer, sizeof(buffer), "%.2f ms", frame.frameMs);
+    if (clock.generating) {
+        std::snprintf(buffer, sizeof(buffer), "%.0f FPS", clock.renderedFps);
+        widgets::statRow("ui.stats.fpsRendered"_tr().c_str(), buffer);
+    }
+    std::snprintf(buffer, sizeof(buffer), "%.2f ms", clock.renderedMs);
     widgets::statRow("ui.stats.frameTime"_tr().c_str(), buffer);
 
     ImVec2 const graphSize{ImGui::GetContentRegionAvail().x, 96.0f * s};
     auto const   graphPos = ImGui::GetCursorScreenPos();
     widgets::frameGraph(graphPos, graphSize, history, autoGraphMax(history));
     ImGui::Dummy(ImVec2(graphSize.x, graphSize.y + 8.0f * s));
+}
 
-    widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
+// One "GPU cost" row per stage. Shared by the overview and the NR / SR pages so the
+// three places cannot disagree on what "no samples" or "timing off" means.
+void drawGpuRow(Live const& live, bool nr) {
+    std::string const name = nr ? "ui.stats.nrGpu"_tr() : "ui.stats.srGpu"_tr();
     if (!live.stats.stampsActive) {
-        widgets::statRow("ui.stats.nrGpu"_tr().c_str(), "ui.diag.timingOff"_tr().c_str(), kTextDim);
-        widgets::statRow("ui.stats.srGpu"_tr().c_str(), "ui.diag.timingOff"_tr().c_str(), kTextDim);
-    } else {
-        if (live.stats.hasNr) {
-            std::snprintf(buffer, sizeof(buffer), "%.2f ms", live.stats.nrMs);
-            widgets::statRow("ui.stats.nrGpu"_tr().c_str(), buffer);
-        } else {
-            widgets::statRow("ui.stats.nrGpu"_tr().c_str(), "ui.stats.noSamples"_tr().c_str(), kTextDim);
-        }
-        if (live.stats.hasEngine) {
-            std::snprintf(buffer, sizeof(buffer), "%.2f ms", live.stats.engineMs);
-            widgets::statRow("ui.stats.srGpu"_tr().c_str(), buffer);
-        } else {
-            widgets::statRow("ui.stats.srGpu"_tr().c_str(), "ui.stats.noSamples"_tr().c_str(), kTextDim);
-        }
+        widgets::statRow(name.c_str(), "ui.diag.timingOff"_tr().c_str(), kTextDim);
+        return;
     }
+    bool const  has = nr ? live.stats.hasNr : live.stats.hasEngine;
+    float const ms  = nr ? live.stats.nrMs : live.stats.engineMs;
+    if (!has) {
+        widgets::statRow(name.c_str(), "ui.stats.noSamples"_tr().c_str(), kTextDim);
+        return;
+    }
+    char buffer[32]{};
+    std::snprintf(buffer, sizeof(buffer), "%.2f ms", ms);
+    widgets::statRow(name.c_str(), buffer);
+}
+
+void drawPerformanceColumn(Layout const& layout, Live const& live) {
+    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
+    drawFrameTiming(layout.scale);
+    widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
+    drawGpuRow(live, true);
+    drawGpuRow(live, false);
+}
+
+// Left column of the NR / SR pages: the same frame-rate block as the overview, plus
+// only that stage's GPU cost, so a setting change can be judged without leaving the page.
+void drawStageTimingColumn(Layout const& layout, Live const& live, bool nr) {
+    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
+    drawFrameTiming(layout.scale);
+    widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
+    drawGpuRow(live, nr);
 }
 
 void drawLiveColumn(Live const& live) {
@@ -854,7 +895,6 @@ void drawTabNeural() {
 
     widgets::sectionHeader("ui.neural.enableSection"_tr().c_str());
     if (widgets::toggle("ui.neural.enable"_tr().c_str(), &gDraft.enabled)) onDraftEdited();
-    widgets::tip("ui.neural.enableTip"_tr().c_str());
     if (!gDraft.enabled) widgets::hint("ui.neural.disabledHint"_tr().c_str());
 
     if (!gDraft.enabled) ImGui::BeginDisabled();
@@ -866,10 +906,12 @@ void drawTabNeural() {
     };
     char const* placementPointers[2] = {placementItems[0].c_str(), placementItems[1].c_str()};
     int const   placementValues[2]   = {0, 1};
+    // The one release warning on this page: NR after upscaling runs at output size and
+    // swings frame time hard. Shown only while that placement is selected.
+    if (gDraft.placement == 1) widgets::warnNext("ui.neural.placementTip"_tr().c_str());
     if (mappedCombo("ui.neural.placement"_tr().c_str(), &gDraft.placement, placementPointers, placementValues, 2)) {
         onDraftEdited();
     }
-    widgets::tip("ui.neural.placementTip"_tr().c_str());
     widgets::hint(
         gDraft.placement == 1 ? "ui.neural.placementAfterHint"_tr().c_str() : "ui.neural.placementHint"_tr().c_str()
     );
@@ -1128,7 +1170,6 @@ void drawTabSr(Live const& live) {
         if (mappedCombo("ui.sr.jitterSource"_tr().c_str(), &gDraftSr.jitterSource, jitterPointers, jitterValues, 4)) {
             onDraftEdited();
         }
-        widgets::tip("ui.sr.jitterTip"_tr().c_str());
         if (!vvMode) ImGui::EndDisabled();
         widgets::hint(vvMode ? "ui.sr.jitterHint"_tr().c_str() : "ui.sr.jitterRtHint"_tr().c_str());
     }
@@ -1182,51 +1223,161 @@ void drawTabSr(Live const& live) {
     }
 }
 
-void drawTabFrameGeneration(fg::streamline::DlssgStatus const& status) {
+// Frame generation page -------------------------------------------------------
+//
+// Two columns like the overview: the left one is read-back only (state, why, multiplier,
+// latency, frame rates), the right one edits the draft. Reasons come from
+// fg::inputs::panelState() as stable tokens; each has a `ui.fg.why.<token>` string.
+// Frame-input skip reasons that are not worth a sentence of their own fall back to
+// `ui.fg.why.inputs` with the token appended (2026-12-07 redesign, contract UI-P3).
 
-    widgets::sectionHeader("ui.tab.fg"_tr().c_str());
+bool knownWhy(std::string_view token) {
+    static constexpr std::string_view kKnown[] = {
+        "not-started", "runtime-missing", "unsigned", "load-failed", "export-missing", "init-failed",
+        "hags-off", "driver-outdated", "os-outdated", "gpu-unsupported", "device-failed", "not-loaded",
+        "options-missing", "unloaded", "no-world", "no-sr-snapshot", "exports-missing", "pending",
+        "transition-rejected", "not-presenting", "resolution-too-low", "reflex-not-detected", "hdr-format",
+        "constants-invalid", "backbuffer-index", "status-other",
+    };
+    for (auto const known : kKnown) {
+        if (known == token) return true;
+    }
+    return false;
+}
+
+std::string whyText(char const* token) {
+    if (!token || !*token) return {};
+    // Frame-input skips that all mean "our upscaler produced nothing this frame" read as
+    // the one actionable sentence (EXP-0266: SR off showed sr-not-recorded-this-frame).
+    static constexpr std::string_view kSrMissing[] = {
+        "sr-not-recorded-this-frame", "stale-generation", "stale-render-size", "no-taa-snapshot", "stale-taa-snapshot",
+    };
+    for (auto const alias : kSrMissing) {
+        if (alias == token) token = "no-sr-snapshot";
+    }
+    if (knownWhy(token)) return std::string(ll::i18n::getInstance().get(std::string("ui.fg.why.") + token, {}));
+    return "ui.fg.why.inputs"_tr() + " (" + token + ")";
+}
+
+void amberLine(char const* text) {
+    float const wrap = ImGui::GetCursorPosX() + std::min(ImGui::GetContentRegionAvail().x, 720.0f * theme::scale());
+    ImGui::PushTextWrapPos(wrap);
+    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kAmber), "%s", text);
+    ImGui::PopTextWrapPos();
+}
+
+void drawFgStatusColumn(Layout const& layout, Live const& live) {
+    using fg::inputs::FgState;
+    auto const& panel = live.fgPanel;
+    auto const& d     = panel.dlssg;
+
+    widgets::sectionHeader("ui.fg.status"_tr().c_str());
+
+    std::string value;
+    ImU32       color = kTextFaint;
+    switch (panel.state) {
+    case FgState::Active:
+        value = "ui.fg.stateActive"_tr() + " · " + std::to_string(d.activeMultiplier) + "x";
+        color = kGreen;
+        break;
+    case FgState::Waiting:
+        value = "ui.fg.stateWaiting"_tr();
+        color = kAmber;
+        break;
+    case FgState::Off:
+        value = "ui.fg.off"_tr();
+        break;
+    case FgState::Unavailable:
+        value = "ui.fg.stateUnavailable"_tr();
+        color = std::string_view(panel.reason) == "not-started" ? kTextFaint : kRed;
+        break;
+    }
+    widgets::statusRow("ui.fg.state"_tr().c_str(), value.c_str(), color);
+    if (panel.state == FgState::Waiting || panel.state == FgState::Unavailable) {
+        widgets::hint(whyText(panel.reason).c_str());
+    }
+
+    char buffer[96]{};
+    if (d.available && d.maxMultiplier >= 2) {
+        if (panel.state == FgState::Active) {
+            std::snprintf(buffer, sizeof(buffer), "%ux  (2-%ux)", d.activeMultiplier, d.maxMultiplier);
+        } else {
+            std::snprintf(buffer, sizeof(buffer), "-  (2-%ux)", d.maxMultiplier);
+        }
+        widgets::statRow("ui.fg.multiplierNow"_tr().c_str(), buffer, panel.state == FgState::Active ? 0 : kTextDim);
+    } else {
+        widgets::statRow("ui.fg.multiplierNow"_tr().c_str(), "-", kTextFaint);
+    }
+    widgets::statRow(
+        "ui.fg.latency"_tr().c_str(),
+        (d.reflex ? "ui.fg.latencyOn"_tr() : "ui.fg.latencyOff"_tr()).c_str(),
+        d.reflex ? 0 : kTextFaint
+    );
+
+    ImGui::Spacing();
+    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
+    drawFrameTiming(layout.scale);
+}
+
+void drawFgSettingsColumn(Live const& live) {
+    using fg::inputs::FgState;
+    auto const& panel       = live.fgPanel;
+    auto const& d           = panel.dlssg;
+    bool const  unavailable = panel.state == FgState::Unavailable;
+
+    widgets::sectionHeader("ui.fg.settings"_tr().c_str());
+
+    // Unavailable: the switch is shown greyed with the reason, never hidden, and a draft
+    // that says "on" stays visible as such (audit A5f).
+    if (unavailable) ImGui::BeginDisabled();
     if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled)) onDraftEdited();
-    widgets::tip("ui.fg.enableTip"_tr().c_str());
+    if (unavailable) ImGui::EndDisabled();
     ImGui::Spacing();
 
-    static char const* const kMultiplierItems[] = {"2x", "3x", "4x", "5x", "6x"};
-    static int const         kMultiplierValues[] = {2, 3, 4, 5, 6};
-    bool const unsupported = !status.available || status.maxMultiplier < 2;
-    int const  count = unsupported ? 1 : static_cast<int>(std::min(status.maxMultiplier, 6u) - 1);
-    int multiplier = gDraftFg.multiplier < 2 || gDraftFg.multiplier > 6 ? 2 : gDraftFg.multiplier;
-    if (!unsupported && multiplier > static_cast<int>(status.maxMultiplier)) {
-        multiplier = static_cast<int>(status.maxMultiplier);
+    static char const* const kItems[] = {"2x", "3x", "4x", "5x", "6x"};
+    unsigned const           max      = d.maxMultiplier;
+    int const draftMultiplier = std::clamp(gDraftFg.multiplier, 2, 6);
+    int       index           = draftMultiplier - 2;
+    bool      enabled[5]{};
+    std::string const overMax = max >= 2 ? "ui.fg.overMax"_tr(max) : std::string{};
+    char const* why[5]{};
+    for (int i = 0; i < 5; ++i) {
+        // Before the runtime has reported its maximum every multiplier stays selectable:
+        // the request is clamped at apply time anyway (Streamline::setDlssgEnabled).
+        enabled[i] = max < 2 || static_cast<unsigned>(i + 2) <= max;
+        why[i]     = enabled[i] ? nullptr : overMax.c_str();
     }
-    if (unsupported) ImGui::BeginDisabled();
-    if (mappedCombo("ui.fg.multiplier"_tr().c_str(), &multiplier, kMultiplierItems, kMultiplierValues, count)) {
-        gDraftFg.multiplier = multiplier;
+    if (widgets::segmented("ui.fg.multiplier"_tr().c_str(), &index, kItems, 5, enabled, why, unavailable)) {
+        gDraftFg.multiplier = index + 2;
         onDraftEdited();
     }
-    if (unsupported) ImGui::EndDisabled();
-    widgets::tip("ui.fg.multiplierTip"_tr().c_str());
 
-    char value[32]{};
-    if (status.available && status.maxMultiplier) {
-        std::snprintf(value, sizeof(value), "%ux", status.maxMultiplier);
-        widgets::statRow("ui.fg.maximum"_tr().c_str(), value);
-    } else {
-        widgets::statRow("ui.fg.maximum"_tr().c_str(), "ui.fg.unavailable"_tr().c_str(), kTextDim);
+    // A saved multiplier above this device's maximum is kept (the config stays portable)
+    // and the runtime is told the maximum instead; say so where the choice is made.
+    if (!unavailable && max >= 2 && static_cast<unsigned>(draftMultiplier) > max) {
+        amberLine("ui.fg.clamped"_tr(max).c_str());
     }
-    if (status.enabled && status.activeMultiplier >= 2) {
-        std::snprintf(value, sizeof(value), "%ux", status.activeMultiplier);
-        widgets::statRow("ui.fg.active"_tr().c_str(), value);
-    } else {
-        widgets::statRow("ui.fg.active"_tr().c_str(), "ui.fg.off"_tr().c_str(), kTextDim);
+    // Draft differs from what is applied: mark it here, not only in the footer.
+    auto const& applied = config::get().fg;
+    if (applied.enabled != gDraftFg.enabled || applied.multiplier != gDraftFg.multiplier) {
+        amberLine("ui.fg.unapplied"_tr().c_str());
     }
+
+    ImGui::Spacing();
+    widgets::hint("ui.fg.description"_tr().c_str());
+}
+
+void drawFgDiagnostics() {
+    // Moved off the FG page (2026-12-07): these are session-only switches for chasing a
+    // ghost, not product settings. They act immediately and are never saved.
+    if (!ImGui::CollapsingHeader("ui.diag.fgSection"_tr().c_str())) return;
+    widgets::hint("ui.diag.fgHint"_tr().c_str());
     {
-        // EXP-0254: session-only A/B for the MV-sanitize rule. Visible in release because
-        // the only in-game evidence about this rule is the user's eye at a cart turn; it is
-        // not persisted and a restart returns to the default off.
+        // EXP-0254: session-only A/B for the MV-sanitize rule.
         bool sanitize = fg::sanitize::enabled();
         if (widgets::toggle("ui.fg.sanitize"_tr().c_str(), &sanitize)) fg::sanitize::setEnabled(sanitize);
-        widgets::tip("ui.fg.sanitizeTip"_tr().c_str());
+        widgets::hint("ui.fg.sanitizeTip"_tr().c_str());
     }
-    widgets::hint("ui.fg.description"_tr().c_str());
 #ifdef TEST
     ImGui::Separator();
     int diagnostic = static_cast<int>(fg::diagnostic::mode());
@@ -1305,6 +1456,9 @@ void drawTabDiagnostics() {
     clearLabel += "##clearSamples";
     if (menuButton(clearLabel.c_str())) nr::nrStampClearReported();
     widgets::hint("ui.diag.hint"_tr().c_str());
+
+    ImGui::Spacing();
+    drawFgDiagnostics();
 }
 
 void drawTabAdvanced() {
@@ -1645,7 +1799,7 @@ void render() {
         float const padding = 16.0f * s;
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding, padding));
 
-        if (gActiveTab == 0) {
+        if (gActiveTab >= 0 && gActiveTab <= 3) {
             float const rightX = leftX + layout.leftWidth + layout.gutter;
             float const rightW = gPos.x + size.x - layout.pad - rightX;
             float const ruleX  = rightX - layout.gutter * 0.5f;
@@ -1662,7 +1816,12 @@ void render() {
                     ImVec2(layout.leftWidth, layout.bodyHeight),
                     ImGuiChildFlags_AlwaysUseWindowPadding
                 )) {
-                drawPerformanceColumn(layout, live);
+                switch (gActiveTab) {
+                case 1: drawStageTimingColumn(layout, live, true); break;
+                case 2: drawStageTimingColumn(layout, live, false); break;
+                case 3: drawFgStatusColumn(layout, live); break;
+                default: drawPerformanceColumn(layout, live); break;
+                }
             }
             ImGui::EndChild();
 
@@ -1672,7 +1831,12 @@ void render() {
                     ImVec2(rightW, layout.bodyHeight),
                     ImGuiChildFlags_AlwaysUseWindowPadding
                 )) {
-                drawLiveColumn(live);
+                switch (gActiveTab) {
+                case 1: drawTabNeural(); break;
+                case 2: drawTabSr(live); break;
+                case 3: drawFgSettingsColumn(live); break;
+                default: drawLiveColumn(live); break;
+                }
             }
             ImGui::EndChild();
         } else {
@@ -1683,15 +1847,6 @@ void render() {
                     ImGuiChildFlags_AlwaysUseWindowPadding
                 )) {
                 switch (gActiveTab) {
-                case 1:
-                    drawTabNeural();
-                    break;
-                case 2:
-                    drawTabSr(live);
-                    break;
-                case 3:
-                    drawTabFrameGeneration(live.frameGen);
-                    break;
                 case 4:
                     drawTabDiagnostics();
                     break;

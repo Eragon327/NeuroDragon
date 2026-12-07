@@ -1,0 +1,9 @@
+# before (HEAD of this session, from git stash-free diff base)
+857:    widgets::tip("ui.neural.enableTip"_tr().c_str());
+872:    widgets::tip("ui.neural.placementTip"_tr().c_str());
+1131:        widgets::tip("ui.sr.jitterTip"_tr().c_str());
+1189:    widgets::tip("ui.fg.enableTip"_tr().c_str());
+1206:    widgets::tip("ui.fg.multiplierTip"_tr().c_str());
+1227:        widgets::tip("ui.fg.sanitizeTip"_tr().c_str());
+# after
+902:    if (gDraft.placement == 1) widgets::warnNext("ui.neural.placementTip"_tr().c_str());

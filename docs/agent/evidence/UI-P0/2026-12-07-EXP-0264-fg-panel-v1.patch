@@ -1,0 +1,526 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index ea6e236..052078f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -7,6 +7,27 @@ # Changelog
+ 
+ ## [Unreleased]
+ 
++### 修复（2026-12-07：开帧生成后帧率图看起来像坏掉）
++
++- **帧率图改为按渲染帧采样。** DLSS-G 把 1 个渲染帧变成 N 个 Present，原来每 Present
++  取一次样，于是曲线在「一个真实帧」和「一串生成帧」之间来回跳 —— 呈现 4x 时有效采样间隔
++  变成 1/4，看起来就是「一下很高一下很低」。现在曲线和「渲染帧时间」这一行用引擎 flip 计数
++  **每个渲染帧一格**，倍率不再改变曲线形状；没有 Streamline 时自动退化成按 Present 采样。
++- **面板同时给出两个帧率。** 开了 FG 时大数字是**呈现帧率**（玩家看到的），并新增
++  「渲染帧率」一行；`ui.stats.fpsPresented` / `ui.stats.renderRate` / `ui.stats.graphHint`
++  说明两者关系，避免"FPS 涨了但帧时间更高"这种看起来自相矛盾的显示。
++
++### 功能（2026-12-07：帧生成页按产品重排）
++
++- **先状态、后操作**：页面顶部是当前状态（几倍 / 关闭 / 未接入）、设备上限、
++  延迟控制（Reflex 低延迟是否开着，取自被接受的模式而不是请求值），下面是开关与倍率。
++- **「尚未接入」变成可操作**：不再只有四个字，直接说明缺 `fg-runtime\sl.interposer.dll`、
++  要放进哪个目录、放完重启，并说明超分与 NR 不受影响。
++- **已请求但本帧没有生成**时有单独提示（菜单/加载/切窗口属正常），不再让玩家以为坏了。
++- **运动矢量清理（实验性）从帧生成页移到「高级 → 实验性」**：那是用于判断鬼影来源的诊断开关，
++  出现在功能页会让整页读起来像测试版；同时文案标为实验性、默认关。
++- 倍率下拉下方说明 `4x = 每渲染帧呈现 4 帧（生成 3 帧）`，并提示倍率越高越吃显存。
++
+ ### 功能（2026-11-29：DLSS 帧生成 2–6x）
+ 
+ - **帧生成正式可用**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 合成之后、原始 Present 之前
+diff --git a/src/lang/en_US.json b/src/lang/en_US.json
+index f4cff22..5f2c31d 100644
+--- a/src/lang/en_US.json
++++ b/src/lang/en_US.json
+@@ -99,15 +99,23 @@
+         "fg": {
+             "unavailable": "Not connected yet",
+             "enable": "Enable DLSS Frame Generation",
+-            "enableTip": "Apply to toggle DLSS-G. Menu, loading, resize and invalid-input frames pass through.",
++            "enableTip": "Apply to take effect. Menus, loading, resizes and frames without valid inputs pass straight through.",
+             "multiplier": "Frame generation multiplier",
+-            "multiplierTip": "2x presents 2 frames per rendered frame, including 1 generated frame. Supported choices go up to 6x.",
++            "multiplierTip": "2x presents 2 frames per rendered frame (1 generated). Only the multipliers this runtime accepts are listed.",
+             "maximum": "Device maximum",
+             "active": "Active (applied)",
+             "off": "Off",
+-            "sanitize": "MV sanitize (session A/B, default off)",
++            "sanitize": "Motion-vector sanitize (experimental, off)",
+             "sanitizeTip": "Diagnostic: zeroes entity MVs that disagree with camera reprojection, to test whether turn ghosting still comes from entity MVs. Not saved; a restart returns to the default off.",
+-            "description": "DLSS-G + Reflex Low Latency. Multipliers are limited by device capability; disabling restores the original Present path immediately."
++            "description": "Generated frames are inserted after the game's UI composite and before Present; turning it off restores the original presentation immediately.",
++            "state": "State",
++            "latency": "Latency",
++            "latencyOn": "Reflex low latency (on)",
++            "latencyOff": "Off",
++            "controls": "Switch and multiplier",
++            "missingRuntime": "fg-runtime\\sl.interposer.dll was not found. Put sl.interposer / sl.common / sl.dlss_g / sl.reflex / sl.pcl into mods\\NeuroDragon\\fg-runtime\\ and restart; upscaling and NR are unaffected and the game runs normally.",
++            "pending": "Requested, but this frame did not generate: normal on menus, loading, window changes and frames without valid inputs.",
++            "multiplierHint": "4x presents 4 frames per rendered frame (3 generated). Higher multipliers cost VRAM; Reflex keeps the latency down."
+         },
+         "stats": {
+             "frames": "Frame stats",
+@@ -120,7 +128,11 @@
+             "gpu": "GPU time",
+             "nrGpu": "NR GPU",
+             "srGpu": "SR GPU",
+-            "noSamples": "No samples"
++            "noSamples": "No samples",
++            "fpsPresented": "Presented FPS",
++            "frameTimeRendered": "Rendered frame time",
++            "renderRate": "Rendered FPS",
++            "graphHint": "The graph samples rendered frames (one per engine flip); presented FPS = rendered FPS x multiplier."
+         },
+         "style": {
+             "section": "Style",
+@@ -201,7 +213,9 @@
+             "screenshot": "Screenshot key",
+             "screenshotHint": "Click the button, then press and release the new key or combination (Esc clears it). The finished frame (HUD included, panel excluded) is saved as PNG under the game folder's screenshots/.",
+             "config": "Config file",
+-            "configHint": "The config is imported at startup only; Apply affects this run, Save as default also writes config/config.json."
++            "configHint": "The config is imported at startup only; Apply affects this run, Save as default also writes config/config.json.",
++            "experimental": "Experimental",
++            "experimentalHint": "These switches are not saved and reset on restart; they are not part of the supported feature set."
+         },
+         "footer": {
+             "clean": "No changes",
+diff --git a/src/lang/zh_CN.json b/src/lang/zh_CN.json
+index 56c7460..89db808 100644
+--- a/src/lang/zh_CN.json
++++ b/src/lang/zh_CN.json
+@@ -99,15 +99,23 @@
+         "fg": {
+             "unavailable": "尚未接入",
+             "enable": "启用 DLSS 帧生成",
+-            "enableTip": "点“应用”切换 DLSS-G；菜单、加载、Resize 和输入无效时自动直通。",
++            "enableTip": "点“应用”生效。菜单、加载、Resize 和输入无效时自动直通原始呈现。",
+             "multiplier": "帧生成倍率",
+-            "multiplierTip": "2x 表示每个真实渲染帧共呈现 2 帧，即生成 1 帧。可选择设备支持的最高 6x。",
++            "multiplierTip": "2x 表示每个渲染帧呈现 2 帧（生成 1 帧）。只列出这台机器运行时会接受的档位。",
+             "maximum": "设备支持上限",
+             "active": "当前生效（已应用）",
+             "off": "关闭",
+-            "sanitize": "运动矢量清理（本次会话 A/B，默认关）",
++            "sanitize": "运动矢量清理（实验性，默认关）",
+             "sanitizeTip": "诊断开关：把与相机重投影不一致的实体 MV 置零，用于判断拐弯鬼影是否仍来自实体 MV。不保存，重开游戏恢复默认关。",
+-            "description": "DLSS-G + Reflex 低延迟。倍率按设备能力限制；关闭后立即恢复原始呈现。"
++            "description": "生成帧插在游戏 UI 合成之后、Present 之前；关闭后立即恢复原始呈现。",
++            "state": "当前状态",
++            "latency": "延迟控制",
++            "latencyOn": "Reflex 低延迟（开）",
++            "latencyOff": "未开启",
++            "controls": "开关与倍率",
++            "missingRuntime": "没有找到 fg-runtime\\sl.interposer.dll。把 sl.interposer / sl.common / sl.dlss_g / sl.reflex / sl.pcl 放进 mods\\NeuroDragon\\fg-runtime\\ 再重启游戏；超分和神经渲染不受影响，游戏照常运行。",
++            "pending": "已请求，但这一帧没有生成：菜单、加载、切窗口或输入未就绪时属正常。",
++            "multiplierHint": "4x = 每个渲染帧呈现 4 帧（生成 3 帧）。倍率越高越吃显存，延迟由 Reflex 压制。"
+         },
+         "stats": {
+             "frames": "帧统计",
+@@ -120,7 +128,11 @@
+             "gpu": "GPU 耗时",
+             "nrGpu": "NR GPU",
+             "srGpu": "超分 GPU",
+-            "noSamples": "无样本"
++            "noSamples": "无样本",
++            "fpsPresented": "呈现帧率",
++            "frameTimeRendered": "渲染帧时间",
++            "renderRate": "渲染帧率",
++            "graphHint": "曲线按渲染帧计（每个渲染帧一格）；呈现帧率 = 渲染帧率 × 倍率。"
+         },
+         "style": {
+             "section": "风格",
+@@ -201,7 +213,9 @@
+             "screenshot": "截图键",
+             "screenshotHint": "点一下按钮再按下并松开新键或组合键（Esc 清空绑定）。成品帧（含 HUD、不含面板）存成 PNG，落到游戏目录下的 screenshots/。",
+             "config": "配置文件",
+-            "configHint": "配置只在启动时读取；「应用」只作用于本次运行，「保存为默认」才会写入 config/config.json。"
++            "configHint": "配置只在启动时读取；「应用」只作用于本次运行，「保存为默认」才会写入 config/config.json。",
++            "experimental": "实验性",
++            "experimentalHint": "这些开关不保存，重开游戏恢复默认；不属于正式功能。"
+         },
+         "footer": {
+             "clean": "未修改",
+diff --git a/src/neurodragon/fg/FrameInputs.cpp b/src/neurodragon/fg/FrameInputs.cpp
+index 7062690..34f8a86 100644
+--- a/src/neurodragon/fg/FrameInputs.cpp
++++ b/src/neurodragon/fg/FrameInputs.cpp
+@@ -1277,6 +1277,8 @@ bool frameReady() {
+         && g.validSequence == g.presentSequence.load(std::memory_order_relaxed);
+ }
+ 
++unsigned renderedFrameIndex() { return g.presentSequence.load(std::memory_order_relaxed); }
++
+ void invalidate(char const* why) {
+     bool disable = false;
+     {
+diff --git a/src/neurodragon/fg/FrameInputs.h b/src/neurodragon/fg/FrameInputs.h
+index 6351f37..e708347 100644
+--- a/src/neurodragon/fg/FrameInputs.h
++++ b/src/neurodragon/fg/FrameInputs.h
+@@ -32,6 +32,13 @@ void setEnabled(bool enabled);
+ /// True only while the current flip's constants/tag succeeded and FG was requested.
+ /// The proxy Present hook uses this to select generation (interval 0) or pass-through.
+ [[nodiscard]] bool frameReady();
++
++/// Number of engine flips seen so far - one increment per rendered frame, *not* per
++/// presented frame. DLSS-G presents several frames per flip, so a per-Present timer
++/// alternates between a real frame and a burst of generated ones; the panel's frame
++/// graph samples this instead (2026-12-07: the graph looked like noise at 4x).
++/// Advances even when Streamline never loaded, because the flip hook is unconditional.
++[[nodiscard]] unsigned renderedFrameIndex();
+ ///
+ /// Frame identity: one token per DXGI Present, with SL owning the frame index (EXP-0189).
+ /// It is deliberately NOT taken per ExecuteCommandLists call (the engine submits several
+diff --git a/src/neurodragon/fg/Streamline.cpp b/src/neurodragon/fg/Streamline.cpp
+index 6c780d9..4f6d2ca 100644
+--- a/src/neurodragon/fg/Streamline.cpp
++++ b/src/neurodragon/fg/Streamline.cpp
+@@ -66,6 +66,7 @@ State g;
+ std::atomic<unsigned> gMaxMultiplier{};
+ std::atomic<unsigned> gActiveMultiplier{2};
+ std::atomic<bool>     gDlssgAccepted{};
++std::atomic<bool>     gReflexLowLatency{};
+ 
+ void logMessage(sl::LogType type, char const* msg) {
+     ND_DEBUG("[sl] lv={} {}", static_cast<int>(type), msg ? msg : "");
+@@ -581,6 +582,7 @@ bool unloadDlssg() {
+         g.dlssgGetState    = nullptr;
+         gDlssgAccepted.store(false, std::memory_order_relaxed);
+         gActiveMultiplier.store(0, std::memory_order_relaxed);
++        gReflexLowLatency.store(false, std::memory_order_relaxed);
+     }
+     return result == sl::Result::eOk;
+ }
+@@ -621,6 +623,7 @@ DlssgStatus dlssgStatus() {
+         gActiveMultiplier.load(std::memory_order_relaxed),
+         g.dlssgGetState != nullptr,
+         gDlssgAccepted.load(std::memory_order_relaxed),
++        gReflexLowLatency.load(std::memory_order_relaxed),
+     };
+ }
+ 
+@@ -694,6 +697,12 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier) {
+     }
+     g.dlssgRunAccepted = accepted || (!requestSucceeded && previousAccepted && rollbackResult == sl::Result::eOk);
+     gDlssgAccepted.store(g.dlssgRunAccepted, std::memory_order_relaxed);
++    // What the panel shows as "latency: Reflex low latency". It follows the accepted
++    // mode, not the request, so a rejected transition does not claim Reflex is on.
++    gReflexLowLatency.store(
++        g.dlssgRunAccepted && g.dlssgMode == static_cast<int>(sl::DLSSGMode::eOn),
++        std::memory_order_relaxed
++    );
+     // The spec's C3 criterion: a release log must show the requested multiplier, the
+     // accepted/restored state and the rollback, not only a TEST build.
+     utils::logger().info(
+diff --git a/src/neurodragon/fg/Streamline.h b/src/neurodragon/fg/Streamline.h
+index 165f75c..ea46dee 100644
+--- a/src/neurodragon/fg/Streamline.h
++++ b/src/neurodragon/fg/Streamline.h
+@@ -75,6 +75,9 @@ struct DlssgStatus {
+     unsigned activeMultiplier{};
+     bool     available{};
+     bool     enabled{};
++    /// Reflex low-latency is on. It goes on and off together with DLSS-G (the two
++    /// options are set in one transition), so the panel can state it as a fact.
++    bool     reflex{};
+ };
+ 
+ /// Thread-safe snapshot for the panel. Multipliers count rendered + generated frames.
+diff --git a/src/neurodragon/ui/Menu.cpp b/src/neurodragon/ui/Menu.cpp
+index 70a1110..a3b1f10 100644
+--- a/src/neurodragon/ui/Menu.cpp
++++ b/src/neurodragon/ui/Menu.cpp
+@@ -793,9 +793,19 @@ void drawPerformanceColumn(Layout const& layout, Live const& live) {
+     auto const s       = layout.scale;
+     auto const frame   = Overlay::getInstance().frameStats();
+     auto const history = Overlay::getInstance().recentFrameMs();
++    // With FG the presented rate and the rendered rate differ by the multiplier. Both
++    // are true facts; the panel must say which one it is showing or the numbers look
++    // broken (2026-12-07: "帧率图有 bug，一下很高一下很低").
++    auto const& fgState = live.frameGen;
++    bool const  fgActive =
++        fgState.available && fgState.enabled && fgState.activeMultiplier >= 2;
+ 
+     widgets::sectionHeader("ui.stats.frames"_tr().c_str());
+-    ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(kTextDim), "%s", "ui.stats.fps"_tr().c_str());
++    ImGui::TextColored(
++        ImGui::ColorConvertU32ToFloat4(kTextDim),
++        "%s",
++        (fgActive ? "ui.stats.fpsPresented"_tr() : "ui.stats.fps"_tr()).c_str()
++    );
+     ImGui::PushFont(theme::titleFont());
+     ImGui::Text("%.1f", frame.fps);
+     ImGui::PopFont();
+@@ -803,13 +813,25 @@ void drawPerformanceColumn(Layout const& layout, Live const& live) {
+     ImGui::TextUnformatted("FPS");
+ 
+     char buffer[96]{};
+-    std::snprintf(buffer, sizeof(buffer), "%.2f ms", frame.frameMs);
+-    widgets::statRow("ui.stats.frameTime"_tr().c_str(), buffer);
++    // The graph and this row are the same measurement: one sample per rendered frame.
++    // Showing the presented (averaged-over-burst) time here would contradict the graph
++    // right under it.
++    double const shownMs = frame.renderMs > 0.0 ? frame.renderMs : frame.frameMs;
++    std::snprintf(buffer, sizeof(buffer), "%.2f ms", shownMs);
++    widgets::statRow(
++        (fgActive ? "ui.stats.frameTimeRendered"_tr() : "ui.stats.frameTime"_tr()).c_str(),
++        buffer
++    );
++    if (fgActive) {
++        std::snprintf(buffer, sizeof(buffer), "%.1f (%.2f ms)", frame.renderFps, shownMs);
++        widgets::statRow("ui.stats.renderRate"_tr().c_str(), buffer);
++    }
+ 
+     ImVec2 const graphSize{ImGui::GetContentRegionAvail().x, 96.0f * s};
+     auto const   graphPos = ImGui::GetCursorScreenPos();
+     widgets::frameGraph(graphPos, graphSize, history, autoGraphMax(history));
+     ImGui::Dummy(ImVec2(graphSize.x, graphSize.y + 8.0f * s));
++    if (fgActive) widgets::hint("ui.stats.graphHint"_tr().c_str());
+ 
+     widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
+     if (!live.stats.stampsActive) {
+@@ -1185,14 +1207,53 @@ void drawTabSr(Live const& live) {
+ void drawTabFrameGeneration(fg::streamline::DlssgStatus const& status) {
+ 
+     widgets::sectionHeader("ui.tab.fg"_tr().c_str());
++
++    // State first, controls second: a player opening this page asks "is it on, at what,
++    // and why not" before "which number do I pick". Everything below is a read-back of
++    // what the runtime accepted, never the draft being edited.
++    bool const unsupported = !status.available || status.maxMultiplier < 2;
++    bool const active      = status.enabled && status.activeMultiplier >= 2;
++    char       value[64]{};
++
++    if (!status.available) {
++        widgets::statRow("ui.fg.state"_tr().c_str(), "ui.fg.unavailable"_tr().c_str(), kTextDim);
++    } else if (active) {
++        std::snprintf(value, sizeof(value), "%ux", status.activeMultiplier);
++        widgets::statRow("ui.fg.state"_tr().c_str(), value);
++    } else {
++        widgets::statRow("ui.fg.state"_tr().c_str(), "ui.fg.off"_tr().c_str(), kTextDim);
++    }
++    if (status.available && status.maxMultiplier) {
++        std::snprintf(value, sizeof(value), "%ux", status.maxMultiplier);
++        widgets::statRow("ui.fg.maximum"_tr().c_str(), value);
++    } else {
++        widgets::statRow("ui.fg.maximum"_tr().c_str(), "ui.fg.unavailable"_tr().c_str(), kTextDim);
++    }
++    widgets::statRow(
++        "ui.fg.latency"_tr().c_str(),
++        (status.reflex ? "ui.fg.latencyOn"_tr() : "ui.fg.latencyOff"_tr()).c_str(),
++        status.reflex ? kAccent : kTextDim
++    );
++
++    if (!status.available) {
++        // "尚未接入" alone told the player nothing (2026-12-07). Name the missing file,
++        // where it goes, and what still works without it.
++        widgets::hint("ui.fg.missingRuntime"_tr().c_str());
++    } else if (status.enabled && !active) {
++        widgets::hint("ui.fg.pending"_tr().c_str());
++    }
++
++    ImGui::Spacing();
++    widgets::sectionHeader("ui.fg.controls"_tr().c_str());
++
+     if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled)) onDraftEdited();
+     widgets::tip("ui.fg.enableTip"_tr().c_str());
+     ImGui::Spacing();
+ 
+-    static char const* const kMultiplierItems[] = {"2x", "3x", "4x", "5x", "6x"};
++    static char const* const kMultiplierItems[]  = {"2x", "3x", "4x", "5x", "6x"};
+     static int const         kMultiplierValues[] = {2, 3, 4, 5, 6};
+-    bool const unsupported = !status.available || status.maxMultiplier < 2;
+-    int const  count = unsupported ? 1 : static_cast<int>(std::min(status.maxMultiplier, 6u) - 1);
++    int const                count               = unsupported ? 1
++                                                                : static_cast<int>(std::min(status.maxMultiplier, 6u) - 1);
+     int multiplier = gDraftFg.multiplier < 2 || gDraftFg.multiplier > 6 ? 2 : gDraftFg.multiplier;
+     if (!unsupported && multiplier > static_cast<int>(status.maxMultiplier)) {
+         multiplier = static_cast<int>(status.maxMultiplier);
+@@ -1204,28 +1265,8 @@ void drawTabFrameGeneration(fg::streamline::DlssgStatus const& status) {
+     }
+     if (unsupported) ImGui::EndDisabled();
+     widgets::tip("ui.fg.multiplierTip"_tr().c_str());
++    if (!unsupported && multiplier >= 2) widgets::hint("ui.fg.multiplierHint"_tr().c_str());
+ 
+-    char value[32]{};
+-    if (status.available && status.maxMultiplier) {
+-        std::snprintf(value, sizeof(value), "%ux", status.maxMultiplier);
+-        widgets::statRow("ui.fg.maximum"_tr().c_str(), value);
+-    } else {
+-        widgets::statRow("ui.fg.maximum"_tr().c_str(), "ui.fg.unavailable"_tr().c_str(), kTextDim);
+-    }
+-    if (status.enabled && status.activeMultiplier >= 2) {
+-        std::snprintf(value, sizeof(value), "%ux", status.activeMultiplier);
+-        widgets::statRow("ui.fg.active"_tr().c_str(), value);
+-    } else {
+-        widgets::statRow("ui.fg.active"_tr().c_str(), "ui.fg.off"_tr().c_str(), kTextDim);
+-    }
+-    {
+-        // EXP-0254: session-only A/B for the MV-sanitize rule. Visible in release because
+-        // the only in-game evidence about this rule is the user's eye at a cart turn; it is
+-        // not persisted and a restart returns to the default off.
+-        bool sanitize = fg::sanitize::enabled();
+-        if (widgets::toggle("ui.fg.sanitize"_tr().c_str(), &sanitize)) fg::sanitize::setEnabled(sanitize);
+-        widgets::tip("ui.fg.sanitizeTip"_tr().c_str());
+-    }
+     widgets::hint("ui.fg.description"_tr().c_str());
+ #ifdef TEST
+     ImGui::Separator();
+@@ -1458,6 +1499,18 @@ void drawTabAdvanced() {
+ 
+     widgets::statRow("ui.adv.close"_tr().c_str(), "Esc");
+ 
++    ImGui::Spacing();
++    // Experimental switches live here, not on the feature pages: a product page states
++    // what the feature does, it does not offer a heuristic the player cannot evaluate
++    // (2026-12-07: the FG page carried an "MV sanitize" A/B and read as a test build).
++    widgets::sectionHeader("ui.adv.experimental"_tr().c_str());
++    widgets::hint("ui.adv.experimentalHint"_tr().c_str());
++    {
++        bool sanitize = fg::sanitize::enabled();
++        if (widgets::toggle("ui.fg.sanitize"_tr().c_str(), &sanitize)) fg::sanitize::setEnabled(sanitize);
++        widgets::tip("ui.fg.sanitizeTip"_tr().c_str());
++    }
++
+     ImGui::Spacing();
+     widgets::sectionHeader("ui.adv.config"_tr().c_str());
+     widgets::hint("ui.adv.configHint"_tr().c_str());
+diff --git a/src/neurodragon/ui/Overlay.cpp b/src/neurodragon/ui/Overlay.cpp
+index fc9bfee..3a15fb8 100644
+--- a/src/neurodragon/ui/Overlay.cpp
++++ b/src/neurodragon/ui/Overlay.cpp
+@@ -184,14 +184,25 @@ std::mutex  gToastMutex;
+ std::string gToastText;
+ ULONGLONG   gToastExpireAt{};
+ 
+-// Frame timing (published to the panel).
++// Frame timing (published to the panel). Two clocks:
++//   * presents - what the player sees; with DLSS-G one rendered frame becomes several
++//     presents, so this is the number that goes up when FG is on;
++//   * rendered frames - one per engine flip. The graph samples this, because the
++//     per-Present interval alternates between a real frame and a burst of generated
++//     ones (2026-12-07: at 4x the graph read as noise, "一下很高一下很低").
+ std::mutex                 gFrameHistoryMutex;
+-std::vector<float>         gFrameHistory;
++std::vector<float>         gFrameHistory;   // rendered frame times, ms
+ double                     gLastPresentSeconds{};
+ double                     gAccumulatedSeconds{};
+ unsigned                   gAccumulatedFrames{};
+ std::atomic<double>        gFps{0.0};
+ std::atomic<double>        gFrameMs{0.0};
++double                     gLastRenderedSeconds{};
++unsigned                   gLastRenderedIndex{};
++double                     gRenderAccumulatedSeconds{};
++unsigned                   gRenderAccumulatedFrames{};
++std::atomic<double>        gRenderFps{0.0};
++std::atomic<double>        gRenderMs{0.0};
+ std::atomic<std::uint64_t> gFrameCount{0};
+ 
+ auto& logger() { return neurodragon::utils::logger(); }
+@@ -1051,14 +1062,12 @@ double nowSeconds() {
+ 
+ void updateFrameStats() {
+     double const now = nowSeconds();
++
++    // Presented rate: one sample per Present. With DLSS-G this is rendered x multiplier,
++    // i.e. exactly what the player sees on screen, so it stays present-based.
+     if (gLastPresentSeconds > 0.0) {
+         double const delta = now - gLastPresentSeconds;
+         if (delta > 0.0 && delta < 1.0) {
+-            {
+-                std::lock_guard lock(gFrameHistoryMutex);
+-                gFrameHistory.push_back(static_cast<float>(delta * 1000.0));
+-                if (gFrameHistory.size() > 240) gFrameHistory.erase(gFrameHistory.begin());
+-            }
+             gAccumulatedSeconds += delta;
+             ++gAccumulatedFrames;
+             if (gAccumulatedSeconds >= 0.5) {
+@@ -1070,6 +1079,36 @@ void updateFrameStats() {
+         }
+     }
+     gLastPresentSeconds = now;
++
++    // Rendered rate and the graph: one sample per engine flip, not per Present.
++    // `renderedFrameIndex()` goes up once per flip and is the same value for every
++    // generated present inside that flip, so this collapses a 4x burst into one honest
++    // frame time. Zero means the flip hook never ran (no Streamline); fall back to
++    // per-Present sampling so the panel still shows something.
++    unsigned const rendered = fg::inputs::renderedFrameIndex();
++    bool const     advanced = rendered != gLastRenderedIndex;
++    if (advanced) gLastRenderedIndex = rendered;
++    if (advanced || rendered == 0) {
++        if (gLastRenderedSeconds > 0.0) {
++            double const delta = now - gLastRenderedSeconds;
++            if (delta > 0.0 && delta < 1.0) {
++                {
++                    std::lock_guard lock(gFrameHistoryMutex);
++                    gFrameHistory.push_back(static_cast<float>(delta * 1000.0));
++                    if (gFrameHistory.size() > 240) gFrameHistory.erase(gFrameHistory.begin());
++                }
++                gRenderAccumulatedSeconds += delta;
++                ++gRenderAccumulatedFrames;
++                if (gRenderAccumulatedSeconds >= 0.5) {
++                    gRenderFps.store(static_cast<double>(gRenderAccumulatedFrames) / gRenderAccumulatedSeconds);
++                    gRenderMs.store(gRenderAccumulatedSeconds * 1000.0 / static_cast<double>(gRenderAccumulatedFrames));
++                    gRenderAccumulatedSeconds = 0.0;
++                    gRenderAccumulatedFrames  = 0;
++                }
++            }
++        }
++        gLastRenderedSeconds = now;
++    }
+     gFrameCount.fetch_add(1, std::memory_order_relaxed);
+ }
+ 
+@@ -2308,9 +2347,11 @@ std::optional<input::KeyBind> Overlay::takeCapturedKeys() {
+ 
+ FrameStats Overlay::frameStats() const {
+     FrameStats stats;
+-    stats.fps     = gFps.load(std::memory_order_relaxed);
+-    stats.frameMs = gFrameMs.load(std::memory_order_relaxed);
+-    stats.frames  = gFrameCount.load(std::memory_order_relaxed);
++    stats.fps       = gFps.load(std::memory_order_relaxed);
++    stats.frameMs   = gFrameMs.load(std::memory_order_relaxed);
++    stats.renderFps = gRenderFps.load(std::memory_order_relaxed);
++    stats.renderMs  = gRenderMs.load(std::memory_order_relaxed);
++    stats.frames    = gFrameCount.load(std::memory_order_relaxed);
+     return stats;
+ }
+ 
+diff --git a/src/neurodragon/ui/Overlay.h b/src/neurodragon/ui/Overlay.h
+index 2dd8cdf..8e64387 100644
+--- a/src/neurodragon/ui/Overlay.h
++++ b/src/neurodragon/ui/Overlay.h
+@@ -9,11 +9,16 @@
+ 
+ namespace neurodragon::ui {
+ 
+-// Present-hook frame timing, published for the panel.
++// Present-hook frame timing, published for the panel. Two rates, because with DLSS-G
++// they are not the same thing: one rendered frame becomes `multiplier` presents, and
++// the per-Present interval alternates between a real frame and a burst of generated
++// ones (2026-12-07: that is what made the graph look like noise at 4x).
+ struct FrameStats {
+-    double        fps{};
+-    double        frameMs{};
+-    std::uint64_t frames{};
++    double        fps{};      ///< presented frames per second - what the player sees
++    double        frameMs{};  ///< milliseconds per presented frame
++    double        renderFps{};///< engine flips per second
++    double        renderMs{}; ///< milliseconds per rendered frame - what the graph draws
++    std::uint64_t frames{};   ///< presents since install
+ };
+ 
+ // The game's D3D12 direct queue, captured by the present hook's
+@@ -130,7 +135,8 @@ class Overlay {
+     //   - engaged, not empty the new combination.
+     [[nodiscard]] std::optional<input::KeyBind> takeCapturedKeys();
+ 
+-    [[nodiscard]] FrameStats         frameStats() const;
++    [[nodiscard]] FrameStats frameStats() const;
++    /// One sample per *rendered* frame (engine flip), newest last, 240 samples.
+     [[nodiscard]] std::vector<float> recentFrameMs() const;
+ 
+ private:
