@@ -167,62 +167,19 @@ ResourceInfo describe(void* resource) {
 // public header declares.
 // ---------------------------------------------------------------------------
 namespace {
-// HDR -> LDR encode (item 2 of §6.14): the network expects display-referred
-// input, but the engine's Color is linear HDR (peaks around 69). This pass writes
-// a Reinhard + gamma 2.2 copy of the 1485x835 region into its own texture; the
-// feature reads that instead of the engine's Color.
-// ---------------------------------------------------------------------------
-int gWindowIndex = -1;
 
 #ifdef TEST
-// The resource we most recently handed the engine's own DLSS as "Color", and
-// which domain its pixels are in. Dumped once per measurement window so a frozen
-// picture can be attributed: stale here = our write stopped; fresh here but the
-// engine's Output is stale = the upscaler is the one not updating.
-void* gFedResource = nullptr;
-int   gFedDomain   = 0; // 0 = linear HDR, 1 = display-encoded
 #endif
 
 // Extent the engine's DLSS was last pointed at. TEST-only: its only reader is the
 // window-start probe line, which is what tells a window shrink apart from a working
 // resize (docs/specs/nr.md §7.6 - the allocation is "grow only").
 #ifdef TEST
-unsigned gFedWidth  = 0;
-unsigned gFedHeight = 0;
-unsigned gFedFormat = 0;
 #endif
 
-// Ladder-owned switch: while set, the detour records no NR and leaves Color alone
-// (docs/specs/vv.md §38). Reset to false whenever the ladder returns to Full.
-std::atomic<bool> gBypass{false};
 
-// The engine writes "Color" into its parameter object ONCE (docs/D §6.16), so from
-// the first swap onwards the object keeps handing back OUR texture. Compositing
-// onto whatever the object currently says is therefore a feedback loop: every
-// frame would blend into the previous frame's output, and any old content (a
-// previous view, a held item) would stay on screen almost forever. Keep the
-// engine's own resource here and always composite onto that one.
-std::atomic_bool gEngineResetPending{false};
-// Hand-back bookkeeping (docs/L 1.5): switching NR off or unloading must not leave
-// the engine's parameter object pointing at our texture - that is a frozen picture at
-// best and a released resource at worst. `gEngineColor` is the engine's own Color as
-// seen before our first swap; `gSwapParams` is the object we wrote into.
-void* gEngineColor  = nullptr;
-void* gSwapParams   = nullptr;
-bool  gColorSwapped = false;
-bool  gColorEchoLogged = false; // one-shot probe: engine handed our own texture back
 
-// One-shot history wipe requested by the ui.resetKey hotkey (docs/L 1.5). The next
-// evaluation consumes it, so holding the key down does not erase the history every
-// frame; the NR switch and the engine DLSS are both reset from the same flag.
-std::atomic_bool gResetRequested{false};
 
-// Last evaluation's parameters, published for the panel's "this frame" block
-// (docs/L 1.2). Double buffered with a seqlock: the render thread never blocks, and
-// a reader that catches a write in progress retries instead of showing half a row.
-NrFrameParams         gParamSlots[2]{};
-std::atomic<unsigned> gParamCurrent{0};
-std::atomic<unsigned> gParamSeq{0};
 
 void publishFrameParams(NrFrameParams const& params) {
     unsigned const seq = gParamSeq.load(std::memory_order_relaxed);
@@ -233,7 +190,6 @@ void publishFrameParams(NrFrameParams const& params) {
     gParamSeq.store(seq + 2, std::memory_order_release);
 }
 
-ID3D12RootSignature* gEncodeRoot = nullptr;
 
 // There is deliberately no hot reload: config/config.json is imported once at
 // load, and the only things that change these values afterwards are the panel's
@@ -242,17 +198,6 @@ ID3D12RootSignature* gEncodeRoot = nullptr;
 constexpr unsigned kNrPassDescriptors = 24;
 constexpr unsigned kNrDescriptorFrames = 3;
 
-ID3D12PipelineState*  gEncodePso    = nullptr;
-ID3D12DescriptorHeap* gEncodeHeap   = nullptr;
-ID3D12Resource*       gEncodedColor = nullptr;
-ID3D12Resource*       gDecodedColor = nullptr;
-// 1x1 white point maintained by the exposure pass (docs/L 3.2). Tiny and kept across
-// unloads like the PSO; only the "valid" flag resets, so the first frame after a
-// rebuild snaps instead of smoothing from a stale value.
-ID3D12Resource* gExposure      = nullptr;
-bool            gExposureIsSrv = false;
-bool            gExposureValid = false;
-std::uint64_t   gExposureTick  = 0;
 
 // Adaptive exposure is usable only when the 1x1 texture exists and the exposure pass
 // has already produced a sample in this frame (it runs before the encode/composite).
@@ -269,10 +214,6 @@ float exposureRate() {
     dt                      = dt < 0.0f ? 0.0f : (dt > 0.25f ? 0.25f : dt);
     return 1.0f - std::exp2(-dt / 0.25f);
 }
-// Replace=3 borrows the engine's Color for one frame: pixels are saved here and
-UINT gEncodeStride = 0;
-bool gEncodedIsSrv = false;
-bool gDecodedIsSrv = false;
 
 using D3DCompileFn =
     HRESULT (*)(LPCVOID, SIZE_T, LPCSTR, void const*, void*, LPCSTR, LPCSTR, UINT, UINT, void**, void**);
@@ -582,64 +523,7 @@ void setPassConstants(
     cmd->SetComputeRoot32BitConstants(1, 16, v, 0);
 }
 
-struct NrState {
-    void*             params   = nullptr;
-    void*             feature  = nullptr;
-    CreateFeatureFn   create   = nullptr;
-    EvaluateFeatureFn evaluate = nullptr;
-    ReleaseFeatureFn  release  = nullptr;
-    ID3D12Resource*   output   = nullptr;
-    // The feature's work extent. Smaller than the domain when input scaling is on
-    // (docs/L 2.1): Width/Height, Color/Output/Backbuffer subrects and the encode
-    // dispatch all use this size, the composite uses `domain*`.
-    unsigned          width    = 0;
-    unsigned          height   = 0;
-    // The extent NR actually processes (docs/N): the render size before upscaling
-    // (Color's scene subrect) and the engine Output size after it. Guide extents
-    // (Depth/MVec) stay `renderWidth/Height` in both placements.
-    unsigned          domainWidth  = 0;
-    unsigned          domainHeight = 0;
-    // The engine's render size (what the probe passes in every frame) = guide size.
-    unsigned          renderWidth  = 0;
-    unsigned          renderHeight = 0;
-    // Placement axis (docs/N): 0 = before the upscaler, 1 = after it. `-1` until
-    // the first creation. A refused after create sets `afterFallback` for the
-    // session; the effective side is then 0 again.
-    int               placement     = -1;
-    bool              afterFallback = false;
-    // The placement/extent that already failed once, so a refused combination is
-    // not retried every frame.
-    int               failedPlacement = -1;
-    // A scaled create failed once: stay at 100% for this session instead of asking
-    // the runtime again every time the size moves. Cleared when the user picks a
-    // different percentage, so choosing another value retries.
-    bool              scaleDisabled = false;
-    int               failedPercent = 100; // the percentage that failed, so another one retries
-    // Allocation size of output/encoded/decoded. Grow-only: a smaller render size
-    // only narrows the subrects, so reallocating on every downscale would burn VRAM
-    // for nothing.
-    unsigned texWidth                 = 0;
-    unsigned texHeight                = 0;
-    unsigned rebuilds                 = 0; // resolution changes followed
-    unsigned lastRebuildEval          = 0; // evalCount when the last one ran
-    bool     rebuildLimitLogged       = false;
-    unsigned failedWidth              = 0; // new size that failed once
-    unsigned failedHeight             = 0;
-    bool     created                  = false;
-    bool     attempted                = false;
-    bool     outputWasSrv             = false;
-    bool     shutdown                 = false;
-    bool     resourceRoundtripChecked = false;
-    unsigned evalCount                = 0;
-    unsigned evalFailures             = 0; // telemetry (docs/L 3.3): failed evaluations
-    int      lastError                = 0;
-    // The engine's own DLSS output (the texture the panel calls "Output"). Purely
-    // for display; 0 until the first frame that handed us one.
-    unsigned engineOutputWidth  = 0;
-    unsigned engineOutputHeight = 0;
-};
 
-NrState gNr;
 
 // ---- input scaling (docs/L 2.1) -------------------------------------------
 // Only the feature's work extent shrinks. The 310.x runtime's reconstruction
@@ -686,17 +570,7 @@ void featureExtent(unsigned domainWidth, unsigned domainHeight, int percent, uns
     featureHeight = percent == 100 ? domainHeight : scaledExtent(domainHeight, percent);
 }
 
-// What the engine's own DLSS is doing this frame, independent of NR. The panel's
-// monitor reads it, so switching NR off does not blank out the sizes.
-struct EngineFrame {
-    unsigned renderWidth  = 0;
-    unsigned renderHeight = 0;
-    unsigned outputWidth  = 0;
-    unsigned outputHeight = 0;
-    void*    output       = nullptr;
-};
 
-EngineFrame gEngineFrame;
 
 // One resolution change is one rebuild. The cap bounds a session that flips sizes
 // constantly (a dynamic-resolution setting): beyond it NR stays on the size it has
@@ -707,17 +581,7 @@ constexpr unsigned kMaxRebuilds = 64;
 // worse than the stale size.
 constexpr unsigned kMinEvalsBetweenRebuilds = 20;
 
-// Objects a rebuild replaced. They may still be referenced by command lists the GPU
-// has not finished, so they are released only after a fence says the queue is idle;
-// when the queue is unknown they are kept, because a leak costs memory once while a
-// release-while-busy costs the whole session (docs/D §6.16).
-void*                        gGameQueue = nullptr;
-std::vector<void*>           gRetiredFeatures;
-std::vector<ID3D12Resource*> gRetiredResources;
 
-// The composite's fade-in counter, reset by a rebuild so a feature without history
-// is not multiplied in at full strength on its first frame.
-unsigned gCompositeRamp = 0;
 
 bool gpuIsIdle(ID3D12Device* device) {
     auto* queue = static_cast<ID3D12CommandQueue*>(gGameQueue);
@@ -1772,10 +1636,6 @@ void nrUnload() {
 
 namespace {
 
-// Written by the panel's "Save as default" (render thread), consumed by the
-// evaluation hook. One shot on purpose: a request that arrives before NR ever
-// created anything must not unload a feature created afterwards.
-std::atomic_bool gUnloadRequested{false};
 
 } // namespace
 
