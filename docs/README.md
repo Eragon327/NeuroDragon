@@ -20,7 +20,8 @@ docs/
 │   ├── 0002-no-kernel-patching.md
 │   ├── 0003-docs-layout.md
 │   ├── 0004-code-conventions.md
-│   └── 0005-vv-r3-write-arg10.md
+│   ├── 0005-vv-r3-write-arg10.md
+│   └── 0006-code-split.md
 ├── research/          # 技术调研与实测笔记，文件名必须带日期
 │   ├── 2026-10-22-renderdragon-passmap.md
 │   ├── 2026-10-22-windows-probe.md
@@ -49,6 +50,7 @@ docs/
 | [decisions/0003-docs-layout.md](decisions/0003-docs-layout.md) | ADR | 文档改版：specs / decisions / research / archive 与六条规则 |
 | [decisions/0004-code-conventions.md](decisions/0004-code-conventions.md) | ADR | 翻译一律 `_tr`、D3D12 与引擎头的 include 顺序、`log::text` 的边界 |
 | [decisions/0005-vv-r3-write-arg10.md](decisions/0005-vv-r3-write-arg10.md) | ADR | VV 的 SR 插入点上移一层：写 `arg10`、复用引擎显示变换；含 V1–V5 判据与止损 |
+| [decisions/0006-code-split.md](decisions/0006-code-split.md) | ADR | god file 按职责单元拆分：先抬状态再移函数、纯移动可比对、分批表与验证协议；UI 暂不动 |
 | [research/2026-10-22-renderdragon-passmap.md](research/2026-10-22-renderdragon-passmap.md) | 取证 | Mac 符号化 IDB 读出的帧结构、`taau` 契约证据、W1 全文 |
 | [research/2026-10-22-windows-probe.md](research/2026-10-22-windows-probe.md) | 取证 | 无 PDB 的定位链（字符串 → xref → `.pdata`）、探针演进、NGX 参数读取的九次运行 |
 | [research/2026-10-23-levilamina-api-notes.md](research/2026-10-23-levilamina-api-notes.md) | 参考 | 本项目用到的 LeviLamina API、签名、线程/日志/配置约定与坑 |
