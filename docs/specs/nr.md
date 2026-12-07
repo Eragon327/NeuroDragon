@@ -238,6 +238,39 @@ Style 3–7（310.x 上 ≥2 全等于 Cinematic）。
   纹理一起进退役队列，fence 后 Release；编码 PSO/根签名/描述符堆保留。**「应用」不卸载**（只停求值），
   这样调参时来回勾选不必每次重载 264 MB；重新启用走正常创建路径（~0.3 s 模型重载）。
 
+### 5.5 代码结构（2026-12-07 拆分后）
+
+拆分的起因与规则见 [ADR 0006](../decisions/0006-code-split.md)；这里是**当下**的文件地图，
+新代码放错地方比写错更贵。公开接口只有一个头：`nr/D3D12Bridge.h`（被 `ui/`、`probe/`、`vv/`、`sr/`
+共 16 个文件包含），拆分没有动它，所以调用方与日志文本都保持不变。
+
+| 文件 | 职责 | 备注 |
+|---|---|---|
+| `nr/D3D12Bridge.h` | **唯一公开头**：`ResourceInfo`/`describe`、`nrSet*`/`nrCreate`/`nrRecord`/`nrUnload` 等对外入口、`PanelStats`/`NrFrameParams`/`SrStats`/`SrEngineStats`、TEST dump 声明 | 新增跨模块函数先想清楚放这里还是放内部头 |
+| `nr/NrState.h` / `.cpp` | 全部模块级状态：`NrState`（feature/尺寸/失败记录）、`EngineFrame`、`gParamSlots` 三件套、引擎 Color 交接、编码资源、退役队列、TEST 的 `gFed*` | **状态只在这里定义一次**；其余 TU 只 `extern` 读取 |
+| `nr/NgxApi.h` / `.cpp` | 实测 vtable 槽位表、`RuntimeApi`、`paramSet*`/`paramGet*`、`transition()` | 绕过 SDK 头，槽位来自 §3.3 的实测 |
+| `nr/NrLog.h` | `nrLog`（inline）、`NR_DEBUG`、`getReason()` 声明 | `NR_DEBUG` 在 release 展开成 `((void)0)` |
+| `nr/NrResource.cpp` | `describe()`（COM 指针合法性）、`getReason()`（`nr.result.*` 文案）、`readable`/`inImage` | 没有 d3d12 之外的状态 |
+| `nr/NrEncode.h` / `.cpp` | HDR→LDR 编码 PSO 与纹理、`ensureEncoder`、exposure、描述符写入（`writeDescriptors`/`setPassConstants`/`gpuTable`）、`compositeRatio`（TRP Ratio resolve） | 编码与合成同一单元：它们共享同一个描述符堆 |
+| `nr/EncodeShader.h` | `kEncodeHlsl`（一份着色器，mode 选编码/合成） | 不在 `vv/` 下，所以门禁只报 out-of-scope、不编译 |
+| `nr/NrFeature.h` / `.cpp` | feature 生命周期：`nrCreate`、`nrEnsureRenderSize`、`nrShutdown`/`nrUnload`、extent 数学、退役/释放、重建节流常量、TEST 的 `GetFeatureRequirements` 诊断 | 1171 行，本模块最大单元；再长就按「创建 / 尺寸 / 卸载」拆 |
+| `nr/NrRecord.cpp` | **每帧热路径**：`nrRecord`（evaluate + 交接 Color + 合成 + 时间戳）、reset、`nrRestoreEngineColor` | 不要在这里加日志以外的分支 |
+| `nr/NrStats.cpp` | 面板快照：`nrPanelStats`/`nrFrameParams`/`srEngineStats`/`srPanelStats` | 只读，跨 NR/SR/时间戳三个子系统 |
+| `nr/NrStamps.h` / `.cpp` | GPU 时间戳环：8 槽 × 6 段，harvest 延迟 3 帧，中位数发布 | `ensureStamps` 被创建路径调用 |
+| `nr/NrDump.cpp` | TEST-only：读回 staging、BMP 写入、4 槽同帧捕获环 | 整个文件只在 `#ifdef TEST` 下有内容 |
+| `nr/SrBridge.cpp` | 引擎 DLSS-SR 的**只读视图**：sizing 回调包装、参数回读、重建/诊断开关 | 不改引擎行为 |
+| `nr/SrEngineControl.cpp` | 引擎放大配置的**驱动**：读改 FrameBuilder 的帧上下文、按档位重写请求 | 写引擎状态，只走公开参数路径 |
+| `nr/SrState.h` / `.cpp` | SR 侧状态：48 个原子量（回调计数、重建阶段、尺寸/质量回读、日志预算）+ 浮点位转运的 inline 助手 | 与 NR 状态分开，避免 NR 路径拖着 SR 的原子量 |
+
+规则：
+
+- **状态先落 `NrState.h` / `SrState.h`**，函数才搬；否则跨 TU 的符号找不到定义点（ADR 0006 §决策 1）。
+- 热路径函数**整体留在一个 TU**（`nrRecord`、`compositeRatio`、`onExecuteCommandLists` 等）：
+  本仓库没有 LTO，跨 TU 调用不会内联。
+- 新增文案仍然走 `"key"_tr(...)` + 两份 lang JSON（[ADR 0004](../decisions/0004-code-conventions.md)）。
+- 拆分后的等价性靠 `flow.py verify` + `--test=y`/`--test=n` 双配置构建 + 字面量多重集比对，
+  不靠实机；只有动到钩子注册的批次才补 L1 `smoke boot`。
+
 ## 6. 配置与面板
 
 `<模组目录>/config/config.json`，`ll::config`，聚合 struct + `version`（当前 6），

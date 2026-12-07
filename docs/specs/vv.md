@@ -596,8 +596,8 @@ B0 的 P0.4 按「两个对象、整窗采样」重新定位，不再假设偏�
     `UpscalingCameraData`（declarator 第 7 个参数）的 `0x000..0x300` 原始 float；每帧另打
     `[vv] ctxm` 的 `+0x200/+0x240` 两个 4×4；采样行带 `jitter` 与 `qpc`。
   - `taauDetour` 额外保存 `jitterIndex` 与 camera data 指针（只存指针，不读）。
-- `nr/D3D12Bridge.{h,cpp}`：新增只读 `nrEngineInitCaptured()`，把引擎 Init 的 appId/dataPath
-  交给 P0.1；NR 行为不变。
+- `nr/D3D12Bridge.h` + `nr/NrFeature.cpp`（2026-12-07 拆分前是 `nr/D3D12Bridge.cpp`）：新增只读
+  `nrEngineInitCaptured()`，把引擎 Init 的 appId/dataPath 交给 P0.1；NR 行为不变。
 - 外部工具（不进 mod 仓库）：`NeuroDragonWorkSpace/tools/vv_domain.py`（P0.2/P0.3：域判定 +
   color 候选排序 + 深度候选统计 + 对比图）、`vv_ctx.py`（P0.4：矩阵/jitter/原点候选）。
 - 部署：2026-10-25 05:0x 色调诊断构建 `43d5991e…` 已热替换到本工作区（游戏运行中按
