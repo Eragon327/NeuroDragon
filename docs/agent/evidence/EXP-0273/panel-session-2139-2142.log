@@ -1,0 +1,5 @@
+[2026-12-07 21:41:26.932 IFO][NeuroDragon] [fg] state: frame=30 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 21:41:30.300 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+[2026-12-07 21:41:41.990 IFO][NeuroDragon] [fg] state: frame=1800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 21:41:53.398 IFO][NeuroDragon] [fg] state: frame=3600 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 21:41:56.508 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=waiting reason=no-world

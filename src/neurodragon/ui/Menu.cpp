@@ -12,6 +12,7 @@
 #include "neurodragon/input/KeyBind.h"
 #include "neurodragon/nr/D3D12Bridge.h"
 #include "neurodragon/probe/PrevWorldProbe.h"
+#include "neurodragon/probe/VvProbe.h"
 #include "neurodragon/sr/SrSharpening.h"
 #include "neurodragon/sr/SrStatus.h"
 #include "neurodragon/ui/Overlay.h"
@@ -345,13 +346,19 @@ ImU32 overallColor(Overall state) {
     }
 }
 
+// "Our DLSS is really the upscaler in the frame this second": the VV path is configured
+// and it recorded a frame. One definition for the backend name, the SR node's label and
+// the waiting text on both NR and FG, so those places cannot disagree (2026-12-07).
+bool vvSubstituting(Live const& live) {
+    return live.backend.backend == sr::Backend::VvDlss && vv::sr::enabled() && live.vvStats.recorded;
+}
+
 // What is upscaling the picture this second (docs/specs/ui.md §3). Shared by the
 // pipeline strip, the overview and the SR page so the three cannot disagree.
 // Only a backend that really carries the frame gets the accent; TAAU is the engine
 // doing its own thing, so it reads dim rather than competing with the substitute.
 std::string backendName(Live const& live, ImU32* tint = nullptr) {
-    bool const substituting =
-        live.backend.backend == sr::Backend::VvDlss && vv::sr::enabled() && live.vvStats.recorded;
+    bool const substituting = vvSubstituting(live);
 
     std::string name  = "ui.sr.backendNone"_tr();
     // No upscaler is a normal state (main menu, 100% native), not an error.
@@ -501,6 +508,22 @@ float autoGraphMax(std::vector<float> const& values) {
     return shown;
 }
 
+// Every waiting reason that means "our upscaler produced nothing this frame". It is the
+// one waiting case where the node can name an action ("turn on DLSS SR"); the others
+// (pending, not presenting, a runtime status flag) are transients with no setting to flip,
+// so they keep the plain "waiting for frames" wording. Shared by the node text and by
+// whyText(), which folds these tokens into the no-sr-snapshot sentence (2026-12-07).
+bool srMissingReason(std::string_view token) {
+    static constexpr std::string_view kTokens[] = {
+        "no-sr-snapshot", "sr-not-recorded-this-frame", "stale-generation", "stale-render-size", "no-taa-snapshot",
+        "stale-taa-snapshot",
+    };
+    for (auto const known : kTokens) {
+        if (known == token) return true;
+    }
+    return false;
+}
+
 // Layout --------------------------------------------------------------------
 
 struct Layout {
@@ -636,8 +659,22 @@ void drawPipeline(Layout const& layout, Live const& live) {
     std::snprintf(render, sizeof(render), "%u x %u", live.backend.renderWidth, live.backend.renderHeight);
     std::snprintf(output, sizeof(output), "%u x %u", live.backend.displayWidth, live.backend.displayHeight);
 
+    // The pipeline node answers "what do I do next", not "which internal state is set".
+    // A node that is not producing frames names the next action and nothing else
+    // (2026-12-07 request): no level -> enter a world, in a level -> turn on DLSS SR.
+    // The old "waiting for frames" third tier is gone: whenever it could appear, our DLSS
+    // SR was not actually carrying the frame (the NR log says "no NGX evaluate ... turn on
+    // VV super resolution"), so it read as noise rather than as a state. Internal state
+    // codes stay in the log and in docs/specs/ui.md.
+    bool const world    = probe::vv::worldLoaded();
+    auto const nextStep = [world] { return world ? "ui.state.needsDlssSr"_tr() : "ui.state.needWorld"_tr(); };
+
     std::string nrDetail = stageName(live.nr);
-    if (live.nr != Stage::Off && live.nr != Stage::Configured) {
+    // Configured (never created) and Created (created, but nothing evaluated lately) both
+    // mean the same thing in practice: our DLSS SR is not passing frames, so NR cannot.
+    if (live.nr == Stage::Configured || live.nr == Stage::Created) {
+        nrDetail = nextStep();
+    } else if (live.nr != Stage::Off) {
         bool const after = live.stats.placement == 1 && !live.stats.afterFallback;
         nrDetail         = (after ? "ui.pipeline.nrAfter"_tr() : "ui.pipeline.nrBefore"_tr()) + " · " + nrDetail;
     }
@@ -652,7 +689,7 @@ void drawPipeline(Layout const& layout, Live const& live) {
                + ratioName(live.backend.renderWidth, live.backend.displayWidth);
         break;
     case sr::Backend::VvDlss: {
-        bool const substituting = vv::sr::enabled() && live.vvStats.recorded;
+        bool const substituting = vvSubstituting(live);
         upName                  = substituting ? "ui.pipeline.upVv"_tr() : "ui.pipeline.upTauu"_tr();
         upLine = substituting ? presetName(static_cast<unsigned>(live.dlss.preset)) : "ui.pipeline.noPreset"_tr();
         upLine += " · " + ratioName(live.backend.renderWidth, live.backend.displayWidth);
@@ -673,13 +710,17 @@ void drawPipeline(Layout const& layout, Live const& live) {
     // The node follows the debounced read-back (fg::inputs::panelState), never the draft:
     // "4x" only while frames are really being generated.
     bool const        fgActive = fgShown == fg::inputs::FgState::Active;
+    // Waiting says what to do about it - the same two-way choice the NR node makes, so the
+    // two nodes cannot tell the user two different things (2026-12-07 request).
     std::string const fgDetail = fgShown == fg::inputs::FgState::Unavailable ? "ui.pipeline.fgUnavailable"_tr()
                                : fgActive                                    ? std::to_string(fgState.activeMultiplier) + "x"
-                               : fgShown == fg::inputs::FgState::Waiting     ? "ui.fg.stateWaiting"_tr()
+                               : fgShown == fg::inputs::FgState::Waiting     ? nextStep()
                                                                              : "ui.fg.off"_tr();
     {
-        // EXP-0239: what the pipeline node and the FG page's state row render, from this
-        // frame's one snapshot; one line per change so a log can assert it.
+        // EXP-0239: what the pipeline node renders, from this frame's one snapshot; one
+        // line per change so a log can assert it. `row` keeps its old meaning for the
+        // existing L1 smokes (fg-panel-v2, fg-rec) even though the FG page no longer
+        // prints its own state row (2026-12-07).
         unsigned const node   = fgShown == fg::inputs::FgState::Unavailable ? 0u : fgActive ? fgState.activeMultiplier : 1u;
         unsigned const row    = fgActive ? fgState.activeMultiplier : 1u;
         unsigned const packed = (node << 16) | (row << 8) | fgState.maxMultiplier;
@@ -803,10 +844,11 @@ void drawTabs(Layout const& layout) {
 // per-feature counters moved to the diagnostics page (and most of them were deleted,
 // 2026-10-29).
 
-// Frame rate + frame-time graph, shared by the overview and the FG page. Everything comes
-// from fg::clock (one tick per engine flip). With DLSS-G generating, the big number is
-// the runtime-reported output rate and the rendered rate is a second row; otherwise the
-// two are the same and only one is shown. The graph is always rendered frame time.
+// Frame rate + frame-time graph: the top of every tab's measurement column, in the
+// overview's order (rate, rendered rate, frame time, graph). Everything comes from
+// fg::clock (one tick per engine flip). With DLSS-G generating, the big number is the
+// runtime-reported output rate and the rendered rate is a second row; otherwise the two
+// are the same and only one is shown. The graph is always rendered frame time.
 void drawFrameTiming(float s) {
     auto const clock   = fg::clock::stats();
     auto const history = fg::clock::history();
@@ -855,21 +897,27 @@ void drawGpuRow(Live const& live, bool nr) {
     widgets::statRow(name.c_str(), buffer);
 }
 
-void drawPerformanceColumn(Layout const& layout, Live const& live) {
-    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
-    drawFrameTiming(layout.scale);
+void drawGpuSection(Live const& live, bool nr, bool sr) {
     widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
-    drawGpuRow(live, true);
-    drawGpuRow(live, false);
+    if (nr) drawGpuRow(live, true);
+    if (sr) drawGpuRow(live, false);
 }
 
-// Left column of the NR / SR pages: the same frame-rate block as the overview, plus
-// only that stage's GPU cost, so a setting change can be judged without leaving the page.
-void drawStageTimingColumn(Layout const& layout, Live const& live, bool nr) {
+void drawFgStatusColumn(Live const& live); // the FG page's read-back, defined below
+
+// Left column of every page: the frame block at one fixed offset, then only what that
+// page adds - both stage costs on the overview, one on the NR / SR pages, the frame
+// generation state on the FG page. Nothing above the page block may differ between
+// pages, so switching tabs never moves the graph or the big number (2026-12-07 request).
+void drawLeftColumn(Layout const& layout, Live const& live) {
     widgets::sectionHeader("ui.stats.frames"_tr().c_str());
     drawFrameTiming(layout.scale);
-    widgets::sectionHeader("ui.stats.gpu"_tr().c_str());
-    drawGpuRow(live, nr);
+    switch (gActiveTab) {
+    case 1: drawGpuSection(live, true, false); break;
+    case 2: drawGpuSection(live, false, true); break;
+    case 3: drawFgStatusColumn(live); break;
+    default: drawGpuSection(live, true, true); break;
+    }
 }
 
 void drawLiveColumn(Live const& live) {
@@ -1171,7 +1219,10 @@ void drawTabSr(Live const& live) {
             onDraftEdited();
         }
         if (!vvMode) ImGui::EndDisabled();
-        widgets::hint(vvMode ? "ui.sr.jitterHint"_tr().c_str() : "ui.sr.jitterRtHint"_tr().c_str());
+        // No hint line: the one that used to sit here said both "the best pairing is not
+        // yet known" and "this run only, not saved", while Save as default does persist
+        // sr.jitterSource. The four sources are normal choices and the preset pairing is
+        // in docs/specs/ui.md §3.4 for whoever tunes them (2026-12-07 request).
     }
 
     ImGui::Spacing();
@@ -1247,14 +1298,10 @@ bool knownWhy(std::string_view token) {
 
 std::string whyText(char const* token) {
     if (!token || !*token) return {};
-    // Frame-input skips that all mean "our upscaler produced nothing this frame" read as
-    // the one actionable sentence (EXP-0266: SR off showed sr-not-recorded-this-frame).
-    static constexpr std::string_view kSrMissing[] = {
-        "sr-not-recorded-this-frame", "stale-generation", "stale-render-size", "no-taa-snapshot", "stale-taa-snapshot",
-    };
-    for (auto const alias : kSrMissing) {
-        if (alias == token) token = "no-sr-snapshot";
-    }
+    // Every "our upscaler produced nothing" token reads as the one actionable sentence
+    // (EXP-0266: SR off showed sr-not-recorded-this-frame). Same list the node uses to
+    // decide between "turn on DLSS SR" and plain waiting - one definition, one behaviour.
+    if (srMissingReason(token)) token = "no-sr-snapshot";
     if (knownWhy(token)) return std::string(ll::i18n::getInstance().get(std::string("ui.fg.why.") + token, {}));
     return "ui.fg.why.inputs"_tr() + " (" + token + ")";
 }
@@ -1266,57 +1313,24 @@ void amberLine(char const* text) {
     ImGui::PopTextWrapPos();
 }
 
-void drawFgStatusColumn(Layout const& layout, Live const& live) {
+// The FG page's read-back, drawn under the shared frame block (drawLeftColumn). The FG
+// state is not repeated here: the pipeline strip's node already renders it, including the
+// "turn on DLSS SR" action while waiting, and the page keeps only the reason - when there
+// is one - and the latency control (2026-12-07 request).
+void drawFgStatusColumn(Live const& live) {
     using fg::inputs::FgState;
     auto const& panel = live.fgPanel;
     auto const& d     = panel.dlssg;
 
-    widgets::sectionHeader("ui.fg.status"_tr().c_str());
-
-    std::string value;
-    ImU32       color = kTextFaint;
-    switch (panel.state) {
-    case FgState::Active:
-        value = "ui.fg.stateActive"_tr() + " · " + std::to_string(d.activeMultiplier) + "x";
-        color = kGreen;
-        break;
-    case FgState::Waiting:
-        value = "ui.fg.stateWaiting"_tr();
-        color = kAmber;
-        break;
-    case FgState::Off:
-        value = "ui.fg.off"_tr();
-        break;
-    case FgState::Unavailable:
-        value = "ui.fg.stateUnavailable"_tr();
-        color = std::string_view(panel.reason) == "not-started" ? kTextFaint : kRed;
-        break;
-    }
-    widgets::statusRow("ui.fg.state"_tr().c_str(), value.c_str(), color);
     if (panel.state == FgState::Waiting || panel.state == FgState::Unavailable) {
         widgets::hint(whyText(panel.reason).c_str());
     }
 
-    char buffer[96]{};
-    if (d.available && d.maxMultiplier >= 2) {
-        if (panel.state == FgState::Active) {
-            std::snprintf(buffer, sizeof(buffer), "%ux  (2-%ux)", d.activeMultiplier, d.maxMultiplier);
-        } else {
-            std::snprintf(buffer, sizeof(buffer), "-  (2-%ux)", d.maxMultiplier);
-        }
-        widgets::statRow("ui.fg.multiplierNow"_tr().c_str(), buffer, panel.state == FgState::Active ? 0 : kTextDim);
-    } else {
-        widgets::statRow("ui.fg.multiplierNow"_tr().c_str(), "-", kTextFaint);
-    }
     widgets::statRow(
         "ui.fg.latency"_tr().c_str(),
         (d.reflex ? "ui.fg.latencyOn"_tr() : "ui.fg.latencyOff"_tr()).c_str(),
         d.reflex ? 0 : kTextFaint
     );
-
-    ImGui::Spacing();
-    widgets::sectionHeader("ui.stats.frames"_tr().c_str());
-    drawFrameTiming(layout.scale);
 }
 
 void drawFgSettingsColumn(Live const& live) {
@@ -1362,9 +1376,6 @@ void drawFgSettingsColumn(Live const& live) {
     if (applied.enabled != gDraftFg.enabled || applied.multiplier != gDraftFg.multiplier) {
         amberLine("ui.fg.unapplied"_tr().c_str());
     }
-
-    ImGui::Spacing();
-    widgets::hint("ui.fg.description"_tr().c_str());
 }
 
 void drawFgDiagnostics() {
@@ -1816,12 +1827,7 @@ void render() {
                     ImVec2(layout.leftWidth, layout.bodyHeight),
                     ImGuiChildFlags_AlwaysUseWindowPadding
                 )) {
-                switch (gActiveTab) {
-                case 1: drawStageTimingColumn(layout, live, true); break;
-                case 2: drawStageTimingColumn(layout, live, false); break;
-                case 3: drawFgStatusColumn(layout, live); break;
-                default: drawPerformanceColumn(layout, live); break;
-                }
+                drawLeftColumn(layout, live);
             }
             ImGui::EndChild();
 

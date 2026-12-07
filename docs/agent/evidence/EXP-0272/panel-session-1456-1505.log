@@ -1,0 +1,24 @@
+[2026-12-07 14:59:48.547 IFO][NeuroDragon] [fg] state: frame=30 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 14:59:50.032 DBG][NeuroDragon] [nr] level 监听 join=true exit=true
+[2026-12-07 14:59:52.666 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=waiting reason=no-world
+[2026-12-07 14:59:52.875 DBG][NeuroDragon] [nr] timestamp 频率 1000000000
+[2026-12-07 15:00:04.218 IFO][NeuroDragon] [fg] state: frame=1800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:00:17.463 IFO][NeuroDragon] [fg] state: frame=3600 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:00:30.808 IFO][NeuroDragon] [fg] state: frame=5400 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:00:44.343 IFO][NeuroDragon] [fg] state: frame=7200 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:00:57.631 IFO][NeuroDragon] [fg] state: frame=9000 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:01:10.519 IFO][NeuroDragon] [fg] state: frame=10800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:01:23.884 IFO][NeuroDragon] [fg] state: frame=12600 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:01:37.399 IFO][NeuroDragon] [fg] state: frame=14400 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:01:50.908 IFO][NeuroDragon] [fg] state: frame=16200 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:02:04.437 IFO][NeuroDragon] [fg] state: frame=18000 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:02:18.044 IFO][NeuroDragon] [fg] state: frame=19800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:02:31.548 IFO][NeuroDragon] [fg] state: frame=21600 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:02:44.790 IFO][NeuroDragon] [fg] state: frame=23400 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:02:57.814 IFO][NeuroDragon] [fg] state: frame=25200 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:03:10.502 IFO][NeuroDragon] [fg] state: frame=27000 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:03:23.570 IFO][NeuroDragon] [fg] state: frame=28800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:03:36.998 IFO][NeuroDragon] [fg] state: frame=30600 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:03:50.625 IFO][NeuroDragon] [fg] state: frame=32400 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:04:04.552 IFO][NeuroDragon] [fg] state: frame=34200 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-07 15:04:14.457 DBG][NeuroDragon] [nr] 退出：保留 GPU 对象与 feature（不 Release，避免驱动在退出时崩溃）
