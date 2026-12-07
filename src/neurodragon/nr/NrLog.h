@@ -1,7 +1,9 @@
 #pragma once
 
 #include <cstdarg>
+#include <cstdint>
 #include <cstdio>
+#include <string>
 
 #include "neurodragon/Log.h"
 
@@ -21,6 +23,11 @@ inline void nrLog(int level, char const* format, ...) {
 
     neurodragon::log::write(level, buffer);
 }
+
+// NGX result codes as user-visible text: the catalogue lives in
+// lang/<locale>.json under "nr.result.*", so a release build speaks the user's
+// language instead of mixing English enum names with Chinese prose.
+std::string getReason(uint32_t exitCode);
 
 } // namespace neurodragon::nr
 
