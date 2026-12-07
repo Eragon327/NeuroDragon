@@ -47,7 +47,7 @@
    | 批 | 内容 | 状态 |
    |---|---|---|
    | 1 | `D3D12Bridge.cpp` 的 TEST dump / `nrLog` / `kEncodeHlsl`；`VvSr.cpp` 的三个 HLSL 字面量 | ✅ 2026-12-07（`36171b32`） |
-   | 2 | `D3D12Bridge.cpp` 按 NGX 绑定 / 编码合成 / feature 生命周期 / 逐帧记录 / 时间戳 / 引擎 SR 视图 / SR 驱动切分 | 进行中 |
+   | 2 | `D3D12Bridge.cpp` 按 NGX 绑定 / 编码合成 / feature 生命周期 / 逐帧记录 / 时间戳 / 引擎 SR 视图 / SR 驱动切分 | ✅ 2026-12-07（`01f82b1`、`66b1c22`、`c27eeb9` 三笔；4391 行 → `nr/` 13 个实现单元，最大 1171 行） |
    | 3 | `VvProbe.cpp` 按 设备与命令列表钩 / 屏障 / 预 UI 切点 / 纹理桥 / 状态查询 切分 | 待 |
    | 4 | `RenderProbe.cpp` 按 NGX 导出 / 参数契约 / FrameBuilder 驱动 / 诊断产物 / 安装 切分 | 待 |
    | 5 | `fg/FrameInputs.cpp`（矩阵、解码、资源、present）、`vv/VvSr.cpp`（管线、记录）、`sr/SrSharpening.cpp`（HLSL） | 待 |
