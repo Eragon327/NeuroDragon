@@ -1,0 +1,25 @@
+{
+  "name": "fg-state-v1",
+  "tier": "L1",
+  "timeout_s": 300,
+  "dwell_s": 20,
+  "why": "UI-P1: Streamline and FrameInputs publish the real FG state. With the runtime present and fg.enabled=4x in config, the shown state must move from waiting (with a named reason, before the world is in) to active at 4x with presented=4 and Reflex actually set; DLSS-G support is asked before loading. No unavailable reason other than the pre-swapchain default may ever be shown.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G supported result=0",
+    "\\[fg\\] streamline: DLSS_G loaded=1 result=0",
+    "\\[fg\\] state: frame=\\d+ state=waiting reason=[a-z-]+ requested=1 req=4 ",
+    "\\[fg\\] state: frame=\\d+ state=active reason=ok requested=1 req=4 max=\\d+ active=4 presented=4 reflex=1 code=0",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "\\[fg\\] state: .*state=unavailable reason=(?!not-started)",
+    "\\[fg\\] state: .*reason=transition-rejected",
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

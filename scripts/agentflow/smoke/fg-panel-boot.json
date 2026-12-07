@@ -1,0 +1,21 @@
+{
+  "name": "fg-panel-boot",
+  "tier": "L1",
+  "timeout_s": 240,
+  "dwell_s": 15,
+  "why": "UI-P1..P3 pre-flight before the L2: the rebuilt FG state/clock/panel code must boot to the title screen without a crash, ask DLSS_G support (result=0), load DLSS_G, and show the debounced state waiting with reason no-world while no world is loaded. No unavailable reason other than the pre-swapchain default.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G supported result=0",
+    "\\[fg\\] streamline: DLSS_G loaded=1 result=0",
+    "\\[fg\\] state: frame=\\d+ state=waiting reason=no-world requested=1 req=4 "
+  ],
+  "forbids": [
+    "\\[fg\\] state: .*state=unavailable reason=(?!not-started)",
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

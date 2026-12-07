@@ -1,0 +1,27 @@
+{
+  "name": "fg-panel-v2",
+  "tier": "L2",
+  "timeout_s": 900,
+  "dwell_s": 5,
+  "why": "UI-P1/P2/P3 (trigger part): the user enters a world with 4x applied, opens the panel, then turns upscaling off and on. The log must show the debounced FG state going waiting(no-world) -> active 4x with presented=4 and Reflex set, the frame clock reporting output > rendered while generating, the panel line carrying state/reason, and - with upscaling off - a waiting state that names the missing SR input instead of a generic off.",
+  "requires": [
+    "\\[fg\\] streamline: DLSS_G supported result=0",
+    "\\[fg\\] state: frame=\\d+ state=waiting reason=no-world requested=1 req=4 ",
+    "\\[fg\\] state: frame=\\d+ state=active reason=ok requested=1 req=4 max=\\d+ active=4 presented=4 reflex=1 code=0",
+    "\\[fg\\] clock: rendered=\\d+\\.\\d ms=\\d+\\.\\d\\d output=\\d+\\.\\d generating=1",
+    "\\[ui\\] fg panel: node=4x row=4x max=\\d+ enabled=1 state=active reason=ok",
+    "\\[fg\\] state: frame=\\d+ state=waiting reason=(?!no-world|ok)[a-z-]+ requested=1 req=4 ",
+    "\\[vv\\] heartbeat: .*\\bready=true create=0x00000001 eval=0x00000001\\b"
+  ],
+  "forbids": [
+    "\\[fg\\] state: .*state=unavailable reason=(?!not-started)",
+    "\\[fg\\] state: .*reason=transition-rejected",
+    "0x887A002B",
+    "0x887A0005",
+    "device removed",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {}
+}

@@ -427,12 +427,23 @@ def cmd_contract(root: Path, args) -> int:
         con["goal"] = args.goal
     if args.out_of_scope is not None:
         con["out_of_scope"] = [x.strip() for x in args.out_of_scope.split(";") if x.strip()]
+    reset_from = None
     if args.criteria_file:
-        con["criteria"] = json.loads(Path(args.criteria_file).read_text(encoding="utf-8"))
+        new_criteria = json.loads(Path(args.criteria_file).read_text(encoding="utf-8"))
+        changed = new_criteria != con.get("criteria")
+        con["criteria"] = new_criteria
+        # New criteria = a new contract. Its stages start over; otherwise the old
+        # contract's final stage is inherited and doctor demands evidence for criteria
+        # nobody has worked on yet. Stages still never move backwards *within* a contract,
+        # so re-submitting the same criteria keeps the stage.
+        if changed and con.get("stage", 1) != 1:
+            reset_from = con.get("stage")
+            con["stage"] = 1
     con["updated"] = now()
     write_json(p["contract"], con)
     append(root, {"kind": "contract", "authorization": args.user_authorization,
-                  "goal": con["goal"], "out_of_scope": con["out_of_scope"]})
+                  "goal": con["goal"], "out_of_scope": con["out_of_scope"],
+                  "stage_reset_from": reset_from})
     print("contract updated (recorded who authorised it)")
     return 0
 
