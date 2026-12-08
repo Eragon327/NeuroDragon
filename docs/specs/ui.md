@@ -116,6 +116,7 @@ NR 状态：
 | 状态 | 判据 | 显示 |
 |---|---|---|
 | `Off` | 设置里关着（唯一一处读设置） | 已关闭 |
+| `Unavailable` | 开了，但 `PanelStats::modelAvailable` 为 false（`load()` 没能把模型放到可执行文件旁） | 不可用（神经渲染页另写原因与恢复方法） |
 | `Configured` | 开了，但 feature 尚未创建 | 见下：按「有没有世界 / 有没有超分」给动作（状态码只进日志） |
 | `Created` | feature 已创建，但未观测到帧 | 已创建 · 等待帧 |
 | `Running` | `PanelStats::evalCount` 在 2 s 窗口内增长 | 运行中 |

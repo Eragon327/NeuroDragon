@@ -104,6 +104,10 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 3. 失败 → `CopyFileW`；
 4. 再失败 → 打印"游戏目录不可写：请把 `<源>` 复制到 `<目标>`"，NR 报不可用，**不崩**。
 
+模型缺失（模组目录与游戏目录都没有）走 `nr.error.modelMissing`，与上面第 4 步一样只关 NR：会话标志
+`nr::markModelUnavailable()` 让所有 NR 启动门槛不再尝试创建，`load()` 继续，DLSS 超分与帧生成照常
+（2026-12-08，EXP-0274：L1 smoke 在模型缺失时通过，面板/探针安装行照常）。
+
 未走的两条路（留档）：① 游戏内二次 `Init_ProjectID` 设 `PathListInfo`——pathlist 有效，但引擎已
 Init 过，二次 Init 有弄坏引擎 DLSS 会话的风险；② IAT hook core 的 `LoadLibraryW/ExW` 改写模型路径
 ——可行但需要 patch 驱动目录里 DLL 的 IAT，暂不做。若遇到游戏目录只读的安装形态，优先做 ②。

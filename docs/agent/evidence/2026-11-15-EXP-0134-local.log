@@ -1,0 +1,32 @@
+[2026-11-15 15:47:01.314 DBG][NeuroDragon] [ngx] hooked NVSDK_NGX_D3D12_CreateFeature @ 0x7fffebc8a8e0
+[2026-11-15 15:47:04.347 DBG][NeuroDragon] [ngx] lv=1 feat=32765 [2026-11-15 15:47:04] [NVSDK_NGX_CreateFeature_Validate:762] app id is 141959980 
+[2026-11-15 15:47:04.463 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1689x903 -> 2560x1369
+[2026-11-15 15:47:04.464 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：开始…
+[2026-11-15 15:47:05.214 DBG][NeuroDragon] [ngx] lv=1 feat=32765 [2026-11-15 15:47:05] [NVSDK_NGX_CreateFeature_Validate:762] app id is 141959980 
+[2026-11-15 15:47:05.466 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：完成，用时 1002 ms
+[2026-11-15 15:47:07.041 IFO][NeuroDragon] [vv] heartbeat: 6600 presents, injected +76 skipped +524 | reason=none split=43/64 render=1689x903 display=2560x1369 | sr colours=0 depths=1 mv=1689x903 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=76 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=76 err=0x00000000 | fence=75/76 rebuilds=0 queues=0 slots=1 inFlight=1
+[2026-11-15 15:47:16.067 IFO][NeuroDragon] [vv] heartbeat: 7200 presents, injected +600 skipped +0 | reason=none split=43/64 render=1689x903 display=2560x1369 | sr colours=0 depths=1 mv=1689x903 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=676 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=676 err=0x00000000 | fence=675/676 rebuilds=0 queues=0 slots=1 inFlight=1
+[2026-11-15 15:47:25.283 DBG][NeuroDragon] [input] t=183632468 shortcut action=Screenshot combo="F2" held="F2" panel=0
+[2026-11-15 15:47:25.298 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154725-298-0.png（2560x1369，格式 28，读回+转换 10.7 ms，编码在后台）
+[2026-11-15 15:47:25.303 DBG][NeuroDragon] [nr] tone dump begin tick=183632484 f=1264 placement=0 steady=0 jitter=0.000000,0.000000
+[2026-11-15 15:47:25.482 DBG][NeuroDragon] [nr] tone dump done tick=183632484 f=1264 written=0xf
+[2026-11-15 15:47:25.512 IFO][NeuroDragon] [shot] 已写入 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154725-298-0.png（2560x1369，编码 213.5 ms，13.4 MB）
+[2026-11-15 15:47:25.636 IFO][NeuroDragon] [vv] heartbeat: 7800 presents, injected +600 skipped +0 | reason=none split=43/64 render=1689x903 display=2560x1369 | sr colours=0 depths=1 mv=1689x903 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=1276 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=1276 err=0x00000000 | fence=1275/1276 rebuilds=0 queues=0 slots=1 inFlight=1
+[2026-11-15 15:47:27.513 DBG][NeuroDragon] [input] t=183634687 shortcut action=Screenshot combo="F2" held="Shift + F2" panel=0
+[2026-11-15 15:47:27.513 DBG][NeuroDragon] [nr] steady grid enabled=1 (Shift+F2)
+[2026-11-15 15:47:27.528 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154727-528-1.png（2560x1369，格式 28，读回+转换 11.0 ms，编码在后台）
+[2026-11-15 15:47:27.538 DBG][NeuroDragon] [nr] tone dump begin tick=183634718 f=1401 placement=0 steady=1 jitter=-0.187500,-0.129630
+[2026-11-15 15:47:27.716 DBG][NeuroDragon] [nr] tone dump done tick=183634718 f=1401 written=0xf
+[2026-11-15 15:47:27.757 IFO][NeuroDragon] [shot] 已写入 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154727-528-1.png（2560x1369，编码 228.6 ms，13.4 MB）
+[2026-11-15 15:47:35.258 IFO][NeuroDragon] [vv] heartbeat: 8400 presents, injected +600 skipped +0 | reason=none split=43/64 render=1689x903 display=2560x1369 | sr colours=0 depths=1 mv=1689x903 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=1876 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=1876 err=0x00000000 | fence=1875/1876 rebuilds=0 queues=0 slots=1 inFlight=1
+[2026-11-15 15:47:36.909 DBG][NeuroDragon] [input] t=183644093 shortcut action=Screenshot combo="F2" held="F2" panel=0
+[2026-11-15 15:47:36.925 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154736-925-2.png（2560x1369，格式 28，读回+转换 11.7 ms，编码在后台）
+[2026-11-15 15:47:36.934 DBG][NeuroDragon] [nr] tone dump begin tick=183644109 f=1986 placement=0 steady=1 jitter=0.250000,-0.388889
+[2026-11-15 15:47:37.100 IFO][NeuroDragon] [shot] 已写入 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154736-925-2.png（2560x1369，编码 174.9 ms，13.4 MB）
+[2026-11-15 15:47:37.120 DBG][NeuroDragon] [nr] tone dump done tick=183644109 f=1986 written=0xf
+[2026-11-15 15:47:38.593 DBG][NeuroDragon] [input] t=183645765 shortcut action=Screenshot combo="F2" held="Shift + F2" panel=0
+[2026-11-15 15:47:38.593 DBG][NeuroDragon] [nr] steady grid enabled=0 (Shift+F2)
+[2026-11-15 15:47:38.608 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154738-608-3.png（2560x1369，格式 28，读回+转换 11.2 ms，编码在后台）
+[2026-11-15 15:47:38.614 DBG][NeuroDragon] [nr] tone dump begin tick=183645796 f=2086 placement=0 steady=0 jitter=0.000000,0.000000
+[2026-11-15 15:47:38.778 IFO][NeuroDragon] [shot] 已写入 E:\LeviLauncher\versions\1.26.51.01-agent2\screenshots\20261115-154738-608-3.png（2560x1369，编码 169.5 ms，13.4 MB）
+[2026-11-15 15:47:38.796 DBG][NeuroDragon] [nr] tone dump done tick=183645796 f=2086 written=0xf

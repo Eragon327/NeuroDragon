@@ -1,0 +1,11 @@
+== verify (test=y) ==
+agentflow gate: 2 finding(s), 0 error(s), 0 waived
+  WARN             shader.out-of-scope      HLSL chunk kEncodeHlsl (src/neurodragon/nr/EncodeShader.h) is outside src/neurodragon/vv and is NOT compiled by this check
+  WARN             shader.out-of-scope      HLSL chunk kRcasHlsl (src/neurodragon/sr/SrSharpening.cpp) is outside src/neurodragon/vv and is NOT compiled by this check
+
+== HEAD vs NOW ==
+hlsl chunks identical: True
+string literals: +2 -0
+  + "neurodragon/nr/D3D12Bridge.h"
+  + "neurodragon/nr/NgxApi.h"
+functions lost: [] | added: []

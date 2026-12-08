@@ -167,9 +167,10 @@ bool menuButton(char const* label, ImVec2 size = ImVec2(0.0f, 0.0f), bool primar
 
 // Off = the setting says disabled (a request); Configured = enabled but nothing
 // built; Created = built but no frame observed yet; Running = a counter moved
-// inside the freshness window. Only the pipeline strip's NR box still needs all
-// four; the header dot answers for the whole pipeline instead (see Overall).
-enum class Stage { Off, Configured, Created, Running };
+// inside the freshness window; Unavailable = load() could not put the NR model in
+// place, so it cannot start this run. Only the pipeline strip's NR box still needs
+// all five; the header dot answers for the whole pipeline instead (see Overall).
+enum class Stage { Off, Unavailable, Configured, Created, Running };
 
 // The header dot's conclusion (2026-10-29 request). It used to report NR alone, so a
 // deliberately disabled NR read as "everything is off" while SR was upscaling, and a
@@ -266,6 +267,10 @@ Live sampleLive() {
 
     if (!config::get().nr.enabled) {
         live.nr = Stage::Off;
+    } else if (!live.stats.modelAvailable) {
+        // load() could not materialise the model: NR cannot start this run. SR and FG
+        // are unaffected, so this is NR's own state rather than an overall failure.
+        live.nr = Stage::Unavailable;
     } else if (!live.stats.featureCreated) {
         live.nr = Stage::Configured;
     } else {
@@ -316,6 +321,8 @@ std::string stageName(Stage stage) {
         return "ui.state.waiting"_tr();
     case Stage::Configured:
         return "ui.state.configured"_tr();
+    case Stage::Unavailable:
+        return "ui.state.unavailable"_tr();
     case Stage::Off:
     default:
         return "ui.state.off"_tr();
@@ -675,7 +682,7 @@ void drawPipeline(Layout const& layout, Live const& live) {
     // mean the same thing in practice: our DLSS SR is not passing frames, so NR cannot.
     if (live.nr == Stage::Configured || live.nr == Stage::Created) {
         nrDetail = nextStep();
-    } else if (live.nr != Stage::Off) {
+    } else if (live.nr == Stage::Running) {
         bool const after = live.stats.placement == 1 && !live.stats.afterFallback;
         nrDetail         = (after ? "ui.pipeline.nrAfter"_tr() : "ui.pipeline.nrBefore"_tr()) + " · " + nrDetail;
     }
@@ -945,6 +952,10 @@ void drawTabNeural() {
     widgets::sectionHeader("ui.neural.enableSection"_tr().c_str());
     if (widgets::toggle("ui.neural.enable"_tr().c_str(), &gDraft.enabled)) onDraftEdited();
     if (!gDraft.enabled) widgets::hint("ui.neural.disabledHint"_tr().c_str());
+    // The model is provisioned at load time; without it this run can never create NR,
+    // however the toggles below are set. Say that here instead of letting the section
+    // look functional until it silently stays "configured, never created".
+    if (gDraft.enabled && !nr::modelAvailable()) widgets::hint("ui.neural.modelUnavailableHint"_tr().c_str());
 
     if (!gDraft.enabled) ImGui::BeginDisabled();
     widgets::sectionHeader("ui.neural.placementSection"_tr().c_str());

@@ -1,0 +1,27 @@
+{
+  "name": "nr-model-missing",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 15,
+  "why": "The NR model is absent from both places the mod can use (the game directory next to the executable and the mod folder). load() must keep the mod loading instead of failing: the log names the missing model, says the mod continues with only NR skipped, enable()'s install paths (the in-game panel stage) complete, and NR never attempts a create. Before this change the same run ended at load(): no panel stage and no NR lines at all.",
+  "requires": [
+    "缺少 NR 模型：.*不存在，NR 不可用",
+    "模组继续加载：本次运行只跳过神经渲染，超分与帧生成不受影响",
+    "NR 未启动：模型不可用",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "NR 功能已创建",
+    "NR 已启用但还没开始创建",
+    "NR 创建失败",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "缺少 NR 模型：.*不存在，NR 不可用": 1,
+    "模组继续加载：本次运行只跳过神经渲染，超分与帧生成不受影响": 1,
+    "NR 未启动：模型不可用": 1,
+    "安装游戏内面板：完成": 1
+  }
+}

@@ -1,0 +1,11 @@
+view,mode,tick,region,comparison,delta_r,delta_g,delta_b,delta_r_minus_b,mae_r,mae_g,mae_b
+leaves,off,183632484,vegetation_y54_plus,nr2-color_ref,-0.503,-0.240,0.204,-0.707,1.817,1.893,1.494
+leaves,off,183632484,vegetation_y54_plus,fed-base,-0.456,-0.163,0.171,-0.626,1.565,1.472,1.283
+leaves,steady,183634718,vegetation_y54_plus,nr2-color_ref,-0.604,-0.355,0.036,-0.640,1.766,1.847,1.453
+leaves,steady,183634718,vegetation_y54_plus,fed-base,-0.587,-0.247,0.013,-0.600,1.552,1.422,1.271
+sky,steady,183644109,vegetation_y586_plus,nr2-color_ref,0.305,-0.423,7.585,-7.280,3.975,4.062,8.509
+sky,steady,183644109,vegetation_y586_plus,fed-base,1.377,-0.437,4.992,-3.615,4.294,3.134,5.775
+sky,off,183645796,vegetation_y586_plus,nr2-color_ref,0.392,-0.191,7.963,-7.571,4.044,4.162,8.781
+sky,off,183645796,vegetation_y586_plus,fed-base,1.591,-0.164,5.326,-3.735,4.549,3.339,6.030
+sky,steady,183644109,sky_upper52pct,nr2-color_ref,0.639,0.076,2.111,-1.471,,,
+sky,off,183645796,sky_upper52pct,nr2-color_ref,0.570,-0.015,1.931,-1.361,,,

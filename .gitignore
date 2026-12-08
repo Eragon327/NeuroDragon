@@ -583,12 +583,16 @@ docs/agent/evidence/*.png
 docs/agent/evidence/*.jpg
 docs/agent/evidence/*.jpeg
 docs/agent/evidence/*.webp
+docs/agent/evidence/*.bmp
+docs/agent/evidence/*.rgbf
 docs/agent/evidence/*.bin
 docs/agent/evidence/*.dmp
 docs/agent/evidence/**/*.png
 docs/agent/evidence/**/*.jpg
 docs/agent/evidence/**/*.jpeg
 docs/agent/evidence/**/*.webp
+docs/agent/evidence/**/*.bmp
+docs/agent/evidence/**/*.rgbf
 docs/agent/evidence/**/*.bin
 docs/agent/evidence/**/*.ndrw
 docs/agent/evidence/**/*.dmp

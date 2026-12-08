@@ -9,7 +9,9 @@
             "gate": "NR 已启用但还没开始创建：params={0} color={1} depth={2} mv={3} out={4} 尺寸={5}（缺哪项就是卡点，每次组合变化打印一次）",
             "hotkeyOn": "NR 已启用（热键）",
             "hotkeyOff": "NR 已关闭（热键）",
-            "hotkeyReset": "NR 与引擎 DLSS 的历史已重置（热键）"
+            "hotkeyReset": "NR 与引擎 DLSS 的历史已重置（热键）",
+            "continueWithoutModel": "NR 模型不可用，模组继续加载：本次运行只跳过神经渲染，超分与帧生成不受影响",
+            "unavailable": "NR 未启动：模型不可用，本次运行只有神经渲染关闭（超分与帧生成照常工作）"
         },
         "warn": {
             "rebuildFailed": "分辨率变化：NR 重建失败（{0:#x}：{1}），{2}x{3} 暂不生效",
@@ -60,6 +62,7 @@
             "off": "已关闭",
             "running": "运行中",
             "configured": "已配置 · 未创建",
+            "unavailable": "不可用",
             "waiting": "已创建 · 等待帧",
             "waitingFrame": "等待帧",
             "error": "运行异常",
@@ -162,6 +165,7 @@
         },
         "neural": {
             "disabledHint": "神经渲染当前是关闭的；下面这些参数会在重新启用后生效。",
+            "modelUnavailableHint": "NR 模型不可用：模组目录里没有 nvngx_dlssnr.dll，也没能放到游戏目录。本次运行 NR 不会启动，超分与帧生成不受影响；放入模型后重启游戏即可恢复。",
             "placementSection": "位置（Placement）",
             "placement": "NR 位置",
             "placementBefore": "放大前（Before upscaling）",
