@@ -1,6 +1,5 @@
 #include "neurodragon/fg/MotionDiagnostic.h"
 
-#ifdef TEST
 #include <Windows.h>
 #include "neurodragon/utils/Utils.h"
 #define D3D12_FEATURE_DATA_D3D12_OPTIONS D3D12_FEATURE_DATA_D3D12_OPTIONS_LEGACY
@@ -12,6 +11,7 @@
 #undef D3D12_FEATURE_DATA_ARCHITECTURE
 #undef D3D12_RAYTRACING_GEOMETRY_DESC
 
+#include <atomic>
 #include <cstdint>
 #include <cstring>
 #include <mutex>
@@ -39,6 +39,7 @@ void main(uint3 id : SV_DispatchThreadID) {
 
 std::mutex gMutex;
 Mode gMode{};
+std::atomic<bool> gActive{false};
 ULONGLONG gDeadline{};
 ID3D12RootSignature* gRoot{};
 ID3D12PipelineState* gPso{};
@@ -65,12 +66,10 @@ void clear() {
 bool ensure(ID3D12Device* device, unsigned width, unsigned height) {
     if (gOutput && gWidth == width && gHeight == height) return true;
     clear();
-    HMODULE const compiler = LoadLibraryW(L"d3dcompiler_47.dll");
     HMODULE const d3d = GetModuleHandleW(L"d3d12.dll");
-    if (!compiler || !d3d) return false;
-    auto compile = reinterpret_cast<pD3DCompile>(GetProcAddress(compiler, "D3DCompile"));
+    if (!d3d) return false;
     auto serialize = reinterpret_cast<PFN_D3D12_SERIALIZE_ROOT_SIGNATURE>(GetProcAddress(d3d, "D3D12SerializeRootSignature"));
-    if (!compile || !serialize) return false;
+    if (!serialize) return false;
     D3D12_DESCRIPTOR_RANGE ranges[2]{};
     ranges[0].RangeType = D3D12_DESCRIPTOR_RANGE_TYPE_SRV;
     ranges[0].NumDescriptors = 1;
@@ -96,19 +95,24 @@ bool ensure(ID3D12Device* device, unsigned width, unsigned height) {
     code->Release();
     if (FAILED(hr)) return false;
     code = error = nullptr;
-    hr = compile(kFgMotionShader, std::strlen(kFgMotionShader), "FG motion diagnostic", nullptr, nullptr,
-                 "main", "cs_5_0", 0, 0, &code, &error);
+    HMODULE const compiler = LoadLibraryW(L"d3dcompiler_47.dll");
+    if (!compiler) return false;
+    auto compile = reinterpret_cast<pD3DCompile>(GetProcAddress(compiler, "D3DCompile"));
+    hr = compile ? compile(kFgMotionShader, std::strlen(kFgMotionShader), "FG motion diagnostic", nullptr, nullptr,
+                           "main", "cs_5_0", 0, 0, &code, &error) : E_NOINTERFACE;
     if (error) {
         utils::logger().warn("[fg] diagnostic shader: {}", static_cast<char const*>(error->GetBufferPointer()));
         error->Release();
     }
-    if (FAILED(hr) || !code) return false;
-    D3D12_COMPUTE_PIPELINE_STATE_DESC pso{};
-    pso.pRootSignature = gRoot;
-    pso.CS = {code->GetBufferPointer(), code->GetBufferSize()};
-    hr = device->CreateComputePipelineState(&pso, IID_PPV_ARGS(&gPso));
-    code->Release();
-    if (FAILED(hr)) return false;
+    if (SUCCEEDED(hr) && code) {
+        D3D12_COMPUTE_PIPELINE_STATE_DESC pso{};
+        pso.pRootSignature = gRoot;
+        pso.CS = {code->GetBufferPointer(), code->GetBufferSize()};
+        hr = device->CreateComputePipelineState(&pso, IID_PPV_ARGS(&gPso));
+    }
+    if (code) code->Release();
+    FreeLibrary(compiler);
+    if (FAILED(hr) || !gPso) return false;
     D3D12_DESCRIPTOR_HEAP_DESC heap{};
     heap.Type = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
     heap.NumDescriptors = 6;
@@ -135,6 +139,7 @@ bool ensure(ID3D12Device* device, unsigned width, unsigned height) {
 Mode currentMode() {
     if (gMode != Mode::Off && GetTickCount64() >= gDeadline) {
         gMode = Mode::Off;
+        gActive.store(false, std::memory_order_release);
         utils::logger().info("[fg] diagnostic: mode=0 reason=timeout");
     }
     return gMode;
@@ -144,32 +149,47 @@ Mode currentMode() {
 
 void setMode(Mode value) {
     std::lock_guard lock(gMutex);
-    gMode = value <= Mode::Vertical ? value : Mode::Off;
+    Mode const requested = value <= Mode::Vertical ? value : Mode::Off;
+    gMode = requested;
     gDeadline = GetTickCount64() + 30000;
     gLoggedMode = ~0u;
-    utils::logger().info("[fg] diagnostic: requested={} durationMs=30000 roi=0,0.6,1,1", static_cast<unsigned>(gMode));
+    gActive.store(requested != Mode::Off, std::memory_order_release);
+    utils::logger().info("[fg] diagnostic: requested={} durationMs=30000 roi=0,0.6,1,1", static_cast<unsigned>(requested));
 }
 
 Mode mode() {
+    if (!gActive.load(std::memory_order_acquire)) return Mode::Off;
     std::lock_guard lock(gMutex);
     return currentMode();
 }
 
 void* record(void* commandList, void* motion, unsigned width, unsigned height, unsigned slot) {
+    if (!gActive.load(std::memory_order_acquire)) return motion;
     std::lock_guard lock(gMutex);
     Mode const active = currentMode();
     if (active == Mode::Off) return motion;
-    if (slot >= 3 || !commandList || !motion) return nullptr;
+    if (slot >= 3 || !commandList || !motion || !width || !height) {
+        gMode = Mode::Off;
+        gActive.store(false, std::memory_order_release);
+        utils::logger().warn("[fg] diagnostic: invalid input; keeping source MV");
+        return motion;
+    }
     auto* list = static_cast<ID3D12GraphicsCommandList*>(commandList);
     auto* source = static_cast<ID3D12Resource*>(motion);
     ID3D12Device* device = nullptr;
-    if (FAILED(list->GetDevice(IID_PPV_ARGS(&device)))) return nullptr;
+    if (FAILED(list->GetDevice(IID_PPV_ARGS(&device)))) {
+        gMode = Mode::Off;
+        gActive.store(false, std::memory_order_release);
+        utils::logger().error("[fg] diagnostic: command list device unavailable; keeping source MV");
+        return motion;
+    }
     bool const ready = ensure(device, width, height);
     if (!ready) {
         device->Release();
         gMode = Mode::Off;
-        utils::logger().error("[fg] diagnostic: resource creation failed; frame rejected");
-        return nullptr;
+        gActive.store(false, std::memory_order_release);
+        utils::logger().error("[fg] diagnostic: resource creation failed; keeping source MV");
+        return motion;
     }
     auto cpu = gHeap->GetCPUDescriptorHandleForHeapStart();
     auto gpu = gHeap->GetGPUDescriptorHandleForHeapStart();
@@ -218,8 +238,8 @@ void* record(void* commandList, void* motion, unsigned width, unsigned height, u
 void release() {
     std::lock_guard lock(gMutex);
     gMode = Mode::Off;
+    gActive.store(false, std::memory_order_release);
     clear();
 }
 
 }
-#endif

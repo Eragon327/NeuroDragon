@@ -1,0 +1,15 @@
+release SHA256 b4ef694d9d357bb83740a0a2b11a3f834166fa0e0078917be770184e1924bbdb
+  release marker 'pivots=': 1
+  release marker 'unmapped=': 1
+  TEST marker    'turnPose:': 0
+  TEST marker    'turnPalette:': 0
+  TEST marker    'prevworld offset: applied': 0
+  TEST marker    'commands.jsonl': 0
+  TEST marker    'panel-script': 0
+b'ui.diag.motionTest' 1
+b'ui.diag.copyReport' 1
+b'FG motion diagnostic' 1
+b'Arm turn capture' 0
+b'Capture FG frame pair' 0
+b'Record 10 s (frame stamp)' 0
+Language keys: 278 diagnostic UI keys: 21 glyphs: 485

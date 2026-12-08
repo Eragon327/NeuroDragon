@@ -1385,11 +1385,11 @@ void drawFgSettingsColumn(Live const& live) {
     }
 }
 
-void drawFgDiagnostics() {
-    // Moved off the FG page (2026-12-07): these are session-only switches for chasing a
-    // ghost, not product settings. They act immediately and are never saved.
+void drawFgDiagnostics([[maybe_unused]] Live const& live) {
+    // A release build shows one folded switch here, nothing else: the MV comparison
+    // below is an instrument a player will never reach for, and a page full of them
+    // is not what this mod is for (2026-12-08). TEST builds keep the whole harness.
     if (!ImGui::CollapsingHeader("ui.diag.fgSection"_tr().c_str())) return;
-    widgets::hint("ui.diag.fgHint"_tr().c_str());
     {
         // EXP-0254: session-only A/B for the MV-sanitize rule.
         bool sanitize = fg::sanitize::enabled();
@@ -1397,13 +1397,25 @@ void drawFgDiagnostics() {
         widgets::hint("ui.fg.sanitizeTip"_tr().c_str());
     }
 #ifdef TEST
-    ImGui::Separator();
-    int diagnostic = static_cast<int>(fg::diagnostic::mode());
-    char const* modes[] = {"Original", "Copy control", "Zero ROI", "Negate ROI", "+32px X ROI", "+32px Y ROI"};
-    if (ImGui::Combo("TEST FG MV (30s)", &diagnostic, modes, 6)) {
-        fg::diagnostic::setMode(static_cast<fg::diagnostic::Mode>(diagnostic));
-    }
-    ImGui::TextUnformatted("Immediate, session-only. ROI: bottom 40%. SR unchanged.");
+    using fg::diagnostic::Mode;
+    bool const generating = live.fgPanel.state == fg::inputs::FgState::Active;
+    auto const selection = fg::diagnostic::mode();
+    int index = static_cast<int>(selection);
+    std::string const labels[] = {
+        "ui.diag.original"_tr(), "ui.diag.copy"_tr(), "ui.diag.zero"_tr(),
+        "ui.diag.negate"_tr(), "ui.diag.horizontal"_tr(), "ui.diag.vertical"_tr()
+    };
+    char const* modes[] = {labels[0].c_str(), labels[1].c_str(), labels[2].c_str(),
+                           labels[3].c_str(), labels[4].c_str(), labels[5].c_str()};
+    ImGui::Spacing();
+    ImGui::BeginDisabled(!generating);
+    if (widgets::combo("ui.diag.motionTest"_tr().c_str(), &index, modes, IM_ARRAYSIZE(modes)))
+        fg::diagnostic::setMode(static_cast<Mode>(index));
+    ImGui::EndDisabled();
+    if (selection != Mode::Off && menuButton("ui.diag.stop"_tr().c_str()))
+        fg::diagnostic::setMode(Mode::Off);
+    widgets::hint((generating ? "ui.diag.fgHint"_tr() : "ui.diag.needFg"_tr()).c_str());
+    if (!ImGui::CollapsingHeader("ui.diag.developer"_tr().c_str())) return;
     if (ImGui::Button("Capture FG frame pair (3s delay)")) fg::inputs::requestMatrixPair();
     if (ImGui::Button("Arm turn capture (4 pairs)")) fg::inputs::armTurnPairs();
     if (ImGui::Button("Record 10 s (frame stamp)")) fg::recorder::arm(10);
@@ -1426,13 +1438,8 @@ void drawFgDiagnostics() {
 #endif
 }
 
-void drawTabDiagnostics() {
-    // What the two stages cost, plus the sharpening pass while it is on. Nothing on
-    // this page is a conclusion, and the block that used to be here (feature flags,
-    // return codes, input formats, the per-frame parameter dump, the VV boundary
-    // experiments and the history-reset switches) answered questions only a developer
-    // asks (2026-10-29 requests).
-    auto const stats = nr::nrPanelStats();
+void drawTabDiagnostics(Live const& live) {
+    auto const& stats = live.stats;
     auto const sharp = neurodragon::sr::sharpStats();
 
     widgets::sectionHeader("ui.diag.gpu"_tr().c_str());
@@ -1476,7 +1483,27 @@ void drawTabDiagnostics() {
     widgets::hint("ui.diag.hint"_tr().c_str());
 
     ImGui::Spacing();
-    drawFgDiagnostics();
+    drawFgDiagnostics(live);
+    ImGui::Spacing();
+    if (menuButton("ui.diag.copyReport"_tr().c_str())) {
+        auto const clock = fg::clock::stats();
+        auto const& panel = live.fgPanel;
+        char readback[512]{};
+        std::snprintf(readback, sizeof(readback),
+            "NeuroDragon\nSR=%s  NR=%s\nRender=%ux%u  Output=%ux%u\n"
+            "FG=%s  reason=%s  requested=%u  presented=%u  max=%u  Reflex=%u\n"
+            "Rendered FPS=%.1f  Output FPS=%.1f  Frame time=%.2f ms\nMotion test=%u  Sanitize=%u",
+            backendName(live).c_str(), stageName(live.nr).c_str(),
+            live.backend.renderWidth, live.backend.renderHeight, live.backend.displayWidth, live.backend.displayHeight,
+            fg::inputs::stateToken(panel.state), panel.reason, panel.requested ? panel.requestedMultiplier : 0u,
+            panel.dlssg.presented, panel.dlssg.maxMultiplier, unsigned(panel.dlssg.reflex),
+            clock.renderedFps, clock.outputFps, clock.renderedMs,
+            unsigned(fg::diagnostic::mode()), unsigned(fg::sanitize::enabled()));
+        ImGui::SetClipboardText(readback);
+        auto const* pasted = ImGui::GetClipboardText();
+        Overlay::getInstance().notify(pasted && std::string_view(pasted) == readback
+            ? "ui.diag.copied"_tr() : "ui.diag.copyFailed"_tr());
+    }
 }
 
 void drawTabAdvanced() {
@@ -1862,7 +1889,7 @@ void render() {
                 )) {
                 switch (gActiveTab) {
                 case 4:
-                    drawTabDiagnostics();
+                    drawTabDiagnostics(live);
                     break;
                 default:
                     drawTabAdvanced();

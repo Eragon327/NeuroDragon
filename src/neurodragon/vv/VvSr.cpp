@@ -1361,9 +1361,7 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
             fgMotion = fg::sanitize::record(list, fgMotion, gPipeline.depthR32, haveMatrix ? reprojection : nullptr,
                                             renderWidth, renderHeight, descriptorSlot);
         }
-#ifdef TEST
         fgMotion = fg::diagnostic::record(list, fgMotion, renderWidth, renderHeight, descriptorSlot);
-#endif
         // Stage A proved arg10 is left in RENDER_TARGET by its writer list, so this
         // pass only binds it and leaves the state alone. The source texture was last
         // in a compute-read state; a pixel shader needs its own - except when RCAS
@@ -1513,9 +1511,7 @@ void release() {
     gSnapshotValid.store(false, std::memory_order_release);
     std::lock_guard recordLock(gRecordMutex);
     fg::sanitize::release();
-#ifdef TEST
     fg::diagnostic::release();
-#endif
     std::lock_guard lock(gMutex);
     gSnapshot = FrameSnapshot{};
 #ifdef TEST

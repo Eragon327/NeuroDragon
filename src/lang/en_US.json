@@ -69,7 +69,7 @@
         "tab": {
             "overview": "Overview",
             "neural": "Neural Rendering",
-            "diagnostics": "Performance",
+            "diagnostics": "Performance & diagnostics",
             "advanced": "Settings",
             "sr": "Super Resolution",
             "fg": "Frame Generation"
@@ -105,10 +105,10 @@
             "unapplied": "Not applied: press Apply below.",
             "why": {
                 "not-started": "The game has not handed its frames to the frame-generation runtime yet (starting up).",
-                "runtime-missing": "mods\\NeuroDragon\\fg-runtime\\sl.interposer.dll was not found. Put the release's fg-runtime folder back and restart the game.",
-                "unsigned": "fg-runtime\\sl.interposer.dll has no valid signature and was not loaded. Restore the file from the release package.",
-                "load-failed": "Streamline in fg-runtime failed to load (missing file or version mismatch). Unpack the release package again.",
-                "export-missing": "Streamline in fg-runtime is the wrong version. Use the one shipped with the release.",
+                "runtime-missing": "Install the signed Streamline 2.14.x runtime in mods/NeuroDragon/fg-runtime/ and restart the game. See Installation in the README.",
+                "unsigned": "The signature on sl.interposer.dll is invalid. Replace it with the signed Streamline 2.14.x file and restart the game.",
+                "load-failed": "Check that all five Streamline DLLs listed under Installation in the README are present and from the same release, then restart the game.",
+                "export-missing": "Use the matching Streamline 2.14.x files listed under Installation in the README and restart the game.",
                 "init-failed": "Streamline failed to initialize; see mods\\NeuroDragon\\logs.",
                 "hags-off": "Windows Hardware-accelerated GPU scheduling is off. Turn it on in Settings > System > Display > Graphics and restart the PC.",
                 "driver-outdated": "The graphics driver is too old. Update the NVIDIA driver and restart the game.",
@@ -205,8 +205,21 @@
             "clear": "Clear samples",
             "hint": "Timings come from a timestamp query ring; only frames completed inside a window are counted.",
             "timingOff": "Timing unavailable",
-            "fgSection": "Frame generation diagnostics (immediate, not saved)",
-            "fgHint": "Session switches for chasing ghosting, not product settings; a restart resets them."
+            "fgSection": "Frame generation tests",
+            "fgHint": "Choose a motion-vector input, close the panel and repeat the movement. The last four modes change the bottom 40% of the image. Original input resumes after 30 seconds.",
+            "needFg": "Start frame generation in a world to compare motion vectors.",
+            "motionTest": "Motion-vector comparison",
+            "original": "Original input",
+            "copy": "Unmodified copy",
+            "zero": "Zero motion",
+            "negate": "Reverse motion",
+            "horizontal": "Horizontal +32 px",
+            "vertical": "Vertical +32 px",
+            "stop": "End comparison",
+            "developer": "Developer captures and overrides",
+            "copyReport": "Copy diagnostic summary",
+            "copied": "Diagnostic summary copied",
+            "copyFailed": "Clipboard unavailable. Try copying the summary again."
         },
         "adv": {
             "ui": "Interface",

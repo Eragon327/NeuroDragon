@@ -69,7 +69,7 @@
         "tab": {
             "overview": "概览",
             "neural": "神经渲染",
-            "diagnostics": "性能",
+            "diagnostics": "性能与诊断",
             "advanced": "设置",
             "sr": "超分辨率",
             "fg": "帧生成"
@@ -105,10 +105,10 @@
             "unapplied": "未应用：点底部「应用」生效。",
             "why": {
                 "not-started": "游戏还没把画面交给帧生成运行时（启动中）。",
-                "runtime-missing": "没找到 mods\\NeuroDragon\\fg-runtime\\sl.interposer.dll。把发布包里的 fg-runtime 文件夹放回原处再重启游戏。",
-                "unsigned": "fg-runtime\\sl.interposer.dll 的数字签名无效，已拒绝加载。请换回发布包里的原文件。",
-                "load-failed": "fg-runtime 里的 Streamline 加载失败（文件缺失或版本不匹配）。请重新解压发布包。",
-                "export-missing": "fg-runtime 里的 Streamline 版本不对。请使用发布包自带的版本。",
+                "runtime-missing": "请按 README 安装说明将已签名的 Streamline 2.14.x 放入 mods/NeuroDragon/fg-runtime/，然后重启游戏。",
+                "unsigned": "sl.interposer.dll 签名无效。请换用已签名的 Streamline 2.14.x 文件，然后重启游戏。",
+                "load-failed": "请按 README 安装说明核对五个 Streamline DLL，确保文件齐全且来自同一版本，然后重启游戏。",
+                "export-missing": "请按 README 安装说明换用同一套 Streamline 2.14.x 文件，然后重启游戏。",
                 "init-failed": "Streamline 初始化失败，详情见 mods\\NeuroDragon\\logs。",
                 "hags-off": "Windows 的「硬件加速 GPU 计划」没开。到 设置 > 系统 > 屏幕 > 显示卡 打开后重启电脑。",
                 "driver-outdated": "显卡驱动太旧，请更新 NVIDIA 驱动后重启游戏。",
@@ -205,8 +205,21 @@
             "clear": "清空计时样本",
             "hint": "计时来自时间戳查询环；只统计窗口内完成的帧。",
             "timingOff": "计时未启用",
-            "fgSection": "帧生成诊断（立即生效 · 不保存）",
-            "fgHint": "用于排查鬼影的会话开关，不属于正式设置，重开游戏恢复默认。"
+            "fgSection": "帧生成测试",
+            "fgHint": "选择运动矢量后，关闭面板并重复刚才的动作。后四项仅改动画面底部 40% 的运动矢量，30 秒后恢复原始输入。",
+            "needFg": "请先进入世界并启用帧生成，再对比运动矢量。",
+            "motionTest": "运动矢量对照",
+            "original": "原始输入",
+            "copy": "原样复制",
+            "zero": "运动归零",
+            "negate": "运动反向",
+            "horizontal": "水平偏移 +32 像素",
+            "vertical": "垂直偏移 +32 像素",
+            "stop": "结束对照",
+            "developer": "开发用采集与覆盖",
+            "copyReport": "复制诊断摘要",
+            "copied": "诊断摘要已复制",
+            "copyFailed": "剪贴板暂不可用，请重新复制摘要。"
         },
         "adv": {
             "ui": "界面",

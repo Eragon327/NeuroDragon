@@ -1,0 +1,45 @@
+motion_diagnostic_harness.cpp
+MotionDiagnostic.cpp
+正在生成代码...
+HARNESS public-entry-only source=MotionDiagnostic.cpp
+SECTION cpu-public-entry
+CHECK default mode is Off                          PASS
+CHECK default path returns source pointer          PASS
+INFO  [fg] diagnostic: requested=1 durationMs=30000 roi=0,0.6,1,1
+CHECK selected Copy mode is active                 PASS
+INFO  [fg] diagnostic: requested=0 durationMs=30000 roi=0,0.6,1,1
+CHECK user stop changes mode to Off                PASS
+CHECK user stop returns source pointer             PASS
+INFO  [fg] diagnostic: requested=3 durationMs=30000 roi=0,0.6,1,1
+CHECK selected Negate mode is active               PASS
+CHECK release changes mode to Off                  PASS
+CHECK release returns source pointer               PASS
+SECTION timer-30s
+INFO  [fg] diagnostic: requested=4 durationMs=30000 roi=0,0.6,1,1
+CHECK Horizontal mode is active at t=0             PASS
+CHECK mode remains active before 30s               PASS
+TIMER before_deadline_elapsed_ms=29266
+INFO  [fg] diagnostic: mode=0 reason=timeout
+CHECK mode expires automatically after 30s         PASS
+CHECK expired path returns source pointer          PASS
+TIMER after_deadline_elapsed_ms=30062
+SECTION d3d12-known-pixels
+GPU debug_layer=enabled
+CHECK default path preserves real MV texture       PASS
+INFO  [fg] diagnostic: requested=1 durationMs=30000 roi=0,0.6,1,1
+INFO  [fg] diagnostic: requested=0 durationMs=30000 roi=0,0.6,1,1
+CHECK user stop preserves real MV texture          PASS
+INFO  [fg] diagnostic: requested=1 durationMs=30000 roi=0,0.6,1,1
+INFO  [fg] diagnostic: recorded=1 source=0x1c593cde320 output=0x1c5938daf90 size=64x32 slot=0 roi=0,0.6,1,1
+INFO  [fg] diagnostic: requested=2 durationMs=30000 roi=0,0.6,1,1
+INFO  [fg] diagnostic: recorded=2 source=0x1c593cde320 output=0x1c5938daf90 size=64x32 slot=0 roi=0,0.6,1,1
+CHECK Copy A/B preserves every component           PASS
+CHECK Zero A/B changes only bottom 2/5 ROI         PASS
+PIXEL width=64 height=32 roi_start_y=19 source_components=4096
+PIXEL copy_same=4096 copy_wrong=0
+PIXEL zero_top_same=1216 zero_bottom_zero=832 zero_wrong=0 expected_top=1216 expected_bottom=832
+GPU removed=0x00000000 debug_errors=0 logger_errors=0 logger_warnings=0
+CHECK D3D12 device was not removed                 PASS
+CHECK D3D12 debug layer reported no errors         PASS
+RESULT failures=0 gpu_result=0 logger_errors=0
+PASS
