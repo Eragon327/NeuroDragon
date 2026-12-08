@@ -6,6 +6,7 @@
 #include "neurodragon/fg/HudlessProbe.h"
 #include "neurodragon/fg/Streamline.h"
 #include "neurodragon/fg/SwapchainProbe.h"
+#include "neurodragon/nr/D3D12Bridge.h"
 #include "neurodragon/probe/RenderProbe.h"
 #include "neurodragon/probe/RuntimeOptions.h"
 #include "neurodragon/probe/VvProbe.h"
@@ -104,7 +105,15 @@ bool NeuroDragon::load() {
         }
     }
     if (!utils::ensureApplicationModel(getSelf(), sourceName, replaceExisting)) {
-        return false;
+        // The model belongs to NR alone: DLSS SR and frame generation never load it.
+        // Failing the whole mod over a missing model took those features down with it,
+        // which is exactly what a player who never wanted NR must not lose. Converge
+        // the failure to "NR unavailable for this run": record the flag every NR
+        // start gate reads, say so once, and keep loading.
+        nr::markModelUnavailable();
+        // A player who never asked for NR should not be warned on every start; the
+        // mod still loads either way.
+        log::write(config::get().nr.enabled ? 1 : 0, "nr.info.continueWithoutModel"_tr());
     }
 
     return true;

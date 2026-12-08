@@ -854,8 +854,10 @@ int         ngxEvaluateDetour(void* cmdList, void* handle, void const* params, v
     }
     auto const n = gFrame.fetch_add(1, std::memory_order_relaxed) + 1;
     // The panel's "Apply" can flip this without a restart, and the flag gates both
-    // NR itself and the diagnostic window schedule, so read it per frame.
-    gNrEnabled      = config::get().nr.enabled;
+    // NR itself and the diagnostic window schedule, so read it per frame. A model
+    // that load() could not materialise also keeps NR off: only NR is unavailable
+    // then, and creating a feature the NGX core has no model for would only fail.
+    gNrEnabled      = config::get().nr.enabled && nr::modelAvailable();
     // Turning NR off (panel Apply or the in-game hotkey) has to give the engine its own
     // Color back: the parameter object may still be handing out our composited
     // texture. One call on the falling edge, using the resource remembered at the first
@@ -1708,7 +1710,7 @@ bool install() {
         }
     }
     gActive.store(true, std::memory_order_relaxed);
-    gNrEnabled = config::get().nr.enabled;
+    gNrEnabled = config::get().nr.enabled && nr::modelAvailable();
 #ifdef TEST
     // Only the dump writer needs the mod directory; the NR model itself is
     // materialised next to the executable by utils::ensureApplicationModel.
@@ -1718,7 +1720,16 @@ bool install() {
     std::wstring    modDirFull = (modDirError ? modDir : modDirAbs).wstring();
     nr::nrSetModDirectory(modDirFull.c_str());
 #endif
-    neurodragon::log::write(0, gNrEnabled ? "nr.info.enabled"_tr() : "nr.info.disabled"_tr());
+    if (!config::get().nr.enabled) {
+        neurodragon::log::write(0, "nr.info.disabled"_tr());
+    } else if (!nr::modelAvailable()) {
+        // config.json asks for NR but load() could not put the model next to the
+        // executable. The load-time line says why; this one names the run's state so
+        // the log never claims NR is disabled by configuration.
+        neurodragon::log::write(1, "nr.info.unavailable"_tr());
+    } else {
+        neurodragon::log::write(0, "nr.info.enabled"_tr());
+    }
     // Registered regardless of the startup value: NR can be enabled at runtime from
     // the panel, and its temporal history still has to be reset on a level change
     // (the VV path has no other level signal in the NR detour).

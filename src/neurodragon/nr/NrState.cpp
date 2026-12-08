@@ -116,4 +116,17 @@ unsigned gCompositeRamp = 0;
 // created anything must not unload a feature created afterwards.
 std::atomic_bool gUnloadRequested{false};
 
+// The NR model is materialised next to the executable by utils::ensureApplicationModel
+// during load(). A missing model (or an unwritable game directory) only takes NR down:
+// DLSS SR and frame generation never touch it, so load() records the failure here and
+// keeps the mod loading. Every NR start gate reads this flag, and the panel reports it
+// instead of leaving NR "configured, never created" without an explanation.
+namespace {
+std::atomic_bool gModelAvailable{true};
+} // namespace
+
+bool modelAvailable() { return gModelAvailable.load(std::memory_order_relaxed); }
+
+void markModelUnavailable() { gModelAvailable.store(false, std::memory_order_relaxed); }
+
 } // namespace neurodragon::nr

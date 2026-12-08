@@ -9,7 +9,9 @@
             "gate": "NR is enabled but creation has not started: params={0} color={1} depth={2} mv={3} out={4} size={5} (the missing one is the blocker; printed once per combination)",
             "hotkeyOn": "NR enabled (hotkey)",
             "hotkeyOff": "NR disabled (hotkey)",
-            "hotkeyReset": "NR and engine DLSS history reset (hotkey)"
+            "hotkeyReset": "NR and engine DLSS history reset (hotkey)",
+            "continueWithoutModel": "NR model unavailable; the mod keeps loading: only neural rendering is skipped this run, SR and frame generation are unaffected",
+            "unavailable": "NR not started: the model is unavailable this run, only neural rendering is off (SR and frame generation keep working)"
         },
         "warn": {
             "rebuildFailed": "Resolution changed: NR rebuild failed ({0:#x}: {1}); {2}x{3} is not applied",
@@ -60,6 +62,7 @@
             "off": "Off",
             "running": "Running",
             "configured": "Not created yet",
+            "unavailable": "Unavailable",
             "waiting": "Waiting for frames",
             "waitingFrame": "Waiting for frames",
             "error": "Pipeline error",
@@ -157,6 +160,7 @@
         },
         "neural": {
             "disabledHint": "Neural rendering is off; these values take effect once it is enabled again.",
+            "modelUnavailableHint": "The NR model is unavailable: there is no nvngx_dlssnr.dll in the mod folder and none next to the game executable. NR will not start this run; SR and frame generation are unaffected. Put the model in place and restart to restore NR.",
             "placementSection": "Placement",
             "placement": "NR placement",
             "placementBefore": "Before upscaling",

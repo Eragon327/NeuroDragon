@@ -296,6 +296,7 @@ struct PanelStats {
     bool     featureAttempted = false;
     bool     featureCreated   = false;
     bool     stampsActive     = false; // false = GPU timing unavailable this run
+    bool     modelAvailable   = true;  // false = model not materialised this run
     unsigned evalCount      = 0;
     unsigned evalFailures   = 0; // telemetry (docs/L 3.3)
     int      lastError      = 0;
@@ -514,5 +515,12 @@ void srSetFactorTable(bool ok);
 void srReportEvaluation(int result);
 
 [[nodiscard]] PanelStats nrPanelStats();
+
+// False when load() could not materialise the NR model next to the executable (no
+// build in the mod folder, or the game directory is not writable). NR is then
+// unavailable for the whole run while SR and frame generation keep working; the
+// probe's start gate, the VvProbe warning and the panel all read this flag.
+[[nodiscard]] bool modelAvailable();
+void markModelUnavailable();
 
 } // namespace neurodragon::nr

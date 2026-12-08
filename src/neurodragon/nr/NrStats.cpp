@@ -72,6 +72,7 @@ PanelStats nrPanelStats() {
     stats.featureAttempted = gNr.attempted;
     stats.featureCreated   = gNr.created;
     stats.stampsActive     = stampsActive();
+    stats.modelAvailable   = modelAvailable();
     stats.evalCount      = gNr.evalCount;
     stats.evalFailures   = gNr.evalFailures;
     stats.lastError      = gNr.lastError;

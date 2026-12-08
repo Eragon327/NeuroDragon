@@ -2286,7 +2286,7 @@ void onPresent() {
         static std::atomic<bool> logged{false};
         static std::uint64_t     lastSerial = 0;
         static unsigned          quiet      = 0;
-        if (!config::get().nr.enabled) {
+        if (!config::get().nr.enabled || !nr::modelAvailable()) {
             quiet = 0;
         } else if (!logged.load(std::memory_order_relaxed)
                    && gWorldLoaded.load(std::memory_order_relaxed)) {

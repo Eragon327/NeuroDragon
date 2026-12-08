@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 稳定性（2026-12-08：缺 NR 模型只关 NR，不再拖垮整个模组）
+
+- **模型落位失败收敛为「本次运行 NR 不可用」**：`load()` 以前在 `ensureApplicationModel()` 失败时直接
+  `return false`——游戏目录与模组目录都没有 `nvngx_dlssnr.dll` 时整个模组不加载，只用 DLSS 超分或帧生成
+  的玩家也跟着失去功能。现在记录会话级标志并继续加载，日志写明「NR 模型不可用，模组继续加载：本次运行只
+  跳过神经渲染，超分与帧生成不受影响」；`RenderProbe` 的创建门槛与 `VvProbe` 的「没有 NGX evaluate」
+  警告都改读这个标志（L1 smoke `nr-model-missing`，EXP-0274）。
+- **面板如实写「不可用」**：NR 状态新增 `Unavailable`（`PanelStats::modelAvailable` 为 false），管线节点
+  写「不可用」，神经渲染页在 NR 开启时写明模型缺失的原因与恢复方法（放入 `nvngx_dlssnr.dll` 后重启）。
+
 ### 面板（2026-12-07：左栏重排，状态只说能做的事）
 
 - **四个页签左栏同一开头**：概览、神经渲染、超分辨率、帧生成都以「帧统计」（帧率 → 渲染帧率 →
