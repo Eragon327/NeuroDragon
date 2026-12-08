@@ -42,7 +42,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 
 ## 2. 运行时契约
 
-### 2.1 可以直接用 TRP 的（`D:\Documents\theosrp`，0.4.5 工作树 / `origin/main` = 0.5.3）
+### 2.1 TRP 的运行时契约与模型选型
 
 | 项 | 值 |
 |---|---|
@@ -52,8 +52,23 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 | 每帧 Set（资源） | `DLSSNR.Color` / `DLSSNR.MVec` / `DLSSNR.Depth` / `DLSSNR.Output`；可选 `ControlMask` / `Backbuffer` / `UI` / `UIAlpha` |
 | 每帧 SetF | `DLSSNR.MVecScaleX/Y`（像素单位） |
 | 不需要的 | **jitter / exposure**：NR 参数表里没有这两项（引擎写 `Jitter.Offset.*`、`DLSS.Pre.Exposure` 是给 DLSS 的） |
-| 内核包 | `.trpk` 只服务 RTX 20/30/40；**50 系用原始 kernel，不需要** |
-| 打包体积 | 只带 `nvngx_dlssnr_310.9.16.dll`（266 MB）；legacy 310.8（165 MB）与 int8（310 MB）不必带 |
+
+<a id="nr-rtx-models"></a>
+
+**RTX 模型选择（2026-12-08 决定）**
+
+| Bedrock 渲染显卡 | NR 默认模型（设计） | Bedrock 验证状态 |
+|---|---|---|
+| RTX 20 / 30 / 40 系 | TheosRP Standard 的 310.8（`Nexus3108`，FP8/FP16） | 三代均待实机验证 |
+| RTX 50 系 | 原版 310.9.16 | RTX 5070 Laptop 已实测 |
+
+依据为 TheosRP 0.7.8（`08de2d8`）的 `src/FrameGen/NeuralRuntimeFiles.h` 和 `package/README.md`。其 Standard 版在 RTX 20/30/40 上选择 310.8；Universal 版才为这些卡的 310.9.16 安装兼容内核。上表只规定 NR 模型，SR 和 FG 各自按原有条件判断能力。
+
+当前版本支持手动选模型，按渲染显卡自动选择尚待实现。验证旧卡时：
+
+1. 取 TheosRP Standard 的 `nvngx_dlssnr.dll`（165,840,496 字节，SHA-256 `8270B350CD82DE5CE89806872CDD6B6A9249B80836B91BBEB3573470744CC206`）。另一个 `nvngx_dlssnr_int8.dll` 也标 310.8，按哈希区分。
+2. 在测试实例的 `mods/NeuroDragon/` 下将该文件命名为 `nvngx_dlssnr_310.8.dll`，在 NR 面板选中并保存，重启游戏。核对游戏 exe 旁 `nvngx_dlssnr.dll` 的哈希与上一步一致。
+3. 每代单独记录 GPU、驱动和渲染尺寸。固定场景，使用「放大前」对比 NR 开关，检查 core 创建 feature `0x12` 成功、连续帧求值成功、输出随场景更新且无黑帧，并记录开关前后的像素差异与 GPU 耗时。
 
 ### 2.2 必须自己提供的
 
@@ -99,7 +114,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 包内带 `mods\NeuroDragon\nvngx_dlssnr.dll`（或 `nr.modelFile` 选中的文件），`load()` 时按
 **硬链接 → 复制 → 明示日志** 落到 `Minecraft.Windows.exe` 同级：
 
-1. 目标已存在 → 记一行大小后跳过，**绝不覆盖**（用户自己放的版本优先）；
+1. 目标已存在且未显式选模型时保留原文件。显式选中有效模型时尝试替换目标；若删除失败则告警并沿用已有文件；
 2. `CreateHardLinkW`（同卷零拷贝，普通权限即可）；
 3. 失败 → `CopyFileW`；
 4. 再失败 → 打印"游戏目录不可写：请把 `<源>` 复制到 `<目标>`"，NR 报不可用，**不崩**。
