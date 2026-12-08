@@ -37,21 +37,25 @@ say()
 # (ui.fg.reflex is a prefix of ui.fg.reflexOff/reflexLow/reflexBoost), not duplicates.
 WANT = [
     "ui.fg.syncSection", "ui.fg.reflexNeeded", "ui.fg.syncOnlyWithFg",
-    "ui.fg.reflexOff", "ui.fg.reflexLow", "ui.fg.reflexBoost",
-    "ui.fg.followVsync",
+    "ui.fg.lowLatency", "ui.fg.vsync",
     "ui.fg.supportPending", "ui.fg.vsyncUnsupported", "ui.fg.reflexUnsupported",
-    "ui.fg.present", "ui.fg.presentSynced", "ui.fg.presentUnsynced", "ui.fg.presentIdle",
     "ui.fg.unapplied",
 ]
 say("[1] release build must carry the switch group")
 for key in WANT:
     say(f"    {key:26} {scan(dll, key)}")
-say("    (ui.fg.present counts 4: the row plus presentSynced/Unsynced/Idle)")
 say("    gone: reflexWithoutFg  " f"{scan(dll, 'ui.fg.reflexWithoutFg')}   (expected 0: not a second switch)")
 say("    gone: ui.fg.latencyOn / latencyOff  "
     f"{scan(dll, 'ui.fg.latencyOn')} / {scan(dll, 'ui.fg.latencyOff')}   (expected 0: the read-back names the mode)")
 say("    gone: ui.fg.syncTip  "
     f"{scan(dll, 'ui.fg.syncTip')}   (expected 0: each greyed control's ! carries its own reason)")
+say("    gone: ui.fg.present / latency  "
+    f"{scan(dll, 'ui.fg.present')} / {scan(dll, 'ui.fg.latency')}   "
+    "(expected 0: no read-back rows, the switches are the state)")
+say("    (ui.fg.vsync counts 2: the row plus the vsyncUnsupported label)")
+say("    gone: reflexBoost / reflexOff / reflexLow  "
+    f"{scan(dll, 'ui.fg.reflexBoost')} / {scan(dll, 'ui.fg.reflexOff')} / "
+    f"{scan(dll, 'ui.fg.reflexLow')}   (expected 0: boost retired, low latency is a switch)")
 
 say()
 say("[2] release-only marker (release marker present, TEST markers absent)")

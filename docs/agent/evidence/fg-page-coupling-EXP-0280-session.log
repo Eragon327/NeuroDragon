@@ -1,0 +1,77 @@
+# EXP-0280 原始日志切片（游戏 latest.log 里的 [NeuroDragon] [fg] 行，未改写）
+
+## A. 本次会话（构建 d4fa3cde，deploy 22:19 之后）
+
+[2026-12-08 22:19:32.975 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-08 22:19:37.959 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-08 22:19:41.123 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-08 22:19:41.123 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-08 22:19:41.123 IFO][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-12-08 22:19:41.659 IFO][NeuroDragon] [fg] streamline: SL proxy chain hooked
+[2026-12-08 22:19:43.688 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-12-08 22:19:43.688 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-08 22:19:43.688 WRN][NeuroDragon] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:44.753 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-08 22:19:45.811 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:19:45.813 WRN][NeuroDragon] [fg] inputs: frame=2 token=2 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:46.461 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-08 22:19:46.466 WRN][NeuroDragon] [fg] inputs: frame=3 token=3 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:46.663 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x2e46af901d0 target=handle
+[2026-12-08 22:19:47.016 IFO][NeuroDragon] [fg] state: frame=30 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-08 22:19:50.895 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-08 22:19:50.895 WRN][NeuroDragon] [fg] inputs: frame=600 token=600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:52.710 WRN][NeuroDragon] [fg] inputs: frame=695 token=695 skip=3 reason=no-sr-snapshot const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:53.342 IFO][NeuroDragon] [fg] state: frame=724 state=waiting reason=no-sr-snapshot requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-08 22:19:54.460 IFO][NeuroDragon] [fg] inputs: frame=734 token=734 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e4b4005390 const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:54.461 IFO][NeuroDragon] [fg] Reflex requested=1 result=0 active=1
+[2026-12-08 22:19:54.461 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-12-08 22:19:54.461 IFO][NeuroDragon] [fg] vsync follow=false supported=true requested=1 forwarded=0
+[2026-12-08 22:19:55.027 IFO][NeuroDragon] [fg] inputs: frame=735 token=735 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x0 const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:55.027 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=735 count=1
+[2026-12-08 22:19:55.063 IFO][NeuroDragon] [fg] inputs: frame=736 token=736 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x0 const=0 tag=0 status=0x0 fence=1/0
+[2026-12-08 22:19:55.063 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=736 count=2
+[2026-12-08 22:19:55.167 IFO][NeuroDragon] [fg] state: frame=740 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-08 22:19:55.313 IFO][NeuroDragon] [fg] inputs: queue wait on the DLSS-G fence value=930 completed=929
+[2026-12-08 22:19:55.816 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:19:57.580 IFO][NeuroDragon] [fg] clock: rendered=47.3 ms=21.13 output=189.3 generating=1
+[2026-12-08 22:20:02.120 IFO][NeuroDragon] [fg] vsync follow=true supported=true requested=1 forwarded=1
+[2026-12-08 22:20:04.649 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-12-08 22:20:04.649 IFO][NeuroDragon] [fg] inputs: frame=1200 token=1200 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e49f241d10 const=0 tag=0 status=0x0 fence=1/1382
+[2026-12-08 22:20:05.813 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:20:06.541 IFO][NeuroDragon] [fg] Reflex requested=1 result=0 active=1
+[2026-12-08 22:20:06.542 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=3 requested=4 max=6 accepted=0 rollback=0 restored=0
+[2026-12-08 22:20:06.542 IFO][NeuroDragon] [fg] state: frame=1292 state=off reason=off requested=0 req=4 max=6 active=0 presented=4 reflex=1 code=0
+[2026-12-08 22:20:08.522 IFO][NeuroDragon] [fg] clock: rendered=80.6 ms=12.41 output=80.6 generating=0
+[2026-12-08 22:20:13.206 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-08 22:20:13.206 IFO][NeuroDragon] [fg] inputs: frame=1800 token=1800 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e49f241d10 const=0 tag=0 status=0x0 fence=1/1474
+[2026-12-08 22:20:13.206 IFO][NeuroDragon] [fg] state: frame=1800 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-08 22:20:15.812 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:20:18.631 IFO][NeuroDragon] [fg] clock: rendered=77.6 ms=12.89 output=77.6 generating=0
+[2026-12-08 22:20:18.938 IFO][NeuroDragon] [fg] Reflex requested=1 result=0 active=1
+[2026-12-08 22:20:18.938 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-12-08 22:20:18.938 IFO][NeuroDragon] [fg] vsync follow=false supported=true requested=1 forwarded=0
+[2026-12-08 22:20:19.867 IFO][NeuroDragon] [fg] state: frame=2255 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-08 22:20:22.343 IFO][NeuroDragon] [fg] vsync follow=true supported=true requested=1 forwarded=1
+[2026-12-08 22:20:23.045 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=2400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-12-08 22:20:23.045 IFO][NeuroDragon] [fg] inputs: frame=2400 token=2400 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e49f241d10 const=0 tag=0 status=0x0 fence=1/2582
+[2026-12-08 22:20:25.817 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:20:30.358 IFO][NeuroDragon] [fg] clock: rendered=48.6 ms=20.59 output=194.3 generating=1
+[2026-12-08 22:20:35.463 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=3000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-12-08 22:20:35.463 IFO][NeuroDragon] [fg] inputs: frame=3000 token=3000 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e49f241d10 const=0 tag=0 status=0x0 fence=1/3182
+[2026-12-08 22:20:35.810 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-08 22:20:40.609 IFO][NeuroDragon] [fg] clock: rendered=46.3 ms=21.60 output=185.2 generating=1
+[2026-12-08 22:20:41.075 IFO][NeuroDragon] [fg] prevworld: source verified=1 (moved=31 stepMatch=30)
+[2026-12-08 22:20:45.813 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=1 inserts=564 flips=67 moved=248 stepMatch=246 applied=1141 rejected=0 pivots=0 unmapped=62
+[2026-12-08 22:20:48.267 IFO][NeuroDragon] [fg] inputs: tagged without hudless copy frame=3594 count=3
+[2026-12-08 22:20:48.295 WRN][NeuroDragon] [fg] inputs: frame=3596 token=3596 skip=3 reason=sr-not-recorded-this-frame const=0 tag=0 status=0x0 fence=1/3778
+[2026-12-08 22:20:48.400 IFO][NeuroDragon] [fg] inputs: frame=3599 token=3599 size=1920x1080 depth=0x2e49d9266e0 mv=0x2e49d9253c0 hud=0x2e4b4005390 const=0 tag=0 status=0x0 fence=1/3778
+[2026-12-08 22:20:48.428 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=3600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+[2026-12-08 22:20:48.428 WRN][NeuroDragon] [fg] inputs: frame=3600 token=3600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/3782
+[2026-12-08 22:20:48.428 IFO][NeuroDragon] [fg] state: frame=3600 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-08 22:20:49.271 IFO][NeuroDragon] [fg] state: frame=3630 state=waiting reason=no-world requested=1 req=4 max=6 active=4 presented=1 reflex=1 code=0
+[2026-12-08 22:20:50.889 IFO][NeuroDragon] [fg] Reflex requested=0 result=0 active=0
+[2026-12-08 22:20:50.889 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+
+## B. 上一构建（提交 379b4ec，22:02）：增强请求被运行时接受、无可感知变化，退役依据
+
+[2026-12-08 22:02:02.727 IFO][NeuroDragon] [fg] Reflex requested=2 result=0 active=2

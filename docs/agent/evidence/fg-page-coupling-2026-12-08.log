@@ -1,0 +1,44 @@
+artifact  bin/NeuroDragon/NeuroDragon.dll
+size      1306112 bytes
+sha256    d4fa3cdec043322329c532e361827a6efb0ef17c31e138e335d63c851199070f
+
+[1] release build must carry the switch group
+    ui.fg.syncSection          1
+    ui.fg.reflexNeeded         1
+    ui.fg.syncOnlyWithFg       1
+    ui.fg.lowLatency           1
+    ui.fg.vsync                2
+    ui.fg.supportPending       1
+    ui.fg.vsyncUnsupported     1
+    ui.fg.reflexUnsupported    1
+    ui.fg.unapplied            1
+    gone: reflexWithoutFg  0   (expected 0: not a second switch)
+    gone: ui.fg.latencyOn / latencyOff  0 / 0   (expected 0: the read-back names the mode)
+    gone: ui.fg.syncTip  0   (expected 0: each greyed control's ! carries its own reason)
+    gone: ui.fg.present / latency  0 / 0   (expected 0: no read-back rows, the switches are the state)
+    (ui.fg.vsync counts 2: the row plus the vsyncUnsupported label)
+    gone: reflexBoost / reflexOff / reflexLow  0 / 0 / 0   (expected 0: boost retired, low latency is a switch)
+
+[2] release-only marker (release marker present, TEST markers absent)
+    release marker pivots=                    1
+    release marker unmapped=                  1
+    TEST marker    turnPose:                  0
+    TEST marker    turnPalette:               0
+    TEST marker    prevworld offset: applied  0
+    TEST marker    commands.jsonl             0
+    TEST marker    panel-script               0
+
+[3] panel reduction from EXP-0276 still holds
+    ui.diag.copyReport            1   (expected 1: read-only report stays)
+    ui.diag.motionTest            0   (expected 0: moved behind TEST)
+    ui.diag.stop                  0   (expected 0)
+    ui.diag.original              0   (expected 0)
+    ui.fg.sanitize                2   (expected 2: the S_OK sanitize switch stays, plus its sanitizeTip label)
+
+[4] language: same key set in both files, and the packaged copy matches the source
+    zh keys 281  en keys 281  only-zh []  only-en []
+    packaged zh_CN.json   identical (19924 bytes)
+    packaged en_US.json   identical (20192 bytes)
+
+[5] glyph catalogue covers every character the Chinese text needs
+    needed 468  catalogue 496  missing 0 []

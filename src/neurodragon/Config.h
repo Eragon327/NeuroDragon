@@ -6,9 +6,11 @@
 
 namespace neurodragon::config {
 
-// Latency modes for fg.reflex. 0 = off, 1 = low latency, 2 = low latency with boost
-// (sl::ReflexMode::eOff / eLowLatency / eLowLatencyWithBoost).
-enum ReflexChoice : int { kReflexOff = 0, kReflexLowLatency = 1, kReflexBoost = 2 };
+// Latency modes for fg.reflex: 0 = off, 1 = low latency (sl::ReflexMode::eOff /
+// eLowLatency). Low-latency-with-boost is retired: on 2026-12-08 the shipped runtime
+// accepted the request and nothing a player could feel changed, and no part of this
+// product can read back whether a driver applies it.
+enum ReflexChoice : int { kReflexOff = 0, kReflexLowLatency = 1 };
 
 // Runtime settings, stored as <mod dir>/config/config.json through ll::config
 // (nlohmann::json via boost::pfr aggregate reflection): every field below is a
@@ -157,13 +159,29 @@ struct Fg {
     // Total presented frames per rendered frame, not the number of generated frames.
     // The renderer clamps this preference to the runtime's advertised capability.
     int multiplier = 2;
+    // Follow the interval the game asks for. Only the frames this mod generates can be
+    // resynced, so the value is forced to false while generation is off.
     bool followGameVsync = false;
-    // Reflex is a latency mode, not a switch, and it is not a second FG switch: it
-    // works with or without frame generation. Generating only raises the floor to
-    // kReflexLowLatency, because DLSS-G requires Reflex. Values match
+    // Reflex low latency, off or on: it works with or without frame generation, and
+    // generating switches it on because DLSS-G requires Reflex. The value matches
     // sl::ReflexMode so the options struct takes the field as-is.
     int reflex = kReflexOff;
 };
+
+/// The state that actually runs. Frame generation pulls in the latency mode it needs and
+/// drops a VSync preference it cannot apply, so the panel draws this, "apply" stores this
+/// and the renderer runs this - one value instead of a setting plus a hidden truth
+/// (2026-12-08, user).
+[[nodiscard]] inline Fg normalised(Fg fg) {
+    // A file written while boost existed may still say 2.
+    fg.reflex = fg.reflex >= kReflexLowLatency ? kReflexLowLatency : kReflexOff;
+    if (fg.enabled) {
+        fg.reflex = kReflexLowLatency;
+    } else {
+        fg.followGameVsync = false;
+    }
+    return fg;
+}
 
 struct Config;
 

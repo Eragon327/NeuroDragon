@@ -904,7 +904,7 @@ void drawGpuSection(Live const& live, bool nr, bool sr) {
     if (sr) drawGpuRow(live, false);
 }
 
-void drawFgStatusColumn(Live const& live); // the FG page's read-back, defined below
+void drawFgStatusColumn(Live const& live); // the FG page's own column, defined below
 
 // Left column of every page: the frame block at one fixed offset, then only what that
 // page adds - both stage costs on the overview, one on the NR / SR pages, the frame
@@ -1314,39 +1314,21 @@ void amberLine(char const* text) {
     ImGui::PopTextWrapPos();
 }
 
-// The FG page's read-back, drawn under the shared frame block (drawLeftColumn). The FG
+// The FG page's own column, drawn under the shared frame block (drawLeftColumn). The FG
 // state is not repeated here: the pipeline strip's node already renders it, including the
-// "turn on DLSS SR" action while waiting, and the page keeps only the reason - when there
-// is one - plus one row per thing a switch can change: whether Reflex is low latency, and
-// what the proxy actually did with the game's VSync interval (2026-12-07 request,
-// 2026-12-08).
+// "turn on DLSS SR" action while waiting, so only the reason is left.
+//
+// The latency and presentation read-backs that used to sit here are gone (2026-12-08,
+// user): they restated what the switches already say, and the one thing they added - the
+// value the runtime took - only ever disagreed with them when something was wrong, which
+// reads as a contradiction rather than as information. What the runtime accepted is still
+// in the log ([fg] Reflex, [fg] vsync, [fg] state).
 void drawFgStatusColumn(Live const& live) {
     using fg::inputs::FgState;
     auto const& panel = live.fgPanel;
-    auto const& d     = panel.dlssg;
-
     if (panel.state == FgState::Waiting || panel.state == FgState::Unavailable) {
         widgets::hint(whyText(panel.reason).c_str());
     }
-
-    // Reflex is a mode, so the read-back names the mode the runtime actually took
-    // rather than a boolean (2026-12-08).
-    std::string const latency = d.reflex >= config::kReflexBoost ? "ui.fg.reflexBoost"_tr()
-                              : d.reflex == config::kReflexLowLatency ? "ui.fg.reflexLow"_tr()
-                                                                      : "ui.fg.reflexOff"_tr();
-    widgets::statRow("ui.fg.latency"_tr().c_str(), latency.c_str(), d.reflex ? 0 : kTextFaint);
-    // What the proxy actually did, so the sync switch has a visible effect and not just
-    // a position (2026-12-08).
-    using fg::inputs::Sync;
-    Sync const sync = fg::inputs::syncMode();
-    widgets::statRow(
-        "ui.fg.present"_tr().c_str(),
-        (sync == Sync::Followed   ? "ui.fg.presentSynced"_tr()
-       : sync == Sync::Unsynced ? "ui.fg.presentUnsynced"_tr()
-                                : "ui.fg.presentIdle"_tr())
-            .c_str(),
-        sync == Sync::Followed ? 0 : kTextFaint
-    );
 }
 
 void drawFgSettingsColumn(Live const& live) {
@@ -1359,7 +1341,12 @@ void drawFgSettingsColumn(Live const& live) {
 
     // Unavailable: the switch is shown greyed with the reason, never hidden, and a draft
     // that says "on" stays visible as such (audit A5f).
+    //
+    // Frame generation brings the latency mode it needs with it and drops the VSync
+    // preference it cannot apply, so the page never shows a value that is not in effect
+    // and "apply" stores exactly what runs (2026-12-08, user).
     if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled, nullptr, !unavailable)) {
+        gDraftFg = config::normalised(gDraftFg);
         onDraftEdited();
     }
     ImGui::Spacing();
@@ -1387,56 +1374,40 @@ void drawFgSettingsColumn(Live const& live) {
     if (!unavailable && max >= 2 && static_cast<unsigned>(draftMultiplier) > max) {
         amberLine("ui.fg.clamped"_tr(max).c_str());
     }
-    // Reflex is a latency mode, not a second FG switch: it works with or without
-    // generation. What FG changes is the floor - DLSS-G requires Reflex, so "off" is
-    // greyed while frames are generated - and that is a fact of the runtime, not a
-    // coupling of two controls (2026-12-08).
     ImGui::Spacing();
     widgets::sectionHeader("ui.fg.syncSection"_tr().c_str());
     using fg::streamline::Support;
-    Support const     vsync  = fg::streamline::fgVsyncSupport();
-    Support const     reflex = fg::streamline::reflexSupport();
+    Support const     vsync      = fg::streamline::fgVsyncSupport();
+    Support const     reflex     = fg::streamline::reflexSupport();
     std::string const pending    = "ui.fg.supportPending"_tr();
     std::string const noVsync    = "ui.fg.vsyncUnsupported"_tr();
     std::string const noReflex   = "ui.fg.reflexUnsupported"_tr();
     std::string const syncOnlyFg = "ui.fg.syncOnlyWithFg"_tr();
     std::string const neededByFg = "ui.fg.reflexNeeded"_tr();
-    std::string const segName[]  = {
-        "ui.fg.reflexOff"_tr(), "ui.fg.reflexLow"_tr(), "ui.fg.reflexBoost"_tr()
-    };
-    char const* const segItems[3] = {
-        segName[0].c_str(), segName[1].c_str(), segName[2].c_str()
-    };
-    // A saved "off" is shown as off while nothing generates and as the forced minimum
-    // while generating; showing it does not overwrite the player's choice.
-    int const stored     = std::clamp(gDraftFg.reflex, int(config::kReflexOff), int(config::kReflexBoost));
-    int       reflexIndex = gDraftFg.enabled ? std::max(stored, int(config::kReflexLowLatency)) : stored;
-    char const* const capWhy = reflex == Support::Unknown ? pending.c_str()
-                             : reflex == Support::No      ? noReflex.c_str()
-                                                          : nullptr;
-    bool        segEnabled[3] = {!gDraftFg.enabled, true, true};
-    char const* segWhy[3]     = {
-        capWhy ? capWhy : (gDraftFg.enabled ? neededByFg.c_str() : nullptr), capWhy, capWhy
-    };
-    if (widgets::segmented("ui.fg.reflex"_tr().c_str(), &reflexIndex, segItems, 3, segEnabled, segWhy,
-                           reflex != Support::Yes)) {
-        gDraftFg.reflex = reflexIndex;
+
+    // DLSS-G requires Reflex, so generating switches it on (config::normalised) and the
+    // row shows the on it actually runs, greyed, with the reason on its "!".
+    char const* const reflexWhy = reflex == Support::Unknown ? pending.c_str()
+                                : reflex == Support::No      ? noReflex.c_str()
+                                : gDraftFg.enabled           ? neededByFg.c_str()
+                                                             : nullptr;
+    bool reflexOn = gDraftFg.reflex != config::kReflexOff;
+    if (widgets::toggle("ui.fg.lowLatency"_tr().c_str(), &reflexOn, reflexWhy, reflexWhy == nullptr)) {
+        gDraftFg.reflex = reflexOn ? config::kReflexLowLatency : config::kReflexOff;
         onDraftEdited();
     }
-    // Generated frames are the only ones this hook may resync, so without FG the switch
-    // means nothing - greyed with that reason instead of silently doing nothing.
+
+    // Generated frames are the only ones this hook may resync, so without generation the
+    // switch cannot be on: the value is already false (config::normalised) and the "!" says
+    // why it cannot be turned on (2026-12-08, user).
     char const* const vsyncWhy = !gDraftFg.enabled        ? syncOnlyFg.c_str()
                                : vsync == Support::Unknown ? pending.c_str()
                                : vsync == Support::No      ? noVsync.c_str()
                                                            : nullptr;
-    if (widgets::toggle("ui.fg.followVsync"_tr().c_str(), &gDraftFg.followGameVsync,
+    if (widgets::toggle("ui.fg.vsync"_tr().c_str(), &gDraftFg.followGameVsync,
                         vsyncWhy, vsyncWhy == nullptr)) {
         onDraftEdited();
     }
-    // No hint line and no amber repeat here: every greyed control above carries its own
-    // reason on its "!", and the sentence that used to sit here explained the Reflex
-    // segment from under the VSync row - wrong place, and unreadable as to which control
-    // it was about (2026-12-08, user).
 
     // Draft differs from what is applied: mark it here, not only in the footer.
     if (!same(config::get().fg, gDraftFg)) {
@@ -1728,6 +1699,7 @@ void applyDraft(bool persist) {
 
     config::get().nr                = gDraft;
     config::get().sr                = gDraftSr;
+    gDraftFg                        = config::normalised(gDraftFg);
     config::get().fg                = gDraftFg;
     fg::inputs::setLatencyPreferences(gDraftFg.followGameVsync, gDraftFg.reflex);
     config::get().ui.openKeys       = gDraftPanelKeys.keys();
@@ -1815,7 +1787,7 @@ void drawFooter(Layout const& layout) {
     if (menuButton("ui.footer.discard"_tr().c_str(), ImVec2(buttonWidth, buttonHeight))) {
         gDraft   = sanitizedNr(config::get().nr);
         gDraftSr = sanitizedSr(config::get().sr);
-        gDraftFg = config::get().fg;
+        gDraftFg = config::normalised(config::get().fg);
         reloadKeyDrafts();
         setStatus("ui.footer.discarded"_tr());
     }
@@ -1974,7 +1946,7 @@ void onOpened() {
     }
     gDraft   = sanitizedNr(config::get().nr);
     gDraftSr = sanitizedSr(config::get().sr);
-    gDraftFg = config::get().fg;
+    gDraftFg = config::normalised(config::get().fg);
     reloadKeyDrafts();
     gModelFiles = utils::listNrModelFiles();
     gStatus.clear();

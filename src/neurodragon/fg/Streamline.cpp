@@ -784,7 +784,7 @@ char const* statusFlagToken(unsigned flags) {
 // `mode` is an sl::ReflexMode value. Only an answered "yes" may call the export; an
 // off request stays a no-op when the runtime has not answered yet.
 static sl::Result setReflex(int mode) {
-    mode = std::clamp(mode, 0, static_cast<int>(sl::ReflexMode::eLowLatencyWithBoost));
+    mode = std::clamp(mode, 0, static_cast<int>(sl::ReflexMode::eLowLatency));
     if (reflexSupport() != Support::Yes) {
         return mode ? sl::Result::eErrorFeatureMissing : sl::Result::eOk;
     }
@@ -809,7 +809,7 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier, int reflexMode) {
     // generation the mode is exactly what was chosen.
     int const wantedReflex =
         enabled ? std::max(reflexMode, static_cast<int>(sl::ReflexMode::eLowLatency))
-                : std::clamp(reflexMode, 0, static_cast<int>(sl::ReflexMode::eLowLatencyWithBoost));
+                : std::clamp(reflexMode, 0, static_cast<int>(sl::ReflexMode::eLowLatency));
     if (!enabled && (g.dlssgMode == static_cast<int>(desired) || !g.dlssgSetOptions)) {
         return previousReflex == wantedReflex || setReflex(wantedReflex) == sl::Result::eOk;
     }
@@ -837,14 +837,7 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier, int reflexMode) {
         gActiveMultiplier.store(effective, std::memory_order_relaxed);
     }
 
-    sl::Result reflexResult = setReflex(wantedReflex);
-    if (reflexResult != sl::Result::eOk && enabled
-        && wantedReflex > static_cast<int>(sl::ReflexMode::eLowLatency)) {
-        // Boost is the optional part. A runtime that refuses it must not take frame
-        // generation down with it, so retry at the floor before calling this a failure
-        // (2026-12-08).
-        reflexResult = setReflex(static_cast<int>(sl::ReflexMode::eLowLatency));
-    }
+    sl::Result const reflexResult = setReflex(wantedReflex);
 
     bool const requestSucceeded = optionsResult == sl::Result::eOk && reflexResult == sl::Result::eOk;
     bool const accepted         = enabled && requestSucceeded;

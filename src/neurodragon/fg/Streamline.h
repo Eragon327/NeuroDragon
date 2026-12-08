@@ -111,7 +111,7 @@ struct DlssgStatus {
     unsigned    activeMultiplier{}; ///< multiplier of the last accepted options
     bool        available{};        ///< == (unavailable == None)
     bool        enabled{};          ///< last accepted options are eOn (with Reflex)
-    int         reflex{};           ///< Reflex mode actually set: 0 off / 1 low latency / 2 boost
+    int         reflex{};           ///< Reflex mode actually set: 0 off / 1 low latency
     unsigned    presented{};        ///< numFramesActuallyPresented of the last state query (1 = pass-through)
     unsigned    statusFlags{};      ///< DLSSGStatus fail bits of the last state query
     Unavailable unavailable{Unavailable::NotStarted};

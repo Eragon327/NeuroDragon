@@ -6,6 +6,7 @@
 
 #include <Windows.h>
 
+#include <atomic>
 #include <cstdint>
 #include <string>
 
@@ -600,24 +601,37 @@ HRESULT STDMETHODCALLTYPE createForCompositionDetour(
 
 void applyFgVsync(UINT& interval, UINT& flags) {
     if (flags & DXGI_PRESENT_TEST) return;
-    bool const ready = inputs::frameReady();
-    bool const follow = inputs::followGameVsync();
+    bool const ready     = inputs::frameReady();
+    bool const follow    = inputs::followGameVsync();
     bool const supported = streamline::fgVsyncSupport() == streamline::Support::Yes;
+    UINT const requested = interval;
 #ifdef TEST
-    UINT const originalInterval = interval, originalFlags = flags;
+    UINT const originalFlags = flags;
 #endif
     if (ready) {
         if (!follow || !supported) interval = 0;
         if (interval) flags &= ~DXGI_PRESENT_ALLOW_TEARING;
-        // The panel reads this back. "Follow" that the game answered with 0 still
-        // presents unsynced, and that is the fact the player needs to see.
-        inputs::publishSyncMode(interval ? inputs::Sync::Followed : inputs::Sync::Unsynced);
+        // No panel read-back and no per-frame debug line any more, so the transition is
+        // what a release log records: once per change, it says what the proxy did with
+        // the game's interval - including "follow" that the game answered with 0
+        // (2026-12-08).
+        static std::atomic<int> applied{-1};
+        int const               now = interval ? 1 : 0;
+        if (applied.exchange(now, std::memory_order_relaxed) != now) {
+            utils::logger().info(
+                "[fg] vsync follow={} supported={} requested={} forwarded={}",
+                follow,
+                supported,
+                requested,
+                interval
+            );
+        }
     }
 #ifdef TEST
     static thread_local unsigned samples{};
     if (samples++ % 300 == 0) {
         ND_DEBUG("[fg] vsync ready={} follow={} supported={} requested={} forwarded={} flags=0x{:x}->0x{:x}",
-                 ready, follow, supported, originalInterval, interval, originalFlags, flags);
+                 ready, follow, supported, requested, interval, originalFlags, flags);
     }
 #endif
 }

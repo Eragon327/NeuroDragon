@@ -247,7 +247,6 @@ struct State {
     std::atomic<bool>           followGameVsync{};
     std::atomic<int>            reflexMode{};
     std::atomic<bool>           installed{};
-    std::atomic<unsigned>       sync{static_cast<unsigned>(Sync::Idle)};
     std::atomic<sl::FrameToken*> lastToken{nullptr}; ///< this flip's token, for the PCL markers
     int                         attemptedMode{0}; ///< 0=eOff, 1=eOn; one attempt per transition
     unsigned                    attemptedMultiplier{0};
@@ -934,7 +933,7 @@ void updateMode(bool validFrame) {
         return;
     }
     unsigned const multiplier = g.requestedMultiplier.load(std::memory_order_relaxed);
-    int const chosen = std::clamp(g.reflexMode.load(std::memory_order_relaxed), 0, 2);
+    int const chosen = std::clamp(g.reflexMode.load(std::memory_order_relaxed), 0, 1);
     // DLSS-G requires Reflex: generating raises the floor to low latency, and the
     // stored choice is what applies once nothing is generated.
     int const wantedReflex = desired ? std::max(chosen, int(config::kReflexLowLatency)) : chosen;
@@ -977,6 +976,9 @@ bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out) {
 }
 
 void install() {
+    // The stored file may predate a rule (boost retired, generation off with VSync on),
+    // so the boot state is normalised once here and the panel starts from the same value.
+    config::get().fg = config::normalised(config::get().fg);
     setLatencyPreferences(config::get().fg.followGameVsync, config::get().fg.reflex);
     // presentSequence is deliberately NOT reset: it is the DLSS-G frame index and has to
     // stay monotonic for the life of the process, including across a mod reload.
@@ -989,7 +991,6 @@ void install() {
         g.validFrames     = 0;
     }
     g.gateSeen = false;
-    g.sync.store(static_cast<unsigned>(Sync::Idle), std::memory_order_relaxed);
     g.installed.store(true, std::memory_order_release);
 }
 
@@ -1332,12 +1333,6 @@ void setLatencyPreferences(bool follow, int reflexMode) {
 
 bool followGameVsync() { return g.followGameVsync.load(std::memory_order_relaxed); }
 
-Sync syncMode() { return static_cast<Sync>(g.sync.load(std::memory_order_relaxed)); }
-
-void publishSyncMode(Sync mode) {
-    g.sync.store(static_cast<unsigned>(mode), std::memory_order_relaxed);
-}
-
 bool frameReady() {
     std::lock_guard lock(g.stateMutex);
     return g.requestedEnabled.load(std::memory_order_relaxed) && streamline::dlssgOn()
@@ -1470,7 +1465,6 @@ void invalidate(char const* why) {
         std::lock_guard modeLock(g.modeMutex);
         if (g.attemptedMode != 0 || g.attemptedReflex > 0) streamline::setDlssgEnabled(false);
         g.attemptedReflex     = -1;
-        g.sync.store(static_cast<unsigned>(Sync::Idle), std::memory_order_relaxed);
         g.attemptedMode       = 0;
         g.attemptedMultiplier = 0;
     }
