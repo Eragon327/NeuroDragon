@@ -1,0 +1,223 @@
+# EXP-0281 原始日志切片（游戏 latest.log 的 [NeuroDragon] 行与崩溃 trace，未改写）
+
+## A. 面板安装：修复前（22:37，崩溃那次）与修复后（22:57 / 23:02）
+
+### 修复前 22:37：两次重叠安装 + 输入守卫失败，约 4 s 后崩溃
+（本次日志已被后续会话覆盖，原始记录见本文件 D 段的崩溃 trace；此处引用的是用户于 22:46 复制的 22:37 会话日志）
+2026-12-08 22:37:32.757 IFO 安装游戏内面板：开始…
+2026-12-08 22:37:33.495 IFO 安装游戏内面板：开始…
+2026-12-08 22:37:33.843 IFO 安装游戏内面板：完成，用时 1086 ms
+2026-12-08 22:37:33.867 WRN overlay: key-up guard failed
+2026-12-08 22:37:33.867 IFO 安装游戏内面板：完成，用时 372 ms
+2026-12-08 22:37:39.603 IFO [ui] fg panel: node=off row=off max=6 enabled=0 state=waiting reason=no-world
+
+### 修复后：一次安装，重试线程排队
+
+[2026-12-03 22:25:55.601 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:25:56.436 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:25:56.995 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-03 22:25:56.995 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1394 ms
+[2026-12-03 22:25:57.015 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-03 22:25:57.015 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-03 22:25:57.015 IFO][NeuroDragon] 安装游戏内面板：完成，用时 578 ms
+[2026-12-03 22:27:50.357 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:27:51.196 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:27:51.647 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1291 ms
+[2026-12-03 22:27:51.659 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-03 22:27:51.659 IFO][NeuroDragon] 安装游戏内面板：完成，用时 462 ms
+[2026-12-03 22:35:45.827 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:35:46.867 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:35:47.293 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1466 ms
+[2026-12-03 22:35:47.303 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-03 22:35:47.303 IFO][NeuroDragon] 安装游戏内面板：完成，用时 437 ms
+[2026-12-03 22:37:18.321 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:37:19.254 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-03 22:37:19.778 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1457 ms
+[2026-12-03 22:37:19.794 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-03 22:37:19.794 IFO][NeuroDragon] 安装游戏内面板：完成，用时 541 ms
+[2026-12-07 08:54:56.405 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 08:54:57.213 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 08:54:57.636 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1232 ms
+[2026-12-07 08:54:57.678 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 08:54:57.679 IFO][NeuroDragon] 安装游戏内面板：完成，用时 465 ms
+[2026-12-07 09:17:31.829 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 09:17:32.727 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 09:17:33.261 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1432 ms
+[2026-12-07 09:17:33.279 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 09:17:33.279 IFO][NeuroDragon] 安装游戏内面板：完成，用时 553 ms
+[2026-12-07 09:53:01.768 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 09:53:02.556 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 09:53:03.019 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1251 ms
+[2026-12-07 09:53:03.043 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 09:53:03.043 IFO][NeuroDragon] 安装游戏内面板：完成，用时 487 ms
+[2026-12-07 10:55:04.163 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 10:55:04.859 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 10:55:05.168 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1006 ms
+[2026-12-07 10:55:05.266 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 10:55:05.266 IFO][NeuroDragon] 安装游戏内面板：完成，用时 408 ms
+[2026-12-07 13:03:03.918 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:03:04.881 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:03:05.430 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1512 ms
+[2026-12-07 13:03:05.487 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:03:05.487 IFO][NeuroDragon] 安装游戏内面板：完成，用时 607 ms
+[2026-12-07 13:15:06.677 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:15:07.591 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:15:08.042 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1365 ms
+[2026-12-07 13:15:08.055 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:15:08.055 IFO][NeuroDragon] 安装游戏内面板：完成，用时 464 ms
+[2026-12-07 13:17:51.274 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:17:52.027 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:17:52.518 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 13:17:52.518 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1245 ms
+[2026-12-07 13:17:52.575 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 13:17:52.575 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:17:52.575 IFO][NeuroDragon] 安装游戏内面板：完成，用时 549 ms
+[2026-12-07 13:24:26.953 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:24:27.854 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:24:28.305 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1353 ms
+[2026-12-07 13:24:28.331 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:24:28.331 IFO][NeuroDragon] 安装游戏内面板：完成，用时 477 ms
+[2026-12-07 13:26:35.641 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:26:36.385 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:26:36.712 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1072 ms
+[2026-12-07 13:26:36.719 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:26:36.719 IFO][NeuroDragon] 安装游戏内面板：完成，用时 334 ms
+[2026-12-07 13:30:05.756 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:30:06.471 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 13:30:06.969 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 13:30:06.969 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1212 ms
+[2026-12-07 13:30:07.035 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 13:30:07.035 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 13:30:07.035 IFO][NeuroDragon] 安装游戏内面板：完成，用时 564 ms
+[2026-12-07 14:59:50.188 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 14:59:51.019 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 14:59:51.696 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 14:59:51.696 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 14:59:51.696 IFO][NeuroDragon] 安装游戏内面板：完成，用时 677 ms
+[2026-12-07 14:59:51.715 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 14:59:51.715 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 14:59:51.715 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1526 ms
+[2026-12-07 19:58:32.045 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 19:58:32.822 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 19:58:33.601 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 19:58:33.601 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 19:58:33.601 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 19:58:33.601 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1557 ms
+[2026-12-07 19:58:33.641 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 19:58:33.641 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 19:58:33.641 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 19:58:33.641 IFO][NeuroDragon] 安装游戏内面板：完成，用时 819 ms
+[2026-12-07 21:28:09.543 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:28:10.463 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:28:11.177 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 21:28:11.177 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:28:11.177 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:28:11.177 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1634 ms
+[2026-12-07 21:28:11.246 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-07 21:28:11.246 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:28:11.246 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:28:11.246 IFO][NeuroDragon] 安装游戏内面板：完成，用时 784 ms
+[2026-12-07 21:36:46.554 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:36:47.660 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:36:48.355 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:36:48.355 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:36:48.355 IFO][NeuroDragon] 安装游戏内面板：完成，用时 696 ms
+[2026-12-07 21:36:48.372 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:36:48.372 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:36:48.372 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1818 ms
+[2026-12-07 21:41:28.368 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:41:29.327 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-07 21:41:30.022 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:41:30.022 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:41:30.022 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1653 ms
+[2026-12-07 21:41:30.038 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-07 21:41:30.038 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-07 21:41:30.038 IFO][NeuroDragon] 安装游戏内面板：完成，用时 711 ms
+[2026-12-08 16:12:53.906 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 16:12:54.778 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 16:12:55.419 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 16:12:55.419 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-08 16:12:55.419 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1513 ms
+[2026-12-08 16:12:55.422 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 16:12:55.422 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-08 16:12:55.422 IFO][NeuroDragon] 安装游戏内面板：完成，用时 644 ms
+[2026-12-08 18:12:44.702 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 18:12:45.738 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 18:12:46.344 IFO][NeuroDragon] 安装游戏内面板：完成，用时 606 ms
+[2026-12-08 18:12:46.373 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 18:12:46.373 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1671 ms
+[2026-12-08 21:16:12.798 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:16:13.656 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:16:14.170 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-08 21:16:14.171 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1373 ms
+[2026-12-08 21:16:14.228 WRN][NeuroDragon] overlay: key-down guard failed
+[2026-12-08 21:16:14.228 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 21:16:14.228 IFO][NeuroDragon] 安装游戏内面板：完成，用时 572 ms
+[2026-12-08 21:37:46.931 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:37:47.629 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:37:48.192 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 21:37:48.192 IFO][NeuroDragon] 安装游戏内面板：完成，用时 563 ms
+[2026-12-08 21:37:48.192 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1261 ms
+[2026-12-08 21:48:31.873 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:48:32.913 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 21:48:33.520 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1647 ms
+[2026-12-08 21:48:33.544 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 21:48:33.544 IFO][NeuroDragon] 安装游戏内面板：完成，用时 631 ms
+[2026-12-08 22:00:39.790 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:00:40.640 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:00:41.063 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1273 ms
+[2026-12-08 22:00:41.108 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 22:00:41.108 IFO][NeuroDragon] 安装游戏内面板：完成，用时 468 ms
+[2026-12-08 22:19:44.003 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:19:44.924 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:19:45.554 IFO][NeuroDragon] 安装游戏内面板：完成，用时 630 ms
+[2026-12-08 22:19:45.563 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 22:19:45.563 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1560 ms
+[2026-12-08 22:37:32.757 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:37:33.495 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:37:33.843 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1086 ms
+[2026-12-08 22:37:33.867 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 22:37:33.867 IFO][NeuroDragon] 安装游戏内面板：完成，用时 372 ms
+[2026-12-08 22:38:13.989 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:38:14.697 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:38:15.097 IFO][NeuroDragon] 安装游戏内面板：完成，用时 401 ms
+[2026-12-08 22:38:15.103 WRN][NeuroDragon] overlay: key-up guard failed
+[2026-12-08 22:38:15.103 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1115 ms
+[2026-12-08 22:57:06.220 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 22:57:07.152 IFO][NeuroDragon] overlay: install already in progress; waiting
+[2026-12-08 22:57:07.769 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-08 22:57:07.769 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1549 ms
+[2026-12-08 23:02:13.551 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-08 23:02:14.296 IFO][NeuroDragon] overlay: install already in progress; waiting
+[2026-12-08 23:02:14.597 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-08 23:02:14.597 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1045 ms
+
+## B. 限时运动矢量对照：启动、录制、30 秒后自动恢复
+
+[2026-12-08 23:04:03.440 IFO][NeuroDragon] [fg] diagnostic: requested=1 durationMs=30000 roi=0,0.6,1,1
+[2026-12-08 23:04:03.486 IFO][NeuroDragon] [fg] diagnostic: recorded=1 source=0x1c79e57e0f0 output=0x1c94c18b500 size=1920x1080 slot=0 roi=0,0.6,1,1
+[2026-12-08 23:04:33.450 IFO][NeuroDragon] [fg] diagnostic: mode=0 reason=timeout
+
+## C. 同一会话里的帧生成状态（正式面板读回的替代：日志）
+
+[2026-12-08 23:03:46.791 IFO][NeuroDragon] [fg] state: frame=5400 state=waiting reason=not-presenting requested=1 req=4 max=6 active=4 presented=1 reflex=1 code=0
+[2026-12-08 23:04:00.234 IFO][NeuroDragon] [fg] state: frame=6364 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-08 23:04:19.226 IFO][NeuroDragon] [fg] state: frame=7200 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-08 23:04:39.267 IFO][NeuroDragon] [fg] state: frame=8076 state=waiting reason=no-world requested=1 req=4 max=6 active=4 presented=1 reflex=1 code=0
+
+## D. 崩溃 trace 的栈顶（2026-12-08 22:37:40，与本轮修复前的双装同一时刻）
+文件 E:/LeviLauncher/Instances/1.26.51.01/logs/crash/trace_2026-12-08_22-37-40.log
+sha256 3f96d546acdaa8fffdb55e6881c4294fe09220c77a7c4dbb7cf2b79763c7ffc2
+
+2026-12-08 22:37:42.271 [info]   |Raw Seh Exception, from <d3d11.dll>:
+2026-12-08 22:37:42.280 [info] Last Assembly: 
+2026-12-08 22:37:42.281 [info]   |0x7FFDFAC49A87 --> and qword ptr [r9], 0x00
+2026-12-08 22:37:42.283 [info]   |0> at pc 0x7FFDFAC49A87 d3d11.dll
+2026-12-08 22:37:42.284 [info]   |1> at pc 0x7FFDB9140969 sl.common.dll
+2026-12-08 22:37:42.284 [info]   |2> at pc 0x7FFDB9070011 sl.dlss_g.dll
+2026-12-08 22:37:42.285 [info]   |3> at pc 0x7FFDB9074FBB sl.dlss_g.dll
+2026-12-08 22:37:42.285 [info]   |4> at pc 0x7FFDB91D9158 sl.interposer.dll
+2026-12-08 22:37:42.285 [info]   |5> at pc 0x7FF7A08DFD69 Minecraft.Windows.exe
+2026-12-08 22:37:42.285 [info]   |6> at pc 0x7FF7A0849159 Minecraft.Windows.exe
+2026-12-08 22:37:42.286 [info]   |7> at pc 0x7FF79DFFA8C8 Minecraft.Windows.exe
+2026-12-08 22:37:42.286 [info]   |8> at pc 0x7FF79DFFC440 Minecraft.Windows.exe

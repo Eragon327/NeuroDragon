@@ -126,6 +126,14 @@ HWND    gWindow{};
 WNDPROC gOriginalWndProc{};
 
 std::atomic_bool gInstalled{false};
+// Serialises install()/uninstall(). The render-probe watcher retries install() on its own
+// thread while enable() may still be inside the first call, and gInstalled only flips at
+// the end - so without this the retry built a second overlay on top of the first: two
+// temporary swap chains, two ImGui backends drawing into the same backbuffer, and a
+// doubled input guard (seen as "key-up guard failed" in the 2026-12-08 22:37 log, seconds
+// before a d3d11 null write reached through sl.common <- sl.dlss_g). Recursive because
+// install()'s failure path calls uninstall().
+std::recursive_mutex gInstallMutex;
 std::atomic_bool gShuttingDown{false};
 std::atomic_bool gRendering{false};
 std::atomic_bool gImGuiReady{false};
@@ -1999,6 +2007,13 @@ Overlay& Overlay::getInstance() {
 }
 
 bool Overlay::install() {
+    std::unique_lock installLock(gInstallMutex, std::try_to_lock);
+    if (!installLock.owns_lock()) {
+        // The watcher got here while the first install was still running: wait for it and
+        // reuse its result instead of building the overlay twice (2026-12-08).
+        logger().info("overlay: install already in progress; waiting");
+        installLock.lock();
+    }
     if (gInstalled.load(std::memory_order_acquire)) return true;
 
     auto const window = findGameWindow();
@@ -2054,6 +2069,7 @@ bool Overlay::install() {
 bool Overlay::isInstalled() const { return gInstalled.load(std::memory_order_acquire); }
 
 void Overlay::uninstall() {
+    std::lock_guard installLock(gInstallMutex);
     bool const wasInstalled = gInstalled.load(std::memory_order_acquire);
 
     // Persist whatever the panel left unsaved before tearing anything down.

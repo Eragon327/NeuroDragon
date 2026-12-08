@@ -61,9 +61,11 @@ say()
 say("[2] release-only marker (release marker present, TEST markers absent)")
 for key in ["pivots=", "unmapped="]:
     say(f"    release marker {key:26} {scan(dll, key)}")
-for key in ["turnPose:", "turnPalette:", "prevworld offset: applied", "commands.jsonl", "panel-script"]:
+for key in ["turnPose:", "turnPalette:", "prevworld offset: applied"]:
     say(f"    TEST marker    {key:26} {scan(dll, key)}")
 
+say("    (commands.jsonl / panel-script were listed here before 2026-12-08; both are absent")
+say("     from the release AND the TEST build, so as markers they proved nothing.)")
 say()
 say("[3] panel reduction from EXP-0276 still holds")
 say(f"    ui.diag.copyReport            {scan(dll, 'ui.diag.copyReport')}   (expected 1: read-only report stays)")

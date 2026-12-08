@@ -1,0 +1,31 @@
+release  _local/scratch/prod-audit/panel-release-build.dll
+         size 1306112 bytes  sha256 d4fa3cdec043322329c532e361827a6efb0ef17c31e138e335d63c851199070f
+         ui.diag.copyReport         1  (expected 1)  ok
+         ui.diag.motionTest         0  (expected 0)  ok
+         ui.diag.stop               0  (expected 0)  ok
+         ui.diag.developer          0  (expected 0)  ok
+         Capture FG frame pair      0  (expected 0)  ok
+         Record 10 s                0  (expected 0)  ok
+         ui.fg.lowLatency           1  (expected 1)  ok
+         ui.fg.vsync                2  (expected 2)  ok
+         ui.fg.syncSection          1  (expected 1)  ok
+         turnPose:                  0  (expected 0)  ok
+         turnPalette:               0  (expected 0)  ok
+         prevworld offset: applied  0  (expected 0)  ok
+
+TEST     _local/scratch/prod-audit/panel-test-build.dll
+         size 1541120 bytes  sha256 c16dc968bd1c0e44dc7864204f8762b319d881b8598be902083e92cce4ef3822
+         ui.diag.copyReport         1  (expected 1)  ok
+         ui.diag.motionTest         1  (expected 1)  ok
+         ui.diag.stop               1  (expected 1)  ok
+         ui.diag.developer          1  (expected 1)  ok
+         Capture FG frame pair      1  (expected 1)  ok
+         Record 10 s                1  (expected 1)  ok
+         ui.fg.lowLatency           1  (expected 1)  ok
+         ui.fg.vsync                2  (expected 2)  ok
+         ui.fg.syncSection          1  (expected 1)  ok
+         turnPose:                  1  (expected 1)  ok
+         turnPalette:               1  (expected 1)  ok
+         prevworld offset: applied  1  (expected 1)  ok
+
+result: both builds carry the intended split

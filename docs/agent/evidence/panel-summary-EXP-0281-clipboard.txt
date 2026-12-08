@@ -1,0 +1,6 @@
+NeuroDragon
+SR=VV 超分（DLSS）  NR=运行中
+Render=1920x1080  Output=2560x1440
+FG=active  reason=ok  requested=4  presented=4  max=6  Reflex=1
+Rendered FPS=48.9  Output FPS=195.6  Frame time=20.45 ms
+Motion test=0  Sanitize=0

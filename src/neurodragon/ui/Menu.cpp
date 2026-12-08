@@ -1415,6 +1415,10 @@ void drawFgSettingsColumn(Live const& live) {
     }
 }
 
+// Result of the last "copy diagnostic summary", drawn under its button for a few seconds.
+bool   gCopyReportOk{};
+double gCopyReportUntil{};
+
 void drawFgDiagnostics([[maybe_unused]] Live const& live) {
     // A release build shows one folded switch here, nothing else: the MV comparison
     // below is an instrument a player will never reach for, and a page full of them
@@ -1531,8 +1535,17 @@ void drawTabDiagnostics(Live const& live) {
             unsigned(fg::diagnostic::mode()), unsigned(fg::sanitize::enabled()));
         ImGui::SetClipboardText(readback);
         auto const* pasted = ImGui::GetClipboardText();
-        Overlay::getInstance().notify(pasted && std::string_view(pasted) == readback
-            ? "ui.diag.copied"_tr() : "ui.diag.copyFailed"_tr());
+        // The answer belongs under the button that was pressed, not in a toast in a corner
+        // of the screen (2026-12-08, user). It clears itself so the page stays quiet.
+        gCopyReportOk    = pasted && std::string_view(pasted) == readback;
+        gCopyReportUntil = ImGui::GetTime() + 3.0;
+    }
+    if (ImGui::GetTime() < gCopyReportUntil) {
+        if (gCopyReportOk) {
+            widgets::hint("ui.diag.copied"_tr().c_str());
+        } else {
+            amberLine("ui.diag.copyFailed"_tr().c_str());
+        }
     }
 }
 
