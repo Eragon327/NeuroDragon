@@ -1,0 +1,22 @@
+== verify (test=y) ==
+agentflow gate: 2 finding(s), 0 error(s), 0 waived
+  WARN             shader.out-of-scope      HLSL chunk kEncodeHlsl (src/neurodragon/nr/EncodeShader.h) is outside src/neurodragon/vv and is NOT compiled by this check
+  WARN             shader.out-of-scope      HLSL chunk kRcasHlsl (src/neurodragon/sr/SrSharpening.cpp) is outside src/neurodragon/vv and is NOT compiled by this check
+
+== build TEST (test=y) ==
+[0m[1;32m[mod Packer]: [0mlang/ (2 files)[0m
+[0m[1;32m[mod Packer]: [0mmod already generated to D:\Documents\NeuroDragon\agent2\bin\NeuroDragon[0m
+[0m[32;1m[100%]:[0m [32;1mbuild ok, spent 35.031s[0m
+
+== HEAD vs NOW ==
+hlsl chunks identical: True | chunks 7
+string literals: +9 -0
+  + "neurodragon/Config.h"
+  + "neurodragon/Log.h"
+  + "neurodragon/nr/D3D12Bridge.h"
+  + "neurodragon/Test.h"
+  + "neurodragon/nr/NgxApi.h"
+  + "neurodragon/nr/NrState.h"
+  + "neurodragon/nr/NrStamps.h"
+  + "neurodragon/nr/SrState.h"
+  + "neurodragon/nr/NrLog.h"

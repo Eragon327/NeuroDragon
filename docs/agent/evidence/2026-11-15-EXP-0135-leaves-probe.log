@@ -1,0 +1,26 @@
+pathlist=D:\Documents\NeuroDragon\_local\tools
+adapter 0: NVIDIA GeForce RTX 5070 Laptop GPU
+device 0000023C652C7600
+
+
+--- 2) own core init, then runtime Init_Ext ---
+core discovered: C:\Windows\System32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73\_nvngx.dll
+core 00007FFFF1D60000
+core Init_ProjectID(pathlist)                        ret=0x00000001  <- Success
+core Init                                            ret=0x00000001  <- Success
+core GetCapabilityParameters                         ret=0x00000001  <- Success
+params 0000023C41C67B60
+
+--- after probe: before, color/output 1689x903, guides 1689x903, MVecScale 1.0x1.0 ---
+  core CreateFeature(0x12) ret=0x00000001 Success handle=0000023C400BB8D0
+  replay input: leaves.rgba16f (12201336 bytes)
+  frame 0 EvaluateFeature ret=0x00000001 Success
+  replay output: leaves-offline-0.rgbf
+  replay input: leaves.rgba16f (12201336 bytes)
+  frame 1 EvaluateFeature ret=0x00000001 Success
+  replay output: leaves-offline-1.rgbf
+  frame 0 output: hash=70CEA1A72DB8DD00 min=0.0252 max=0.9546 mean=0.2544 nonZero=4575501 nan=0 inf=0
+  frame 1 output: hash=5DA1FB54E5AF9A8B min=0.0263 max=0.9561 mean=0.2514 nonZero=4575501 nan=0 inf=0
+  frame0 vs frame1: meanAbsDiff=0.003000 changedTexels=4010736/1525167
+
+after probe: 1 variant(s), 0 failure(s)
