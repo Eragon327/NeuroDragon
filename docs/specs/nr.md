@@ -289,7 +289,7 @@ Style 3–7（310.x 上 ≥2 全等于 Cinematic）。
 | `nr.inputPercent` | `100` | NR 工作尺寸 = 渲染尺寸 × 50/66/100，guide 仍全分辨率 |
 | `nr.networkPreset` | `0` | 0 = 默认网络，1 = 上一版（创建时生效，需重启） |
 | `nr.modelFile` | 空 | 模组目录里的模型文件名；下次启动落到 exe 目录 |
-| `nr.compare` / `compareSplit` | 0 / 0.5 | 分屏对比（诊断，会话内有效） |
+| `nr.compare` / `compareSplit` | 0 / 0.5 | 分屏对比合成：编码侧已实现，但**面板与热键都没有入口**，且 `Config.cpp:31` 在载入时清零——正式版等于不提供（2026-12-08 复查） |
 | `nr.adaptiveExposure` / `exposureBias` | false / 0 | 自适应白点 + EV 偏置 |
 | `nr.broad` / `detail` | 1 / 1 | Ratio 合成的宽域/局部分档 |
 | `nr.whitePoint` / `transferStrength` / `colourStrength` / `maxRatio` | 1 / 1 / 1 / 2 | Ratio 合成旋钮 |

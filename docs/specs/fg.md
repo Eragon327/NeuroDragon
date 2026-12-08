@@ -5,9 +5,11 @@
 > 仍有一项**没有任何实机样本**的路径：倍率切换被运行时拒绝后的回退（本机 2–6x 全部被接受，
 > `rollback=1` 只有代码路径），实现与日志按「原样记录」写，不把「未触发」当已验证（§4.2）。
 >
-> **EXP-0229（诊断设施，非发布路径）**：TEST 面板提供 FG-only MV 诊断，默认 Original，切换立即生效、
+> **运动矢量对照（EXP-0229，EXP-0276 接入面板，2026-12-08 收回 TEST）**：FG-only MV 对照放在
+> 「性能与诊断」的「帧生成测试」折叠区内，**只在 TEST 构建出现**；正式版保留后端与 `fg::diagnostic`
+> 状态机，但不给玩家入口（正式版该折叠区只有运动矢量清理一项）。默认 Original，切换立即生效、
 > 不保存、30 秒自动恢复。Copy control 全图原样复制；Zero/Negate/+32px X/+32px Y 只改变
-> 屏幕下方 40% 的 FG MV，SR 输入不变。该区域不是矿车分割。它只是定位工具，release 构建不含。
+> 屏幕下方 40% 的 FG MV，SR 输入不变。对照可以在面板中提前结束；资源准备失败时继续使用传入的运动矢量。
 >
 > **路线选择**：**VV + DLSS-G + Streamline**，公开接口提供 2–6x，实际可选范围受运行时上限约束；RT 线后排。
 > **呈现语义**：按用户决定，**FG dispatch 放在全部游戏 UI 合成之后、原始 Present 之前**。
@@ -42,6 +44,8 @@ RT 的“资源更直接”不足以抵消新的帧渲染器和 UI 边界 RE；�
 - 正式功能开放 2–6x：总呈现倍率为 N 时 `numFramesToGenerate = N - 1`；默认 2x，
   配置随“保存为默认”持久化，运行时按 `numFramesToGenerateMax + 1` 限制实际可选范围。
 - Streamline 加载 DLSS-G、Reflex、PCL；Reflex Low Latency 随 FG 开启。
+- 帧生成页可单独开启「关闭帧生成时也启用 Reflex」。有有效 token 且 Reflex 接口就绪时，每个真实 flip 在 PresentEnd 后调用一次 sleep。
+- 「帧生成时跟随游戏垂直同步」默认关闭，有效生成帧沿用 interval 0。开启且运行时报告支持时，代理透传游戏请求的间隔，正间隔清除 present tearing 标志；无效输入帧透传。实验步骤见 [VSync 与 Reflex 对照](../research/2026-12-08-vsync-reflex.md)。
 - 先支持 VV 世界内渲染；菜单、加载帧和无有效世界输入时直通。
 - 失败时恢复上一组已接受的模式与倍率，或关闭 FG 走原始 Present，不以黑屏、重复帧或旧输入继续运行。
 
