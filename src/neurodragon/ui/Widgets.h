@@ -25,7 +25,11 @@ void statRow(char const* label, char const* value, ImU32 valueColor = 0);
 void hint(char const* text);
 
 // Label on the left and a switch on the right; the whole row is the hit target.
-bool toggle(char const* label, bool* value);
+//
+// `enabled == false` draws the row faded and inert, and `disabledWhy` becomes the "!" after
+// the label - the same marker warnNext() uses and the same tip box - so a switch that
+// cannot be used says why on demand instead of leaving the player to guess (2026-12-08).
+bool toggle(char const* label, bool* value, char const* disabledWhy = nullptr, bool enabled = true);
 
 // Label, track and editable numeric field in one row; narrow rows stack the track.
 // Returns true on the frame the value changed.
@@ -81,6 +85,10 @@ bool button(char const* label, ImVec2 size = ImVec2(0, 0), bool primary = false)
 // release build - e.g. NR after upscaling causes large performance swings - and only
 // while that choice is the one selected. Explanations, units and how-to text are not
 // warnings: they go in a hint line or nowhere. Diagnostics/TEST rows never get one.
+//
+// The same marker carries the quieter colour when it explains a disabled control (toggle,
+// segmented) instead: that is a reason, not a risk, but it is the same widget and the same
+// tip box - the panel has one way to say something about a row, not two (2026-12-08).
 void warnNext(char const* text);
 
 // "label ....... (dot) value": a state read-back. The dot and the value share `color`
@@ -89,9 +97,11 @@ void warnNext(char const* text);
 void statusRow(char const* label, char const* value, ImU32 color);
 
 // Label on the left and a row of equal-width segments on the right - the choice for a
-// short list (multipliers). `enabled[i] == false` greys segment i out and hovering it
-// shows `disabledWhy[i]`; `allDisabled` greys the whole row (the label too). Disabled
-// segments are shown, never hidden. Returns true on the frame the selection changed.
+// short list (multipliers). `enabled[i] == false` greys segment i out, and the first
+// non-empty `disabledWhy[i]` among the greyed ones becomes the "!" after the label, so the
+// explanation has one place instead of one box per segment. `allDisabled` greys the whole
+// row (the label too). Disabled segments are shown, never hidden. Returns true on the frame
+// the selection changed.
 bool segmented(
     char const*        label,
     int*               current,

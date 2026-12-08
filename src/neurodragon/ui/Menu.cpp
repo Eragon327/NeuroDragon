@@ -415,7 +415,7 @@ bool same(config::Ui const& a, config::Ui const& b) {
 
 bool same(config::Fg const& a, config::Fg const& b) {
     return a.enabled == b.enabled && a.multiplier == b.multiplier
-        && a.followGameVsync == b.followGameVsync && a.reflexWithoutFg == b.reflexWithoutFg;
+        && a.followGameVsync == b.followGameVsync && a.reflex == b.reflex;
 }
 
 bool same(config::Config const& a, config::Config const& b) {
@@ -1317,7 +1317,9 @@ void amberLine(char const* text) {
 // The FG page's read-back, drawn under the shared frame block (drawLeftColumn). The FG
 // state is not repeated here: the pipeline strip's node already renders it, including the
 // "turn on DLSS SR" action while waiting, and the page keeps only the reason - when there
-// is one - and the latency control (2026-12-07 request).
+// is one - plus one row per thing a switch can change: whether Reflex is low latency, and
+// what the proxy actually did with the game's VSync interval (2026-12-07 request,
+// 2026-12-08).
 void drawFgStatusColumn(Live const& live) {
     using fg::inputs::FgState;
     auto const& panel = live.fgPanel;
@@ -1327,10 +1329,23 @@ void drawFgStatusColumn(Live const& live) {
         widgets::hint(whyText(panel.reason).c_str());
     }
 
+    // Reflex is a mode, so the read-back names the mode the runtime actually took
+    // rather than a boolean (2026-12-08).
+    std::string const latency = d.reflex >= config::kReflexBoost ? "ui.fg.reflexBoost"_tr()
+                              : d.reflex == config::kReflexLowLatency ? "ui.fg.reflexLow"_tr()
+                                                                      : "ui.fg.reflexOff"_tr();
+    widgets::statRow("ui.fg.latency"_tr().c_str(), latency.c_str(), d.reflex ? 0 : kTextFaint);
+    // What the proxy actually did, so the sync switch has a visible effect and not just
+    // a position (2026-12-08).
+    using fg::inputs::Sync;
+    Sync const sync = fg::inputs::syncMode();
     widgets::statRow(
-        "ui.fg.latency"_tr().c_str(),
-        (d.reflex ? "ui.fg.latencyOn"_tr() : "ui.fg.latencyOff"_tr()).c_str(),
-        d.reflex ? 0 : kTextFaint
+        "ui.fg.present"_tr().c_str(),
+        (sync == Sync::Followed   ? "ui.fg.presentSynced"_tr()
+       : sync == Sync::Unsynced ? "ui.fg.presentUnsynced"_tr()
+                                : "ui.fg.presentIdle"_tr())
+            .c_str(),
+        sync == Sync::Followed ? 0 : kTextFaint
     );
 }
 
@@ -1344,9 +1359,9 @@ void drawFgSettingsColumn(Live const& live) {
 
     // Unavailable: the switch is shown greyed with the reason, never hidden, and a draft
     // that says "on" stays visible as such (audit A5f).
-    if (unavailable) ImGui::BeginDisabled();
-    if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled)) onDraftEdited();
-    if (unavailable) ImGui::EndDisabled();
+    if (widgets::toggle("ui.fg.enable"_tr().c_str(), &gDraftFg.enabled, nullptr, !unavailable)) {
+        onDraftEdited();
+    }
     ImGui::Spacing();
 
     static char const* const kItems[] = {"2x", "3x", "4x", "5x", "6x"};
@@ -1372,15 +1387,59 @@ void drawFgSettingsColumn(Live const& live) {
     if (!unavailable && max >= 2 && static_cast<unsigned>(draftMultiplier) > max) {
         amberLine("ui.fg.clamped"_tr(max).c_str());
     }
+    // Reflex is a latency mode, not a second FG switch: it works with or without
+    // generation. What FG changes is the floor - DLSS-G requires Reflex, so "off" is
+    // greyed while frames are generated - and that is a fact of the runtime, not a
+    // coupling of two controls (2026-12-08).
+    ImGui::Spacing();
+    widgets::sectionHeader("ui.fg.syncSection"_tr().c_str());
+    using fg::streamline::Support;
+    Support const     vsync  = fg::streamline::fgVsyncSupport();
+    Support const     reflex = fg::streamline::reflexSupport();
+    std::string const pending    = "ui.fg.supportPending"_tr();
+    std::string const noVsync    = "ui.fg.vsyncUnsupported"_tr();
+    std::string const noReflex   = "ui.fg.reflexUnsupported"_tr();
+    std::string const syncOnlyFg = "ui.fg.syncOnlyWithFg"_tr();
+    std::string const neededByFg = "ui.fg.reflexNeeded"_tr();
+    std::string const segName[]  = {
+        "ui.fg.reflexOff"_tr(), "ui.fg.reflexLow"_tr(), "ui.fg.reflexBoost"_tr()
+    };
+    char const* const segItems[3] = {
+        segName[0].c_str(), segName[1].c_str(), segName[2].c_str()
+    };
+    // A saved "off" is shown as off while nothing generates and as the forced minimum
+    // while generating; showing it does not overwrite the player's choice.
+    int const stored     = std::clamp(gDraftFg.reflex, int(config::kReflexOff), int(config::kReflexBoost));
+    int       reflexIndex = gDraftFg.enabled ? std::max(stored, int(config::kReflexLowLatency)) : stored;
+    char const* const capWhy = reflex == Support::Unknown ? pending.c_str()
+                             : reflex == Support::No      ? noReflex.c_str()
+                                                          : nullptr;
+    bool        segEnabled[3] = {!gDraftFg.enabled, true, true};
+    char const* segWhy[3]     = {
+        capWhy ? capWhy : (gDraftFg.enabled ? neededByFg.c_str() : nullptr), capWhy, capWhy
+    };
+    if (widgets::segmented("ui.fg.reflex"_tr().c_str(), &reflexIndex, segItems, 3, segEnabled, segWhy,
+                           reflex != Support::Yes)) {
+        gDraftFg.reflex = reflexIndex;
+        onDraftEdited();
+    }
+    // Generated frames are the only ones this hook may resync, so without FG the switch
+    // means nothing - greyed with that reason instead of silently doing nothing.
+    char const* const vsyncWhy = !gDraftFg.enabled        ? syncOnlyFg.c_str()
+                               : vsync == Support::Unknown ? pending.c_str()
+                               : vsync == Support::No      ? noVsync.c_str()
+                                                           : nullptr;
+    if (widgets::toggle("ui.fg.followVsync"_tr().c_str(), &gDraftFg.followGameVsync,
+                        vsyncWhy, vsyncWhy == nullptr)) {
+        onDraftEdited();
+    }
+    // No hint line and no amber repeat here: every greyed control above carries its own
+    // reason on its "!", and the sentence that used to sit here explained the Reflex
+    // segment from under the VSync row - wrong place, and unreadable as to which control
+    // it was about (2026-12-08, user).
+
     // Draft differs from what is applied: mark it here, not only in the footer.
-    auto const& applied = config::get().fg;
-    ImGui::BeginDisabled(!fg::streamline::fgVsyncSupported());
-    if (widgets::toggle("ui.fg.followVsync"_tr().c_str(), &gDraftFg.followGameVsync)) onDraftEdited();
-    ImGui::EndDisabled();
-    ImGui::BeginDisabled(!fg::streamline::reflexAvailable());
-    if (widgets::toggle("ui.fg.reflexWithoutFg"_tr().c_str(), &gDraftFg.reflexWithoutFg)) onDraftEdited();
-    ImGui::EndDisabled();
-    if (!same(applied, gDraftFg)) {
+    if (!same(config::get().fg, gDraftFg)) {
         amberLine("ui.fg.unapplied"_tr().c_str());
     }
 }
@@ -1670,7 +1729,7 @@ void applyDraft(bool persist) {
     config::get().nr                = gDraft;
     config::get().sr                = gDraftSr;
     config::get().fg                = gDraftFg;
-    fg::inputs::setLatencyPreferences(gDraftFg.followGameVsync, gDraftFg.reflexWithoutFg);
+    fg::inputs::setLatencyPreferences(gDraftFg.followGameVsync, gDraftFg.reflex);
     config::get().ui.openKeys       = gDraftPanelKeys.keys();
     config::get().ui.nrKeys         = gDraftNrKeys.keys();
     config::get().ui.resetKeys      = gDraftResetKeys.keys();

@@ -30,8 +30,18 @@ void setTranslationMode(unsigned mode);
 
 void setEnabled(bool enabled);
 [[nodiscard]] bool enabled();
-void setLatencyPreferences(bool followGameVsync, bool reflexWithoutFg);
+/// `reflexMode` is a config::ReflexChoice value: what to ask for while no frames are
+/// being generated. Generating raises it to at least low latency by itself.
+void setLatencyPreferences(bool followGameVsync, int reflexMode);
 [[nodiscard]] bool followGameVsync();
+
+/// What the proxy Present hook did with the game's VSync interval on the last frame the
+/// runtime generated for. `Idle` until such a frame exists, so the panel reads back
+/// "nothing generated yet" instead of claiming a policy while generation is off
+/// (2026-12-08).
+enum class Sync : unsigned { Idle, Followed, Unsynced };
+[[nodiscard]] Sync syncMode();
+void               publishSyncMode(Sync mode);
 
 /// True only while the current flip's constants/tag succeeded and FG was requested.
 /// The proxy Present hook applies the FG VSync policy only to these frames.

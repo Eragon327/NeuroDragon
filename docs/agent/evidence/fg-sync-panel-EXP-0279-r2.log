@@ -1,0 +1,48 @@
+artifact  bin/NeuroDragon/NeuroDragon.dll
+size      1313280 bytes
+sha256    c19596f253014a973345c647ffa83afe250e3103ee6656a652a3ce87cfc19b6d
+
+[1] release build must carry the switch group
+    ui.fg.syncSection          1
+    ui.fg.reflexNeeded         1
+    ui.fg.syncOnlyWithFg       1
+    ui.fg.reflexOff            1
+    ui.fg.reflexLow            1
+    ui.fg.reflexBoost          1
+    ui.fg.followVsync          1
+    ui.fg.syncTip              1
+    ui.fg.supportPending       1
+    ui.fg.vsyncUnsupported     1
+    ui.fg.reflexUnsupported    1
+    ui.fg.present              4
+    ui.fg.presentSynced        1
+    ui.fg.presentUnsynced      1
+    ui.fg.presentIdle          1
+    ui.fg.unapplied            1
+    (ui.fg.present counts 4: the row plus presentSynced/Unsynced/Idle)
+    gone: reflexWithoutFg  0   (expected 0: not a second switch)
+    gone: ui.fg.latencyOn / latencyOff  0 / 0   (expected 0: the read-back names the mode)
+
+[2] release-only marker (release marker present, TEST markers absent)
+    release marker pivots=                    1
+    release marker unmapped=                  1
+    TEST marker    turnPose:                  0
+    TEST marker    turnPalette:               0
+    TEST marker    prevworld offset: applied  0
+    TEST marker    commands.jsonl             0
+    TEST marker    panel-script               0
+
+[3] panel reduction from EXP-0276 still holds
+    ui.diag.copyReport            1   (expected 1: read-only report stays)
+    ui.diag.motionTest            0   (expected 0: moved behind TEST)
+    ui.diag.stop                  0   (expected 0)
+    ui.diag.original              0   (expected 0)
+    ui.fg.sanitize                2   (expected 1: S_OK sanitize switch stays)
+
+[4] language: same key set in both files, and the packaged copy matches the source
+    zh keys 290  en keys 290  only-zh []  only-en []
+    packaged zh_CN.json   identical (20407 bytes)
+    packaged en_US.json   identical (20656 bytes)
+
+[5] glyph catalogue covers every character the Chinese text needs
+    needed 476  catalogue 496  missing 0 []

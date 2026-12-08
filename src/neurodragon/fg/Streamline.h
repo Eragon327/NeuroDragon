@@ -69,8 +69,13 @@ struct FrameFunctions {
 
 /// True only when DLSS-G and Reflex were both accepted with generation on.
 [[nodiscard]] bool dlssgOn();
-[[nodiscard]] bool fgVsyncSupported();
-[[nodiscard]] bool reflexAvailable();
+/// Whether an optional Streamline capability may be used. `Unknown` is the state where
+/// the runtime has not answered yet - no device, or no successful frame query - and the
+/// panel has to say "not yet" instead of "no" (2026-12-08).
+enum class Support { Unknown, Yes, No };
+
+[[nodiscard]] Support fgVsyncSupport();
+[[nodiscard]] Support reflexSupport();
 
 /// Why DLSS-G cannot be used at all. One value per step that can stop it, so the panel
 /// names the actual cause instead of always blaming a missing DLL (2026-12-07 audit A5b).
@@ -106,7 +111,7 @@ struct DlssgStatus {
     unsigned    activeMultiplier{}; ///< multiplier of the last accepted options
     bool        available{};        ///< == (unavailable == None)
     bool        enabled{};          ///< last accepted options are eOn (with Reflex)
-    bool        reflex{};           ///< Reflex low-latency actually set (from slReflexSetOptions' result)
+    int         reflex{};           ///< Reflex mode actually set: 0 off / 1 low latency / 2 boost
     unsigned    presented{};        ///< numFramesActuallyPresented of the last state query (1 = pass-through)
     unsigned    statusFlags{};      ///< DLSSGStatus fail bits of the last state query
     Unavailable unavailable{Unavailable::NotStarted};
@@ -123,7 +128,7 @@ struct DlssgStatus {
 
 /// Change DLSS-G and Reflex only when the requested mode or multiplier differs from
 /// the last accepted options. This never repeats options frame-by-frame (EXP-0143).
-bool setDlssgEnabled(bool enabled, unsigned multiplier = 2, bool reflexWithoutFg = false);
+bool setDlssgEnabled(bool enabled, unsigned multiplier = 2, int reflexMode = 0);
 
 /// Log a non-S_OK removed reason for the native game device.
 void logDeviceRemovedReason(char const* when);

@@ -44,8 +44,12 @@ RT 的“资源更直接”不足以抵消新的帧渲染器和 UI 边界 RE；�
 - 正式功能开放 2–6x：总呈现倍率为 N 时 `numFramesToGenerate = N - 1`；默认 2x，
   配置随“保存为默认”持久化，运行时按 `numFramesToGenerateMax + 1` 限制实际可选范围。
 - Streamline 加载 DLSS-G、Reflex、PCL；Reflex Low Latency 随 FG 开启。
-- 帧生成页可单独开启「关闭帧生成时也启用 Reflex」。有有效 token 且 Reflex 接口就绪时，每个真实 flip 在 PresentEnd 后调用一次 sleep。
-- 「帧生成时跟随游戏垂直同步」默认关闭，有效生成帧沿用 interval 0。开启且运行时报告支持时，代理透传游戏请求的间隔，正间隔清除 present tearing 标志；无效输入帧透传。实验步骤见 [VSync 与 Reflex 对照](../research/2026-12-08-vsync-reflex.md)。
+- 帧生成页「呈现与延迟」组随「应用」生效，不是立即生效的诊断项。
+- **Reflex 是模式不是开关**：`fg.reflex` = 0 关 / 1 低延迟 / 2 增强，对应 `sl::ReflexMode::eOff / eLowLatency / eLowLatencyWithBoost`。它与帧生成不绑定——不开帧生成也能单独启用低延迟：有有效 token 且 Reflex 接口就绪时，每个真实 flip 在 PresentEnd 后调用一次 sleep。
+- 帧生成**必须**启用 Reflex，所以开启帧生成时「关」这一档变灰并写明原因，界面显示为低延迟/增强中已选的那一档；存盘的偏好不被改写，关掉帧生成后仍按它显示。生成时的下限在 `Streamline::setDlssgEnabled` 里抬到 `eLowLatency`，面板只负责说明这件事。
+- 「跟随游戏垂直同步」默认关闭，有效生成帧沿用 interval 0。开启且运行时报告支持时，代理透传游戏请求的间隔，正间隔清除 present tearing 标志；无效输入帧透传。它**只在帧生成时有效**：本模组只能重定自己生成的那几帧，其余帧由游戏自己决定，所以帧生成关闭时这一项变灰。实验步骤见 [VSync 与 Reflex 对照](../research/2026-12-08-vsync-reflex.md)。
+- 两项都受运行时能力约束，所以能力是三值（`streamline::Support::Unknown / Yes / No`）：设备未就绪或帧状态查询未成功时为 `Unknown`（面板写「进入世界后由运行时报告」），运行时明确拒绝时写一句可操作的说明（Reflex 无接口 = fg-runtime 文件版本不对）。不可用的控件变灰，悬停给出同一句话。
+- 左栏「延迟」行读回运行时**实际接受**的模式（关 / 低延迟 / 增强），不是草稿选择；「呈现」行读回代理 Present 上一次**真正生成**的帧所用间隔：`Followed` / `Unsynced` / 无生成帧时 `Idle`（显示「未生成」）。开关位置与呈现结果不是一回事——「跟随」开着而游戏请求 0 时，呈现仍是非同步。
 - 先支持 VV 世界内渲染；菜单、加载帧和无有效世界输入时直通。
 - 失败时恢复上一组已接受的模式与倍率，或关闭 FG 走原始 Present，不以黑屏、重复帧或旧输入继续运行。
 

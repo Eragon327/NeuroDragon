@@ -602,13 +602,16 @@ void applyFgVsync(UINT& interval, UINT& flags) {
     if (flags & DXGI_PRESENT_TEST) return;
     bool const ready = inputs::frameReady();
     bool const follow = inputs::followGameVsync();
-    bool const supported = streamline::fgVsyncSupported();
+    bool const supported = streamline::fgVsyncSupport() == streamline::Support::Yes;
 #ifdef TEST
     UINT const originalInterval = interval, originalFlags = flags;
 #endif
     if (ready) {
         if (!follow || !supported) interval = 0;
         if (interval) flags &= ~DXGI_PRESENT_ALLOW_TEARING;
+        // The panel reads this back. "Follow" that the game answered with 0 still
+        // presents unsynced, and that is the fact the player needs to see.
+        inputs::publishSyncMode(interval ? inputs::Sync::Followed : inputs::Sync::Unsynced);
     }
 #ifdef TEST
     static thread_local unsigned samples{};

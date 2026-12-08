@@ -133,32 +133,43 @@ std::string ellipsize(char const* text, float maxWidth) {
 // a later row.
 char const* gNextWarning{};
 
-float warningRoom() {
-    if (!gNextWarning) return 0.0f;
+// Room one marker needs after a label. `saysWhy` reserves it for a control that will draw
+// a disabled-reason marker instead of a pending warning.
+float warningRoom(bool saysWhy = false) {
+    if (!gNextWarning && !saysWhy) return 0.0f;
     return scaled(kTipGap) + std::max(lineHeight(), scaled(kTipMinSize));
 }
 
 void tipBoxAt(char const* text); // below
 
-// Draw the pending "!" just after a label that ends at `labelEndX` (screen) on a line
-// centred at `centerY`, and show the warning while it is hovered. Hover is tested by
-// rectangle instead of an item, so it works on top of a row-wide hit target (toggle)
-// without stealing that row's click.
-void drawPendingWarning(float labelEndX, float centerY) {
-    char const* const text = gNextWarning;
-    gNextWarning           = nullptr;
-    if (!text || !*text) return;
+// The panel's one "!" marker: a glyph just after a label that ends at `x` (screen) on a
+// line centred at `centerY`, showing `text` in the shared tip box while the glyph itself
+// is hovered. Returns the right edge of what was drawn, or `x` when there is nothing to
+// say.
+//
+// Hover is tested by rectangle instead of by an item, which is what lets one marker serve
+// everything: it works on top of a row-wide hit target (toggle) without stealing that
+// row's click, and it does not care whether the control under it is disabled.
+float tipMarker(float x, float centerY, char const* text, ImU32 color) {
+    if (!text || !*text) return x;
     float const  box = std::max(lineHeight(), scaled(kTipMinSize));
-    ImVec2 const min{labelEndX + scaled(kTipGap), centerY - box * 0.5f};
+    ImVec2 const min{x + scaled(kTipGap), centerY - box * 0.5f};
     ImVec2 const max{min.x + box, min.y + box};
-    bool const   hovered = ImGui::IsWindowHovered()  // AllowWhenDisabled is an item-only flag; asserts here
-                      && ImGui::IsMouseHoveringRect(min, max);
+    bool const   hovered = ImGui::IsWindowHovered() && ImGui::IsMouseHoveringRect(min, max);
     auto*        drawList = ImGui::GetWindowDrawList();
     ImVec2 const center{min.x + box * 0.5f, min.y + box * 0.5f};
     if (hovered) drawList->AddCircleFilled(center, box * 0.5f, kAccentSoft);
     ImVec2 const glyph = ImGui::CalcTextSize("!");
-    drawList->AddText(ImVec2(center.x - glyph.x * 0.5f, center.y - glyph.y * 0.5f), kAccent, "!");
+    drawList->AddText(ImVec2(center.x - glyph.x * 0.5f, center.y - glyph.y * 0.5f), color, "!");
     if (hovered) tipBoxAt(text);
+    return max.x;
+}
+
+// A risk warning (warnNext) rides on the same marker, in the accent colour.
+void drawPendingWarning(float labelEndX, float centerY) {
+    char const* const text = gNextWarning;
+    gNextWarning           = nullptr;
+    tipMarker(labelEndX, centerY, text, kAccent);
 }
 
 } // namespace
@@ -214,7 +225,7 @@ void hint(char const* value) {
     ImGui::PopTextWrapPos();
 }
 
-bool toggle(char const* label, bool* value) {
+bool toggle(char const* label, bool* value, char const* disabledWhy, bool enabled) {
     if (!value) return false;
 
     ImGui::PushID(label);
@@ -225,12 +236,16 @@ bool toggle(char const* label, bool* value) {
     ImGui::InvisibleButton("##toggle", ImVec2(width, rowHeight));
 
     bool changed = false;
-    if (ImGui::IsItemClicked()) {
+    if (enabled && ImGui::IsItemClicked()) {
         *value  = !*value;
         changed = true;
     }
-    bool const hovered = ImGui::IsItemHovered();
-    if (hovered) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    bool const live = ImGui::IsItemHovered() && enabled;
+    if (live) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+
+    // The track and knob are packed ImU32 constants, which BeginDisabled() cannot fade;
+    // without this a switch that cannot be used looks exactly like one that can.
+    float const fade = enabled ? 1.0f : ImGui::GetStyle().DisabledAlpha;
 
     auto*       drawList = ImGui::GetWindowDrawList();
     float const switchW  = scaled(38.0f);
@@ -238,20 +253,34 @@ bool toggle(char const* label, bool* value) {
     float const centerY  = pos.y + rowHeight * 0.5f;
     ImVec2 const boxMin{pos.x + width - switchW, centerY - switchH * 0.5f};
     ImVec2 const boxMax{pos.x + width, centerY + switchH * 0.5f};
-    ImU32 const background = *value ? kAccent : (hovered ? kFrameHover : kFrame);
-    drawList->AddRectFilled(boxMin, boxMax, background, switchH * 0.5f);
+    ImU32 const background = *value ? kAccent : (live ? kFrameHover : kFrame);
+    drawList->AddRectFilled(boxMin, boxMax, ImGui::GetColorU32(background, fade), switchH * 0.5f);
 
     float const radius = scaled(7.0f);
     float const knobX  = *value ? boxMax.x - radius - scaled(3.0f) : boxMin.x + radius + scaled(3.0f);
-    drawList->AddCircleFilled(ImVec2(knobX, centerY), radius, *value ? kAccentText : kTextDim);
+    drawList->AddCircleFilled(
+        ImVec2(knobX, centerY),
+        radius,
+        ImGui::GetColorU32(*value ? kAccentText : kTextDim, fade)
+    );
 
-    auto const labelText = ellipsize(label, width - switchW - scaled(16.0f) - warningRoom());
+    // A row that cannot be used says why through the same "!" the warnings use, in the
+    // quiet colour: one marker mechanism for the whole panel, and no box that opens just
+    // because the pointer crossed a dead row (2026-12-08, user).
+    bool const saysWhy   = !enabled && disabledWhy && *disabledWhy;
+    auto const labelText = ellipsize(label, width - switchW - scaled(16.0f) - warningRoom(saysWhy));
     drawList->AddText(
         ImVec2(pos.x, centerY - lineHeight() * 0.5f),
-        ImGui::GetColorU32(toColor(kText)),
+        ImGui::GetColorU32(kText, fade),
         labelText.c_str()
     );
-    drawPendingWarning(pos.x + textWidth(labelText.c_str()), centerY);
+    float const labelEnd = pos.x + textWidth(labelText.c_str());
+    if (saysWhy) {
+        gNextWarning = nullptr; // a warning about a value that cannot be changed is noise
+        tipMarker(labelEnd, centerY, disabledWhy, kTextFaint);
+    } else {
+        drawPendingWarning(labelEnd, centerY);
+    }
 
     ImGui::PopID();
     return changed;
@@ -729,10 +758,25 @@ bool segmented(
     beginRow();
     float const totalWidth = gRowRight - gRowLeft;
     float const labelWidth = std::clamp(totalWidth * 0.26f, scaled(130.0f), scaled(180.0f));
-    auto const  labelText  = ellipsize(label, labelWidth - scaled(12.0f) - warningRoom());
+    // One marker for the whole control, not one per greyed segment: the segmentation
+    // already shows which choice is out, so only the reason needs a place to live - and it
+    // is the same "!" the warnings use (2026-12-08, user).
+    char const* note = nullptr;
+    for (int index = 0; disabledWhy && index < count && !note; ++index) {
+        bool const out = allDisabled || (enabled && !enabled[index]);
+        if (out && disabledWhy[index] && *disabledWhy[index]) note = disabledWhy[index];
+    }
+    auto const  labelText  = ellipsize(label, labelWidth - scaled(12.0f) - warningRoom(note != nullptr));
     ImGui::AlignTextToFramePadding();
     ImGui::TextColored(toColor(allDisabled ? kTextFaint : kTextDim), "%s", labelText.c_str());
-    drawPendingWarning(ImGui::GetItemRectMax().x, (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) * 0.5f);
+    float const labelEnd = ImGui::GetItemRectMax().x;
+    float const rowY     = (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) * 0.5f;
+    if (note) {
+        gNextWarning = nullptr;
+        tipMarker(labelEnd, rowY, note, kTextFaint);
+    } else {
+        drawPendingWarning(labelEnd, rowY);
+    }
     ImGui::SameLine(0.0f, 0.0f);
     ImGui::SetCursorPosX(gRowLeft + labelWidth + scaled(16.0f));
 
@@ -747,7 +791,6 @@ bool segmented(
     drawList->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + height), kPanelDeep, rounding);
 
     bool        changed   = false;
-    char const* hoverText = nullptr;
     for (int index = 0; index < count; ++index) {
         bool const   usable = !allDisabled && (!enabled || enabled[index]);
         ImVec2 const min{origin.x + segment * static_cast<float>(index), origin.y};
@@ -763,7 +806,6 @@ bool segmented(
         }
         bool const selected = *current == index;
         if (hovered && usable) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
-        if (hovered && !usable && disabledWhy && disabledWhy[index]) hoverText = disabledWhy[index];
 
         ImDrawFlags const corners = index == 0           ? ImDrawFlags_RoundCornersLeft
                                   : index == count - 1   ? ImDrawFlags_RoundCornersRight
@@ -790,7 +832,6 @@ bool segmented(
     ImGui::SetCursorScreenPos(origin);
     ImGui::Dummy(ImVec2(width, height));
     ImGui::PopID();
-    if (hoverText) tipBoxAt(hoverText);
     return changed;
 }
 

@@ -9,6 +9,7 @@
 #ifdef TEST
 #include "neurodragon/fg/PairReadback.h"
 #include "neurodragon/fg/FrameRecorder.h"
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #endif
@@ -244,12 +245,13 @@ struct State {
     std::atomic<bool>           requestedEnabled{true};
     std::atomic<unsigned>       requestedMultiplier{2};
     std::atomic<bool>           followGameVsync{};
-    std::atomic<bool>           reflexWithoutFg{};
+    std::atomic<int>            reflexMode{};
     std::atomic<bool>           installed{};
+    std::atomic<unsigned>       sync{static_cast<unsigned>(Sync::Idle)};
     std::atomic<sl::FrameToken*> lastToken{nullptr}; ///< this flip's token, for the PCL markers
     int                         attemptedMode{0}; ///< 0=eOff, 1=eOn; one attempt per transition
     unsigned                    attemptedMultiplier{0};
-    bool                        attemptedReflex{};
+    int                         attemptedReflex{-1}; ///< -1 = no attempt yet
     std::mutex                  modeMutex{}; ///< serialize option changes with resize/uninstall
     bool                        readyLogged{};
     // The fields below are written from two threads - the flip/present thread and the
@@ -932,17 +934,24 @@ void updateMode(bool validFrame) {
         return;
     }
     unsigned const multiplier = g.requestedMultiplier.load(std::memory_order_relaxed);
-    bool const standalone = !desired && g.reflexWithoutFg.load(std::memory_order_relaxed);
+    int const chosen = std::clamp(g.reflexMode.load(std::memory_order_relaxed), 0, 2);
+    // DLSS-G requires Reflex: generating raises the floor to low latency, and the
+    // stored choice is what applies once nothing is generated.
+    int const wantedReflex = desired ? std::max(chosen, int(config::kReflexLowLatency)) : chosen;
     // Device functions can arrive after the first flip. Attempt when the export exists.
-    if (standalone && !streamline::reflexAvailable() && !streamline::dlssgOn()) return;
-    if (g.attemptedMode == desired && g.attemptedMultiplier == multiplier && g.attemptedReflex == standalone) {
+    if (!desired && wantedReflex != 0 && streamline::reflexSupport() != streamline::Support::Yes
+        && !streamline::dlssgOn()) {
+        return;
+    }
+    if (g.attemptedMode == desired && g.attemptedMultiplier == multiplier
+        && g.attemptedReflex == wantedReflex) {
         return;
     }
     // One attempt per transition, including rejected requests (EXP-0143).
     g.attemptedMode       = desired;
     g.attemptedMultiplier = multiplier;
-    g.attemptedReflex     = standalone;
-    streamline::setDlssgEnabled(desired != 0, multiplier, standalone);
+    g.attemptedReflex     = wantedReflex;
+    streamline::setDlssgEnabled(desired != 0, multiplier, wantedReflex);
 }
 
 struct ModeUpdate {
@@ -968,7 +977,7 @@ bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out) {
 }
 
 void install() {
-    setLatencyPreferences(config::get().fg.followGameVsync, config::get().fg.reflexWithoutFg);
+    setLatencyPreferences(config::get().fg.followGameVsync, config::get().fg.reflex);
     // presentSequence is deliberately NOT reset: it is the DLSS-G frame index and has to
     // stay monotonic for the life of the process, including across a mod reload.
     g.readyLogged = false;
@@ -980,6 +989,7 @@ void install() {
         g.validFrames     = 0;
     }
     g.gateSeen = false;
+    g.sync.store(static_cast<unsigned>(Sync::Idle), std::memory_order_relaxed);
     g.installed.store(true, std::memory_order_release);
 }
 
@@ -1230,7 +1240,8 @@ void presentMarker(bool start) {
 }
 
 void reflexSleep() {
-    if (!g.installed.load(std::memory_order_acquire) || !streamline::reflexAvailable()) {
+    if (!g.installed.load(std::memory_order_acquire)
+        || streamline::reflexSupport() != streamline::Support::Yes) {
         return;
     }
     Api const api = refreshApi();
@@ -1314,12 +1325,18 @@ void setEnabled(bool enabled) { g.requestedEnabled.store(enabled, std::memory_or
 
 bool enabled() { return g.requestedEnabled.load(std::memory_order_relaxed); }
 
-void setLatencyPreferences(bool follow, bool standalone) {
+void setLatencyPreferences(bool follow, int reflexMode) {
     g.followGameVsync.store(follow, std::memory_order_relaxed);
-    g.reflexWithoutFg.store(standalone, std::memory_order_relaxed);
+    g.reflexMode.store(reflexMode, std::memory_order_relaxed);
 }
 
 bool followGameVsync() { return g.followGameVsync.load(std::memory_order_relaxed); }
+
+Sync syncMode() { return static_cast<Sync>(g.sync.load(std::memory_order_relaxed)); }
+
+void publishSyncMode(Sync mode) {
+    g.sync.store(static_cast<unsigned>(mode), std::memory_order_relaxed);
+}
 
 bool frameReady() {
     std::lock_guard lock(g.stateMutex);
@@ -1403,7 +1420,7 @@ void logShown(unsigned sequence, PanelState const& now) {
         now.dlssg.maxMultiplier,
         now.dlssg.enabled ? now.dlssg.activeMultiplier : 0u,
         now.dlssg.presented,
-        now.dlssg.reflex ? 1 : 0,
+        now.dlssg.reflex,
         now.dlssg.available ? now.dlssg.transitionCode : now.dlssg.code
     );
 }
@@ -1451,8 +1468,9 @@ PanelState panelState() {
 void invalidate(char const* why) {
     {
         std::lock_guard modeLock(g.modeMutex);
-        if (g.attemptedMode != 0 || g.attemptedReflex) streamline::setDlssgEnabled(false);
-        g.attemptedReflex     = false;
+        if (g.attemptedMode != 0 || g.attemptedReflex > 0) streamline::setDlssgEnabled(false);
+        g.attemptedReflex     = -1;
+        g.sync.store(static_cast<unsigned>(Sync::Idle), std::memory_order_relaxed);
         g.attemptedMode       = 0;
         g.attemptedMultiplier = 0;
     }

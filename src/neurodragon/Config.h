@@ -6,6 +6,10 @@
 
 namespace neurodragon::config {
 
+// Latency modes for fg.reflex. 0 = off, 1 = low latency, 2 = low latency with boost
+// (sl::ReflexMode::eOff / eLowLatency / eLowLatencyWithBoost).
+enum ReflexChoice : int { kReflexOff = 0, kReflexLowLatency = 1, kReflexBoost = 2 };
+
 // Runtime settings, stored as <mod dir>/config/config.json through ll::config
 // (nlohmann::json via boost::pfr aggregate reflection): every field below is a
 // real key. `version` is required by ll::config's concept; bump it whenever a key
@@ -154,7 +158,11 @@ struct Fg {
     // The renderer clamps this preference to the runtime's advertised capability.
     int multiplier = 2;
     bool followGameVsync = false;
-    bool reflexWithoutFg = false;
+    // Reflex is a latency mode, not a switch, and it is not a second FG switch: it
+    // works with or without frame generation. Generating only raises the floor to
+    // kReflexLowLatency, because DLSS-G requires Reflex. Values match
+    // sl::ReflexMode so the options struct takes the field as-is.
+    int reflex = kReflexOff;
 };
 
 struct Config;
@@ -183,7 +191,7 @@ struct Ui {
 };
 
 struct Config {
-    int version = 10;
+    int version = 11;
     Nr  nr{};
     Sr  sr{};
     Fg  fg{};
