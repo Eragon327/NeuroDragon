@@ -414,7 +414,8 @@ bool same(config::Ui const& a, config::Ui const& b) {
 }
 
 bool same(config::Fg const& a, config::Fg const& b) {
-    return a.enabled == b.enabled && a.multiplier == b.multiplier;
+    return a.enabled == b.enabled && a.multiplier == b.multiplier
+        && a.followGameVsync == b.followGameVsync && a.reflexWithoutFg == b.reflexWithoutFg;
 }
 
 bool same(config::Config const& a, config::Config const& b) {
@@ -1373,7 +1374,13 @@ void drawFgSettingsColumn(Live const& live) {
     }
     // Draft differs from what is applied: mark it here, not only in the footer.
     auto const& applied = config::get().fg;
-    if (applied.enabled != gDraftFg.enabled || applied.multiplier != gDraftFg.multiplier) {
+    ImGui::BeginDisabled(!fg::streamline::fgVsyncSupported());
+    if (widgets::toggle("ui.fg.followVsync"_tr().c_str(), &gDraftFg.followGameVsync)) onDraftEdited();
+    ImGui::EndDisabled();
+    ImGui::BeginDisabled(!fg::streamline::reflexAvailable());
+    if (widgets::toggle("ui.fg.reflexWithoutFg"_tr().c_str(), &gDraftFg.reflexWithoutFg)) onDraftEdited();
+    ImGui::EndDisabled();
+    if (!same(applied, gDraftFg)) {
         amberLine("ui.fg.unapplied"_tr().c_str());
     }
 }
@@ -1636,6 +1643,7 @@ void applyDraft(bool persist) {
     config::get().nr                = gDraft;
     config::get().sr                = gDraftSr;
     config::get().fg                = gDraftFg;
+    fg::inputs::setLatencyPreferences(gDraftFg.followGameVsync, gDraftFg.reflexWithoutFg);
     config::get().ui.openKeys       = gDraftPanelKeys.keys();
     config::get().ui.nrKeys         = gDraftNrKeys.keys();
     config::get().ui.resetKeys      = gDraftResetKeys.keys();

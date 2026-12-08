@@ -71,6 +71,8 @@ std::atomic<bool>     gDlssgAccepted{};
 std::atomic<unsigned> gUnavailable{static_cast<unsigned>(Unavailable::NotStarted)};
 std::atomic<int>      gUnavailableCode{};
 std::atomic<bool>     gReflexOn{};
+std::atomic<bool>     gVsyncSupported{};
+std::atomic<bool>     gReflexAvailable{};
 std::atomic<unsigned> gPresented{};
 std::atomic<unsigned> gStatusFlags{};
 std::atomic<unsigned> gTransition{};
@@ -102,6 +104,7 @@ void logMessage(sl::LogType type, char const* msg) {
 }
 
 void publishState(sl::DLSSGState const& state, sl::DLSSGOptions const&) {
+    gVsyncSupported.store(state.bIsVsyncSupportAvailable == sl::Boolean::eTrue, std::memory_order_relaxed);
     if (state.numFramesToGenerateMax) {
         unsigned const max = state.numFramesToGenerateMax + 1;
         gMaxMultiplier.store(max > 6 ? 6 : max, std::memory_order_relaxed);
@@ -430,6 +433,13 @@ bool ensureDevice(void* device) {
             );
         }
     }
+    if (g.deviceSet && g.getFeatureFunction && g.reflexSleep) {
+        void* fn = nullptr;
+        if (g.getFeatureFunction(sl::kFeatureReflex, "slReflexSetOptions", fn) == sl::Result::eOk && fn) {
+            g.reflexSetOptions = reinterpret_cast<PFun_slReflexSetOptions*>(fn);
+            gReflexAvailable.store(true, std::memory_order_release);
+        }
+    }
     if (g.deviceSet && g.isSupported) {
         // Ask before loading: an adapter / driver / HAGS refusal is a reason the player
         // can act on, whereas "DLSS_G loaded=0" alone is not.
@@ -554,6 +564,7 @@ FrameState queryFrameState(unsigned frame) {
     sl::DLSSGOptions current{};
     out.result = static_cast<int>(g.dlssgGetState(viewport, state, &current));
     if (out.result != 0) {
+        gVsyncSupported.store(false, std::memory_order_relaxed);
         // A failed query says nothing about this frame: do not let the last good
         // presented=4 keep the frame clock counting generated frames (review #8).
         gPresented.store(0, std::memory_order_relaxed);
@@ -662,6 +673,8 @@ bool unloadDlssg() {
         gDlssgAccepted.store(false, std::memory_order_relaxed);
         gActiveMultiplier.store(0, std::memory_order_relaxed);
         gReflexOn.store(false, std::memory_order_relaxed);
+        gReflexAvailable.store(false, std::memory_order_release);
+        gVsyncSupported.store(false, std::memory_order_relaxed);
         gPresented.store(0, std::memory_order_relaxed);
         gStatusFlags.store(0, std::memory_order_relaxed);
         setUnavailable(Unavailable::Unloaded);
@@ -697,7 +710,11 @@ bool frameFunctions(FrameFunctions* out) {
 
 bool dlssgOff() { return g.dlssgMode == static_cast<int>(sl::DLSSGMode::eOff); }
 
-bool dlssgOn() { return g.dlssgRunAccepted; }
+bool dlssgOn() { return gDlssgAccepted.load(std::memory_order_relaxed); }
+
+bool fgVsyncSupported() { return gVsyncSupported.load(std::memory_order_relaxed); }
+
+bool reflexAvailable() { return gReflexAvailable.load(std::memory_order_acquire); }
 
 DlssgStatus dlssgStatus() {
     DlssgStatus out;
@@ -752,13 +769,29 @@ char const* statusFlagToken(unsigned flags) {
     return flags ? "status-other" : nullptr;
 }
 
-bool setDlssgEnabled(bool enabled, unsigned multiplier) {
+static sl::Result setReflex(bool enabled) {
+    if (!reflexAvailable()) return enabled ? sl::Result::eErrorFeatureMissing : sl::Result::eOk;
+    sl::ReflexOptions options{};
+    options.mode = enabled ? sl::ReflexMode::eLowLatency : sl::ReflexMode::eOff;
+    auto const result = g.reflexSetOptions(options);
+    if (result == sl::Result::eOk) gReflexOn.store(enabled, std::memory_order_relaxed);
+    utils::logger().info("[fg] Reflex requested={} result={} enabled={}", enabled, static_cast<int>(result),
+                         gReflexOn.load(std::memory_order_relaxed));
+    return result;
+}
+
+bool setDlssgEnabled(bool enabled, unsigned multiplier, bool reflexWithoutFg) {
     unsigned const requested = multiplier < 2 ? 2 : (multiplier > 6 ? 6 : multiplier);
     unsigned const max       = gMaxMultiplier.load(std::memory_order_relaxed);
     unsigned const effective = max >= 2 && requested > max ? max : requested;
     uint32_t const frames    = effective - 1;
 
     sl::DLSSGMode const desired = enabled ? sl::DLSSGMode::eOn : sl::DLSSGMode::eOff;
+    bool const previousReflex = gReflexOn.load(std::memory_order_relaxed);
+    bool const desiredReflex = enabled || reflexWithoutFg;
+    if (!enabled && (g.dlssgMode == static_cast<int>(desired) || !g.dlssgSetOptions)) {
+        return previousReflex == desiredReflex || setReflex(desiredReflex) == sl::Result::eOk;
+    }
     if (g.dlssgMode == static_cast<int>(desired)
         && (desired == sl::DLSSGMode::eOff || g.dlssgFrames == static_cast<int>(frames))) {
         return desired == sl::DLSSGMode::eOff || g.dlssgRunAccepted;
@@ -783,22 +816,7 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier) {
         gActiveMultiplier.store(effective, std::memory_order_relaxed);
     }
 
-    if (!g.reflexSetOptions && g.getFeatureFunction) {
-        void* fn = nullptr;
-        if (g.getFeatureFunction(sl::kFeatureReflex, "slReflexSetOptions", fn) == sl::Result::eOk && fn) {
-            g.reflexSetOptions = reinterpret_cast<PFun_slReflexSetOptions*>(fn);
-        }
-    }
-    sl::Result reflexResult = enabled && !g.reflexSetOptions ? sl::Result::eErrorFeatureMissing : sl::Result::eOk;
-    if (g.reflexSetOptions) {
-        sl::ReflexOptions reflex{};
-        reflex.mode         = enabled ? sl::ReflexMode::eLowLatency : sl::ReflexMode::eOff;
-        reflex.frameLimitUs = 0;
-        reflexResult        = g.reflexSetOptions(reflex);
-        if (reflexResult == sl::Result::eOk) {
-            gReflexOn.store(reflex.mode == sl::ReflexMode::eLowLatency, std::memory_order_relaxed);
-        }
-    }
+    sl::Result const reflexResult = setReflex(desiredReflex);
 
     bool const requestSucceeded = optionsResult == sl::Result::eOk && reflexResult == sl::Result::eOk;
     bool const accepted         = enabled && requestSucceeded;
@@ -814,15 +832,8 @@ bool setDlssgEnabled(bool enabled, unsigned multiplier) {
             g.dlssgFrames = previousFrames;
             gActiveMultiplier.store(previousFrames >= 0 ? previousFrames + 1 : 0, std::memory_order_relaxed);
         }
-        if (g.reflexSetOptions) {
-            sl::ReflexOptions reflex{};
-            reflex.mode = previousMode == static_cast<int>(sl::DLSSGMode::eOn)
-                            ? sl::ReflexMode::eLowLatency
-                            : sl::ReflexMode::eOff;
-            reflex.frameLimitUs = 0;
-            if (g.reflexSetOptions(reflex) == sl::Result::eOk) {
-                gReflexOn.store(reflex.mode == sl::ReflexMode::eLowLatency, std::memory_order_relaxed);
-            }
+        if (gReflexOn.load(std::memory_order_relaxed) != previousReflex) {
+            setReflex(previousReflex);
         }
     }
     g.dlssgRunAccepted = accepted || (!requestSucceeded && previousAccepted && rollbackResult == sl::Result::eOk);

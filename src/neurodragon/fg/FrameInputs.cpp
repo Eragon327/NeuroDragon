@@ -243,9 +243,14 @@ struct State {
     std::atomic<uint64_t>       fenceValue{0};
     std::atomic<bool>           requestedEnabled{true};
     std::atomic<unsigned>       requestedMultiplier{2};
+    std::atomic<bool>           followGameVsync{};
+    std::atomic<bool>           reflexWithoutFg{};
+    std::atomic<bool>           installed{};
     std::atomic<sl::FrameToken*> lastToken{nullptr}; ///< this flip's token, for the PCL markers
     int                         attemptedMode{0}; ///< 0=eOff, 1=eOn; one attempt per transition
     unsigned                    attemptedMultiplier{0};
+    bool                        attemptedReflex{};
+    std::mutex                  modeMutex{}; ///< serialize option changes with resize/uninstall
     bool                        readyLogged{};
     // The fields below are written from two threads - the flip/present thread and the
     // resize/disable path (invalidate) - so they live behind gStateMutex. Nothing that
@@ -920,22 +925,24 @@ bool logFrame(
 }
 
 void updateMode(bool validFrame) {
+    std::lock_guard modeLock(g.modeMutex);
+    if (!g.installed.load(std::memory_order_acquire)) return;
     int const desired = g.requestedEnabled.load(std::memory_order_relaxed) ? 1 : 0;
     if (desired && !validFrame) {
         return;
     }
     unsigned const multiplier = g.requestedMultiplier.load(std::memory_order_relaxed);
-    {
-        std::lock_guard lock(g.stateMutex);
-        if (g.attemptedMode == desired && g.attemptedMultiplier == multiplier) {
-            return;
-        }
-        // One attempt per transition, success or failure. A failed option call is never
-        // retried every frame (EXP-0143); it is retried only after another transition.
-        g.attemptedMode       = desired;
-        g.attemptedMultiplier = multiplier;
+    bool const standalone = !desired && g.reflexWithoutFg.load(std::memory_order_relaxed);
+    // Device functions can arrive after the first flip. Attempt when the export exists.
+    if (standalone && !streamline::reflexAvailable() && !streamline::dlssgOn()) return;
+    if (g.attemptedMode == desired && g.attemptedMultiplier == multiplier && g.attemptedReflex == standalone) {
+        return;
     }
-    streamline::setDlssgEnabled(desired != 0, multiplier);
+    // One attempt per transition, including rejected requests (EXP-0143).
+    g.attemptedMode       = desired;
+    g.attemptedMultiplier = multiplier;
+    g.attemptedReflex     = standalone;
+    streamline::setDlssgEnabled(desired != 0, multiplier, standalone);
 }
 
 struct ModeUpdate {
@@ -961,6 +968,7 @@ bool reprojection(vv::sr::FrameSnapshot const& snapshot, float* out) {
 }
 
 void install() {
+    setLatencyPreferences(config::get().fg.followGameVsync, config::get().fg.reflexWithoutFg);
     // presentSequence is deliberately NOT reset: it is the DLSS-G frame index and has to
     // stay monotonic for the life of the process, including across a mod reload.
     g.readyLogged = false;
@@ -972,24 +980,26 @@ void install() {
         g.validFrames     = 0;
     }
     g.gateSeen = false;
+    g.installed.store(true, std::memory_order_release);
 }
 
 void uninstall() {
+    g.installed.store(false, std::memory_order_release);
     g.requestedEnabled.store(false, std::memory_order_relaxed);
     // invalidate() already clears the shared flags under gStateMutex.
     invalidate("uninstall");
 }
 
 void presentFrame(void* swapChain) {
+    // A failed token this flip must not leave the previous frame's token for the markers.
+    g.lastToken.store(nullptr, std::memory_order_release);
+    if (!g.installed.load(std::memory_order_acquire)) return;
 #ifdef TEST
     if (!gAwaitingSecond) pair::poll();
     recorder::poll();
 #endif
     g.requestedEnabled.store(config::get().fg.enabled, std::memory_order_relaxed);
     g.requestedMultiplier.store(config::get().fg.multiplier, std::memory_order_relaxed);
-    // A failed token this flip must not leave the previous frame's token for the
-    // markers; presentMarker() is called after this function returns.
-    g.lastToken.store(nullptr, std::memory_order_release);
     StatePublish statePublish; // destroyed last: sees this flip's mode update
     ModeUpdate   modeUpdate;
     unsigned const sequence = g.presentSequence.fetch_add(1, std::memory_order_relaxed) + 1;
@@ -1220,7 +1230,7 @@ void presentMarker(bool start) {
 }
 
 void reflexSleep() {
-    if (!streamline::dlssgOn()) {
+    if (!g.installed.load(std::memory_order_acquire) || !streamline::reflexAvailable()) {
         return;
     }
     Api const api = refreshApi();
@@ -1232,6 +1242,12 @@ void reflexSleep() {
         return;
     }
     sl::Result const result = api.reflexSleep(*token);
+#ifdef TEST
+    if (g.presentSequence.load(std::memory_order_relaxed) % 300 == 0) {
+        ND_DEBUG("[fg] Reflex sleep token={} fg={} reflex={} result={}", static_cast<uint32_t>(*token),
+                 streamline::dlssgOn(), streamline::dlssgStatus().reflex, static_cast<int>(result));
+    }
+#endif
     if (result != sl::Result::eOk) {
         static std::atomic<unsigned> logged{0};
         if (logged.fetch_add(1, std::memory_order_relaxed) < 3) {
@@ -1297,6 +1313,13 @@ unsigned translationMode() { return gTranslationMode.load(std::memory_order_rela
 void setEnabled(bool enabled) { g.requestedEnabled.store(enabled, std::memory_order_relaxed); }
 
 bool enabled() { return g.requestedEnabled.load(std::memory_order_relaxed); }
+
+void setLatencyPreferences(bool follow, bool standalone) {
+    g.followGameVsync.store(follow, std::memory_order_relaxed);
+    g.reflexWithoutFg.store(standalone, std::memory_order_relaxed);
+}
+
+bool followGameVsync() { return g.followGameVsync.load(std::memory_order_relaxed); }
 
 bool frameReady() {
     std::lock_guard lock(g.stateMutex);
@@ -1426,15 +1449,12 @@ PanelState panelState() {
 }
 
 void invalidate(char const* why) {
-    bool disable = false;
     {
-        std::lock_guard lock(g.stateMutex);
-        disable               = g.attemptedMode != 0;
+        std::lock_guard modeLock(g.modeMutex);
+        if (g.attemptedMode != 0 || g.attemptedReflex) streamline::setDlssgEnabled(false);
+        g.attemptedReflex     = false;
         g.attemptedMode       = 0;
         g.attemptedMultiplier = 0;
-    }
-    if (disable) {
-        streamline::setDlssgEnabled(false);
     }
     g.fence.store(nullptr, std::memory_order_release);
     g.fenceValue.store(0, std::memory_order_release);

@@ -598,14 +598,32 @@ HRESULT STDMETHODCALLTYPE createForCompositionDetour(
     return hr;
 }
 
+void applyFgVsync(UINT& interval, UINT& flags) {
+    if (flags & DXGI_PRESENT_TEST) return;
+    bool const ready = inputs::frameReady();
+    bool const follow = inputs::followGameVsync();
+    bool const supported = streamline::fgVsyncSupported();
+#ifdef TEST
+    UINT const originalInterval = interval, originalFlags = flags;
+#endif
+    if (ready) {
+        if (!follow || !supported) interval = 0;
+        if (interval) flags &= ~DXGI_PRESENT_ALLOW_TEARING;
+    }
+#ifdef TEST
+    static thread_local unsigned samples{};
+    if (samples++ % 300 == 0) {
+        ND_DEBUG("[fg] vsync ready={} follow={} supported={} requested={} forwarded={} flags=0x{:x}->0x{:x}",
+                 ready, follow, supported, originalInterval, interval, originalFlags, flags);
+    }
+#endif
+}
+
 HRESULT STDMETHODCALLTYPE proxyPresentDetour(IDXGISwapChain* self, UINT interval, UINT flags) {
     // EXP-0188 fallback: the native Overlay Present draws the panel. No usable
     // backbuffer exists at this earlier proxy boundary, so do not draw or count twice.
     // Streamline's proxy Present itself performs DLSS-G when the frame is ready.
-    bool const generate = inputs::frameReady();
-    if (generate) {
-        interval = 0;
-    }
+    applyFgVsync(interval, flags);
     return gProxyPresent ? gProxyPresent(self, interval, flags) : E_FAIL;
 }
 
@@ -617,10 +635,7 @@ HRESULT STDMETHODCALLTYPE proxyPresent1Detour(
 ) {
     // EXP-0188 fallback: the native Overlay Present draws the panel. No usable
     // backbuffer exists at this earlier proxy boundary, so do not draw or count twice.
-    bool const generate = inputs::frameReady();
-    if (generate) {
-        interval = 0;
-    }
+    applyFgVsync(interval, flags);
     return gProxyPresent1 ? gProxyPresent1(self, interval, flags, parameters) : E_FAIL;
 }
 

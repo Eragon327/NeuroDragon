@@ -69,6 +69,8 @@ struct FrameFunctions {
 
 /// True only when DLSS-G and Reflex were both accepted with generation on.
 [[nodiscard]] bool dlssgOn();
+[[nodiscard]] bool fgVsyncSupported();
+[[nodiscard]] bool reflexAvailable();
 
 /// Why DLSS-G cannot be used at all. One value per step that can stop it, so the panel
 /// names the actual cause instead of always blaming a missing DLL (2026-12-07 audit A5b).
@@ -121,7 +123,7 @@ struct DlssgStatus {
 
 /// Change DLSS-G and Reflex only when the requested mode or multiplier differs from
 /// the last accepted options. This never repeats options frame-by-frame (EXP-0143).
-bool setDlssgEnabled(bool enabled, unsigned multiplier = 2);
+bool setDlssgEnabled(bool enabled, unsigned multiplier = 2, bool reflexWithoutFg = false);
 
 /// Log a non-S_OK removed reason for the native game device.
 void logDeviceRemovedReason(char const* when);

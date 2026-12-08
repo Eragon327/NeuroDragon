@@ -153,6 +153,8 @@ struct Fg {
     // Total presented frames per rendered frame, not the number of generated frames.
     // The renderer clamps this preference to the runtime's advertised capability.
     int multiplier = 2;
+    bool followGameVsync = false;
+    bool reflexWithoutFg = false;
 };
 
 struct Config;
@@ -181,7 +183,7 @@ struct Ui {
 };
 
 struct Config {
-    int version = 9;
+    int version = 10;
     Nr  nr{};
     Sr  sr{};
     Fg  fg{};

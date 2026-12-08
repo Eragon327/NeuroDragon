@@ -30,9 +30,11 @@ void setTranslationMode(unsigned mode);
 
 void setEnabled(bool enabled);
 [[nodiscard]] bool enabled();
+void setLatencyPreferences(bool followGameVsync, bool reflexWithoutFg);
+[[nodiscard]] bool followGameVsync();
 
 /// True only while the current flip's constants/tag succeeded and FG was requested.
-/// The proxy Present hook uses this to select generation (interval 0) or pass-through.
+/// The proxy Present hook applies the FG VSync policy only to these frames.
 [[nodiscard]] bool frameReady();
 ///
 /// Frame identity: one token per DXGI Present, with SL owning the frame index (EXP-0189).
@@ -60,7 +62,7 @@ void presentFrame(void* swapChain);
 void presentMarker(bool start);
 
 /// EXP-0192: call Reflex sleep once per presented frame after Present returns. No-op
-/// unless FG is active and a token exists.
+/// unless Reflex is available and this flip has a token.
 void reflexSleep();
 
 /// Called from the overlay's ExecuteCommandLists hook when the submission is about to

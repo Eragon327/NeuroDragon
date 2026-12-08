@@ -1,0 +1,212 @@
+[2026-12-08 16:14:41.130 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=1 requested=2 max=6 accepted=1 rollback=0 restored=1
+[2026-12-08 16:14:41.214 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=10200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:14:43.149 DBG][NeuroDragon] [fg] cadence: frame=10316 enabled=1 multiplier=2 queries=119 presented=238 errors=0 elapsedMs=2000
+[2026-12-08 16:14:45.163 DBG][NeuroDragon] [fg] cadence: frame=10430 enabled=1 multiplier=2 queries=114 presented=228 errors=0 elapsedMs=2015
+[2026-12-08 16:14:46.007 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:14:47.177 DBG][NeuroDragon] [fg] cadence: frame=10544 enabled=1 multiplier=2 queries=114 presented=228 errors=0 elapsedMs=2016
+[2026-12-08 16:14:49.181 DBG][NeuroDragon] [fg] cadence: frame=10656 enabled=1 multiplier=2 queries=112 presented=224 errors=0 elapsedMs=2000
+[2026-12-08 16:14:51.176 DBG][NeuroDragon] [fg] cadence: frame=10769 enabled=1 multiplier=2 queries=113 presented=226 errors=0 elapsedMs=2000
+[2026-12-08 16:14:51.630 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:14:51.733 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=10800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:14:51.733 IFO][NeuroDragon] [fg] state: frame=10800 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:14:53.191 DBG][NeuroDragon] [fg] cadence: frame=10884 enabled=1 multiplier=2 queries=115 presented=230 errors=0 elapsedMs=2016
+[2026-12-08 16:14:55.202 DBG][NeuroDragon] [fg] cadence: frame=10997 enabled=1 multiplier=2 queries=113 presented=226 errors=0 elapsedMs=2000
+[2026-12-08 16:14:57.201 DBG][NeuroDragon] [fg] cadence: frame=11106 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:14:57.307 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:14:59.202 DBG][NeuroDragon] [fg] cadence: frame=11217 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:15:01.201 DBG][NeuroDragon] [fg] cadence: frame=11328 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:15:02.480 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=11400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:03.103 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:15:03.202 DBG][NeuroDragon] [fg] cadence: frame=11441 enabled=1 multiplier=2 queries=113 presented=226 errors=0 elapsedMs=2000
+[2026-12-08 16:15:05.195 DBG][NeuroDragon] [fg] cadence: frame=11552 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:15:07.203 DBG][NeuroDragon] [fg] cadence: frame=11664 enabled=1 multiplier=2 queries=112 presented=224 errors=0 elapsedMs=2000
+[2026-12-08 16:15:08.823 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:15:09.204 DBG][NeuroDragon] [fg] cadence: frame=11773 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:15:11.203 DBG][NeuroDragon] [fg] cadence: frame=11883 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:13.201 DBG][NeuroDragon] [fg] cadence: frame=11994 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:15:13.307 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=12000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:14.570 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:15:15.203 DBG][NeuroDragon] [fg] cadence: frame=12106 enabled=1 multiplier=2 queries=112 presented=224 errors=0 elapsedMs=2000
+[2026-12-08 16:15:17.200 DBG][NeuroDragon] [fg] cadence: frame=12215 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:15:19.206 DBG][NeuroDragon] [fg] cadence: frame=12326 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2015
+[2026-12-08 16:15:20.296 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:15:21.212 DBG][NeuroDragon] [fg] cadence: frame=12437 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:15:23.218 DBG][NeuroDragon] [fg] cadence: frame=12547 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:24.150 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=12600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:24.150 IFO][NeuroDragon] [fg] state: frame=12600 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:15:25.212 DBG][NeuroDragon] [fg] cadence: frame=12659 enabled=1 multiplier=2 queries=112 presented=224 errors=0 elapsedMs=2000
+[2026-12-08 16:15:25.937 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:15:27.222 DBG][NeuroDragon] [fg] cadence: frame=12769 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2016
+[2026-12-08 16:15:28.023 DBG][NeuroDragon] [sl] lv=0 [16-15-28][streamline][info][tid:39544][164s:122ms:337us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from enabled to disabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=1)
+[2026-12-08 16:15:28.023 DBG][NeuroDragon] [sl] lv=0 [16-15-28][streamline][info][tid:39544][164s:122ms:409us]rsync.cpp:539[checkGsyncAndVsync] RSYNC: GSYNC FS OFF is 1, VSync enabled is 1, DRS VSync mode is App-Controlled, fullscreen iFlip is 1
+[2026-12-08 16:15:28.198 DBG][NeuroDragon] [sl] lv=0 [16-15-28][streamline][info][tid:39544][164s:298ms:259us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from disabled to enabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=1)
+[2026-12-08 16:15:29.234 DBG][NeuroDragon] [fg] cadence: frame=12860 enabled=1 multiplier=2 queries=91 presented=175 errors=0 elapsedMs=2000
+[2026-12-08 16:15:31.195 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:31.230 DBG][NeuroDragon] [fg] cadence: frame=12970 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:32.084 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:33.225 DBG][NeuroDragon] [fg] cadence: frame=13079 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:15:35.232 DBG][NeuroDragon] [fg] cadence: frame=13187 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:15:35.464 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=13200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:37.228 DBG][NeuroDragon] [fg] cadence: frame=13297 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:37.920 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:39.226 DBG][NeuroDragon] [fg] cadence: frame=13403 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:15:41.224 DBG][NeuroDragon] [fg] cadence: frame=13513 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:43.239 DBG][NeuroDragon] [fg] cadence: frame=13621 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2016
+[2026-12-08 16:15:43.667 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:45.247 DBG][NeuroDragon] [fg] cadence: frame=13730 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:15:46.530 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=13800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:47.245 DBG][NeuroDragon] [fg] cadence: frame=13839 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:15:49.248 DBG][NeuroDragon] [fg] cadence: frame=13945 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:15:49.375 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:51.239 DBG][NeuroDragon] [fg] cadence: frame=14055 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:15:53.244 DBG][NeuroDragon] [fg] cadence: frame=14163 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:15:55.251 DBG][NeuroDragon] [fg] cadence: frame=14269 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:15:55.266 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:15:57.238 DBG][NeuroDragon] [fg] cadence: frame=14376 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:15:57.679 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=14400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:15:57.679 IFO][NeuroDragon] [fg] state: frame=14400 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:15:59.249 DBG][NeuroDragon] [fg] cadence: frame=14485 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:16:01.211 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:01.247 DBG][NeuroDragon] [fg] cadence: frame=14593 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:16:03.249 DBG][NeuroDragon] [fg] cadence: frame=14701 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:16:05.300 DBG][NeuroDragon] [fg] cadence: frame=14807 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2062
+[2026-12-08 16:16:07.096 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:07.302 DBG][NeuroDragon] [fg] cadence: frame=14915 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:16:08.870 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=15000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:16:09.305 DBG][NeuroDragon] [fg] cadence: frame=15024 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:16:11.309 DBG][NeuroDragon] [fg] cadence: frame=15128 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:16:13.146 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:13.304 DBG][NeuroDragon] [fg] cadence: frame=15234 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:15.318 DBG][NeuroDragon] [fg] cadence: frame=15340 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2016
+[2026-12-08 16:16:17.327 DBG][NeuroDragon] [fg] cadence: frame=15448 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:16:18.994 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:19.320 DBG][NeuroDragon] [fg] cadence: frame=15554 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:20.197 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=15600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:16:21.331 DBG][NeuroDragon] [fg] cadence: frame=15659 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:16:23.329 DBG][NeuroDragon] [fg] cadence: frame=15763 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:16:24.994 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:25.318 DBG][NeuroDragon] [fg] cadence: frame=15869 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:27.320 DBG][NeuroDragon] [fg] cadence: frame=15974 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:16:29.331 DBG][NeuroDragon] [fg] cadence: frame=16083 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2015
+[2026-12-08 16:16:30.931 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:31.338 DBG][NeuroDragon] [fg] cadence: frame=16188 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:16:31.567 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=16200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:16:31.567 IFO][NeuroDragon] [fg] state: frame=16200 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:16:33.346 DBG][NeuroDragon] [fg] cadence: frame=16295 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:16:35.347 DBG][NeuroDragon] [fg] cadence: frame=16403 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2016
+[2026-12-08 16:16:36.932 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:37.350 DBG][NeuroDragon] [fg] cadence: frame=16507 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:16:39.357 DBG][NeuroDragon] [fg] cadence: frame=16612 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:16:41.352 DBG][NeuroDragon] [fg] cadence: frame=16720 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:16:42.869 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=16800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:16:42.940 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:43.348 DBG][NeuroDragon] [fg] cadence: frame=16826 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:45.364 DBG][NeuroDragon] [fg] cadence: frame=16934 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2016
+[2026-12-08 16:16:47.375 DBG][NeuroDragon] [fg] cadence: frame=17041 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:16:48.963 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:49.380 DBG][NeuroDragon] [fg] cadence: frame=17148 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2015
+[2026-12-08 16:16:51.378 DBG][NeuroDragon] [fg] cadence: frame=17254 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:53.395 DBG][NeuroDragon] [fg] cadence: frame=17358 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2016
+[2026-12-08 16:16:54.229 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=17400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:16:55.208 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:16:55.404 DBG][NeuroDragon] [fg] cadence: frame=17464 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:16:57.407 DBG][NeuroDragon] [fg] cadence: frame=17568 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:16:59.410 DBG][NeuroDragon] [fg] cadence: frame=17679 enabled=1 multiplier=2 queries=111 presented=222 errors=0 elapsedMs=2000
+[2026-12-08 16:17:01.018 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:01.408 DBG][NeuroDragon] [fg] cadence: frame=17786 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:17:03.405 DBG][NeuroDragon] [fg] cadence: frame=17889 enabled=1 multiplier=2 queries=103 presented=206 errors=0 elapsedMs=2000
+[2026-12-08 16:17:05.405 DBG][NeuroDragon] [fg] cadence: frame=17995 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:17:05.496 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=18000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:17:05.496 IFO][NeuroDragon] [fg] state: frame=18000 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:17:06.898 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:07.408 DBG][NeuroDragon] [fg] cadence: frame=18103 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:17:09.403 DBG][NeuroDragon] [fg] cadence: frame=18209 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:17:11.394 DBG][NeuroDragon] [fg] cadence: frame=18317 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:17:12.374 DBG][NeuroDragon] [input] t=5006125 focus lost msg=0x001C: held keys and any running capture were dropped
+[2026-12-08 16:17:12.377 DBG][NeuroDragon] [input] t=5006125 focus lost msg=0x0008: held keys and any running capture were dropped
+[2026-12-08 16:17:12.795 DBG][NeuroDragon] [sl] lv=0 [16-17-12][streamline][info][tid:39544][268s:893ms:936us]dlfgPresent.cpp:2544[shouldInterpolate] DLSS-G disabled: window not focused
+[2026-12-08 16:17:12.795 DBG][NeuroDragon] [sl] lv=0 [16-17-12][streamline][info][tid:39544][268s:893ms:996us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from enabled to disabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=1)
+[2026-12-08 16:17:13.004 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:13.352 IFO][NeuroDragon] [fg] state: frame=18420 state=waiting reason=not-presenting requested=1 req=2 max=6 active=2 presented=1 reflex=1 code=0
+[2026-12-08 16:17:13.397 DBG][NeuroDragon] [fg] cadence: frame=18423 enabled=1 multiplier=2 queries=106 presented=179 errors=0 elapsedMs=2000
+[2026-12-08 16:17:15.373 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:15.397 DBG][NeuroDragon] [fg] cadence: frame=18555 enabled=1 multiplier=2 queries=132 presented=132 errors=0 elapsedMs=2000
+[2026-12-08 16:17:16.070 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=18600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-08 16:17:17.397 DBG][NeuroDragon] [fg] cadence: frame=18692 enabled=1 multiplier=2 queries=137 presented=137 errors=0 elapsedMs=2000
+[2026-12-08 16:17:18.174 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:19.396 DBG][NeuroDragon] [fg] cadence: frame=18829 enabled=1 multiplier=2 queries=137 presented=137 errors=0 elapsedMs=2000
+[2026-12-08 16:17:21.407 DBG][NeuroDragon] [fg] cadence: frame=18967 enabled=1 multiplier=2 queries=138 presented=138 errors=0 elapsedMs=2000
+[2026-12-08 16:17:22.970 DBG][NeuroDragon] [fg] vsync ready=true follow=true supported=true requested=1 forwarded=1 flags=0x0->0x0
+[2026-12-08 16:17:23.160 DBG][NeuroDragon] [sl] lv=0 [16-17-23][streamline][info][tid:39544][279s:260ms:934us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from disabled to enabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=1)
+[2026-12-08 16:17:23.181 IFO][NeuroDragon] [fg] state: frame=19090 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:17:23.409 DBG][NeuroDragon] [fg] cadence: frame=19102 enabled=1 multiplier=2 queries=135 presented=148 errors=0 elapsedMs=2000
+[2026-12-08 16:17:25.280 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=19200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:17:25.533 DBG][NeuroDragon] [sl] lv=0 [16-17-25][streamline][info][tid:39544][281s:632ms:012us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from enabled to disabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=0)
+[2026-12-08 16:17:25.533 DBG][NeuroDragon] [sl] lv=0 [16-17-25][streamline][info][tid:39544][281s:632ms:111us]rsync.cpp:539[checkGsyncAndVsync] RSYNC: GSYNC FS OFF is 1, VSync enabled is 0, DRS VSync mode is App-Controlled, fullscreen iFlip is 1
+[2026-12-08 16:17:25.824 DBG][NeuroDragon] [fg] cadence: frame=19201 enabled=1 multiplier=2 queries=99 presented=197 errors=0 elapsedMs=2422
+[2026-12-08 16:17:25.825 DBG][NeuroDragon] [sl] lv=0 [16-17-25][streamline][info][tid:39544][281s:923ms:839us]rsync.cpp:539[checkGsyncAndVsync] RSYNC: GSYNC FS OFF is 1, VSync enabled is 0, DRS VSync mode is App-Controlled, fullscreen iFlip is 1
+[2026-12-08 16:17:25.941 DBG][NeuroDragon] [sl] lv=0 [16-17-25][streamline][info][tid:39544][282s:039ms:833us]dlfgPresent.cpp:1218[presentCommon] DLSS-G interpolation state changed from disabled to enabled (mode=sl::DLSSGMode::eOn, numFramesToGenerate=1, SyncInterval=0)
+[2026-12-08 16:17:27.822 DBG][NeuroDragon] [fg] cadence: frame=19310 enabled=1 multiplier=2 queries=109 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:17:29.226 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:29.819 DBG][NeuroDragon] [fg] cadence: frame=19420 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:17:31.816 DBG][NeuroDragon] [fg] cadence: frame=19528 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:17:33.828 DBG][NeuroDragon] [fg] cadence: frame=19635 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:17:35.252 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:35.832 DBG][NeuroDragon] [fg] cadence: frame=19744 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2015
+[2026-12-08 16:17:36.860 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=19800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:17:36.860 IFO][NeuroDragon] [fg] state: frame=19800 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:17:37.834 DBG][NeuroDragon] [fg] cadence: frame=19853 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:17:39.851 DBG][NeuroDragon] [fg] cadence: frame=19962 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2016
+[2026-12-08 16:17:40.980 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:41.854 DBG][NeuroDragon] [fg] cadence: frame=20070 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:17:43.864 DBG][NeuroDragon] [fg] cadence: frame=20179 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2016
+[2026-12-08 16:17:45.876 DBG][NeuroDragon] [fg] cadence: frame=20288 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:17:46.714 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:47.874 DBG][NeuroDragon] [fg] cadence: frame=20398 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:17:47.909 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=20400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:17:49.864 DBG][NeuroDragon] [fg] cadence: frame=20508 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:17:51.871 DBG][NeuroDragon] [fg] cadence: frame=20618 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:17:52.335 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:53.865 DBG][NeuroDragon] [fg] cadence: frame=20728 enabled=1 multiplier=2 queries=110 presented=220 errors=0 elapsedMs=2000
+[2026-12-08 16:17:55.874 DBG][NeuroDragon] [fg] cadence: frame=20840 enabled=1 multiplier=2 queries=112 presented=224 errors=0 elapsedMs=2000
+[2026-12-08 16:17:57.867 DBG][NeuroDragon] [fg] cadence: frame=20946 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:17:58.141 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:17:58.875 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=21000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:17:59.869 DBG][NeuroDragon] [fg] cadence: frame=21054 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:01.864 DBG][NeuroDragon] [fg] cadence: frame=21162 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:03.880 DBG][NeuroDragon] [fg] cadence: frame=21271 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2015
+[2026-12-08 16:18:04.169 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:05.883 DBG][NeuroDragon] [fg] cadence: frame=21380 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:18:07.878 DBG][NeuroDragon] [fg] cadence: frame=21488 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:09.881 DBG][NeuroDragon] [fg] cadence: frame=21596 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:09.952 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=21600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:18:09.952 IFO][NeuroDragon] [fg] state: frame=21600 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:18:10.024 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:11.879 DBG][NeuroDragon] [fg] cadence: frame=21703 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:18:13.881 DBG][NeuroDragon] [fg] cadence: frame=21810 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:18:15.830 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:15.888 DBG][NeuroDragon] [fg] cadence: frame=21918 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:17.895 DBG][NeuroDragon] [fg] cadence: frame=22027 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2016
+[2026-12-08 16:18:19.900 DBG][NeuroDragon] [fg] cadence: frame=22135 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:21.098 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=22200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:18:21.782 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:21.896 DBG][NeuroDragon] [fg] cadence: frame=22242 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:18:23.898 DBG][NeuroDragon] [fg] cadence: frame=22349 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:18:25.904 DBG][NeuroDragon] [fg] cadence: frame=22451 enabled=1 multiplier=2 queries=102 presented=204 errors=0 elapsedMs=2000
+[2026-12-08 16:18:27.761 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:27.899 DBG][NeuroDragon] [fg] cadence: frame=22555 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:18:29.905 DBG][NeuroDragon] [fg] cadence: frame=22662 enabled=1 multiplier=2 queries=107 presented=214 errors=0 elapsedMs=2000
+[2026-12-08 16:18:31.898 DBG][NeuroDragon] [fg] cadence: frame=22766 enabled=1 multiplier=2 queries=104 presented=208 errors=0 elapsedMs=2000
+[2026-12-08 16:18:32.539 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=22800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:18:33.878 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:33.896 DBG][NeuroDragon] [fg] cadence: frame=22871 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:18:35.903 DBG][NeuroDragon] [fg] cadence: frame=22976 enabled=1 multiplier=2 queries=105 presented=210 errors=0 elapsedMs=2000
+[2026-12-08 16:18:37.899 DBG][NeuroDragon] [fg] cadence: frame=23084 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:39.877 DBG][NeuroDragon] [fg] vsync ready=true follow=false supported=true requested=1 forwarded=0 flags=0x0->0x0
+[2026-12-08 16:18:39.898 DBG][NeuroDragon] [fg] cadence: frame=23190 enabled=1 multiplier=2 queries=106 presented=212 errors=0 elapsedMs=2000
+[2026-12-08 16:18:41.904 DBG][NeuroDragon] [fg] cadence: frame=23299 enabled=1 multiplier=2 queries=109 presented=218 errors=0 elapsedMs=2000
+[2026-12-08 16:18:43.784 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=23400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=2
+[2026-12-08 16:18:43.784 IFO][NeuroDragon] [fg] state: frame=23400 state=active reason=ok requested=1 req=2 max=6 active=2 presented=2 reflex=1 code=0
+[2026-12-08 16:18:43.908 DBG][NeuroDragon] [fg] cadence: frame=23407 enabled=1 multiplier=2 queries=108 presented=216 errors=0 elapsedMs=2000
+[2026-12-08 16:18:44.929 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-12-08 16:18:44.929 IFO][NeuroDragon] [fg] state: frame=23461 state=off reason=off requested=0 req=2 max=6 active=0 presented=2 reflex=0 code=0

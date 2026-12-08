@@ -97,6 +97,8 @@
             "settings": "设置",
             "latency": "延迟控制",
             "latencyOn": "Reflex 低延迟",
+            "followVsync": "帧生成时跟随游戏垂直同步",
+            "reflexWithoutFg": "关闭帧生成时也启用 Reflex",
             "latencyOff": "关",
             "overMax": "这台机器的帧生成运行时最高支持 {0}x。",
             "clamped": "已按设备上限 {0}x 运行；你的选择会保留。",
