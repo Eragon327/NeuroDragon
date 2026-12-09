@@ -1,24 +1,28 @@
 {
-  "goal": "先完善面板，将玩家可用的测试与排查功能整合进正式产品",
+  "goal": "非 50 系显卡上 NR 的可行性定案：用原始日志证明 core 的两道模型闸门（Authenticode 签名 / snippet 架构下限），模组不再按代数替换模型、只在创建时报告判定，并把显卡、模型、签名与结论写进面板与日志；实机验证交给别的机器",
   "criteria": [
     {
       "kind": "stage",
       "stage": 1,
-      "id": "PANEL-D1",
-      "text": "正式版与 TEST 版均可构建，双语诊断页共用运行状态和限时运动矢量测试，发布标记检查通过"
+      "id": "NR-OLDCARD-CODE",
+      "text": "选型与诊断落地：release 与 TEST 两种构建均通过、flow verify 通过；日志固定行 [nr] gpu: / [nr] model: / [nr] render adapter: 可在离线日志上断言，50 系路径行为不变"
+    },
+    {
+      "kind": "stage",
+      "stage": 2,
+      "id": "NR-OLDCARD-GATE",
+      "text": "模组不再按显卡代数替换模型：load() 只放模组目录里的原版（或面板手选），旧卡上有 310.8 也不替换（reason=legacy-unusable）；第一次创建 NR 时用 WinVerifyTrust 报告已就位模型的签名（[nr] model: core gate 1），创建失败时点名停在哪一道闸门"
     },
     {
       "kind": "final",
-      "stage": 2,
-      "id": "PANEL-D2",
-      "text": "实机验收面板操作、状态摘要与限时对照恢复"
+      "stage": 3,
+      "id": "NR-OLDCARD-VERDICT",
+      "text": "四份可获得的 NR 构建（原厂 310.8 / 原厂 310.9.16 / TheosRP 310.8 / ShortFuse 310.8）的签名结论与架构下限都有原始日志，结论与翻案条件写进 docs/specs/nr.md，并标出已证伪的旧判断"
     }
   ],
   "out_of_scope": [
-    "对外发布",
-    "驱动修改",
-    "新渲染算法"
+    "对外发布|驱动修改|新渲染算法|SR / FG 的选型与门槛改动|修改 NGX core 或给模型重新签名"
   ],
   "stage": 1,
-  "updated": "2026-12-08T16:59:45.850+08:00"
+  "updated": "2026-12-09T15:09:19.897+08:00"
 }

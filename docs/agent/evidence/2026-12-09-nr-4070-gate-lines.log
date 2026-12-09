@@ -1,0 +1,81 @@
+===== modified TheosRP Standard 310.8 (sha256 8270B350...)  (original file: 3108-NeuroDragon-selfcheck.log, sha256 a9144b99aa73f0069840d154b18191b4e26a49f006527f375f0f2871410a42d6) =====
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dldenoiser, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlss, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlinpainting, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlisr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlslowmo, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlvsr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlcolorize, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlstyletransfer, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlvdenoiser, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlisp, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXLoadLibrary:34] Loaded library from path (C:\ProgramData\NVIDIA\NGX\models\dlisp\versions\20316160\files/160_E658703.bin)
+  | [2026-12-09 10:43:46] [NGXValidateSnippetMetaData:1491] Validating snippet C:\ProgramData\NVIDIA\NGX\models\dlisp\versions\20316160\files/160_E658703.bin
+  | [2026-12-09 10:43:46] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x160
+  | [2026-12-09 10:43:46] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 470.0
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlresolve, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:46] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssg, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXLoadLibrary:34] Loaded library from path (C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb/nvngx_dlssg.dll)
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1491] Validating snippet C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb/nvngx_dlssg.dll
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x190
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 520.0
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature deepdvc, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssd, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXLoadLibrary:34] Loaded library from path (C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\ngx-builtins/nvngx_dlssd.dll)
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1491] Validating snippet C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\ngx-builtins/nvngx_dlssd.dll
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x160
+  | [2026-12-09 10:43:47] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 537.2
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature truehdr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature latewarp, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature vsr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature fgx, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssnr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:47] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'H:\tep\2026-12-09-nr-4070-selfcheck\run-3108/nvngx_dlssnr.dll' missing or corrupted - last error 没有验证对象的数字签名。
+  | [2026-12-09 10:43:47] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'H:\tep\2026-12-09-nr-4070-selfcheck\run-3108/nvngx_dlssnr.dll' missing or corrupted - last error 没有验证对象的数字签名。
+  | [2026-12-09 10:43:47] [NGXNVAPITelemetryInit:86] Failed to initialize telemetry : E_FAIL
+[7] 结论
+  FAIL  CreateFeature(0x12)=0xBAD0000B，但 Init/caps 都成功了
+
+===== NVIDIA mainline 310.9.16 (sha256 2BC19BC0...)  (original file: 310916-NeuroDragon-selfcheck.log, sha256 e2c127da377f474cdd44f65b75a1c2c6cc3bf6ab963d507d24ef80950a61bfc6) =====
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dldenoiser, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlss, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlinpainting, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlisr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlslowmo, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlvsr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlcolorize, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlstyletransfer, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlvdenoiser, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlisp, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXLoadLibrary:34] Loaded library from path (C:\ProgramData\NVIDIA\NGX\models\dlisp\versions\20316160\files/160_E658703.bin)
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1491] Validating snippet C:\ProgramData\NVIDIA\NGX\models\dlisp\versions\20316160\files/160_E658703.bin
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x160
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 470.0
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlresolve, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssg, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXLoadLibrary:34] Loaded library from path (C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb/nvngx_dlssg.dll)
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1491] Validating snippet C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb/nvngx_dlssg.dll
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x190
+  | [2026-12-09 10:43:50] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 520.0
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature deepdvc, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:50] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssd, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXLoadLibrary:34] Loaded library from path (C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\ngx-builtins/nvngx_dlssd.dll)
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1491] Validating snippet C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\ngx-builtins/nvngx_dlssd.dll
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x160
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1536] Driver version : 621.40, Snippet expects at least : 537.2
+  | [2026-12-09 10:43:51] [NGXContextDenyListData::IsFeatureDenied:679] Feature truehdr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXContextDenyListData::IsFeatureDenied:679] Feature latewarp, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXContextDenyListData::IsFeatureDenied:679] Feature vsr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXContextDenyListData::IsFeatureDenied:679] Feature fgx, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssnr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 10:43:51] [NGXLoadLibrary:34] Loaded library from path (H:\tep\2026-12-09-nr-4070-selfcheck\run-310916/nvngx_dlssnr.dll)
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1491] Validating snippet H:\tep\2026-12-09-nr-4070-selfcheck\run-310916/nvngx_dlssnr.dll
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x190, Snippet expects at least : 0x1B0
+  | [2026-12-09 10:43:51] [NGXValidateSnippetMetaData:1499] error: snippet is using newer GPU arch 1B0 > 190
+  | [2026-12-09 10:43:51] [NGXSecureLoadFeature:1608] Selected feature module (best choice) is disqualified. Feature is not available.
+  | [2026-12-09 10:43:51] [NGXNVAPITelemetryInit:86] Failed to initialize telemetry : E_FAIL
+[7] 结论
+  FAIL  CreateFeature(0x12)=0xBAD0000B，但 Init/caps 都成功了
+

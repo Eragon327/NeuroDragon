@@ -94,6 +94,84 @@ std::string fileSizeText(std::filesystem::path const& path) {
     return std::to_string(size / (1024 * 1024)) + " MB";
 }
 
+std::string toUtf8(std::wstring_view text) {
+    if (text.empty()) {
+        return {};
+    }
+    int const needed = ::WideCharToMultiByte(
+        CP_UTF8,
+        0,
+        text.data(),
+        static_cast<int>(text.size()),
+        nullptr,
+        0,
+        nullptr,
+        nullptr
+    );
+    if (needed <= 0) {
+        return {};
+    }
+    std::string utf8(static_cast<std::size_t>(needed), '\0');
+    ::WideCharToMultiByte(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), utf8.data(), needed, nullptr, nullptr);
+    return utf8;
+}
+
+std::filesystem::path applicationModelTarget() {
+    std::wstring const directory = applicationDirectory();
+    if (directory.empty()) {
+        return {};
+    }
+    return std::filesystem::path(directory) / L"nvngx_dlssnr.dll";
+}
+
+bool sameFileContent(std::filesystem::path const& a, std::filesystem::path const& b) {
+    std::error_code aError;
+    std::error_code bError;
+    if (!std::filesystem::exists(a, aError) || !std::filesystem::exists(b, bError)) {
+        return false;
+    }
+    // A hard link is the same file object, which is the common case here (the mod
+    // links the model next to the executable). BY_HANDLE_FILE_INFORMATION also
+    // answers for a copy that landed on another volume: it then differs, but size
+    // and last-write time still match, so the second test covers it.
+    auto const identity = [](std::filesystem::path const& path, unsigned long long& index, unsigned long long& size) {
+        HANDLE const handle = ::CreateFileW(
+            path.c_str(),
+            FILE_READ_ATTRIBUTES,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+            nullptr,
+            OPEN_EXISTING,
+            FILE_FLAG_BACKUP_SEMANTICS,
+            nullptr
+        );
+        if (handle == INVALID_HANDLE_VALUE) {
+            return false;
+        }
+        BY_HANDLE_FILE_INFORMATION info{};
+        bool const              ok = ::GetFileInformationByHandle(handle, &info) != 0;
+        ::CloseHandle(handle);
+        if (!ok) {
+            return false;
+        }
+        index = (static_cast<unsigned long long>(info.nFileIndexHigh) << 32) | info.nFileIndexLow;
+        size  = (static_cast<unsigned long long>(info.nFileSizeHigh) << 32) | info.nFileSizeLow;
+        return true;
+    };
+    unsigned long long aIndex = 0;
+    unsigned long long aSize  = 0;
+    unsigned long long bIndex = 0;
+    unsigned long long bSize  = 0;
+    if (identity(a, aIndex, aSize) && identity(b, bIndex, bSize) && aIndex == bIndex && aSize == bSize) {
+        return true;
+    }
+    auto const aTime = std::filesystem::last_write_time(a, aError);
+    auto const bTime = std::filesystem::last_write_time(b, bError);
+    if (aError || bError) {
+        return false;
+    }
+    return aTime == bTime && aSize == bSize && aSize != 0;
+}
+
 namespace {
 // The one file name the NGX core looks for next to the executable (docs/D §6.17):
 // whatever build the user picks is materialised under this name.
@@ -146,7 +224,7 @@ bool ensureApplicationModel(
         log::write(2, "nr.error.noExeDir"_tr());
         return false;
     }
-    auto const target = std::filesystem::path(appDir) / kTargetModelName;
+    auto const target = applicationModelTarget();
 
     if (::GetFileAttributesW(target.c_str()) != INVALID_FILE_ATTRIBUTES) {
         if (!replaceExisting) {

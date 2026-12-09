@@ -1,0 +1,140 @@
+agentflow gate: 2 finding(s), 0 error(s), 0 waived
+  WARN             shader.out-of-scope      HLSL chunk kEncodeHlsl (src/neurodragon/nr/EncodeShader.h) is outside src/neurodragon/vv and is NOT compiled by this check
+  WARN             shader.out-of-scope      HLSL chunk kRcasHlsl (src/neurodragon/sr/SrSharpening.cpp) is outside src/neurodragon/vv and is NOT compiled by this check
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\Flip.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\FrameInputs.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\FrameRecorder.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\MotionDiagnostic.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\input\KeyBind.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrModel.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrFeature.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\FrameClock.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrResource.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrRecord.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\HudlessProbe.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\SwapchainProbe.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrEncode.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\Config.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\NeuroDragon.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\Streamline.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrDump.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\PairReadback.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\fg\MotionSanitize.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NgxApi.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrStamps.cpp[0m
+[0m[32;1m[  3%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\MemoryOperators.cpp[0m
+[0m[32;1m[  5%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrState.cpp[0m
+[0m[32;1m[  6%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\NrStats.cpp[0m
+[0m[32;1m[  8%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\SrBridge.cpp[0m
+[0m[32;1m[ 10%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\SrEngineControl.cpp[0m
+[0m[32;1m[ 12%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\nr\SrState.cpp[0m
+[0m[32;1m[ 13%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\PrevWorldProbe.cpp[0m
+[0m[32;1m[ 15%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\RenderProbe.cpp[0m
+[0m[32;1m[ 17%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\RuntimeOptions.cpp[0m
+[0m[32;1m[ 19%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\VvCalibrate.cpp[0m
+[0m[33;1msrc\neurodragon\nr\SrBridge.cpp(185,20): warning: unused variable 'old' [-Wunused-variable]
+  185 |     unsigned const old    = paramGetU32(params, "DLSS.Hint.Render.Preset.Quality");
+      |                    ^~~
+1 warning generated.[0m
+[0m[32;1m[ 20%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\VvInject.cpp[0m
+[0m[32;1m[ 22%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\VvProbe.cpp[0m
+[0m[33;1msrc\neurodragon\nr\SrEngineControl.cpp(69,6): warning: unused function 'storeF32' [-Wunused-function]
+   69 | void storeF32(void* base, std::size_t offset, float value) {
+      |      ^~~~~~~~
+1 warning generated.[0m
+[0m[32;1m[ 24%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\probe\VvUpscaling.cpp[0m
+[0m[32;1m[ 25%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\sr\SrSharpening.cpp[0m
+[0m[32;1m[ 27%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\sr\SrStatus.cpp[0m
+[0m[32;1m[ 29%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\GameNotice.cpp[0m
+[0m[32;1m[ 31%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\InputGuard.cpp[0m
+[0m[32;1m[ 32%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\Menu.cpp[0m
+[0m[32;1m[ 34%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\Overlay.cpp[0m
+[0m[33;1msrc\neurodragon\fg\HudlessProbe.cpp(325,16): warning: unused variable 'stats' [-Wunused-variable]
+  325 |     auto const stats = probe::vv::barrierStats();
+      |                ^~~~~
+src\neurodragon\fg\HudlessProbe.cpp(328,17): warning: unused variable 'worldList' [-Wunused-variable]
+  328 |     void* const worldList    = split && split <= listCount ? lists[split - 1] : nullptr;
+      |                 ^~~~~~~~~
+src\neurodragon\fg\HudlessProbe.cpp(329,16): warning: unused variable 'ptr' [-Wunused-variable]
+  329 |     auto const ptr = [](void const* value) {[0m
+[0m[32;1m[ 36%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\Screenshot.cpp[0m
+[0m[32;1m[ 38%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\Theme.cpp[0m
+[0m[33;1msrc\neurodragon\fg\SwapchainProbe.cpp(277,29): warning: unused parameter 'name' [-Wunused-parameter]
+  277 | bool hookTarget(char const* name, void* target, void* detour, void** original) {
+      |                             ^
+src\neurodragon\fg\SwapchainProbe.cpp(299,29): warning: unused parameter 'which' [-Wunused-parameter]
+  299 | void logFactory(char const* which, HRESULT hr, void* factory) {
+      |                             ^
+src\neurodragon\fg\SwapchainProbe.cpp(299,44): warning: unused parameter 'hr' [-Wunused-parameter]
+  299 | void logFactory(char const* which, HRESULT hr, void* factory) {[0m
+[0m[32;1m[ 39%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\ui\Widgets.cpp[0m
+[0m[32;1m[ 41%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\utils\Gpu.cpp[0m
+[0m[33;1msrc\neurodragon\fg\FrameInputs.cpp(1050,10): warning: variable 'backBufferIndex' set but not used [-Wunused-but-set-variable]
+ 1050 |     UINT backBufferIndex = 0;
+      |          ^
+1 warning generated.[0m
+[0m[32;1m[ 43%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\utils\GpuName.cpp[0m
+[0m[32;1m[ 44%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\utils\Utils.cpp[0m
+[0m[33;1msrc\neurodragon\nr\NrFeature.cpp(474,16): warning: unused variable 'stamps' [-Wunused-variable]
+  474 |     bool const stamps = ensureStamps(device);
+      |                ^~~~~~
+src\neurodragon\nr\NrFeature.cpp(552,16): warning: unused variable 'sessionClaimed' [-Wunused-variable]
+  552 |     bool const sessionClaimed = false;
+      |                ^~~~~~~~~~~~~~
+2 warnings generated.[0m
+[0m[32;1m[ 46%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\vv\VvDlssSr.cpp[0m
+[0m[32;1m[ 48%]:[0m [36;1m<NeuroDragon>[0m cache compiling.release src\neurodragon\vv\VvSr.cpp[0m
+[0m[33;1msrc\neurodragon\fg\Streamline.cpp(103,29): warning: unused parameter 'type' [-Wunused-parameter]
+  103 | void logMessage(sl::LogType type, char const* msg) {
+      |                             ^
+src\neurodragon\fg\Streamline.cpp(103,47): warning: unused parameter 'msg' [-Wunused-parameter]
+  103 | void logMessage(sl::LogType type, char const* msg) {
+      |                                               ^
+src\neurodragon\fg\Streamline.cpp(318,16): warning: unused variable 'loadResult' [-Wunused-variable]
+  318 |     sl::Result loadResult = g.isLoaded(sl::kFeatureDLSS_G, loaded);[0m
+[0m[33;1msrc\neurodragon\probe\PrevWorldProbe.cpp(516,28): warning: unused parameter 'self' [-Wunused-parameter]
+  516 | void noteBuild(void const* self, void const* views) {
+      |                            ^
+src\neurodragon\probe\PrevWorldProbe.cpp(516,46): warning: unused parameter 'views' [-Wunused-parameter]
+  516 | void noteBuild(void const* self, void const* views) {
+      |                                              ^
+src\neurodragon\probe\PrevWorldProbe.cpp(525,30): warning: unused parameter 'camera' [-Wunused-parameter]
+  525 | void noteDeclare(void const* camera) {[0m
+[0m[33;1msrc\neurodragon\ui\InputGuard.cpp(59,1): warning: unused variable '_AutoHookCount' [-Wunused-variable]
+   59 | LL_TYPE_INSTANCE_HOOK(
+      | ^~~~~~~~~~~~~~~~~~~~~~
+   60 |     GuardMouseHook,
+      |     ~~~~~~~~~~~~~~~
+   61 |     ll::memory::HookPriority::Highest,
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   62 |     MouseDevice,[0m
+[0m[33;1msrc\neurodragon\probe\VvProbe.cpp(1582,14): warning: variable 'x' set but not used [-Wunused-but-set-variable]
+ 1582 |     unsigned x = 0, y = 0, width = 0, height = 0;
+      |              ^
+src\neurodragon\probe\VvProbe.cpp(1582,21): warning: variable 'y' set but not used [-Wunused-but-set-variable]
+ 1582 |     unsigned x = 0, y = 0, width = 0, height = 0;
+      |                     ^
+src\neurodragon\probe\VvProbe.cpp(1717,16): warning: unused variable 'submits' [-Wunused-variable]
+ 1717 |     auto const submits = gSubmits.load(std::memory_order_relaxed);[0m
+[0m[33;1msrc\neurodragon\ui\Overlay.cpp(1783,35): warning: unused parameter 'which' [-Wunused-parameter]
+ 1783 | void logResizeRequest(char const* which, IDXGISwapChain* swapChain, UINT count, UINT width, UINT height,
+      |                                   ^
+src\neurodragon\ui\Overlay.cpp(1783,74): warning: unused parameter 'count' [-Wunused-parameter]
+ 1783 | void logResizeRequest(char const* which, IDXGISwapChain* swapChain, UINT count, UINT width, UINT height,
+      |                                                                          ^
+src\neurodragon\ui\Overlay.cpp(1783,86): warning: unused parameter 'width' [-Wunused-parameter]
+ 1783 | void logResizeRequest(char const* which, IDXGISwapChain* swapChain, UINT count, UINT width, UINT height,[0m
+Running prelink...
+[Prelink]: Generating bedrock_runtime_api.lib...
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\l\levilamina\26.51.7\8f1f8259ffe64d71918ea56d11f57a4a\lib\LeviLamina.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\f\fmt\11.2.0\ee1902dd7cff4195a287949f80dbce70\lib\fmt.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\l\leveldb\1.23\2532d000dc9d47cbb618c80ba0e6d806\lib\leveldb.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\s\snappy\1.2.2\b3244272357b4994abb43dc0aa939d28\lib\snappy.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\s\symbolprovider\v1.3.0\8ef9d781a7854895b90a561f7f9be0ea\lib\SymbolProvider.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\i\imgui\v1.91.9\6a6d0e79ad884c1cbb84817ecca3057d\lib\imgui.lib
+[Prelink]: Processing archive: C:\Users\Eragon\AppData\Local\.xmake\packages\m\minhook\v1.3.4\8d05c08468c74988ab277784c71fd71a\lib\minhook.lib
+[Prelink]: Done.
+[0m[32;1m[ 88%]:[0m [36;1m<NeuroDragon>[0m [36;1mlinking.release NeuroDragon.dll[0m
+[0m[1;32m[mod Packer]: [0mlang/ (2 files)[0m
+[0m[1;32m[mod Packer]: [0mmod already generated to D:\Documents\NeuroDragon\main\bin\NeuroDragon[0m
+[0m[32;1m[100%]:[0m [32;1mbuild ok, spent 45.078s[0m

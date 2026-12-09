@@ -1,0 +1,96 @@
+# agentflow smoke nr-model-auto on EXP-0288
+# started 2026-12-09T14:30:41.280+08:00  verdict=PASS elapsed=34s
+# tree 38c304bf686c5d5b  head f2860774
+# dll a56f9290ad81fff9
+# profile D:\Documents\NeuroDragon\main\scripts\agentflow\smoke\nr-model-auto.json
+# requires=['\\[nr\\] gpu: count=\\d+ desc="NVIDIA[^"]*" series=50 pci=', '\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline signature=unchecked replaced=\\d target=', '安装游戏内面板：完成']
+# missing=[]  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01\logs\latest.log offset 24808516 -> 24820757
+[2026-12-09 14:30:52.771 IFO][LeviLamina]                                                                       
+[2026-12-09 14:30:52.772 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-09 14:30:52.772 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-09 14:30:52.772 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-09 14:30:52.772 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-09 14:30:52.772 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-09 14:30:52.772 IFO][LeviLamina]                                                                       
+[2026-12-09 14:30:52.772 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-09 14:30:52.772 IFO][LeviLamina]                                                                       
+[2026-12-09 14:30:52.772 IFO][LeviLamina]                                                                       
+[2026-12-09 14:30:52.772 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-09 14:30:52.772 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-09 14:30:52.784 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-09 14:30:52.784 IFO][LeviLamina] 正在加载模组……
+[2026-12-09 14:30:52.785 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-09 14:30:53.073 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-09 14:30:53.079 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-09 14:30:53.079 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-09 14:30:53.079 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-09 14:30:53.079 IFO][LeviLamina] 正在加载 OreUIGuard v0.0.0
+[2026-12-09 14:30:53.085 IFO][LeviLamina] OreUIGuard 已加载
+[2026-12-09 14:30:53.085 IFO][LeviLamina] 已加载 2 个模组
+[2026-12-09 14:30:55.620 WRN][Server] <LVL|1277034496> Migration started
+[2026-12-09 14:30:55.623 WRN][Server] <LVL|1277034496> Migration completed in 0.002000 seconds
+[2026-12-09 14:30:58.017 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-09 14:31:01.103 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-09 14:31:01.103 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-09 14:31:01.103 IFO][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-12-09 14:31:01.608 IFO][NeuroDragon] [fg] streamline: SL proxy chain hooked
+[2026-12-09 14:31:03.479 WRN][Server] <LVL|1277034496> Time played notifier not required for 'zh_CN'
+[2026-12-09 14:31:03.494 IFO][LeviLamina] 正在启用模组……
+[2026-12-09 14:31:03.494 IFO][LeviLamina] 正在启用 NeuroDragon v0.2.0
+[2026-12-09 14:31:03.494 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-09 14:31:03.495 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-12-09 14:31:03.495 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-09 14:31:03.495 WRN][NeuroDragon] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:03.783 IFO][NeuroDragon] [sr] DLSS runtime: E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll (58956912 bytes)
+[2026-12-09 14:31:03.784 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-09 14:31:04.356 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-09 14:31:04.357 WRN][NeuroDragon] [vv] D3D12CreateDevice not hooked; render targets stay unresolved
+[2026-12-09 14:31:04.459 IFO][NeuroDragon] overlay: install already in progress; waiting
+[2026-12-09 14:31:04.692 IFO][NeuroDragon] 安装游戏内面板：完成，用时 908 ms
+[2026-12-09 14:31:04.692 IFO][LeviLamina] 正在启用 OreUIGuard v0.0.0
+[2026-12-09 14:31:04.828 IFO][LeviLamina] 已在 1.3 秒内启用 2 个模组
+[2026-12-09 14:31:04.841 WRN][OreUIGuard] Suspicious resource pack (hbui + content.zipe): ".\Minecraft Bedrock\minecraftpe\packcache\resource\CycqGnvMda4="
+[2026-12-09 14:31:04.841 WRN][OreUIGuard] Resource pack scan finished, 1 suspicious pack(s) found
+[2026-12-09 14:31:04.843 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-09 14:31:04.844 WRN][NeuroDragon] [fg] inputs: frame=2 token=2 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:04.845 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+[2026-12-09 14:31:05.076 IFO][NeuroDragon] [sr] ctx call #1 engine=000001456465E040 ctx=00000145587AE780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.366 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-09 14:31:05.366 WRN][NeuroDragon] [vv] inject: arg10 writer not found yet (split=0/47); TAAU runs this frame
+[2026-12-09 14:31:05.366 WRN][NeuroDragon] [vv] inject skipped (1): no arg10 writer in this submission; TAAU restored
+[2026-12-09 14:31:05.370 WRN][NeuroDragon] [fg] inputs: frame=3 token=3 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:05.374 IFO][NeuroDragon] [sr] ctx call #2 engine=000001456465E040 ctx=000001455792DDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.554 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-09 14:31:05.554 WRN][NeuroDragon] [vv] inject skipped (2): recording the injected work failed
+[2026-12-09 14:31:05.558 IFO][NeuroDragon] [sr] ctx call #3 engine=000001456465E040 ctx=00000145587AE780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.559 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-09 14:31:05.559 WRN][NeuroDragon] [vv] inject skipped (3): recording the injected work failed
+[2026-12-09 14:31:05.573 IFO][NeuroDragon] [sr] ctx call #4 engine=000001456465E040 ctx=000001455792DDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.574 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x147eb2a1ed0 target=handle
+[2026-12-09 14:31:05.574 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-09 14:31:05.588 IFO][NeuroDragon] [sr] ctx call #5 engine=000001456465E040 ctx=00000145587AE780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.594 IFO][NeuroDragon] [sr] ctx call #6 engine=000001456465E040 ctx=000001455792DDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.602 IFO][NeuroDragon] [sr] ctx call #7 engine=000001456465E040 ctx=00000145587AE780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.610 IFO][NeuroDragon] [sr] ctx call #8 engine=000001456465E040 ctx=000001455792DDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.615 IFO][NeuroDragon] [sr] ctx call #9 engine=000001456465E040 ctx=00000145587AE780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.620 IFO][NeuroDragon] [sr] ctx call #10 engine=000001456465E040 ctx=000001455792DDC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-09 14:31:05.940 IFO][NeuroDragon] [fg] state: frame=30 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-09 14:31:05.965 WRN][Server] <LVL|1277034496> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-09 14:31:05.965 WRN][Server] <LVL|1277034496> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-09 14:31:06.685 WRN][Server] <LVL|1277034496> Connecting to websocket at: wss://signaling-tm-eastasia.franchise.minecraft-services.net/ws/v1.0/messaging/connect
+[2026-12-09 14:31:08.872 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-09 14:31:08.872 WRN][NeuroDragon] [fg] inputs: frame=600 token=600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:08.883 IFO][NeuroDragon] [vv] heartbeat: 600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-09 14:31:08.883 IFO][NeuroDragon] [vv] frame time: avg=6.74 ms min=3.04 max=525.91 long=3 over 599 presents
+[2026-12-09 14:31:11.878 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-09 14:31:11.878 WRN][NeuroDragon] [fg] inputs: frame=1200 token=1200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:11.888 IFO][NeuroDragon] [vv] heartbeat: 1200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-09 14:31:11.888 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.06 max=7.93 long=0 over 600 presents
+[2026-12-09 14:31:14.421 IFO][NeuroDragon] [fg] clock: rendered=199.5 ms=5.01 output=199.5 generating=0
+[2026-12-09 14:31:14.831 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-09 14:31:14.935 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-09 14:31:14.935 WRN][NeuroDragon] [fg] inputs: frame=1800 token=1800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-09 14:31:14.935 IFO][NeuroDragon] [fg] state: frame=1800 state=waiting reason=no-world requested=1 req=4 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-09 14:31:14.944 IFO][NeuroDragon] [vv] heartbeat: 1800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-09 14:31:14.944 IFO][NeuroDragon] [vv] frame time: avg=5.09 ms min=3.34 max=7.97 long=0 over 600 presents

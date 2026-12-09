@@ -1,0 +1,493 @@
+#include "neurodragon/nr/D3D12Bridge.h"
+
+#include "neurodragon/Config.h"
+#include "neurodragon/Log.h"
+#include "neurodragon/nr/NrLog.h"
+#include "neurodragon/utils/Gpu.h"
+#include "neurodragon/utils/Utils.h"
+
+#include "ll/api/i18n/I18n.h"
+#include "ll/api/mod/NativeMod.h"
+
+#include <Windows.h>
+
+#include <atomic>
+#include <cstring>
+#include <filesystem>
+#include <string>
+#include <system_error>
+#include <vector>
+
+// Minimal Authenticode check. wintrust.h supplies the two structures and the WTD_*
+// constants; WinVerifyTrust itself is called through a pointer so the mod does not
+// link a library it would otherwise never import.
+#include <wintrust.h>
+
+using ll::i18n_literals::operator""_tr;
+
+namespace neurodragon::nr {
+namespace {
+
+// The one file name the NGX core loads the model from (docs/specs/nr.md 2.3).
+constexpr char const*    kCanonicalName  = "nvngx_dlssnr.dll";
+constexpr wchar_t const* kCanonicalNameW = L"nvngx_dlssnr.dll";
+
+// 310.8-class builds ("nvngx_dlssnr_310.8.dll", "..._310.8_int8.dll", "..._int8.dll").
+// They are never preferred over the mainline: every obtainable NR build - including
+// NVIDIA's own signed 310.8 - declares the same GPU arch floor, so a swap cannot make
+// 20/30/40 work (docs/specs/nr.md "RTX 模型选择"). One is only used when the mod
+// folder holds no mainline at all.
+constexpr char const* kLegacyPrefix = "nvngx_dlssnr_310.8";
+
+// {00AAC56B-CD44-11d0-8CC2-00C04FC295EE}, WINTRUST_ACTION_GENERIC_VERIFY_V2.
+// Spelled out so the mod does not reference the extern GUID (that would pull in
+// wintrust.lib).
+GUID const kGenericVerify = {0x00AAC56B, 0xCD44, 0x11d0, {0x8C, 0xC2, 0x00, 0xC0, 0x4F, 0xC2, 0x95, 0xEE}};
+
+// Panel-facing strings are copied here once and read for the rest of the session.
+// Plain buffers, no locking: each is written once - at load(), or on the render
+// thread before the create it belongs to - and a torn read would only ever show a
+// shorter name for one frame. The atomics order the scalars against the strings.
+constexpr std::size_t kNameCapacity = 128;
+
+// What the NGX core requires of a model file, measured 2026-12-09 on four builds
+// (docs/specs/nr.md "RTX 模型选择"):
+//   1. Authenticode - nvLoadSignedLibraryW() must accept the file. TheosRP's 310.8 and
+//      ShortFuse's 310.8 both fail here; NVIDIA's own 310.8 and 310.9.16 pass.
+//   2. Snippet metadata - "Snippet expects at least GPU arch 0x1B0" on EVERY NR build
+//      tried, so 0x190 cards (RTX 20/30/40) are refused no matter which model is used.
+// Only gate 1 is checkable from here, and only for diagnostics: the model the core
+// loads is reported, not replaced.
+enum class Signature {
+    Unchecked, // not looked at yet (load() must not load the module this needs)
+    Valid,     // WinVerifyTrust accepted it
+    Invalid,   // modified or unsigned: the core refuses it before the arch gate
+    Unknown,   // wintrust missing or the file vanished; nothing to conclude
+};
+
+char const* signatureName(Signature value) {
+    switch (value) {
+    case Signature::Valid:
+        return "valid";
+    case Signature::Invalid:
+        return "invalid";
+    case Signature::Unknown:
+        return "unknown";
+    default:
+        return "unchecked";
+    }
+}
+
+struct State {
+    std::atomic<int>  gpuSeries{0};
+    std::atomic<int>  reason{kModelAutoMissing};
+    std::atomic<int>  signature{int(Signature::Unchecked)};
+    std::atomic<bool> autoPicked{true};
+    std::atomic<bool> renderKnown{false};
+    std::atomic<bool> renderNvidia{true};
+    std::atomic<int>  renderSeries{0};
+    // The gate report runs once per process, before the first NR create.
+    std::atomic<bool> gateReported{false};
+    char              gpuDescription[kNameCapacity]{};
+    char              renderDescription[kNameCapacity]{};
+    char              modelFile[kNameCapacity]{};
+};
+
+State gState;
+
+void copyName(char (&target)[kNameCapacity], std::string const& text) {
+    std::size_t const length = text.size() < kNameCapacity - 1 ? text.size() : kNameCapacity - 1;
+    std::memcpy(target, text.data(), length);
+    target[length] = '\0';
+}
+
+std::filesystem::path utf8Path(std::string const& text) {
+    // std::filesystem::u8path is deprecated in C++20; the names here are UTF-8 by
+    // construction (they come from listNrModelFiles()).
+    return std::filesystem::path(std::u8string(reinterpret_cast<char8_t const*>(text.data()), text.size()));
+}
+
+bool isLegacyBuild(std::string const& name) {
+    return name.rfind(kLegacyPrefix, 0) == 0 || name == "nvngx_dlssnr_int8.dll";
+}
+
+std::string pickLegacyBuild(std::vector<std::string> const& files) {
+    std::string best;
+    for (auto const& name : files) {
+        if (!isLegacyBuild(name)) {
+            continue;
+        }
+        if (name == "nvngx_dlssnr_310.8.dll") {
+            return name;
+        }
+        if (best.empty() || name < best) {
+            best = name;
+        }
+    }
+    return best;
+}
+
+bool existsInModDir(std::filesystem::path const& directory, std::string const& name) {
+    if (name.empty()) {
+        return false;
+    }
+    std::error_code error;
+    return std::filesystem::exists(directory / utf8Path(name), error);
+}
+
+// WinVerifyTrust over the file's Authenticode signature. Called from the NR create
+// path only: wintrust.dll may not be loaded yet, and loading a module from the mod's
+// load() deadlocks the client (EXP-0122/0123). By then the engine has loaded
+// everything the render path needs, and NGX loads the model from the same call stack.
+Signature signatureOf(std::filesystem::path const& path) {
+    std::error_code error;
+    if (!std::filesystem::exists(path, error)) {
+        return Signature::Unknown;
+    }
+
+    HMODULE const module = ::LoadLibraryW(L"wintrust.dll");
+    if (!module) {
+        return Signature::Unknown;
+    }
+    using WinVerifyTrustFn = LONG(WINAPI*)(HWND, GUID*, void*);
+    auto const verify      = reinterpret_cast<WinVerifyTrustFn>(::GetProcAddress(module, "WinVerifyTrust"));
+    if (!verify) {
+        return Signature::Unknown;
+    }
+
+    std::wstring const name = path.wstring();
+
+    WINTRUST_FILE_INFO file{};
+    file.cbStruct      = sizeof(file);
+    file.pcwszFilePath = name.c_str();
+
+    WINTRUST_DATA data{};
+    data.cbStruct            = sizeof(data);
+    data.dwUIChoice          = WTD_UI_NONE;
+    data.fdwRevocationChecks = WTD_REVOKE_NONE; // offline: never go to the network
+    data.dwUnionChoice       = WTD_CHOICE_FILE;
+    data.pFile               = &file;
+    data.dwStateAction       = WTD_STATEACTION_VERIFY;
+    data.dwProvFlags         = WTD_CACHE_ONLY_URL_RETRIEVAL | WTD_REVOCATION_CHECK_NONE;
+
+    GUID       policy = kGenericVerify;
+    LONG const status = verify(nullptr, &policy, &data);
+    data.dwStateAction = WTD_STATEACTION_CLOSE;
+    verify(nullptr, &policy, &data);
+
+    if (status == ERROR_SUCCESS) {
+        return Signature::Valid;
+    }
+    nrLog(1, "[nr] model: WinVerifyTrust 0x%08X on \"%s\"", static_cast<unsigned>(status), utils::toUtf8(name).c_str());
+    return Signature::Invalid;
+}
+
+// What load() decided; also what the start-up log line prints.
+struct Choice {
+    std::string source; // file in the mod folder; "" = nothing to materialise
+    int         reason = kModelAutoMissing;
+    bool        automatic = true;
+    bool        replace = false;
+};
+
+Choice choose(std::filesystem::path const& modDir, int series, std::vector<std::string> const& files) {
+    Choice choice;
+    choice.automatic = true;
+
+    auto const& configured = config::get().nr.modelFile;
+    if (!configured.empty()) {
+        if (existsInModDir(modDir, configured)) {
+            choice.source    = configured;
+            choice.reason    = kModelManual;
+            choice.automatic = false;
+            choice.replace   = true; // a manual pick wins over the materialised copy
+            return choice;
+        }
+        // A stale pick must not stop the mod from loading: say so and fall through
+        // to the automatic choice, which is what an empty pick would have done.
+        log::write(1, "nr.warn.modelPickMissing"_tr(configured));
+    }
+
+    std::string const legacy     = pickLegacyBuild(files);
+    bool const        canonical  = existsInModDir(modDir, kCanonicalName);
+    bool const        legacyCard = series >= 20 && series < 50;
+
+    if (canonical) {
+        choice.source = kCanonicalName;
+        choice.reason = (series > 0 && series < 20) ? kModelTooOld : kModelAutoMainline;
+        return choice;
+    }
+
+    // No mainline in the mod folder: a 310.8-class build is the only candidate. On
+    // 20/30/40 it cannot help (it declares the same 0x1B0 floor as the mainline), so
+    // nothing is placed and the panel says so instead of churning 165 MB.
+    if (!legacy.empty()) {
+        if (legacyCard) {
+            choice.reason = kModelLegacyUnused;
+            return choice;
+        }
+        choice.source = legacy;
+        choice.reason = (series > 0 && series < 20) ? kModelTooOld : kModelAutoFallback;
+        return choice;
+    }
+
+    choice.reason = legacyCard ? kModelAutoNoLegacy : kModelAutoMissing;
+    return choice;
+}
+
+char const* reasonName(int reason) {
+    switch (reason) {
+    case kModelAutoNoLegacy:
+        return "no-legacy-build";
+    case kModelAutoMainline:
+        return "mainline";
+    case kModelAutoMissing:
+        return "missing";
+    case kModelManual:
+        return "manual";
+    case kModelTooOld:
+        return "too-old";
+    case kModelExeDir:
+        return "exe-dir";
+    case kModelAutoFallback:
+        return "legacy-fallback";
+    case kModelLegacyUnused:
+        return "legacy-unusable";
+    default:
+        return "unknown";
+    }
+}
+
+// Places 'choice.source' next to the executable. A different build in place is
+// replaced: the mod folder is the player's statement of what should run, and the
+// alternative - a stale 266 MB copy that silently wins - is how a "why is it still
+// broken" report starts. An identical file is left alone (sameFileContent), so a
+// restart does not delete and re-link 266 MB for nothing.
+bool materialise(Choice& choice, std::filesystem::path const& modDir) {
+    auto const mod = ll::mod::NativeMod::current();
+    if (!mod) {
+        nrLog(2, "[nr] model: no mod instance, cannot place the model");
+        return false;
+    }
+    if (choice.source.empty()) {
+        // Nothing usable in the mod folder: keep whatever is next to the executable
+        // (the player may have put a build there by hand) and let the create-time gate
+        // report what it thinks of it.
+        bool const ok = utils::ensureApplicationModel(*mod, std::filesystem::path(kCanonicalNameW), false);
+        if (ok) {
+            choice.reason = kModelExeDir;
+            copyName(gState.modelFile, "nvngx_dlssnr.dll (exe directory)");
+        }
+        return ok;
+    }
+
+    std::filesystem::path const source = modDir / utf8Path(choice.source);
+    std::filesystem::path const target = utils::applicationModelTarget();
+    choice.replace                     = !utils::sameFileContent(target, source);
+
+    bool const ok = utils::ensureApplicationModel(*mod, utf8Path(choice.source), choice.replace);
+    if (ok) {
+        copyName(gState.modelFile, choice.source);
+    }
+    return ok;
+}
+
+// Shared tail of both decisions: remember, log. 'series' is the generation the
+// decision was made for (the render adapter's, once it is known), not the start-up
+// guess - on a multi-GPU machine those two differ and the line is read as evidence.
+void publish(Choice const& choice, int series, bool ok, Signature signature, char const* tag) {
+    gState.reason.store(choice.reason);
+    gState.signature.store(int(signature));
+    gState.autoPicked.store(choice.automatic);
+
+    nrLog(
+        ok ? 0 : 1,
+        "[nr] model: %s mode=%s series=%d pick=%s reason=%s signature=%s replaced=%d target=\"%s\"",
+        tag,
+        choice.automatic ? "auto" : "manual",
+        series,
+        choice.source.empty() ? "<none>" : choice.source.c_str(),
+        reasonName(choice.reason),
+        signatureName(signature),
+        choice.replace ? 1 : 0,
+        utils::toUtf8(utils::applicationModelTarget().wstring()).c_str()
+    );
+}
+
+} // namespace
+
+bool modelProvision() {
+    auto const adapters = utils::nvidiaAdapters();
+    int const  series   = adapters.empty() ? 0 : adapters.front().series;
+    gState.gpuSeries.store(series);
+
+    if (adapters.empty()) {
+        copyName(gState.gpuDescription, "");
+        nrLog(1, "[nr] gpu: count=0 no NVIDIA display adapter; NR needs an RTX card (SR and FG follow the runtime)");
+    } else {
+        utils::GpuAdapter const& best = adapters.front();
+        copyName(gState.gpuDescription, best.description);
+        // Release-visible on purpose: a report from another machine is judged from
+        // this line alone when NR misbehaves there.
+        nrLog(
+            0,
+            "[nr] gpu: count=%zu desc=\"%s\" series=%d pci=%s",
+            adapters.size(),
+            best.description.c_str(),
+            series,
+            best.deviceId.c_str()
+        );
+        for (std::size_t i = 1; i < adapters.size(); ++i) {
+            NR_DEBUG("[nr] gpu[%zu]: desc=\"%s\" series=%d", i, adapters[i].description.c_str(), adapters[i].series);
+        }
+    }
+
+    auto const mod = ll::mod::NativeMod::current();
+    if (!mod) {
+        nrLog(2, "[nr] model: no mod instance");
+        return false;
+    }
+    std::error_code             error;
+    std::filesystem::path const modDir    = std::filesystem::absolute(mod->getModDir(), error);
+    std::filesystem::path const directory = error ? mod->getModDir() : modDir;
+
+    auto const files = utils::listNrModelFiles();
+
+    Choice     choice = choose(directory, series, files);
+    bool const ok     = materialise(choice, directory);
+    // After materialise(): it can still turn "no source" into exe-dir.
+    publish(choice, series, ok, Signature::Unchecked, "load");
+
+    // The hard limit, stated once in release instead of leaving the player with a bare
+    // 0xBAD0000B: every obtainable NR build declares GPU arch 0x1B0 (Blackwell), and
+    // 20/30/40 series report 0x190 (docs/specs/nr.md "RTX 模型选择").
+    if (series >= 20 && series < 50) {
+        nrLog(
+            1,
+            "[nr] model: NR is Blackwell-only: every NR snippet tested declares GPU architecture 0x1B0, "
+            "a %d series card reports 0x190, and changing the model file cannot move that floor",
+            series
+        );
+        log::write(1, "nr.warn.nrNeedsBlackwell"_tr(series));
+    } else if (ok && choice.reason == kModelTooOld) {
+        log::write(1, "nr.warn.gpuTooOld"_tr());
+    } else if (choice.reason == kModelLegacyUnused) {
+        log::write(1, "nr.warn.legacyModelUnusable"_tr(pickLegacyBuild(files)));
+    }
+    return ok;
+}
+
+void modelPrepareForCreate() {
+    if (gState.gateReported.exchange(true, std::memory_order_acq_rel)) {
+        return; // once per process
+    }
+    std::filesystem::path const target = utils::applicationModelTarget();
+    Signature const             signature = signatureOf(target);
+    gState.signature.store(int(signature));
+
+    std::string const name = utils::toUtf8(target.filename().wstring());
+    nrLog(0, "[nr] model: core gate 1: file=\"%s\" signature=%s", name.c_str(), signatureName(signature));
+    if (signature == Signature::Invalid) {
+        // Worth a player-facing line: this is the one gate a hand-placed build trips
+        // over without any visible error of its own.
+        log::write(1, "nr.warn.modelSignatureRejected"_tr(name));
+    }
+}
+
+void modelNoteRenderAdapter(unsigned vendorId, unsigned deviceId, std::string const& description) {
+    int const  series  = utils::seriesFromDescription(description);
+    bool const nvidia  = vendorId == 0x10DE;
+    int const  chosen  = gState.gpuSeries.load(std::memory_order_relaxed);
+    bool const matches = nvidia && (series == 0 || chosen == 0 || series == chosen);
+
+    copyName(gState.renderDescription, description);
+    gState.renderSeries.store(series, std::memory_order_relaxed);
+    gState.renderNvidia.store(nvidia, std::memory_order_relaxed);
+    gState.renderKnown.store(true, std::memory_order_relaxed);
+
+    nrLog(
+        0,
+        "[nr] render adapter: desc=\"%s\" vendor=0x%04X device=0x%04X series=%d chosenSeries=%d matches=%d",
+        description.c_str(),
+        vendorId & 0xFFFFu,
+        deviceId & 0xFFFFu,
+        series,
+        chosen,
+        matches ? 1 : 0
+    );
+    if (!nvidia || matches) {
+        // Non-NVIDIA: NGX has no NR for it and the create below reports the real code.
+        return;
+    }
+
+    // The start-up guess named a different generation than the card that really
+    // renders (multi-GPU machines, renamed adapters). Re-run the decision for it while
+    // the core has not loaded a model - a file swap under a loaded DLL changes the
+    // disk, not the process.
+    if (::GetModuleHandleW(kCanonicalNameW) != nullptr) {
+        nrLog(
+            1,
+            "[nr] model: render adapter is series %d but series %d was chosen and the model is already "
+            "loaded; restart after placing the right build (this run keeps the loaded one)",
+            series,
+            chosen
+        );
+        return;
+    }
+
+    auto const mod = ll::mod::NativeMod::current();
+    if (!mod) {
+        return;
+    }
+    std::error_code             error;
+    std::filesystem::path const modDir    = std::filesystem::absolute(mod->getModDir(), error);
+    std::filesystem::path const directory = error ? mod->getModDir() : modDir;
+
+    auto const files  = utils::listNrModelFiles();
+    Choice     choice = choose(directory, series, files);
+    bool const ok     = materialise(choice, directory);
+    publish(choice, series, ok, Signature::Unchecked, "re-picked");
+}
+
+void modelNoteCreateFailure(unsigned code) {
+    // 0xBAD0000B = unable to initialize the feature. With both gates known, the line
+    // below names the right one instead of leaving a bare code in the report.
+    if (code != 0xBAD0000Bu) {
+        return;
+    }
+    int const series = gState.renderKnown.load(std::memory_order_relaxed)
+                           ? gState.renderSeries.load(std::memory_order_relaxed)
+                           : gState.gpuSeries.load(std::memory_order_relaxed);
+    auto const signature = Signature(gState.signature.load(std::memory_order_relaxed));
+    char const* gate     = "unknown (see %TEMP%\\nvngx.log)";
+    if (signature == Signature::Invalid) {
+        gate = "authenticode (the core refused the model file)";
+    } else if (series >= 20 && series < 50) {
+        gate = "gpu-arch (snippet declares 0x1B0; this card is below it)";
+    }
+    nrLog(
+        2,
+        "[nr] model: CreateFeature(0x12)=0x%08X after the model gate; series=%d signature=%s verdict=%s",
+        code,
+        series,
+        signatureName(signature),
+        gate
+    );
+}
+
+NrModelInfo modelInfo() {
+    NrModelInfo info;
+    info.gpuDescription    = gState.gpuDescription;
+    info.gpuSeries         = gState.gpuSeries.load(std::memory_order_relaxed);
+    info.autoPicked        = gState.autoPicked.load(std::memory_order_relaxed);
+    info.modelFile         = gState.modelFile;
+    info.reason            = gState.reason.load(std::memory_order_relaxed);
+    info.signature         = gState.signature.load(std::memory_order_relaxed);
+    info.renderKnown       = gState.renderKnown.load(std::memory_order_relaxed);
+    info.renderNvidia      = gState.renderNvidia.load(std::memory_order_relaxed);
+    info.renderDescription = gState.renderDescription;
+    info.renderSeries      = gState.renderSeries.load(std::memory_order_relaxed);
+    return info;
+}
+
+} // namespace neurodragon::nr

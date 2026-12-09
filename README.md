@@ -10,7 +10,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 |---|---|
 | 游戏 | Minecraft Bedrock **1.26.51**（1.26.5101.0） |
 | 加载器 | LeviLamina **client** `26.51.*` |
-| 显卡 | NVIDIA RTX（DLSS 超分：20 系起即可；NR 只在 RTX 50 系实测） |
+| 显卡 | NVIDIA RTX（DLSS 超分：20 系起即可；NR 按显卡代数自动选模型，50 系已实测，20/30/40 系待实机） |
 | 驱动 | NR 需要 **≥ 616.56**；DLSS 超分只要驱动带 NGX 核心 |
 | 系统 | Windows 10 / 11 x64 |
 
@@ -47,8 +47,14 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    └── lang/
    ```
 
-3. **放入 NR 模型**：把 `nvngx_dlssnr.dll`（NVIDIA DLSS Neural Rendering 运行时，约 266 MB）
-   放进 `mods/NeuroDragon/`。模型不随模组发布，需要自己准备。
+3. **放入 NR 模型**：原版 `nvngx_dlssnr.dll`（310.9.16，约 266 MB）放进 `mods/NeuroDragon/`，
+   模组会把它硬链接/复制成 exe 同目录的 `nvngx_dlssnr.dll`（不随模组发布，需要自己准备）。
+
+   **NR 只在 RTX 50 系（Blackwell）上能创建，换模型救不了旧卡**：NGX core 要求模型声明的架构下限
+   ≤ 本卡。四份构建实测（原厂 310.8、原厂 310.9.16、TheosRP 310.8、ShortFuse 310.8）：**能过签名的
+   两份都声明 `0x1B0`（Blackwell）**，20/30/40 系（`0x190`）一律被拒（`0xBAD0000B`）；另外两份改了
+   签名，core 在签名这一关就拒收。原始日志见
+   [NR 模型选型](docs/specs/nr.md#nr-rtx-models)。SR 与帧生成不受影响。
 4. **放入 DLSS 超分载荷**：把 `nvngx_dlss.dll`（DLSS-SR 运行时，约 55–59 MB）放在**游戏根目录**
    （`Minecraft.Windows.exe` 同级）——NGX 从应用目录取它。NGX 核心 `_nvngx.dll` 由 NVIDIA 驱动
    提供，模组依次从驱动目录（`DriverStore\FileRepository\nv*.inf_amd64_*`，多个命中取最新一份）、
@@ -61,7 +67,8 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 6. 启动游戏。模组会在加载时把模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
    跨卷则复制）。若游戏目录不可写，日志会打印目标路径，手动复制即可。
 
-> 模型文件名**必须是 `nvngx_dlssnr.dll`**——NGX 核心按这个名字找它，带版本号的名字会被拒绝。
+> 落到游戏目录时文件名**必须是 `nvngx_dlssnr.dll`**——NGX 核心按这个名字找它，带版本号的名字会被拒绝。
+> 模组目录里的 310.8 构建要用上面的 `nvngx_dlssnr_310.8.dll` 命名，模组会按显卡把它复制/硬链接成这个名字。
 
 ## 使用
 
@@ -100,9 +107,14 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **垂直同步要运行时先报告支持**：`DLSSGState::bIsVsyncSupportAvailable` 为假时，生成的帧固定
   以非同步呈现，面板把开关变灰、原因写在标签后的「!」上；游戏自己请求的间隔是 0 时，即使「垂直同步」
   开着，呈现仍是非同步——实际转发结果记在日志 `[fg] vsync` 里，面板不再单列一行读回。
-- **NR 模型选择**：RTX 20/30/40 系的兼容方案采用 TheosRP Standard 的 310.8，无需 `.trpk`；这三代均待 Bedrock 实机验证。
-  RTX 50 系采用 310.9.16，已在 RTX 5070 Laptop 实测。当前版本可手动选模型，按显卡自动选择尚未实现。见 [NR 模型选型与验证](docs/specs/nr.md#nr-rtx-models)。
-- 只在 **RTX 5070 Laptop + 1.26.5101.0 + LeviLamina 26.51** 上实测；其他组合未验证。
+- **NR 只在 RTX 50 系（Blackwell）上能创建**：NGX core 对模型有两道闸门——Authenticode 签名，
+  和 snippet 元数据里的架构下限。四份构建实测：能过签名的（原厂 310.8 与 310.9.16）**都声明 `0x1B0`**，
+  20/30/40 系（`0x190`）过不了架构关；改了签名的变体过不了签名关。所以模组**不再按显卡代数换模型**——
+  放了 310.8 也不会替换，只在日志里说明原因（`reason=legacy-unusable`）。第一次创建 NR 时它会用
+  `WinVerifyTrust` 检查已就位模型的签名并写进日志，这就是「core 为什么拒它」的答案。
+  面板「神经渲染 → 使用的模型」第一项是「自动」，选具体文件则固定用它。
+- 只在 **RTX 5070 Laptop + 1.26.5101.0 + LeviLamina 26.51** 上实测；其他显卡与组合未验证。
+  在别的机器上跑完把 `logs/latest.log` 发回即可判定，见 `scripts/analysis/nr-old-card-check.py`。
 
 ## 从源码构建
 

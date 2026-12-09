@@ -1,0 +1,6 @@
+3108-selfcheck.utf8.log          said_signature=True  said_arch=False snippet_arch=-      -> GATE-1 signature         OK
+                                 modified 310.8: 8270B350... HashMismatch
+310916-selfcheck.utf8.log        said_signature=False said_arch=True  snippet_arch=0x1B0  -> GATE-2 arch (0x1B0)      OK
+                                 signed 310.9.16 on 0x190 card
+
+2/2 cases matched

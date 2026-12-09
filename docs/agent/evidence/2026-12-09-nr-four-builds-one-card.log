@@ -1,0 +1,59 @@
+Four NR model builds, one card (RTX 5070 Laptop, NGX arch 0x1B0), one tool.
+Each run is a fresh directory holding only NeuroDragon-selfcheck.exe, a stub Minecraft.Windows.exe
+and the build renamed to nvngx_dlssnr.dll - the name and the place the NGX core loads it from.
+Only the NGXValidateSnippetMetaData block for nvngx_dlssnr.dll itself is quoted below (other
+features - dlss, dlssg, dlssd - are validated in the same session and are not part of this question).
+
+===== NVIDIA 原厂 310.8（FileVersion 310,8,0,0, CL 38718415）
+  file  : nvngx_dlssnr.dll  165840496 bytes  sha256=e16bcf15e16e13f527491cdf7845b2fe6521a738d8f7c9c721866a8496e1fc8e
+  签名（core 第一关） valid
+  core CreateFeature(0x12)             ret=0x00000001 handle=00000221B65F5580
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1491] Validating snippet D:\Documents\NeuroDragon\_local\scratch\nr3108-of\./nvngx_dlssnr.dll
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1493] NGX CORE API version : 0x15, Snippet requires at least : 0x13
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x1B0
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1509] Driver support flags : 0xF(SEAMLESS_OTA|LINUX_EXTENDED_DRIVER_VERSIONS|API_SPECIFIC_POPULATE_PARAMS|REQUIRE_CMSID), Snippet required flags : 0x0()
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 615.0
+  | [2026-12-09 15:01:53] [NGXValidateSnippetMetaData:1562] Snippet version : 310.8.0, Embedded app Id : E658703 (0)
+  第一关 签名：valid
+  第二关 架构：NR snippet 需要 0x1B0，本机 0x1B0 → 通过（相等）
+  PASS  CreateFeature(0x12)=0x1：这台机器能建 NR feature
+
+===== ShortFuse 版 310.8（FileVersion 310.8.SF.0）
+  file  : nvngx_dlssnr.dll  165830144 bytes  sha256=6eb209e764f39872625debd6abaf45e2bb6322f6f270f781f70c059ae30b3927
+  签名（core 第一关） INVALID (0x800B0100) - the file was modified after signing
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+  第一关 签名：INVALID (0x800B0100) - the file was modified after signing
+  第二关 架构：NR snippet 需要 ?，本机 0x1B0 → 未判定
+  FAIL  CreateFeature(0x12)=0xBAD0000B 停在第一关：模型的 Authenticode 签名。
+
+===== TheosRP Standard 310.8（一直在用的那份，被改过签名）
+  file  : nvngx_dlssnr.dll  165840496 bytes  sha256=8270b350cd82de5ce89806872cdd6b6a9249b80836b91bbeb3573470744cc206
+  签名（core 第一关） INVALID (0x80096010) - the file was modified after signing
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+  第一关 签名：INVALID (0x80096010) - the file was modified after signing
+  第二关 架构：NR snippet 需要 ?，本机 0x1B0 → 未判定
+  FAIL  CreateFeature(0x12)=0xBAD0000B 停在第一关：模型的 Authenticode 签名。
+
+===== NVIDIA 原厂 310.9.16（当前发布用）
+  file  : nvngx_dlssnr_310.9.16.dll  266424944 bytes  sha256=2bc19bc09a7b89dd44f73e2ac0108fcc586e2154bdd0830f242f4f040e28789f
+  签名（core 第一关） valid
+  core CreateFeature(0x12)             ret=0x00000001 handle=000001561C5054E0
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1491] Validating snippet D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3109-local\./nvngx_dlssnr.dll
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1493] NGX CORE API version : 0x15, Snippet requires at least : 0x13
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x1B0
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1509] Driver support flags : 0xF(SEAMLESS_OTA|LINUX_EXTENDED_DRIVER_VERSIONS|API_SPECIFIC_POPULATE_PARAMS|REQUIRE_CMSID), Snippet required flags : 0x0()
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 615.0
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1562] Snippet version : 310.9.16, Embedded app Id : E658703 (0)
+  第一关 签名：valid
+  第二关 架构：NR snippet 需要 0x1B0，本机 0x1B0 → 通过（相等）
+  PASS  CreateFeature(0x12)=0x1：这台机器能建 NR feature
+
+Reading:
+  * both genuine NVIDIA builds pass both gates on a 0x1B0 card and do create the feature;
+  * the genuine 310.8 declares "Snippet expects at least : 0x1B0" - the same Blackwell floor as
+    310.9.16 - so a stock 310.8 cannot rescue a 0x190 card either;
+  * TheosRP Standard 310.8 is HashMismatch (patched after signing): gate 1, on any card;
+  * ShortFuse 310.8 is NotSigned (TRUST_E_NOSIGNATURE) and its version string does not even parse:
+    gate 1 as well.
+  => 20/30/40 series cannot get the feature from any obtainable build. Passing gate 2 needs the
+     snippet metadata changed, which breaks gate 1; only patching the NGX core itself would help.

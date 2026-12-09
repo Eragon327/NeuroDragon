@@ -7,6 +7,7 @@
 
 #include <filesystem>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace neurodragon::utils {
@@ -26,7 +27,21 @@ ll::io::Logger& logger();
 
 std::wstring applicationDirectory();
 
+// UTF-8 form of a wide string (file names, DXGI adapter descriptions). Invalid
+// sequences become '?': every use is a log line or a panel row, never a path we
+// then reopen.
+std::string toUtf8(std::wstring_view text);
+
 std::string fileSizeText(std::filesystem::path const& path);
+
+// The path the NGX core reads the NR model from: the executable's own directory
+// under the one name the core accepts (nvngx_dlssnr.dll).
+std::filesystem::path applicationModelTarget();
+
+// Same bytes, as far as 266 MB allow without hashing: the same file object (a hard
+// link shares it) or the same size and last-write time (CopyFileW preserves both).
+// Used to skip a pointless delete+link every start.
+bool sameFileContent(std::filesystem::path const& a, std::filesystem::path const& b);
 
 // Materialises the NR model next to the game executable under the name the NGX core
 // looks for (`nvngx_dlssnr.dll`). 'sourceName' is the file in the mod directory (the

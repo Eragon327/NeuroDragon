@@ -55,20 +55,76 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 
 <a id="nr-rtx-models"></a>
 
-**RTX 模型选择（2026-12-08 决定）**
+**RTX 模型选择（2026-12-09 定案：NR 只能在 Blackwell 上创建，换模型救不了旧卡）**
 
-| Bedrock 渲染显卡 | NR 默认模型（设计） | Bedrock 验证状态 |
+NGX core 对模型文件做两道闸门，两道都由 core 自己的日志写出（`%TEMP%\nvngx.log`；`NgxProbe` 与
+`NeuroDragon-selfcheck` 走同一条路径）：
+
+| 闸门 | NGX 日志行（原文） | 判据 |
 |---|---|---|
-| RTX 20 / 30 / 40 系 | TheosRP Standard 的 310.8（`Nexus3108`，FP8/FP16） | 三代均待实机验证 |
-| RTX 50 系 | 原版 310.9.16 | RTX 5070 Laptop 已实测 |
+| 1. Authenticode 签名 | `nvLoadSignedLibraryW() failed on snippet '…/nvngx_dlssnr.dll' …` | 文件必须带**完整**的 NVIDIA 签名；签名后被改过（`HashMismatch`）或没有签名（`TRUST_E_NOSIGNATURE`）一律拒收，在任何卡上都一样 |
+| 2. snippet 元数据的架构下限 | `GPU architecture : 0x190, Snippet expects at least : 0x1B0` → `snippet is using newer GPU arch 1B0 > 190` → `disqualified` | 模型声明的最低架构 ≤ 本卡架构。`0x1B0` = Blackwell（50 系），`0x190` = Ada（40 系） |
 
-依据为 TheosRP 0.7.8（`08de2d8`）的 `src/FrameGen/NeuralRuntimeFiles.h` 和 `package/README.md`。其 Standard 版在 RTX 20/30/40 上选择 310.8；Universal 版才为这些卡的 310.9.16 安装兼容内核。上表只规定 NR 模型，SR 和 FG 各自按原有条件判断能力。
+四份构建、一块 0x1B0 卡（RTX 5070 Laptop）、同一个自检工具（原始输出见
+`docs/agent/evidence/2026-12-09-nr-four-builds-one-card.log`）：
 
-当前版本支持手动选模型，按渲染显卡自动选择尚待实现。验证旧卡时：
+| 构建 | 大小 / SHA-256 前 8 | 签名 | `Snippet expects at least` | `CreateFeature(0x12)` |
+|---|---|---|---|---|
+| 原厂 310.9.16（CL 39025366） | 266,424,944 / `2BC19BC0` | `valid` | **`0x1B0`** | `0x1` |
+| 原厂 310.8（CL 38718415） | 165,840,496 / `E16BCF15` | `valid` | **`0x1B0`** | `0x1` |
+| TheosRP Standard 310.8 | 165,840,496 / `8270B350` | `HashMismatch` | 未读到（闸门 1 就退出） | `0xBAD0000B` |
+| ShortFuse 310.8（`310.8.SF.0`） | 165,830,144 / `6EB209E7` | `NotSigned`（且版本串解析失败） | 未读到 | `0xBAD0000B` |
 
-1. 取 TheosRP Standard 的 `nvngx_dlssnr.dll`（165,840,496 字节，SHA-256 `8270B350CD82DE5CE89806872CDD6B6A9249B80836B91BBEB3573470744CC206`）。另一个 `nvngx_dlssnr_int8.dll` 也标 310.8，按哈希区分。
-2. 在测试实例的 `mods/NeuroDragon/` 下将该文件命名为 `nvngx_dlssnr_310.8.dll`，在 NR 面板选中并保存，重启游戏。核对游戏 exe 旁 `nvngx_dlssnr.dll` 的哈希与上一步一致。
-3. 每代单独记录 GPU、驱动和渲染尺寸。固定场景，使用「放大前」对比 NR 开关，检查 core 创建 feature `0x12` 成功、连续帧求值成功、输出随场景更新且无黑帧，并记录开关前后的像素差异与 GPU 耗时。
+两条结论，都是**已确认**（原始日志）：
+
+1. **架构下限与版本无关**：原厂 310.8 与 310.9.16 都声明 `0x1B0`。20/30/40 系（`0x190`）换哪一份都过不了
+   闸门 2——这条下限写在签名覆盖的元数据里，改了它签名就废。
+2. **旧卡没有可用构建**：能过闸门 1 的构建都过不了闸门 2，能过闸门 2 的改法会破坏闸门 1。要绕过去只能改
+   NGX core 本身（TheosRP 走的显然是这条路），不在本项目范围内。
+
+**已证伪**：「20/30/40 系用 310.8 就能开」（2026-12-08 的判断，当时依据只有 TheosRP 的打包规则）。
+`EXP-0283`、`EXP-0289` 两条实验分别用旧卡原始日志与本机四构建复核，均为 fail。
+
+**怎么选**（`nr/NrModel.cpp`）：模型**不再按显卡代数选择**——没有任何构建值得按代数换。
+
+- `load()` 只放模组目录里的 `nvngx_dlssnr.dll`（原厂模型）。面板手选（`nr.modelFile`）仍然优先且总是替换。
+- 只有模组目录里**完全没有原版**时，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）；替不替换只看
+  「与已就位文件是否同一份」（`sameFileContent`），不会每次启动删一次 266 MB。
+- 20/30/40 系即便放了 310.8 也不替换，`reason=legacy-unusable`，面板与日志说明原因（不白写 165 MB）。
+- 显卡用 `EnumDisplayDevicesW` 枚举（不用 DXGI、不读注册表：load 里加载模块曾死锁，EXP-0122/0123），
+  代数由 `utils::seriesFromDescription` 从适配器名得出（`RTX 5090`→50，`RTX 4070 SUPER`→40，
+  `RTX A4000`→30，`GTX`→10，其余→0；24 个名字的纯函数测试在 `_local/scratch/2026-12-09-nr-series/`）。
+- 第一次创建 NR 时用 `WinVerifyTrust` 检查**已就位**模型的签名并写进日志（`reason=… signature=…`），
+  不再替换任何文件：这一步只用来说明「core 为什么拒它」。校验必须在 create 路径做，因为 `load()` 不能加载
+  模块（同 EXP-0122/0123）。
+- 第一次创建时还会用 device 自己的 adapter 复核显卡（`[nr] render adapter:`），多 GPU 机器上按实际显卡重算。
+
+**日志固定行**（release 构建也有；别的机器测完只发 `latest.log` 就能判）：
+
+```
+[nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&...
+[nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="...\nvngx_dlssnr.dll"
+[nr] render adapter: desc="NVIDIA GeForce RTX 5070 Laptop GPU" vendor=0x10DE device=0x2D58 series=50 chosenSeries=50 matches=1
+[nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=valid            ← 首次创建 NR 时
+[nr] model: CreateFeature(0x12)=0xBAD0000B after the model gate; series=40 signature=valid verdict=gpu-arch (snippet declares 0x1B0; this card is below it)
+```
+
+`reason`：`mainline`（原版）、`legacy-fallback`（没有原版，用 310.8 类构建顶）、`legacy-unusable`（旧卡，有 310.8
+但不替换）、`no-legacy-build`（旧卡，模组目录里没有构建）、`manual`（面板选的）、`missing`、`exe-dir`、`too-old`。
+`signature`：`unchecked`（load 阶段没验）/ `valid` / `invalid` / `unknown`。
+
+**在别的机器上验证**（判据全在日志，不需要人眼）：
+
+1. 首选自检工具（`_local/tools/selfcheck/`，不进 git）：`NeuroDragon-selfcheck.exe` 放进游戏根目录
+   （或 `mods/NeuroDragon/`）直接跑，不用进世界。它打印 `[6c]`（两道闸门的机械化判定）与 `[7]`（结论），
+   并把 core 自己的 `NGXValidateSnippetMetaData` 原文留在日志里。
+2. 游戏内：`mods/NeuroDragon/` 放原厂 `nvngx_dlssnr.dll`，启动 → 进世界 → 面板「神经渲染」启用 → 应用
+   → 停 30 秒 → 退出。把 `logs/latest.log` 发回跑：
+   ```
+   python scripts/analysis/nr-old-card-check.py latest.log --expect-series 40
+   ```
+   退出码 0 = 已创建；1 = 没建成（脚本指出停在哪道闸门）；2 = 没跑到创建，需要补一次。
+3. 记录：GPU 名称、代数、模型文件、`signature`、`reason`、驱动版本、`CreateFeature(0x12)` 返回码。
 
 ### 2.2 必须自己提供的
 
@@ -114,7 +170,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 包内带 `mods\NeuroDragon\nvngx_dlssnr.dll`（或 `nr.modelFile` 选中的文件），`load()` 时按
 **硬链接 → 复制 → 明示日志** 落到 `Minecraft.Windows.exe` 同级：
 
-1. 目标已存在且未显式选模型时保留原文件。显式选中有效模型时尝试替换目标；若删除失败则告警并沿用已有文件；
+1. 目标已存在时按选型结果决定：自动选型只在选中的构建与已就位文件**不是同一份**（同一个硬链接对象，或 size + last-write 相同）时才替换——这是换显卡代数后新模型能生效的唯一途径；显式选中有效模型时总是替换；删除失败则告警并沿用已有文件；
 2. `CreateHardLinkW`（同卷零拷贝，普通权限即可）；
 3. 失败 → `CopyFileW`；
 4. 再失败 → 打印"游戏目录不可写：请把 `<源>` 复制到 `<目标>`"，NR 报不可用，**不崩**。

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 
 // Isolated D3D12 knowledge for the probe: the engine hands us "resource"
 // pointers taken from NGX parameters, and we must prove what they are without
@@ -522,5 +523,66 @@ void srReportEvaluation(int result);
 // probe's start gate, the VvProbe warning and the panel all read this flag.
 [[nodiscard]] bool modelAvailable();
 void markModelUnavailable();
+
+// ---------------------------------------------------------------------------
+// NR model selection (docs/specs/nr.md, "RTX 模型选择")
+//
+// The NGX core loads the NR model from the file next to the executable and applies
+// two gates to it (measured on four builds, 2026-12-09, docs/specs/nr.md "RTX 模型
+// 选择"):
+//   1. Authenticode, nvLoadSignedLibraryW(). NVIDIA's own 310.8 and 310.9.16 pass;
+//      TheosRP's (patched) and ShortFuse's (unsigned) 310.8 fail.
+//   2. Snippet metadata: "expects at least GPU arch 0x1B0" - on EVERY build tried,
+//      310.8 and 310.9.16 alike. 0x190 cards (RTX 20/30/40) are therefore refused
+//      whatever model is placed; swapping files cannot move that floor.
+// So the model is never chosen by GPU generation: the mainline (or the panel's pick)
+// is placed, and the first NR creation only *reports* the gate-1 verdict of what the
+// core is about to load. Gate 1 needs a module load, which load() must not do
+// (EXP-0122/0123).
+// ---------------------------------------------------------------------------
+enum ModelReason : int {
+    kModelAutoNoLegacy   = 1, // auto: 20-40 card, no compatible build in the mod folder
+    kModelAutoMainline   = 2, // auto: 50 series / unknown generation, canonical build
+    kModelAutoMissing    = 3, // auto: no model in the mod folder
+    kModelManual         = 4, // the panel's pick
+    kModelTooOld         = 5, // older than RTX 20: NR cannot run
+    kModelExeDir         = 6, // no source in the mod folder; the exe-directory copy is used
+    kModelAutoFallback   = 7, // auto: no mainline build at all, a 310.8-class one stands in
+    kModelLegacyUnused   = 8, // auto: 20-40 card, a 310.8-class build is there but cannot help
+};
+
+struct NrModelInfo {
+    std::string gpuDescription;            // best NVIDIA adapter seen at start-up
+    int         gpuSeries    = 0;          // 0 unknown, 10 older than RTX 20, else 20/30/40/50
+    bool        autoPicked   = true;
+    std::string modelFile;                 // build in use (file name), "" = none
+    int         reason       = kModelAutoMissing;
+    int         signature    = 0;          // 0 unchecked, 1 valid, 2 invalid, 3 unknown
+    bool        renderKnown  = false;      // the device's own adapter has been read
+    bool        renderNvidia = true;
+    std::string renderDescription;         // what actually renders, once known
+    int         renderSeries = 0;
+};
+
+[[nodiscard]] NrModelInfo modelInfo();
+
+// Chooses the NR model build for this machine and materialises it next to the
+// executable. Called from load(); false has the same meaning as
+// modelAvailable() == false.
+bool modelProvision();
+
+// Called once from the first NR creation with the device's own adapter: logs the
+// adapter that really renders and, when the start-up guess was a different
+// generation, re-picks the model while the core has not loaded one yet.
+void modelNoteRenderAdapter(unsigned vendorId, unsigned deviceId, std::string const& description);
+
+// Gate 1, once per process, from the first NR creation and before the core is asked
+// to load the model: checks the Authenticode signature of the file in place and
+// reports it (release-visible). Diagnostics only - the file is not replaced.
+void modelPrepareForCreate();
+
+// Names the gate behind a failed CreateFeature(0x12) instead of leaving a bare
+// 0xBAD0000B in the report.
+void modelNoteCreateFailure(unsigned code);
 
 } // namespace neurodragon::nr

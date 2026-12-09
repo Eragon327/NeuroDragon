@@ -946,6 +946,40 @@ void drawLiveColumn(Live const& live) {
 
 // Settings columns ----------------------------------------------------------
 
+// RTX generation of the card, for the panel row. The number comes from the adapter
+// name (utils::seriesFromDescription) - the model choice it drives is logged with
+// the same number, so a report and a panel row never disagree.
+// Report text for the model file's Authenticode verdict (nr::modelInfo().signature).
+char const* signatureText(int signature) {
+    switch (signature) {
+    case 1:
+        return "valid";
+    case 2:
+        return "invalid";
+    case 3:
+        return "unknown";
+    default:
+        return "unchecked";
+    }
+}
+
+std::string seriesName(int series) {
+    switch (series) {
+    case 20:
+        return "ui.neural.series20"_tr();
+    case 30:
+        return "ui.neural.series30"_tr();
+    case 40:
+        return "ui.neural.series40"_tr();
+    case 50:
+        return "ui.neural.series50"_tr();
+    case 10:
+        return "ui.neural.seriesOlder"_tr();
+    default:
+        return "ui.neural.seriesUnknown"_tr();
+    }
+}
+
 void drawTabNeural() {
     gDraft.replace = 6;
 
@@ -956,6 +990,43 @@ void drawTabNeural() {
     // however the toggles below are set. Say that here instead of letting the section
     // look functional until it silently stays "configured, never created".
     if (gDraft.enabled && !nr::modelAvailable()) widgets::hint("ui.neural.modelUnavailableHint"_tr().c_str());
+
+    // Which card renders and which model build NGX will load. Read-only: the choice
+    // is made from the adapter (docs/specs/nr.md "RTX 模型选择"), the dropdown below
+    // is the manual override.
+    widgets::sectionHeader("ui.neural.hardware"_tr().c_str());
+    {
+        auto const        model  = nr::modelInfo();
+        std::string const gpu    = !model.renderDescription.empty() ? model.renderDescription : model.gpuDescription;
+        int const         series = model.renderKnown ? model.renderSeries : model.gpuSeries;
+        if (gpu.empty()) {
+            widgets::statRow("ui.neural.gpu"_tr().c_str(), "ui.neural.gpuNone"_tr().c_str(), kTextDim);
+        } else {
+            std::string const text = "ui.neural.gpuSeries"_tr(gpu, seriesName(series));
+            widgets::statRow("ui.neural.gpu"_tr().c_str(), text.c_str());
+        }
+        std::string modelText;
+        if (model.modelFile.empty()) {
+            modelText = "ui.neural.modelNone"_tr();
+        } else {
+            modelText = model.modelFile;
+            modelText += model.autoPicked ? "ui.neural.modelAutoSuffix"_tr() : "ui.neural.modelManualSuffix"_tr();
+        }
+        widgets::statRow(
+            "ui.neural.modelNow"_tr().c_str(),
+            modelText.c_str(),
+            model.modelFile.empty() ? kTextDim : 0
+        );
+        if (model.reason == nr::kModelAutoNoLegacy) widgets::hint("ui.neural.modelNoLegacyHint"_tr().c_str());
+        if (model.reason == nr::kModelLegacyUnused) widgets::hint("ui.neural.modelLegacyUnusableHint"_tr().c_str());
+        // The hard limit, stated wherever the card is below it (docs/specs/nr.md
+        // "RTX 模型选择"): no model we can ship gets past the core's arch gate here.
+        if (series >= 20 && series < 50) widgets::hint("ui.neural.modelBlackwellHint"_tr().c_str());
+        if (model.renderKnown && model.gpuSeries != 0 && model.renderSeries != 0
+            && model.renderSeries != model.gpuSeries) {
+            widgets::hint("ui.neural.modelMismatchHint"_tr().c_str());
+        }
+    }
 
     if (!gDraft.enabled) ImGui::BeginDisabled();
     widgets::sectionHeader("ui.neural.placementSection"_tr().c_str());
@@ -1533,13 +1604,23 @@ void drawTabDiagnostics(Live const& live) {
     if (menuButton("ui.diag.copyReport"_tr().c_str())) {
         auto const clock = fg::clock::stats();
         auto const& panel = live.fgPanel;
-        char readback[512]{};
+        char readback[896]{};
+        // The GPU lines are the ones a report from another machine is judged by
+        // (docs/specs/nr.md "RTX 模型选择"), so they belong in the summary. The
+        // signature verdict says whether the core's first gate accepted the file.
+        auto const model = nr::modelInfo();
+        std::string const gpu = !model.renderDescription.empty() ? model.renderDescription : model.gpuDescription;
+        int const series = model.renderKnown ? model.renderSeries : model.gpuSeries;
         std::snprintf(readback, sizeof(readback),
             "NeuroDragon\nSR=%s  NR=%s\nRender=%ux%u  Output=%ux%u\n"
+            "GPU=%s  series=%d  NR model=%s  (%s, signature=%s)\n"
             "FG=%s  reason=%s  requested=%u  presented=%u  max=%u  Reflex=%u\n"
             "Rendered FPS=%.1f  Output FPS=%.1f  Frame time=%.2f ms\nMotion test=%u  Sanitize=%u",
             backendName(live).c_str(), stageName(live.nr).c_str(),
             live.backend.renderWidth, live.backend.renderHeight, live.backend.displayWidth, live.backend.displayHeight,
+            gpu.empty() ? "none" : gpu.c_str(), series,
+            model.modelFile.empty() ? "none" : model.modelFile.c_str(), model.autoPicked ? "auto" : "manual",
+            signatureText(model.signature),
             fg::inputs::stateToken(panel.state), panel.reason, panel.requested ? panel.requestedMultiplier : 0u,
             panel.dlssg.presented, panel.dlssg.maxMultiplier, unsigned(panel.dlssg.reflex),
             clock.renderedFps, clock.outputFps, clock.renderedMs,

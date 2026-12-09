@@ -11,6 +11,10 @@
 
 #include "neurodragon/Macro.h"
 
+// After Macro.h: this header pulls LeviLamina through ll::mod::NativeMod, and the
+// engine headers must not see <d3d12.h> first (docs/decisions/0004 §2).
+#include "neurodragon/utils/Utils.h"
+
 #include "ll/api/i18n/I18n.h"
 
 #include <Windows.h>
@@ -181,6 +185,25 @@ IDXGIAdapter1* findAdapter(ID3D12Device* device) {
     factory->Release();
     FreeLibrary(dxgi);
     return chosen;
+}
+
+// The start-up model choice came from EnumDisplayDevicesW, because load() must not
+// load DXGI (EXP-0122/0123). This is the one place where the answer is
+// authoritative: the device's own adapter. nr::modelNoteRenderAdapter() logs it and,
+// while the core has not loaded a model yet, re-picks the build for it.
+void noteRenderAdapter(ID3D12Device* device) {
+    IDXGIAdapter1* adapter = findAdapter(device);
+    if (!adapter) {
+        nrLog(1, "[nr] render adapter: the device LUID is not in the DXGI adapter list");
+        return;
+    }
+    DXGI_ADAPTER_DESC1 desc{};
+    if (SUCCEEDED(adapter->GetDesc1(&desc))) {
+        modelNoteRenderAdapter(desc.VendorId, desc.DeviceId, utils::toUtf8(desc.Description));
+    } else {
+        nrLog(1, "[nr] render adapter: GetDesc1 failed");
+    }
+    adapter->Release();
 }
 
 
@@ -358,6 +381,15 @@ bool nrCreate(
         createStage.markFailed();
         return false;
     }
+
+    // Which adapter really renders decides whether the model placed at load() is the
+    // right generation (docs/specs/nr.md "RTX 模型选择"). One-shot, before the core
+    // is asked for the feature.
+    noteRenderAdapter(device);
+    // Gate 1 of the core's model check needs a module (wintrust), which load() must
+    // not load (EXP-0122/0123). Here the loader is free and the core has not opened
+    // the model yet, so this is the last chance to put an accepted build in place.
+    modelPrepareForCreate();
 
     // Two extents exist (docs/N). The *domain* is what NR processes: the engine's
     // render size before upscaling (the scene subrect inside Color) or the engine
@@ -728,6 +760,7 @@ bool nrCreate(
             }
         }
     }
+    modelNoteCreateFailure(static_cast<unsigned>(gNr.lastError));
     neurodragon::log::write(
         2,
         "nr.error.createFailed"_tr(

@@ -1,0 +1,72 @@
+== ok50.log: exit=0 want=0 OK
+   # log   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\checker\ok50.log
+   # gpu   "NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS
+   # model load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0
+   #       target=E:\inst\nvngx_dlssnr.dll
+   # gate  file="nvngx_dlssnr.dll" signature=valid
+   # note  nvngx_dlssnr.dll 签名有效，剩下的是架构这一关
+   # render adapter "NVIDIA GeForce RTX 5070 Laptop GPU" series=50 chosenSeries=50 matches=1
+   # create ok：NR 功能已创建
+   
+   
+   结论：NR 在这台机器上创建成功，两道闸门都过了。
+   记录这些字段进账本：GPU 名称 / 代数 / 模型文件 / signature / reason / 驱动版本 / 渲染与输出尺寸 / NR 毫秒。
+
+== gate1-signature-40.log: exit=1 want=1 OK
+   # log   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\checker\gate1-signature-40.log
+   # gpu   "NVIDIA GeForce RTX 4070 SUPER" series=40 pci=PCI\VEN_10DE&DEV_2783&SUBSYS
+   # model load mode=auto series=40 pick=nvngx_dlssnr.dll reason=legacy-unusable signature=unchecked replaced=0
+   #       target=E:\inst\nvngx_dlssnr.dll
+   # gate  file="nvngx_dlssnr.dll" signature=invalid
+   # note  模组按预期保留原版模型（reason=legacy-unusable）：这张卡要的构建并不存在
+   # note  nvngx_dlssnr.dll 的签名无效（被改过或没签名），core 会在第一关拒收——与显卡无关
+   # render adapter "NVIDIA GeForce RTX 4070 SUPER" series=40 chosenSeries=40 matches=1
+   # failure CreateFeature(0x12)=0xBAD0000B series=40 signature=invalid verdict=authenticode
+   
+   FAIL  NR 没建成：停在第一关（模型签名）。这份模型被改过或没有签名，core 在签名检查就拒了——与显卡代数无关，换哪张卡都一样
+   
+   结论：这次运行不能作为证据（见上面的 FAIL）。
+
+== gate2-arch-40.log: exit=1 want=1 OK
+   # log   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\checker\gate2-arch-40.log
+   # gpu   "NVIDIA GeForce RTX 4070 SUPER" series=40 pci=PCI\VEN_10DE&DEV_2783&SUBSYS
+   # model load mode=auto series=40 pick=nvngx_dlssnr.dll reason=no-legacy-build signature=unchecked replaced=0
+   #       target=E:\inst\nvngx_dlssnr.dll
+   # gate  file="nvngx_dlssnr.dll" signature=valid
+   # note  模组按预期保留原版模型（reason=no-legacy-build）：这张卡要的构建并不存在
+   # note  nvngx_dlssnr.dll 签名有效，剩下的是架构这一关
+   # render adapter "NVIDIA GeForce RTX 4070 SUPER" series=40 chosenSeries=40 matches=1
+   # failure CreateFeature(0x12)=0xBAD0000B series=40 signature=valid verdict=gpu-arch
+   
+   FAIL  NR 没建成：停在第二关（架构）。模型声明的架构下限是 0x1B0（Blackwell），20/30/40 系达不到；原厂 310.8 也一样，换模型解决不了
+   
+   结论：这次运行不能作为证据（见上面的 FAIL）。
+
+== pending.log: exit=2 want=2 OK
+   # log   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\checker\pending.log
+   # gpu   "NVIDIA GeForce RTX 4070 SUPER" series=40 pci=PCI\VEN_10DE&DEV_2783&SUBSYS
+   # model load mode=auto series=40 pick=nvngx_dlssnr.dll reason=legacy-unusable signature=unchecked replaced=0
+   #       target=E:\inst\nvngx_dlssnr.dll
+   # note  模组按预期保留原版模型（reason=legacy-unusable）：这张卡要的构建并不存在
+   
+   WAIT  没有 [nr] render adapter: 行：这次运行没进世界或没启用 NR，只验到 load()
+   WAIT  没有创建成功的行：进世界并在面板启用 NR 后再看一次
+   
+   结论：选型与显卡行正常，但这台机器还没跑到 NR 创建；按 WAIT 补一次再判定。
+
+== legacy-fallback-50.log: exit=0 want=0 OK
+   # log   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\checker\legacy-fallback-50.log
+   # gpu   "NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS
+   # model load mode=auto series=50 pick=nvngx_dlssnr_310.8.dll reason=legacy-fallback signature=unchecked replaced=1
+   #       target=E:\inst\nvngx_dlssnr.dll
+   # gate  file="nvngx_dlssnr_310.8.dll" signature=valid
+   # note  用的是 310.8 类构建（nvngx_dlssnr_310.8.dll）：它声明的架构下限同样是 0x1B0，旧卡过不了架构关
+   # note  nvngx_dlssnr_310.8.dll 签名有效，剩下的是架构这一关
+   # render adapter "NVIDIA GeForce RTX 5070 Laptop GPU" series=50 chosenSeries=50 matches=1
+   # create ok：NR 功能已创建
+   
+   
+   结论：NR 在这台机器上创建成功，两道闸门都过了。
+   记录这些字段进账本：GPU 名称 / 代数 / 模型文件 / signature / reason / 驱动版本 / 渲染与输出尺寸 / NR 毫秒。
+
+5/5 cases matched

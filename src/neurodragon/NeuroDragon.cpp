@@ -33,8 +33,6 @@ NeuroDragon& NeuroDragon::getInstance() {
     return instance;
 }
 
-constexpr wchar_t const* kModelFileName = L"nvngx_dlssnr.dll";
-
 bool NeuroDragon::load() {
     // Flush every info line straight to latest.log. LeviLamina's file sink buffers
     // by default (it flushes on level <= Off, i.e. never), which is the one thing a
@@ -87,24 +85,15 @@ bool NeuroDragon::load() {
     //
     // So the model travels inside the mod folder and is materialised next to the
     // executable at load time: hard link (same volume: no bytes copied, no extra
-    // disk use) -> copy -> a message that says exactly what to do by hand. Without a
-    // panel pick an existing file is left alone (whichever build the user put there
-    // wins); with a pick the picked build replaces it, so the panel switch works.
-    auto const& configured = config::get().nr.modelFile;
-    std::filesystem::path sourceName = std::filesystem::path(kModelFileName);
-    bool                  replaceExisting = false;
-    if (!configured.empty()) {
-        std::error_code error;
-        if (std::filesystem::exists(std::filesystem::path(getSelf().getModDir()) / std::filesystem::u8path(configured), error)) {
-            sourceName      = std::filesystem::u8path(configured);
-            replaceExisting = true;
-        } else {
-            // A stale pick must not stop the mod from loading: say so and use the
-            // canonical file instead.
-            log::write(1, "nr.warn.modelPickMissing"_tr(configured));
-        }
-    }
-    if (!utils::ensureApplicationModel(getSelf(), sourceName, replaceExisting)) {
+    // disk use) -> copy -> a message that says exactly what to do by hand.
+    //
+    // The NGX core applies two gates to a model build (docs/specs/nr.md "RTX 模型
+    // 选择", measured 2026-12-09): its Authenticode signature, and the GPU arch the
+    // snippet's own metadata demands (0x1B0 = Blackwell, i.e. the mainline build is
+    // 50-series only). nr::modelProvision() places the mainline here - load() must
+    // not load the module the signature gate needs (EXP-0122/0123) - logs the GPU,
+    // and the first NR creation verifies a compatible build before swapping it in.
+    if (!nr::modelProvision()) {
         // The model belongs to NR alone: DLSS SR and frame generation never load it.
         // Failing the whole mod over a missing model took those features down with it,
         // which is exactly what a player who never wanted NR must not lose. Converge

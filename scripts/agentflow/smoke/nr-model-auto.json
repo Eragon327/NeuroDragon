@@ -1,0 +1,23 @@
+{
+  "name": "nr-model-auto",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 10,
+  "why": "EXP-0290: the model is no longer picked by GPU generation - every obtainable NR build declares the same 0x1B0 GPU arch floor (EXP-0289), so a swap can only churn 165 MB. load() now places the mod folder's mainline (or the panel's pick) and the first NR create only reports its Authenticode verdict. On this RTX 50 machine the start-up lines must still identify the card and pick nvngx_dlssnr.dll for reason=mainline, without placing a legacy build or reporting a rejected model.",
+  "requires": [
+    "\\[nr\\] gpu: count=\\d+ desc=\"NVIDIA[^\"]*\" series=50 pci=",
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline signature=unchecked replaced=\\d target=",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed",
+    "\\[nr\\] model: .*reason=(missing|no-legacy-build|legacy-unusable)",
+    "缺少 NR 模型"
+  ],
+  "min_occurrences": {
+    "\\[nr\\] gpu: count=\\d+ desc=\"NVIDIA[^\"]*\" series=50 pci=": 1,
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline signature=unchecked": 1
+  }
+}

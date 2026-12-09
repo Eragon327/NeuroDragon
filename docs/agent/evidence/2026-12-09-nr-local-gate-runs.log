@@ -1,0 +1,59 @@
+Controlled A/B on this machine (RTX 5070 Laptop, 0x1B0): NeuroDragon-selfcheck.exe copied into two fresh
+directories that differ ONLY in the nvngx_dlssnr.dll next to it. Rows are verbatim from each run log.
+
+===== A: modified 310.8 (165,840,496 B, sha256 8270B350..., HashMismatch) =====
+[6] NGX 实测（无游戏、无注入、无钩子）
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+[6b] NGX 自己的日志（%TEMP%\nvngx.log 尾部；NGX 说的是为什么）
+  | [2026-12-09 14:19:44] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x160
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:44] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 470.0
+  | [2026-12-09 14:19:45] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x190
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:45] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 520.0
+  | [2026-12-09 14:19:45] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x160
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:45] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 537.2
+  | [2026-12-09 14:19:45] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local\./nvngx_dlssnr.dll' missing or corrupted - last error û����֤���������ǩ����
+  | [2026-12-09 14:19:45] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local\./nvngx_dlssnr.dll' missing or corrupted - last error û����֤���������ǩ����
+[6c] 模型的两道闸门（[3] 与 [6b] 的机械化判定）
+  第一关 签名：INVALID (0x80096010) - the file was modified after signing
+  第二关 架构：NR snippet 需要 ?，本机 0x1B0 → 未判定
+  [6b] 记录了签名拒绝：core 在第二关之前就拒了这份模型。
+[7] 结论
+  FAIL  CreateFeature(0x12)=0xBAD0000B 停在第一关：模型的 Authenticode 签名。
+        [6b] 的 nvLoadSignedLibraryW() failed 就是它：core 在签名检查就拒了这个文件，
+        根本没走到架构检查（[3] 的签名一行应为 INVALID）。这与显卡代数无关——
+        同一份文件在任何卡上都会被拒。
+        → 换一份签名 valid 的原厂构建再跑一次，才能回答下一关（架构）；
+          签名无效的构建（被改过、HashMismatch）不能作为任何结论的证据。
+
+日志：D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local\.\NeuroDragon-selfcheck.log
+把这个文件原文发回来即可（不要删改、不要只发截图）。
+
+===== B: NVIDIA mainline 310.9.16 (266,424,944 B, sha256 2BC19BC0..., valid) =====
+[6] NGX 实测（无游戏、无注入、无钩子）
+    20/30/40 系低于此值时，core 的 CreateFeature(0x12) 会被驱动拒绝，与模型带不带 sm_89 无关。
+  core CreateFeature(0x12)             ret=0x00000001 handle=000001561C5054E0
+[6b] NGX 自己的日志（%TEMP%\nvngx.log 尾部；NGX 说的是为什么）
+  | [2026-12-09 14:19:48] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x160
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:48] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 470.0
+  | [2026-12-09 14:19:49] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x190
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:49] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 520.0
+  | [2026-12-09 14:19:49] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x160
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:49] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 537.2
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1495] GPU architecture : 0x1B0, Snippet expects at least : 0x1B0
+  → 本机 GPU 架构（NGX 口径）：0x1B0  ← 与 [6] 的 minHW 比较
+  | [2026-12-09 14:19:50] [NGXValidateSnippetMetaData:1536] Driver version : 621.14, Snippet expects at least : 615.0
+[6c] 模型的两道闸门（[3] 与 [6b] 的机械化判定）
+  第一关 签名：valid
+  第二关 架构：NR snippet 需要 0x1B0，本机 0x1B0 → 通过（相等）
+[7] 结论
+  PASS  CreateFeature(0x12)=0x1：这台机器能建 NR feature
+
+日志：D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3109-local\.\NeuroDragon-selfcheck.log
+把这个文件原文发回来即可（不要删改、不要只发截图）。
+
