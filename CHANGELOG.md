@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 神经渲染（2026-12-09：40 系默认铺 310.8，走 runtime 路径）
+
+- **40 系开箱可用**：选模不再「一律不按代数换模型」——40 系（Ada）只要模组目录里有 310.8 类构建就铺到
+  游戏可执行文件旁（原版同时放着也优先 310.8），走模型 DLL 自己的 `Init_Ext`/`CreateFeature`；20/30 系
+  仍不铺（core 的两道闸门换模型解决不了），50 系与面板手选不变。日志 `reason=legacy-runtime`；替换与否只看
+  是否同一份文件（EXP-0298/EXP-0299/EXP-0300 三次实机启动，`replaced=0/1`，且 `replaced=1` 那次把已就位的
+  310.9.16 换成了 310.8）。
+- **面板与日志说清路线**：NR 页在 40 系且已铺 310.8 时写「40 系用 310.8 走 runtime 路径」，缺少时直接指名
+  要放 `nvngx_dlssnr_310.8.dll`；20/30 系的说明改成「core 的架构下限」并注明 40 系是例外。中英文键一起改，
+  字符集重生成（512 字）。
+- **TEST 构建的代数覆盖**：`NEURODRAGON_NR_SERIES=<10|20|30|40|50>` 把选模与面板用的代数置成该值（日志单独
+  一行声明、`render adapter` 行标 `(TEST override)`），用于在 50 系机器上验 40 系分支；release 构建里这段被
+  编译掉。
+- 顺手修掉超分页「DLSS 模型」下面挂着 NR 选模说明的错文案（`ui.sr.modelHint` 是从 NR 那儿复制来的）。
+
 ### 稳定性（2026-12-08：缺 NR 模型只关 NR，不再拖垮整个模组）
 
 - **模型落位失败收敛为「本次运行 NR 不可用」**：`load()` 以前在 `ensureApplicationModel()` 失败时直接

@@ -12,6 +12,7 @@
 #include <Windows.h>
 
 #include <atomic>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <string>
@@ -49,6 +50,32 @@ GUID const kGenericVerify = {0x00AAC56B, 0xCD44, 0x11d0, {0x8C, 0xC2, 0x00, 0xC0
 // thread before the create it belongs to - and a torn read would only ever show a
 // shorter name for one frame. The atomics order the scalars against the strings.
 constexpr std::size_t kNameCapacity = 128;
+
+#ifdef TEST
+// Diagnostics build only (src/neurodragon/Test.h): NEURODRAGON_NR_SERIES=40 makes the
+// model decision run as if the card were that generation, so the 40-series branch can
+// be exercised on a 50-series machine (docs/specs/nr.md "RTX 模型选择"). The real
+// reading stays in the [nr] gpu: line; the substitution gets its own line and never
+// happens silently. Unset (or unparsable) = the card's own answer.
+int forcedSeries() {
+    wchar_t text[8]{};
+    DWORD const length = ::GetEnvironmentVariableW(L"NEURODRAGON_NR_SERIES", text, 8);
+    if (length == 0 || length >= 8) {
+        return 0;
+    }
+    int const value = ::_wtoi(text);
+    switch (value) {
+    case 10:
+    case 20:
+    case 30:
+    case 40:
+    case 50:
+        return value;
+    default:
+        return 0;
+    }
+}
+#endif
 
 // What the NGX core requires of a model file, measured 2026-12-09 on four builds
 // (docs/specs/nr.md "RTX 模型选择"):
@@ -211,6 +238,18 @@ Choice choose(std::filesystem::path const& modDir, int series, std::vector<std::
     std::string const legacy     = pickLegacyBuild(files);
     bool const        canonical  = existsInModDir(modDir, kCanonicalName);
     bool const        legacyCard = series >= 20 && series < 50;
+    bool const        ada        = series == 40;
+
+    // 40 series (Ada) is the one generation where a 310.8-class build is the build that
+    // works: the core refuses every model there (0x1B0 snippet floor) and the runtime
+    // refuses the mainline, but accepts the 310.8 it was loaded from (EXP-0295/0296).
+    // It wins over the mainline on purpose - a 40-series player who dropped both files
+    // in should not have to know which one to delete.
+    if (ada && !legacy.empty()) {
+        choice.source = legacy;
+        choice.reason = kModelLegacyRuntime;
+        return choice;
+    }
 
     if (canonical) {
         choice.source = kCanonicalName;
@@ -219,8 +258,8 @@ Choice choose(std::filesystem::path const& modDir, int series, std::vector<std::
     }
 
     // No mainline in the mod folder: a 310.8-class build is the only candidate. On
-    // 20/30/40 it cannot help (it declares the same 0x1B0 floor as the mainline), so
-    // nothing is placed and the panel says so instead of churning 165 MB.
+    // 20/30 it is untested, so nothing is placed and the panel says so instead of
+    // churning 165 MB; 40 series already returned above.
     if (!legacy.empty()) {
         if (legacyCard) {
             choice.reason = kModelLegacyUnused;
@@ -253,6 +292,8 @@ char const* reasonName(int reason) {
         return "legacy-fallback";
     case kModelLegacyUnused:
         return "legacy-unusable";
+    case kModelLegacyRuntime:
+        return "legacy-runtime";
     default:
         return "unknown";
     }
@@ -318,8 +359,7 @@ void publish(Choice const& choice, int series, bool ok, Signature signature, cha
 
 bool modelProvision() {
     auto const adapters = utils::nvidiaAdapters();
-    int const  series   = adapters.empty() ? 0 : adapters.front().series;
-    gState.gpuSeries.store(series);
+    int        series   = adapters.empty() ? 0 : adapters.front().series;
 
     if (adapters.empty()) {
         copyName(gState.gpuDescription, "");
@@ -341,6 +381,18 @@ bool modelProvision() {
             NR_DEBUG("[nr] gpu[%zu]: desc=\"%s\" series=%d", i, adapters[i].description.c_str(), adapters[i].series);
         }
     }
+#ifdef TEST
+    if (int const forced = forcedSeries(); forced != 0 && forced != series) {
+        nrLog(
+            0,
+            "[nr] model: TEST series override: the gpu says %d, the model decision runs as %d (NEURODRAGON_NR_SERIES)",
+            series,
+            forced
+        );
+        series = forced;
+    }
+#endif
+    gState.gpuSeries.store(series);
 
     auto const mod = ll::mod::NativeMod::current();
     if (!mod) {
@@ -358,10 +410,30 @@ bool modelProvision() {
     // After materialise(): it can still turn "no source" into exe-dir.
     publish(choice, series, ok, Signature::Unchecked, "load");
 
-    // The hard limit, stated once in release instead of leaving the player with a bare
-    // 0xBAD0000B: every obtainable NR build declares GPU arch 0x1B0 (Blackwell), and
-    // 20/30/40 series report 0x190 (docs/specs/nr.md "RTX 模型选择").
-    if (series >= 20 && series < 50) {
+    // Say which load path this card takes, once, in release. 40 series: the runtime path
+    // with the 310.8-class build that was just placed (the core's refusal of it is
+    // expected, not an error). Below 40: the core's architecture floor, which no
+    // obtainable build moves (docs/specs/nr.md "RTX 模型选择").
+    if (series == 40) {
+        if (choice.reason == kModelLegacyRuntime) {
+            nrLog(
+                0,
+                "[nr] model: 40 series runs the runtime path with \"%s\" (the core refuses this build; the "
+                "runtime's own Init_Ext/CreateFeature create the feature)",
+                choice.source.c_str()
+            );
+            log::write(0, "nr.info.legacyRuntime"_tr(choice.source));
+        } else {
+            nrLog(
+                1,
+                "[nr] model: 40 series needs a 310.8-class build in the mod folder (pick=%s reason=%s); "
+                "without one NGX creates no NR on this card",
+                choice.source.empty() ? "<none>" : choice.source.c_str(),
+                reasonName(choice.reason)
+            );
+            log::write(1, "nr.warn.legacyRuntimeMissing"_tr());
+        }
+    } else if (series >= 20 && series < 50) {
         nrLog(
             1,
             "[nr] model: NR is Blackwell-only: every NR snippet tested declares GPU architecture 0x1B0, "
@@ -395,7 +467,16 @@ void modelPrepareForCreate() {
 }
 
 void modelNoteRenderAdapter(unsigned vendorId, unsigned deviceId, std::string const& description) {
-    int const  series  = utils::seriesFromDescription(description);
+    int const  reported = utils::seriesFromDescription(description);
+    int        series   = reported;
+#ifdef TEST
+    // The diagnostics override has to reach this line too: the panel reads the render
+    // adapter's generation, so a proxied 40-series run would otherwise show 50-series
+    // hints (NEURODRAGON_NR_SERIES, see forcedSeries()).
+    if (int const forced = forcedSeries(); forced != 0) {
+        series = forced;
+    }
+#endif
     bool const nvidia  = vendorId == 0x10DE;
     int const  chosen  = gState.gpuSeries.load(std::memory_order_relaxed);
     bool const matches = nvidia && (series == 0 || chosen == 0 || series == chosen);
@@ -407,11 +488,12 @@ void modelNoteRenderAdapter(unsigned vendorId, unsigned deviceId, std::string co
 
     nrLog(
         0,
-        "[nr] render adapter: desc=\"%s\" vendor=0x%04X device=0x%04X series=%d chosenSeries=%d matches=%d",
+        "[nr] render adapter: desc=\"%s\" vendor=0x%04X device=0x%04X series=%d%s chosenSeries=%d matches=%d",
         description.c_str(),
         vendorId & 0xFFFFu,
         deviceId & 0xFFFFu,
         series,
+        series == reported ? "" : " (TEST override)",
         chosen,
         matches ? 1 : 0
     );
@@ -460,7 +542,9 @@ void modelNoteCreateFailure(unsigned code) {
                            : gState.gpuSeries.load(std::memory_order_relaxed);
     auto const signature = Signature(gState.signature.load(std::memory_order_relaxed));
     char const* gate     = "unknown (see %TEMP%\\nvngx.log)";
-    if (signature == Signature::Invalid) {
+    if (series == 40) {
+        gate = "40 series: the runtime path refused it too (check the 310.8-class build and the NGX log)";
+    } else if (signature == Signature::Invalid) {
         gate = "authenticode (the core refused the model file)";
     } else if (series >= 20 && series < 50) {
         gate = "gpu-arch (snippet declares 0x1B0; this card is below it)";

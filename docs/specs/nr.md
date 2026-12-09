@@ -17,7 +17,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 | 项 | 值（2026-10-24） |
 |---|---|
 | 接入方式 | NGX feature **`0x12`**，runtime `nvngx_dlssnr.dll`（310.9.16，266 MB，不进安装包） |
-| 创建方式 | **core**（`_nvngx.dll`）的 `CreateFeature`；模型 DLL 自己的 `Init_Ext` 恒失败 |
+| 创建方式 | **core**（`_nvngx.dll`）的 `CreateFeature`；core 拒收时回退到模型 DLL 自己的 `Init_Ext`/`CreateFeature`（40 系走这条，见 2.1） |
 | 硬性前提 | 驱动 **≥ 616.56**（本机实测 617.42）；模型文件**必须叫 `nvngx_dlssnr.dll`** 且位于 **exe 同目录 / mod 同目录** |
 | 上屏 | 前档：改引擎参数对象的 `Color`，由引擎 DLSS 放大；后档：直接写回引擎 `Output` |
 | 默认 | `nr.enabled=false`（面板启用）、`replace=6`（TRP Ratio）、`placement=0`（放大前） |
@@ -115,8 +115,16 @@ demo（`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`，不进 git）喂 148
 同一轮修掉两个缺陷：域改为以 Color 资源尺寸为上界（此前参数对象短暂报未缩放尺寸会让
 feature 大于资源，求值恒 `0xBAD00005`）；重建节流在 `evalFailures` 增长时放行（此前求值失败
 令 `evalCount` 冻结，重建被永久挡住）。
-**仍需注意**：40 系默认仍被选模规则判成 `legacy-unusable`、不会铺 310.8（见下节，属已接受的
-`NR-OLDCARD-GATE` 判定，改它需要重开契约）。
+**2026-12-09 选模定案（40 系开箱可用）。** 40 系不再判 `legacy-unusable`：模组目录里只要有 310.8 类构建
+（哪怕同时放着原版）就铺它、`reason=legacy-runtime`，由 runtime 路径创建；20/30 系维持「不铺、不白写
+165 MB」，50 系与面板手选不变。本机（5070 Laptop，TEST 构建用 `NEURODRAGON_NR_SERIES=40` 代理）三次实机启动：
+覆盖 40 时 `[nr] model: load mode=auto series=40 pick=nvngx_dlssnr_310.8.dll reason=legacy-runtime
+replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录已就位 310.9.16，被换成 310.8，文件从
+266424944 B 变 165840496 B）；不覆盖时 `series=50 pick=nvngx_dlssnr.dll reason=mainline replaced=1`。
+证据 [EXP-0298](../agent/evidence/smoke-nr-model-40-EXP-0298.log)、
+[EXP-0300](../agent/evidence/smoke-nr-model-40-EXP-0300.log)、
+[EXP-0299](../agent/evidence/smoke-nr-model-auto-EXP-0299.log)。真实 Ada 硬件上的默认配置（`nr.modelFile`
+为空）验收见 `EXP-0297`（在 4070 SUPER 上做）。
 
 **已证伪**：「20/30/40 系用 310.8 就能开」（2026-12-08 的判断，当时依据只有 TheosRP 的打包规则）。
 `EXP-0283`、`EXP-0289` 两条实验分别用旧卡原始日志与本机四构建复核，均为 fail。**注意**：这条
@@ -125,15 +133,20 @@ feature 大于资源，求值恒 `0xBAD00005`）；重建节流在 `evalFailures
 
 **当前选模规则**（`nr/NrModel.cpp`）
 
-- `load()` 只放模组目录里的 `nvngx_dlssnr.dll`（原厂模型）。面板手选（`nr.modelFile`）仍然优先且总是替换。
-- 只有模组目录里**完全没有原版**时，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）；替不替换只看
-  「与已就位文件是否同一份」（`sameFileContent`），不会每次启动删一次 266 MB。
-- 20/30/40 系即便放了 310.8 也不替换，`reason=legacy-unusable`，面板与日志说明原因（不白写 165 MB）。
+- `load()` 按代数选：**40 系**优先 310.8 类构建（`reason=legacy-runtime`，原版同时存在也一样）；
+  **50 系/未知代数**用模组目录里的 `nvngx_dlssnr.dll`（`reason=mainline`）；**20/30 系**放了 310.8 也不铺
+  （`reason=legacy-unusable`，面板与日志说明原因；30 系走 runtime 路径是否可行尚未测过）。
+  替换与否只看「与已就位文件是否同一份」（`sameFileContent`：同一硬链接对象，或 size + last-write 相同），
+  不会每次启动删一次 165 MB/266 MB。面板手选 `nr.modelFile` 永远优先且总是替换。
+- 50 系若模组目录里**完全没有原版**，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）。
+- TEST 构建支持 `NEURODRAGON_NR_SERIES=<10|20|30|40|50>`：把模型决策与面板用的代数置成该值，日志单独一行
+  `[nr] model: TEST series override:` 声明，`[nr] render adapter:` 行标 `(TEST override)`；release 构建里这段
+  被编译掉。它只用于在 50 系机器上代理验证 40 系分支，不是玩家开关。
 - 显卡用 `EnumDisplayDevicesW` 枚举（不用 DXGI、不读注册表：load 里加载模块曾死锁，EXP-0122/0123），
   代数由 `utils::seriesFromDescription` 从适配器名得出（`RTX 5090`→50，`RTX 4070 SUPER`→40，
   `RTX A4000`→30，`GTX`→10，其余→0；24 个名字的纯函数测试在 `_local/scratch/2026-12-09-nr-series/`）。
 - 第一次创建 NR 时用 `WinVerifyTrust` 检查**已就位**模型的签名并写进日志（`reason=… signature=…`），
-  不再替换任何文件：这一步只用来说明「core 为什么拒它」。校验必须在 create 路径做，因为 `load()` 不能加载
+  这一步只用来说明「core 为什么拒它」。校验必须在 create 路径做，因为 `load()` 不能加载
   模块（同 EXP-0122/0123）。
 - 第一次创建时还会用 device 自己的 adapter 复核显卡（`[nr] render adapter:`），多 GPU 机器上按实际显卡重算。
 
@@ -142,13 +155,16 @@ feature 大于资源，求值恒 `0xBAD00005`）；重建节流在 `evalFailures
 ```
 [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&...
 [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="...\nvngx_dlssnr.dll"
+[nr] model: load mode=auto series=40 pick=nvngx_dlssnr_310.8.dll reason=legacy-runtime signature=unchecked replaced=1 target="...\nvngx_dlssnr.dll"   ← 40 系
+[nr] model: 40 series runs the runtime path with "nvngx_dlssnr_310.8.dll" (...)                                                                       ← 40 系
 [nr] render adapter: desc="NVIDIA GeForce RTX 5070 Laptop GPU" vendor=0x10DE device=0x2D58 series=50 chosenSeries=50 matches=1
 [nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=valid            ← 首次创建 NR 时
 [nr] model: CreateFeature(0x12)=0xBAD0000B after the model gate; series=40 signature=valid verdict=gpu-arch (snippet declares 0x1B0; this card is below it)
 ```
 
-`reason`：`mainline`（原版）、`legacy-fallback`（没有原版，用 310.8 类构建顶）、`legacy-unusable`（旧卡，有 310.8
-但不替换）、`no-legacy-build`（旧卡，模组目录里没有构建）、`manual`（面板选的）、`missing`、`exe-dir`、`too-old`。
+`reason`：`mainline`（原版）、`legacy-runtime`（40 系，铺了 310.8 类构建、走 runtime 路径）、`legacy-fallback`
+（50 系没有原版，用 310.8 类构建顶）、`legacy-unusable`（20/30 系，有 310.8 但不铺）、`no-legacy-build`
+（20/30 系，模组目录里没有构建）、`manual`（面板选的）、`missing`、`exe-dir`、`too-old`。
 `signature`：`unchecked`（load 阶段没验）/ `valid` / `invalid` / `unknown`。
 
 **在别的机器上验证**（判据全在日志，不需要人眼）：

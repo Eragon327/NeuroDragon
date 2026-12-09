@@ -6,15 +6,17 @@ The NGX core applies two gates to the NR model file (docs/specs/nr.md, "RTX 模�
   1. Authenticode - nvLoadSignedLibraryW() must accept the file. TheosRP's and
      ShortFuse's 310.8 both fail here (patched / unsigned), so the core refuses them
      on every card, before it ever looks at the GPU.
-  2. Snippet metadata - "Snippet expects at least GPU arch 0x1B0" on EVERY NR build
-     tried, NVIDIA's own 310.8 and 310.9.16 included. 0x190 cards (RTX 20/30/40) are
-     therefore refused whatever model is placed; swapping files cannot move the floor.
+  2. Snippet metadata - the core refuses a 0x190 card (RTX 20/30/40) for every build
+     tried, NVIDIA's own 310.8 and 310.9.16 included. 40 series only get NR through the
+     *runtime* path instead: the mod places the mod folder's 310.8-class build
+     (reason=legacy-runtime) and the model DLL's own Init_Ext/CreateFeature creates the
+     feature (EXP-0296/EXP-0297). 20/30 series have no such path yet.
 
 The mod states its own decision on stable release-visible lines, so a run on a card we
 do not own can be decided from its latest.log alone:
 
     [nr] gpu: count=1 desc="NVIDIA GeForce RTX 4070 SUPER" series=40 pci=PCI\\VEN_10DE...
-    [nr] model: load mode=auto series=40 pick=nvngx_dlssnr.dll reason=legacy-unusable signature=unchecked replaced=0 target="..."
+    [nr] model: load mode=auto series=40 pick=nvngx_dlssnr_310.8.dll reason=legacy-runtime signature=unchecked replaced=1 target="..."
     [nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=valid
     [nr] render adapter: desc="NVIDIA GeForce RTX 4070 SUPER" ... matches=1
 
@@ -107,9 +109,11 @@ def main() -> int:
         if args.expect_series and series != args.expect_series:
             failures.append(f"选型用的代数 series={series}，与这台机器的 {args.expect_series} 系不符")
         if LEGACY_PICK.match(pick):
-            print(f"# note  用的是 310.8 类构建（{pick}）：它声明的架构下限同样是 0x1B0，旧卡过不了架构关")
+            print(f"# note  用的是 310.8 类构建（{pick}）：40 系靠它走 runtime 路径；20/30 系仍过不了 core 的架构关")
+        if reason == "legacy-runtime":
+            print("# note  40 系按选模规则铺了 310.8 类构建并走 runtime 路径（core 拒它属预期）")
         if reason in ("legacy-unusable", "no-legacy-build"):
-            print(f"# note  模组按预期保留原版模型（reason={reason}）：这张卡要的构建并不存在")
+            print(f"# note  模组按预期保留原版模型（reason={reason}）：20/30 系没有可用构建")
         if gate and gate.group(2) == "invalid":
             print(f'# note  {gate.group(1)} 的签名无效（被改过或没签名），core 会在第一关拒收——与显卡无关')
         if gate and gate.group(2) == "valid":
@@ -137,7 +141,8 @@ def main() -> int:
                             "拒了——与显卡代数无关，换哪张卡都一样")
         elif gate_text.startswith("gpu-arch"):
             failures.append("NR 没建成：停在第二关（架构）。模型声明的架构下限是 0x1B0（Blackwell），"
-                            "20/30/40 系达不到；原厂 310.8 也一样，换模型解决不了")
+                            "20/30 系达不到；40 系应改走 runtime 路径（出现这一行说明 310.8 没铺上，"
+                            "或 runtime 也拒了），换模型解决不了")
         else:
             failures.append(f"NR 没建成，返回 0x{code}，模组没能归类到某个闸门：看日志里 "
                             f"CreateFeature(0x12) 那几行与驱动版本")

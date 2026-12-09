@@ -1,28 +1,28 @@
 {
-  "goal": "非 50 系显卡上 NR 的可行性定案：用原始日志证明 core 的两道模型闸门（Authenticode 签名 / snippet 架构下限），模组不再按代数替换模型、只在创建时报告判定，并把显卡、模型、签名与结论写进面板与日志；实机验证交给别的机器",
+  "goal": "40 系（Ada，0x190）开箱可用：默认选模在 40 系上把模组目录里的 310.8 自动铺到游戏根并走 runtime 路径建成 NR，面板与日志写明这一点；20/30 系维持 core 两道闸门的既有判定（不铺），50 系与面板手选行为不变，实机证据入账",
   "criteria": [
     {
       "kind": "stage",
       "stage": 1,
-      "id": "NR-OLDCARD-CODE",
-      "text": "选型与诊断落地：release 与 TEST 两种构建均通过、flow verify 通过；日志固定行 [nr] gpu: / [nr] model: / [nr] render adapter: 可在离线日志上断言，50 系路径行为不变"
+      "id": "NR-40AUTO-CODE",
+      "text": "选模与文案落地：40 系（series==40）在模组目录存在 310.8 类构建时自动铺到游戏根并走 runtime 路径（reason=legacy-runtime），即使模组目录里同时有原版也优先 310.8；20/30 系仍是 legacy-unusable（不铺），50 系、面板手选与渲染适配器重选行为不变；release 与 TEST 两种构建均通过、flow verify 通过；面板与日志文案说明「40 系用 310.8 走 runtime 路径」"
     },
     {
       "kind": "stage",
       "stage": 2,
-      "id": "NR-OLDCARD-GATE",
-      "text": "模组不再按显卡代数替换模型：load() 只放模组目录里的原版（或面板手选），旧卡上有 310.8 也不替换（reason=legacy-unusable）；第一次创建 NR 时用 WinVerifyTrust 报告已就位模型的签名（[nr] model: core gate 1），创建失败时点名停在哪一道闸门"
+      "id": "NR-40AUTO-PROOF",
+      "text": "自动铺模型有原始日志：不需要 nr.modelFile，加载行就是 pick=<310.8> reason=legacy-runtime，随后 runtime/Init_Ext 建成 NR 并连续求值；50 系同一构建仍是 pick=nvngx_dlssnr.dll reason=mainline"
     },
     {
       "kind": "final",
       "stage": 3,
-      "id": "NR-OLDCARD-VERDICT",
-      "text": "四份可获得的 NR 构建（原厂 310.8 / 原厂 310.9.16 / TheosRP 310.8 / ShortFuse 310.8）的签名结论与架构下限都有原始日志，结论与翻案条件写进 docs/specs/nr.md，并标出已证伪的旧判断"
+      "id": "NR-40AUTO-4070",
+      "text": "4070 SUPER 默认配置（nr.modelFile 为空）实机一次：自动铺 310.8 → module-path hook → runtime Init_Ext/CreateFeature=0x1 → evaluate 有样本，面板 NR 一栏写出「40 系用 310.8 走 runtime 路径」；证据原件入 docs/agent/evidence/，结论写进 docs/specs/nr.md 与 CHANGELOG"
     }
   ],
   "out_of_scope": [
-    "对外发布|驱动修改|新渲染算法|SR / FG 的选型与门槛改动|修改 NGX core 或给模型重新签名"
+    "对外发布|驱动修改|新渲染算法|SR / FG 的选型与门槛改动|修改 NGX core 或给模型重新签名|30 系及更早代数的实机验证"
   ],
   "stage": 1,
-  "updated": "2026-12-09T15:09:19.897+08:00"
+  "updated": "2026-12-09T20:26:53.329+08:00"
 }

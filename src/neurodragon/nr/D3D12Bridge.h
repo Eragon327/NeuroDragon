@@ -527,18 +527,22 @@ void markModelUnavailable();
 // ---------------------------------------------------------------------------
 // NR model selection (docs/specs/nr.md, "RTX 模型选择")
 //
-// The NGX core loads the NR model from the file next to the executable and applies
-// two gates to it (measured on four builds, 2026-12-09, docs/specs/nr.md "RTX 模型
-// 选择"):
-//   1. Authenticode, nvLoadSignedLibraryW(). NVIDIA's own 310.8 and 310.9.16 pass;
-//      TheosRP's (patched) and ShortFuse's (unsigned) 310.8 fail.
-//   2. Snippet metadata: "expects at least GPU arch 0x1B0" - on EVERY build tried,
-//      310.8 and 310.9.16 alike. 0x190 cards (RTX 20/30/40) are therefore refused
-//      whatever model is placed; swapping files cannot move that floor.
-// So the model is never chosen by GPU generation: the mainline (or the panel's pick)
-// is placed, and the first NR creation only *reports* the gate-1 verdict of what the
-// core is about to load. Gate 1 needs a module load, which load() must not do
-// (EXP-0122/0123).
+// Two load paths, and they refuse different builds:
+//   * the NGX core (_nvngx.dll) applies its own two gates to the file next to the
+//     executable: Authenticode (TheosRP's patched 310.8 and ShortFuse's unsigned one
+//     fail) and "snippet expects at least GPU arch 0x1B0" - on every build tried,
+//     310.8 and 310.9.16 alike, so a 0x190 card (RTX 20/30/40) is refused by the core
+//     whatever model sits there.
+//   * the runtime (nvngx_dlssnr.dll's own Init_Ext / CreateFeature, the path TheosRP
+//     takes) accepts the 310.8-class build it was loaded from on a 0x190 card: a 4070
+//     SUPER refuses 310.9.16 there (GetFeatureRequirements(0x12) -> minHW=0x1B0) and
+//     creates plus evaluates Standard 310.8 (EXP-0295/EXP-0296).
+// So the model is chosen per generation after all, but only 40 series moves: Ada gets a
+// 310.8-class build (even when the mainline is also in the mod folder) and runs the
+// runtime path; 20/30 series are untested and keep "do not place 165 MB that cannot
+// help"; 50 series (and unknown generations) keep the mainline. The panel's nr.modelFile
+// pick always wins. The core's gate 1 still needs a module load, which load() must not
+// do (EXP-0122/0123), so it is only reported at the first create.
 // ---------------------------------------------------------------------------
 enum ModelReason : int {
     kModelAutoNoLegacy   = 1, // auto: 20-40 card, no compatible build in the mod folder
@@ -548,7 +552,8 @@ enum ModelReason : int {
     kModelTooOld         = 5, // older than RTX 20: NR cannot run
     kModelExeDir         = 6, // no source in the mod folder; the exe-directory copy is used
     kModelAutoFallback   = 7, // auto: no mainline build at all, a 310.8-class one stands in
-    kModelLegacyUnused   = 8, // auto: 20-40 card, a 310.8-class build is there but cannot help
+    kModelLegacyUnused   = 8, // auto: 20/30 card, a 310.8-class build is there but untested
+    kModelLegacyRuntime  = 9, // auto: 40 series, the 310.8-class build for the runtime path
 };
 
 struct NrModelInfo {

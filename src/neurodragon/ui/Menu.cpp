@@ -1030,11 +1030,23 @@ void drawTabNeural() {
             modelText.c_str(),
             model.modelFile.empty() ? kTextDim : 0
         );
-        if (model.reason == nr::kModelAutoNoLegacy) widgets::hint("ui.neural.modelNoLegacyHint"_tr().c_str());
+        if (model.reason == nr::kModelAutoNoLegacy) {
+            // 40 series can still be told what to do; 20/30 have no answer at all.
+            std::string const hint =
+                series == 40 ? "ui.neural.model40NeedsLegacyHint"_tr() : "ui.neural.modelNoLegacyHint"_tr();
+            widgets::hint(hint.c_str());
+        }
         if (model.reason == nr::kModelLegacyUnused) widgets::hint("ui.neural.modelLegacyUnusableHint"_tr().c_str());
-        // The hard limit, stated wherever the card is below it (docs/specs/nr.md
-        // "RTX 模型选择"): no model we can ship gets past the core's arch gate here.
-        if (series >= 20 && series < 50) widgets::hint("ui.neural.modelBlackwellHint"_tr().c_str());
+        // 40 series: the 310.8-class build went in and the runtime creates NR with it.
+        if (model.reason == nr::kModelLegacyRuntime) widgets::hint("ui.neural.modelLegacyRuntimeHint"_tr().c_str());
+        // The core's architecture floor, stated wherever the card is below it and the
+        // runtime path is not available (docs/specs/nr.md "RTX 模型选择"): no model we
+        // can ship gets past the core's arch gate on 20/30.
+        if (series >= 20 && series < 40) widgets::hint("ui.neural.modelBlackwellHint"_tr().c_str());
+        // 40 series without a 310.8-class build: name the one file that would work.
+        if (series == 40 && model.reason != nr::kModelLegacyRuntime && model.reason != nr::kModelAutoNoLegacy) {
+            widgets::hint("ui.neural.model40NeedsLegacyHint"_tr().c_str());
+        }
         if (model.renderKnown && model.gpuSeries != 0 && model.renderSeries != 0
             && model.renderSeries != model.gpuSeries) {
             widgets::hint("ui.neural.modelMismatchHint"_tr().c_str());
