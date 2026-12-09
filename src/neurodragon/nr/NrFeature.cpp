@@ -6,6 +6,7 @@
 #include "neurodragon/nr/NgxApi.h"
 #include "neurodragon/nr/NrEncode.h"
 #include "neurodragon/nr/NrLog.h"
+#include "neurodragon/nr/NrModulePathHook.h"
 #include "neurodragon/nr/NrStamps.h"
 #include "neurodragon/nr/NrState.h"
 
@@ -397,8 +398,14 @@ bool nrCreate(
     int                 targetPlacement = placement == 1 ? 1 : 0;
     D3D12_RESOURCE_DESC colorDesc       = color->GetDesc();
     D3D12_RESOURCE_DESC domainDesc      = colorDesc;
-    unsigned            domainWidth     = width;
-    unsigned            domainHeight    = height;
+    // The Evaluator reads Color, so the domain can never be larger than that
+    // resource; the parameter object's Width/Height can run ahead of it for a frame
+    // when the engine switches its upscaling mode (EXP-0295: a 2560x1369 feature on a
+    // 1920x1026 Color made every EvaluateFeature answer 0xBAD00005).
+    unsigned            domainWidth =
+        colorDesc.Width && colorDesc.Width < width ? static_cast<unsigned>(colorDesc.Width) : width;
+    unsigned            domainHeight =
+        colorDesc.Height && colorDesc.Height < height ? static_cast<unsigned>(colorDesc.Height) : height;
     if (targetPlacement == 1) {
         auto* output = static_cast<ID3D12Resource*>(outputResource);
         if (!output) {
@@ -527,15 +534,24 @@ bool nrCreate(
 
     // The core loads the NR model itself (2026-10-21, driver 617.42): the file
     // must be named nvngx_dlssnr.dll and sit in the application directory. Do not
-    // preload it here - that only creates a second 266 MB copy.
+    // copy it anywhere; when the core refused it (0xBAD0000B) it never opened the
+    // file, so the runtime rung below loads that same file in place.
     HMODULE runtime = GetModuleHandleW(L"nvngx_dlssnr.dll");
     NR_DEBUG("[nr] runtime module=%p（由 core 自己从应用目录加载）", static_cast<void*>(runtime));
+
+    // The runtime's caller check wants the module that calls into it to be an NGX
+    // module, so it is fed the core's own path (NrModulePathHook.h). Resolved once
+    // here, used only by the runtime rung.
+    wchar_t            corePath[MAX_PATH]{};
+    ::GetModuleFileNameW(core, corePath, MAX_PATH);
+    std::wstring const corePathText(corePath);
 
     RuntimeApi runtimeApi{};
     RuntimeApi coreApi{};
     auto const coreCapabilities =
         reinterpret_cast<GetCapabilitiesFn>(GetProcAddress(core, "NVSDK_NGX_D3D12_GetCapabilityParameters"));
-    auto const runtimeInitExt = reinterpret_cast<InitExtFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_Init_Ext"));
+    InitExtFn runtimeInitExt = reinterpret_cast<InitExtFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_Init_Ext"));
+    InitExtFn runtimeInit    = reinterpret_cast<InitExtFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_Init"));
     // The runtime build exports no GetCapabilityParameters, so it borrows the
     // core's parameter object - the same mix TRP uses.
     runtimeApi.name   = "runtime";
@@ -658,6 +674,52 @@ bool nrCreate(
         device->Release();
         return true;
     }
+    // The runtime rung needs two things the engine's session never provided: the
+    // module itself (the core only opens the model when it accepts it) and the
+    // caller-path hook.
+    if (!runtime) {
+        std::filesystem::path const modelPath = utils::applicationModelTarget();
+        if (!modelPath.empty()) {
+            ::SetLastError(0);
+            runtime = ::LoadLibraryExW(
+                modelPath.c_str(),
+                nullptr,
+                LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+            );
+            nrLog(
+                0,
+                "[nr] runtime 未加载：LoadLibraryExW(\"%ls\") -> %p err=%lu",
+                modelPath.c_str(),
+                static_cast<void*>(runtime),
+                ::GetLastError()
+            );
+        }
+        if (runtime) {
+            runtimeApi.module   = runtime;
+            runtimeApi.create   =
+                reinterpret_cast<CreateFeatureFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_CreateFeature"));
+            runtimeApi.evaluate =
+                reinterpret_cast<EvaluateFeatureFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_EvaluateFeature"));
+            runtimeInitExt = reinterpret_cast<InitExtFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_Init_Ext"));
+            runtimeInit    = reinterpret_cast<InitExtFn>(GetProcAddress(runtime, "NVSDK_NGX_D3D12_Init"));
+        }
+    }
+    if (runtime) {
+        // Without the hook the runtime answers 0xBAD00002 before it looks at the
+        // device: the caller's module path is not an NGX module. It only affects
+        // calls made *from inside* the runtime, and the core's own DLSS traffic
+        // never goes through it.
+        unsigned const slots = installModulePathHook(runtime, corePathText);
+        nrLog(
+            0,
+            "[nr] module-path hook: %u slot(s) target=\"%ls\"",
+            slots,
+            corePathText.c_str()
+        );
+        if (corePathText.find(L"nvngx.dll") == std::wstring::npos) {
+            nrLog(1, "[nr] core 路径不含 nvngx.dll：runtime 仍会以 0xBAD00002 拒绝");
+        }
+    }
     if (runtimeApi.create) {
 #ifdef TEST
         logFeatureRequirementsFrom(
@@ -674,6 +736,15 @@ bool nrCreate(
         if (runtimeInitExt) {
             unsigned long long const appId       = gEngineAppId ? gEngineAppId : kNrGenericCmsId;
             wchar_t const* const     appDataPath = gEngineDataPath.empty() ? dataDir.c_str() : gEngineDataPath.c_str();
+            // TRP calls the plain Init first (a 0xBAD00001 stub in 310.x) and only
+            // falls back to Init_Ext; keep the same order so a build that needs the
+            // plain call is not skipped.
+            if (runtimeInit) {
+                [[maybe_unused]] int const plainRet =
+                    runtimeInit(appId, appDataPath, device, kNrFeatureApiVersion, nullptr);
+                NR_DEBUG("[nr] runtime Init(appId=%#llx) ret=0x%08X", static_cast<unsigned long long>(appId),
+                         static_cast<unsigned>(plainRet));
+            }
             [[maybe_unused]] int const initRet =
                 runtimeInitExt(appId, appDataPath, device, kNrFeatureApiVersion, nullptr);
             NR_DEBUG(
@@ -798,8 +869,20 @@ bool nrEnsureRenderSize(
     // The feature follows three things: the domain extent (render size before,
     // Output size after), the placement side, and the before input percentage.
     int targetPlacement = requestedPlacement == 1 && !gNr.afterFallback ? 1 : 0;
+    auto*         colorRes  = static_cast<ID3D12Resource*>(color);
+    D3D12_RESOURCE_DESC const colorDesc = colorRes->GetDesc();
+    // Same clamp as nrCreate: the feature extent must fit inside the Color the
+    // evaluator reads. When the parameter object briefly reports the unscaled size,
+    // trusting it built a feature larger than the resource and every evaluate then
+    // failed with 0xBAD00005 (EXP-0295).
     unsigned domainWidth  = guideWidth;
     unsigned domainHeight = guideHeight;
+    if (colorDesc.Width && colorDesc.Width < domainWidth) {
+        domainWidth = static_cast<unsigned>(colorDesc.Width);
+    }
+    if (colorDesc.Height && colorDesc.Height < domainHeight) {
+        domainHeight = static_cast<unsigned>(colorDesc.Height);
+    }
     if (targetPlacement == 1) {
         ResourceInfo const outInfo = output ? describe(output) : ResourceInfo{};
         if (!outInfo.width || !outInfo.height) {
@@ -839,13 +922,11 @@ bool nrEnsureRenderSize(
     gNr.renderWidth  = guideWidth;
     gNr.renderHeight = guideHeight;
 
-    auto*         colorRes = static_cast<ID3D12Resource*>(color);
-    ID3D12Device* device   = nullptr;
+    ID3D12Device* device = nullptr;
     if (FAILED(colorRes->GetDevice(__uuidof(ID3D12Device), reinterpret_cast<void**>(&device))) || !device) {
         return false;
     }
-    D3D12_RESOURCE_DESC colorDesc = colorRes->GetDesc();
-    D3D12_RESOURCE_DESC outDesc   = colorDesc;
+    D3D12_RESOURCE_DESC outDesc = colorDesc;
     if (targetPlacement == 1) {
         outDesc = static_cast<ID3D12Resource*>(output)->GetDesc();
     }
@@ -857,6 +938,31 @@ bool nrEnsureRenderSize(
     bool const placementChange = targetPlacement != gNr.placement;
     bool const extentChange    = featureWidth != gNr.width || featureHeight != gNr.height;
     bool const needTextures    = !gNr.output || texDesc.Width > gNr.texWidth || texDesc.Height > gNr.texHeight;
+    if (placementChange || extentChange || needTextures) {
+        // Which extents disagree is the whole question when EvaluateFeature then
+        // answers 0xBAD00005: the domain comes from the parameter object, while the
+        // evaluator reads the resource. Print both sides of that comparison.
+        NR_DEBUG(
+            "[nr] rebuild size: placement=%d colorDesc=%llux%llu fmt=%u outDesc=%llux%llu params=%ux%u "
+            "paramsOut=%ux%u feature=%ux%u current=%ux%u tex=%llux%llu",
+            targetPlacement,
+            static_cast<unsigned long long>(colorDesc.Width),
+            static_cast<unsigned long long>(colorDesc.Height),
+            static_cast<unsigned>(colorDesc.Format),
+            static_cast<unsigned long long>(outDesc.Width),
+            static_cast<unsigned long long>(outDesc.Height),
+            paramGetU32(const_cast<void*>(gNr.params), "Width"),
+            paramGetU32(const_cast<void*>(gNr.params), "Height"),
+            paramGetU32(const_cast<void*>(gNr.params), "OutWidth"),
+            paramGetU32(const_cast<void*>(gNr.params), "OutHeight"),
+            featureWidth,
+            featureHeight,
+            gNr.width,
+            gNr.height,
+            static_cast<unsigned long long>(texDesc.Width),
+            static_cast<unsigned long long>(texDesc.Height)
+        );
+    }
     if (!placementChange && !extentChange && !needTextures) {
         gNr.domainWidth  = domainWidth;
         gNr.domainHeight = domainHeight;
@@ -879,7 +985,12 @@ bool nrEnsureRenderSize(
         device->Release();
         return false;
     }
-    if (!placementChange && gNr.rebuilds > 0 && gNr.evalCount - gNr.lastRebuildEval < kMinEvalsBetweenRebuilds) {
+    // evalCount only advances on a *successful* evaluate, so a feature that fails
+    // every frame would freeze this throttle forever and never allow the rebuild
+    // that could fix it (EXP-0295). Growing evalFailures re-opens it.
+    bool const failing = gNr.evalFailures > gNr.failuresAtRebuild;
+    if (!placementChange && !failing && gNr.rebuilds > 0
+        && gNr.evalCount - gNr.lastRebuildEval < kMinEvalsBetweenRebuilds) {
         device->Release();
         // Defer only the rebuild. Refusing to record would also stop evalCount, so the
         // throttle could never expire and NR stayed on "created, waiting" forever.
@@ -1044,7 +1155,8 @@ bool nrEnsureRenderSize(
     gSwapParams    = nullptr;
     gColorSwapped  = false;
     ++gNr.rebuilds;
-    gNr.lastRebuildEval = gNr.evalCount;
+    gNr.lastRebuildEval   = gNr.evalCount;
+    gNr.failuresAtRebuild = gNr.evalFailures;
     // Diagnostic builds only: a resolution change is routine once NR follows the
     // engine's render size, so the release log stays quiet (the panel's rebuild
     // counter is the user-visible trace).
@@ -1124,6 +1236,9 @@ void nrUnload() {
         releaseRetired(device);
         device->Release();
     }
+    // The runtime's import table goes back to kernel32: the hook exists only so the
+    // runtime accepts our calls, and a mod reload must not inherit a patched IAT.
+    restoreModulePathHook();
 
     // Logically off either way: nothing below evaluates or swaps again until the
     // feature is enabled and nrCreate runs afresh.

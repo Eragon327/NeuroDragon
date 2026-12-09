@@ -499,6 +499,32 @@ bool nrRecord(
 #endif
     } else {
         ++gNr.evalFailures;
+#ifdef TEST
+        if (gNr.evalFailures <= 3) {
+            // 0xBAD00005 is InvalidParameter: name the numbers the runtime compared.
+            ResourceInfo const colorInfo = describe(color);
+            ResourceInfo const outInfo   = describe(output);
+            NR_DEBUG(
+                "[nr] eval failed: ret=0x%08X color=%ux%u fmt=%u out=%ux%u fmt=%u "
+                "feature=%ux%u params=%ux%u paramsOut=%ux%u subrect=%ux%u",
+                static_cast<unsigned>(evaluateRet),
+                colorInfo.width,
+                colorInfo.height,
+                colorInfo.format,
+                outInfo.width,
+                outInfo.height,
+                outInfo.format,
+                gNr.width,
+                gNr.height,
+                paramGetU32(params, "Width"),
+                paramGetU32(params, "Height"),
+                paramGetU32(params, "OutWidth"),
+                paramGetU32(params, "OutHeight"),
+                w,
+                h
+            );
+        }
+#endif
         // Never silently accept a failed network evaluation: the output texture then
         // keeps whatever it held (a previous view), and the composite would inject
         // that stale frame into the current one.

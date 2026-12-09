@@ -102,11 +102,26 @@ demo（`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`，不进 git）喂 148
 [2026-12-09-nr-eval-demo-4070.log](../agent/evidence/2026-12-09-nr-eval-demo-4070.log) 与
 [5070](../agent/evidence/2026-12-09-nr-eval-demo-5070.log)。（本次 4070 没跑 `--no-hook`
 对照；5070 上两次复现 `0xBAD00002`，且本轮 hook 装了 2 个槽、改写 8 次路径。）
-**仍未验证**：Bedrock 内“引擎已持有 NGX 会话”时怎么接入（下一步：把 module-path hook 移植进
-`NrFeature` 的 runtime 回退路径，跑一次 L2），以及引擎的色调映射/UI 合成会不会吃掉 NR 的输出。
+**2026-12-09 游戏内定案（4070 SUPER，0x190）。** 把 module-path hook 搬进 `NrFeature` 的 runtime
+回退路径后，Bedrock（引擎已持有 NGX 会话）里用 Standard 310.8 + 钩子建出了 NR 并连续求值：
+`core CreateFeature=0xBAD0000B`（core 拒签，预期）→ `module-path hook: 2 slot(s)` →
+`runtime Init_Ext=0x1` → `NR 功能已创建（1408x885，经 runtime/Init_Ext后）` →
+`gpu evaluate n=62 dropped=0`。同一台机器上 **310.9.16 不行**：runtime 自己
+`GetFeatureRequirements(0x12)` 报 `supported=4`（adapter）、`minHW=0x1B0`，
+`CreateFeature=0xBAD00001`。证据
+[2026-12-09-nr-ingame-4070.log](../agent/evidence/2026-12-09-nr-ingame-4070.log)；
+5070 上的关→开与改窗口回归见
+[2026-12-09-nr-ingame-toggle-resize-5070.log](../agent/evidence/2026-12-09-nr-ingame-toggle-resize-5070.log)。
+同一轮修掉两个缺陷：域改为以 Color 资源尺寸为上界（此前参数对象短暂报未缩放尺寸会让
+feature 大于资源，求值恒 `0xBAD00005`）；重建节流在 `evalFailures` 增长时放行（此前求值失败
+令 `evalCount` 冻结，重建被永久挡住）。
+**仍需注意**：40 系默认仍被选模规则判成 `legacy-unusable`、不会铺 310.8（见下节，属已接受的
+`NR-OLDCARD-GATE` 判定，改它需要重开契约）。
 
 **已证伪**：「20/30/40 系用 310.8 就能开」（2026-12-08 的判断，当时依据只有 TheosRP 的打包规则）。
-`EXP-0283`、`EXP-0289` 两条实验分别用旧卡原始日志与本机四构建复核，均为 fail。
+`EXP-0283`、`EXP-0289` 两条实验分别用旧卡原始日志与本机四构建复核，均为 fail。**注意**：这条
+结论针对的是 core 自己的 `CreateFeature`（两道闸门）；2026-12-09 的 runtime 路径实测表明
+**40 系改用 runtime 后 310.8 可开**，与 core 的结论不冲突。
 
 **当前选模规则**（`nr/NrModel.cpp`）
 
@@ -546,7 +561,7 @@ transition 的 StateBefore 换成资源的真实状态再验证。
 | P7 | 自适应曝光是否让室内外一致 | 用户反馈肉眼无差异；结构性原因见 §8.2，**搁置**，等白点回读探针 |
 | P8 | 深度的正反向（`near/(1−d)` vs `DepthInverted`） | **非反向（flag=0）**。① TAA context 的 VP 反推 `z_ndc = 1.0010 − 0.1001/d`（near=0.1、远平面无穷）⇒ 近 0 远 1；② 60 份 `sr_depth_*_fmt44` dump：天空恒 1.000000、地面 0.9979–0.9996 随距离单调；③ 引擎自己的 SR 创建标志=3（bit3=0）。而 SR runtime 的字符串表里**没有** `DepthInverted` 参数（正对照 `Jitter.Offset.X`/`MV.Scale.X`/`DLSS.Feature.Create.Flags` 都在）⇒ EXP-0041 改的是死键；真凶是 VV 的创建标志 `11`（=IsHDR\|MVLowRes\|**DepthInverted**，注释误标成 AutoExposure=1<<6），NGX 创建日志写着 `Depth Inverted 1`。证据：`docs/agent/evidence/depth-flag-EXP-0109-scan.txt`、`depth-flag-EXP-0109-ngx-create.log` |
 | P9 | 看天空时植被冷移在哪一级形成 | EXP-0131 同帧四级 dump：raw NR 已形成，Ratio 非起点；EXP-0133 Reset 前后 −6.894/−7.414，历史非必要条件；EXP-0134 稳态网格开/关 −7.280/−7.571，jitter 非主因；EXP-0135 离线重放同一 `color_ref` + 合成 depth/MV 仍 −7.225（游戏 −7.284）⇒ **style 0 对当前编码颜色内容的固有响应**，不是固定颜色公式、Ratio、历史或 jitter 翻译错误。证据：`2026-11-15-EXP-013{1,3,4,5}-*` |
-| P10 | TRP 源路径（runtime 自导出 + module-path hook）在旧卡上能否 create 并出图 | 5070 上 Standard 310.8 与 310.9.16 均 `CreateFeature(0x12)=0x1`；`--no-hook` 对照 `Init_Ext=0xBAD00002`。**4070 SUPER（0x190）已确认 create=0x1 且两帧 evaluate=0x1**：1485×835 假纹理，输出 mean 0.428→0.350、无 NaN/Inf、与输入 luma `r=0.722`，BMP 有结构；引擎已持有 NGX 会话时的接入仍未验证。工具：`_local/tools/selfcheck/NeuroDragon-selfcheck.exe --trp`、`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`。证据：[5070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-5070.log) / [4070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-4070.log) / [5070 eval](../agent/evidence/2026-12-09-nr-eval-demo-5070.log) / [4070 eval](../agent/evidence/2026-12-09-nr-eval-demo-4070.log) |
+| P10 | TRP 源路径（runtime 自导出 + module-path hook）在旧卡上能否 create 并出图 | 5070 上 Standard 310.8 与 310.9.16 均 `CreateFeature(0x12)=0x1`；`--no-hook` 对照 `Init_Ext=0xBAD00002`。**4070 SUPER（0x190）离线 evaluate 成立**（r=0.722，[demo](../agent/evidence/2026-12-09-nr-eval-demo-4070.log)）；**游戏内也成立**：hook 2 槽、`Init_Ext=1`、`NR 功能已创建（1408x885）`、`evaluate n=62 dropped=0`，且 310.9.16 在同一台机器上被 runtime 拒（`0xBAD00001`）。40 系默认选模仍不铺 310.8。工具：`_local/tools/selfcheck/`、`_local/tools/nreval/`。证据：[5070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-5070.log) / [4070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-4070.log) / [5070 eval](../agent/evidence/2026-12-09-nr-eval-demo-5070.log) / [4070 eval](../agent/evidence/2026-12-09-nr-eval-demo-4070.log) / [5070 开关-改窗口](../agent/evidence/2026-12-09-nr-ingame-toggle-resize-5070.log) / [4070 游戏内](../agent/evidence/2026-12-09-nr-ingame-4070.log) |
 
 ## 10. 不做（结构性，逐条给理由）
 

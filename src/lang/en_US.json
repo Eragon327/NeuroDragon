@@ -71,7 +71,8 @@
             "waitingFrame": "Waiting for frames",
             "error": "Pipeline error",
             "needsDlssSr": "Turn on DLSS SR",
-            "needWorld": "Enter a world"
+            "needWorld": "Enter a world",
+            "nrCreateFailed": "NR create failed ({0}: {1})"
         },
         "tab": {
             "overview": "Overview",

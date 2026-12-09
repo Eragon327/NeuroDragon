@@ -1,0 +1,275 @@
+EXPERIMENT: EXP-0295 (domain clamped to the Color resource; rebuild throttle re-opens on failures)
+SOURCE: E:\LeviLauncher\Instances\1.26.51.01\logs\2026-12-09.1.log  (924212 B)
+SOURCE_SHA256: 8902f88b0af268e7d00a99488d7f4a1d345da8c293c64825817086345913946b
+SELECTION: every line containing "[nr]", "NR ", "面板" or "overlay: ready" (verbatim, unmodified)
+SESSION: 2026-12-09 18:44:43 .. 18:48:30, FG disabled in config, model = nvngx_dlssnr_310.8.dll (8270b350)
+BUILD: NeuroDragon.dll sha256 9a82287816473922583ff7b7f0c4cbcd0e619a4108f730089713a63eec7852f5
+USER: 好了，没有问题
+
+[2026-12-09 18:44:43.869 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-09 18:44:43.871 DBG][NeuroDragon] NR model already in place, skipping (E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll , 158 MB)
+[2026-12-09 18:44:43.871 IFO][NeuroDragon] [nr] model: load mode=manual series=50 pick=nvngx_dlssnr_310.8.dll reason=manual signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-09 18:44:54.435 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-09 18:44:54.598 DBG][NeuroDragon] [nr] level 监听 join=true exit=true
+[2026-12-09 18:44:54.751 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-09 18:44:55.835 DBG][NeuroDragon] overlay: ready (End opens the panel)
+[2026-12-09 18:44:55.835 IFO][NeuroDragon] 安装游戏内面板：完成，用时 1083 ms
+[2026-12-09 18:44:56.853 DBG][NeuroDragon] [nr] timestamp 频率 1000000000
+[2026-12-09 18:45:35.991 DBG][NeuroDragon] [nr] 窗口重新锚定 f=1（此前窗口全部作废）
+[2026-12-09 18:45:35.991 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：开始…
+[2026-12-09 18:45:35.992 IFO][NeuroDragon] [nr] render adapter: desc="NVIDIA GeForce RTX 5070 Laptop GPU" vendor=0x10DE device=0x2D58 series=50 chosenSeries=50 matches=1
+[2026-12-09 18:45:36.198 WRN][NeuroDragon] [nr] model: WinVerifyTrust 0x80096010 on "E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-09 18:45:36.198 IFO][NeuroDragon] [nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=invalid
+[2026-12-09 18:45:36.198 WRN][NeuroDragon] 当前 NR 模型 nvngx_dlssnr.dll 没通过 NVIDIA 签名校验（被改过或没有签名），NGX 会在加载它时直接拒收；换回原厂 nvngx_dlssnr.dll 即可。
+[2026-12-09 18:45:36.200 DBG][NeuroDragon] [nr] create：placement=before 域 1920x1026（guide 1920x1026）→ 特征 1920x1026（100%）
+[2026-12-09 18:45:36.474 IFO][NeuroDragon] [nr] encode shader compile diagnostics: E:\LeviLauncher\Instances\1.26.51.01\nr_encode(176,16-32): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+[2026-12-09 18:45:36.512 DBG][NeuroDragon] [nr] encode PSO ok (162060 bytes)
+[2026-12-09 18:45:36.515 DBG][NeuroDragon] [nr] HDR↔LDR shader 就绪（Reinhard + gamma 2.2 / 反变换）
+[2026-12-09 18:45:36.515 DBG][NeuroDragon] [nr] core module=00007FFD12130000
+[2026-12-09 18:45:36.529 WRN][NeuroDragon] [nr] core GetFeatureRequirements(0x12) ret=0xBAD00012 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x0 minOS=
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] core GetFeatureRequirements(0x01) ret=0x00000001 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x160 minOS=10.0.0
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] 引擎初始化上下文 appId=0x876232c dataPath=C:\Users\Eragon\AppData\Local\Temp\NeuroDragon\NGX（0/空 表示没抓到）
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] runtime module=0000000000000000（由 core 自己从应用目录加载）
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] params vtable ours=00007FFD121E79B8 engine=00007FFD121E79B8 same=1
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] create: networkPreset=0 (0=默认, 1=上一版)
+[2026-12-09 18:45:36.535 DBG][NeuroDragon] [nr] 参数往返 DLSSNR.Width=1920 期望=1920
+[2026-12-09 18:45:36.536 DBG][NeuroDragon] [nr] core CreateFeature(0x12) ret=0xBAD0000B 无法初始化功能（FAIL_UnableToInitializeFeature） (0 ms)
+[2026-12-09 18:45:36.562 IFO][NeuroDragon] [nr] runtime 未加载：LoadLibraryExW("E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll") -> 00007FFC9A9D0000 err=0
+[2026-12-09 18:45:36.562 IFO][NeuroDragon] [nr] module-path hook: 2 slot(s) target="C:\Windows\System32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73\_nvngx.dll"
+[2026-12-09 18:45:36.565 DBG][NeuroDragon] [nr] runtime GetFeatureRequirements(0x12) ret=0x00000001 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x160 minOS=10.0.0
+[2026-12-09 18:45:36.565 WRN][NeuroDragon] [nr] runtime GetFeatureRequirements(0x01) ret=0xBAD00005 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x0 minOS=
+[2026-12-09 18:45:36.565 DBG][NeuroDragon] [nr] runtime/未Init CreateFeature(0x12) ret=0xBAD00007 未初始化（FAIL_NotInitialized） (0 ms)
+[2026-12-09 18:45:36.565 DBG][NeuroDragon] [nr] runtime Init(appId=0x876232c) ret=0xBAD00001
+[2026-12-09 18:45:36.694 DBG][NeuroDragon] [nr] runtime Init_Ext(appId=0x876232c) ret=0x00000001
+[2026-12-09 18:45:37.019 IFO][NeuroDragon] NR 功能已创建（1920x1026，经 runtime/Init_Ext后）
+[2026-12-09 18:45:37.019 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：完成，用时 1028 ms
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] 窗口 #0 开始 f=1..60，dump 关闭（EXP-0147）
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] placement 切换 → before（重建 + 双侧 Reset）
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] MV scale 1.000,1.000 (guide 1920x1026)
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] reset f=1 user=1 scheduled=0 everyFrame=0
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #0）
+[2026-12-09 18:45:37.019 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=00000160DA7AE0B0 写入=00000160DA7AE0B0 ok
+[2026-12-09 18:45:37.020 DBG][NeuroDragon] [nr] 一次性重置：给引擎 DLSS 发一次 Reset=1（进存档或热键）
+[2026-12-09 18:45:37.020 DBG][NeuroDragon] [nr] 窗口 #0 首帧 f=1 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:45:37.020 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=0x0 fmt=0 oversized=0 subrect=none
+[2026-12-09 18:45:37.103 DBG][NeuroDragon] [nr] Replace=6 placement=before 生效：TRP Ratio 合成（strength=0.00 white=1.00 colour=1.00 maxRatio=2.00）
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] 窗口 #0 统计：
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu nr ms median=9.571 mean=10.157 min=8.600 max=14.217 n=62 dropped=0
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=0.162 mean=1.081 min=0.159 max=5.199 n=240 dropped=0
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu encode ms median=0.041 mean=0.043 min=0.039 max=0.061 n=62 dropped=0
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu evaluate ms median=9.377 mean=9.956 min=8.461 max=13.967 n=62 dropped=0
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu composite ms median=0.140 mean=0.149 min=0.109 max=0.374 n=60 dropped=0
+[2026-12-09 18:45:38.167 DBG][NeuroDragon] [nr] gpu rcas ms median=0.097 mean=0.100 min=0.085 max=0.131 n=57 dropped=0
+[2026-12-09 18:45:52.063 DBG][NeuroDragon] [nr] 窗口 #1 开始 f=901..960，dump 关闭（EXP-0147）
+[2026-12-09 18:45:52.063 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #1）
+[2026-12-09 18:45:52.064 DBG][NeuroDragon] [nr] 窗口 #1 首帧 f=901 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:45:52.064 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] 窗口 #1 统计：
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu nr ms median=10.046 mean=10.158 min=9.858 max=11.590 n=240 dropped=0
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.616 mean=3.658 min=3.554 max=4.377 n=240 dropped=0
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu encode ms median=0.044 mean=0.044 min=0.043 max=0.046 n=240 dropped=0
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu evaluate ms median=9.840 mean=9.949 min=9.659 max=11.381 n=240 dropped=0
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu composite ms median=0.149 mean=0.153 min=0.144 max=0.574 n=240 dropped=0
+[2026-12-09 18:45:53.127 DBG][NeuroDragon] [nr] gpu rcas ms median=0.103 mean=0.105 min=0.101 max=0.520 n=240 dropped=0
+[2026-12-09 18:46:07.046 DBG][NeuroDragon] [nr] 窗口 #2 开始 f=1801..1860，dump 关闭（EXP-0147）
+[2026-12-09 18:46:07.046 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #2）
+[2026-12-09 18:46:07.046 DBG][NeuroDragon] [nr] 窗口 #2 首帧 f=1801 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:46:07.046 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] 窗口 #2 统计：
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu nr ms median=10.071 mean=10.203 min=9.875 max=11.640 n=240 dropped=0
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.628 mean=3.687 min=3.559 max=4.376 n=240 dropped=0
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu encode ms median=0.044 mean=0.045 min=0.036 max=0.254 n=240 dropped=0
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu evaluate ms median=9.865 mean=9.996 min=9.676 max=11.445 n=240 dropped=0
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu composite ms median=0.150 mean=0.150 min=0.137 max=0.160 n=240 dropped=0
+[2026-12-09 18:46:08.118 DBG][NeuroDragon] [nr] gpu rcas ms median=0.104 mean=0.104 min=0.101 max=0.114 n=240 dropped=0
+[2026-12-09 18:46:22.079 DBG][NeuroDragon] [nr] 窗口 #3 开始 f=2701..2760，dump 关闭（EXP-0147）
+[2026-12-09 18:46:22.079 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #3）
+[2026-12-09 18:46:22.080 DBG][NeuroDragon] [nr] 窗口 #3 首帧 f=2701 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:46:22.080 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] 窗口 #3 统计：
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu nr ms median=10.094 mean=10.212 min=9.887 max=11.578 n=240 dropped=0
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.637 mean=3.694 min=3.562 max=4.923 n=240 dropped=0
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu encode ms median=0.044 mean=0.045 min=0.043 max=0.047 n=240 dropped=0
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu evaluate ms median=9.886 mean=10.002 min=9.685 max=11.366 n=240 dropped=0
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu composite ms median=0.151 mean=0.154 min=0.146 max=0.599 n=240 dropped=0
+[2026-12-09 18:46:23.150 DBG][NeuroDragon] [nr] gpu rcas ms median=0.104 mean=0.108 min=0.101 max=0.536 n=240 dropped=0
+[2026-12-09 18:46:37.169 DBG][NeuroDragon] [nr] 窗口 #4 开始 f=3601..3660，dump 关闭（EXP-0147）
+[2026-12-09 18:46:37.169 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #4）
+[2026-12-09 18:46:37.170 DBG][NeuroDragon] [nr] 窗口 #4 首帧 f=3601 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:46:37.170 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:46:38.266 DBG][NeuroDragon] [nr] 窗口 #4 统计：
+[2026-12-09 18:46:38.266 DBG][NeuroDragon] [nr] gpu nr ms median=10.267 mean=10.392 min=9.407 max=11.870 n=240 dropped=0
+[2026-12-09 18:46:38.267 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.626 mean=3.687 min=3.426 max=4.484 n=240 dropped=0
+[2026-12-09 18:46:38.267 DBG][NeuroDragon] [nr] gpu encode ms median=0.044 mean=0.044 min=0.037 max=0.047 n=240 dropped=0
+[2026-12-09 18:46:38.267 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.056 mean=10.184 min=9.219 max=11.665 n=240 dropped=0
+[2026-12-09 18:46:38.267 DBG][NeuroDragon] [nr] gpu composite ms median=0.150 mean=0.152 min=0.136 max=0.360 n=240 dropped=0
+[2026-12-09 18:46:38.267 DBG][NeuroDragon] [nr] gpu rcas ms median=0.104 mean=0.107 min=0.096 max=0.328 n=240 dropped=0
+[2026-12-09 18:46:47.032 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000160E7CA2F60 color=00000160B2910A20
+[2026-12-09 18:46:55.684 DBG][NeuroDragon] [nr] 窗口 #5 开始 f=4984..5043，dump 关闭（EXP-0147）
+[2026-12-09 18:46:55.684 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #5）
+[2026-12-09 18:46:55.685 DBG][NeuroDragon] [nr] 窗口 #5 首帧 f=4984 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:46:55.685 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] 窗口 #5 统计：
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu nr ms median=10.633 mean=10.650 min=8.774 max=12.316 n=240 dropped=0
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.285 mean=3.394 min=3.212 max=4.436 n=240 dropped=0
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu encode ms median=0.048 mean=0.054 min=0.040 max=0.508 n=240 dropped=0
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.391 mean=10.431 min=8.600 max=12.097 n=240 dropped=0
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu composite ms median=0.152 mean=0.152 min=0.124 max=0.363 n=240 dropped=0
+[2026-12-09 18:46:56.792 DBG][NeuroDragon] [nr] gpu rcas ms median=0.090 mean=0.094 min=0.088 max=0.114 n=240 dropped=0
+[2026-12-09 18:47:03.100 DBG][NeuroDragon] [nr] 窗口 #6 开始 f=5401..5460，dump 关闭（EXP-0147）
+[2026-12-09 18:47:03.100 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #6）
+[2026-12-09 18:47:03.100 DBG][NeuroDragon] [nr] 窗口 #6 首帧 f=5401 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:47:03.100 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] 窗口 #6 统计：
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu nr ms median=10.545 mean=10.608 min=9.099 max=12.459 n=240 dropped=0
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.829 mean=3.876 min=3.432 max=5.027 n=240 dropped=0
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu encode ms median=0.050 mean=0.049 min=0.040 max=0.053 n=240 dropped=0
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.325 mean=10.389 min=8.904 max=12.241 n=240 dropped=0
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu composite ms median=0.156 mean=0.156 min=0.140 max=0.359 n=240 dropped=0
+[2026-12-09 18:47:04.268 DBG][NeuroDragon] [nr] gpu rcas ms median=0.113 mean=0.116 min=0.101 max=0.662 n=240 dropped=0
+[2026-12-09 18:47:08.986 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000160E7CA2F60 color=00000160B2910A20
+[2026-12-09 18:47:15.539 DBG][NeuroDragon] [nr] 窗口 #7 开始 f=6335..6394，dump 关闭（EXP-0147）
+[2026-12-09 18:47:15.539 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #7）
+[2026-12-09 18:47:15.540 DBG][NeuroDragon] [nr] 窗口 #7 首帧 f=6335 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:47:15.540 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1026 fmt=10 oversized=0 subrect=none
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] 窗口 #7 统计：
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu nr ms median=10.705 mean=10.728 min=8.860 max=12.331 n=240 dropped=0
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.321 mean=3.462 min=3.255 max=4.593 n=240 dropped=0
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu encode ms median=0.050 mean=0.081 min=0.040 max=0.520 n=240 dropped=0
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.392 mean=10.470 min=8.673 max=11.919 n=240 dropped=0
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu composite ms median=0.157 mean=0.159 min=0.133 max=0.574 n=240 dropped=0
+[2026-12-09 18:47:16.685 DBG][NeuroDragon] [nr] gpu rcas ms median=0.097 mean=0.101 min=0.094 max=0.287 n=240 dropped=0
+[2026-12-09 18:47:20.128 DBG][NeuroDragon] [nr] rebuild size: placement=0 colorDesc=1920x1080 fmt=10 outDesc=1920x1080 params=1920x1026 paramsOut=0x0 feature=1920x1080 current=1920x1026 tex=1920x1080
+[2026-12-09 18:47:20.400 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000160E7CA2F60 color=00000160B2910A20
+[2026-12-09 18:47:20.400 DBG][NeuroDragon] [nr] 特征 1920x1026 → 1920x1080（placement before，域 1920x1080，guide 1920x1080，100%，第 1 次重建）
+[2026-12-09 18:47:20.402 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=00000160DA1C1F50 写入=00000160DA1C1F50 ok
+[2026-12-09 18:47:20.402 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5114)
+[2026-12-09 18:47:20.428 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5115)
+[2026-12-09 18:47:20.448 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5116)
+[2026-12-09 18:47:20.462 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5117)
+[2026-12-09 18:47:20.770 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5118)
+[2026-12-09 18:47:20.784 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5119)
+[2026-12-09 18:47:20.851 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5120)
+[2026-12-09 18:47:20.866 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5121)
+[2026-12-09 18:47:20.882 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5122)
+[2026-12-09 18:47:20.898 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5123)
+[2026-12-09 18:47:20.915 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5124)
+[2026-12-09 18:47:20.930 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5125)
+[2026-12-09 18:47:20.945 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5126)
+[2026-12-09 18:47:20.959 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5127)
+[2026-12-09 18:47:20.975 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5128)
+[2026-12-09 18:47:20.991 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5129)
+[2026-12-09 18:47:21.008 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5130)
+[2026-12-09 18:47:21.024 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5131)
+[2026-12-09 18:47:21.040 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5132)
+[2026-12-09 18:47:26.556 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000160E7CA2F60 color=00000160DA1B5680
+[2026-12-09 18:47:34.455 DBG][NeuroDragon] [nr] 窗口 #8 开始 f=7477..7536，dump 关闭（EXP-0147）
+[2026-12-09 18:47:34.455 DBG][NeuroDragon] [nr] rebuild size: placement=0 colorDesc=1920x1026 fmt=10 outDesc=1920x1026 params=1920x1080 paramsOut=0x0 feature=1920x1026 current=1920x1080 tex=1920x1026
+[2026-12-09 18:47:34.630 DBG][NeuroDragon] [nr] 特征 1920x1080 → 1920x1026（placement before，域 1920x1026，guide 1920x1026，100%，第 2 次重建）
+[2026-12-09 18:47:34.631 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #8）
+[2026-12-09 18:47:34.631 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=00000160DA1C1F50 写入=00000160DA1C1F50 ok
+[2026-12-09 18:47:34.631 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5430)
+[2026-12-09 18:47:34.631 DBG][NeuroDragon] [nr] 窗口 #8 首帧 f=7477 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:47:34.631 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1080 fmt=10 oversized=1 subrect=none
+[2026-12-09 18:47:34.642 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5431)
+[2026-12-09 18:47:34.660 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5432)
+[2026-12-09 18:47:34.679 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5433)
+[2026-12-09 18:47:34.694 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5434)
+[2026-12-09 18:47:34.710 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5435)
+[2026-12-09 18:47:34.730 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5436)
+[2026-12-09 18:47:34.745 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5437)
+[2026-12-09 18:47:34.758 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5438)
+[2026-12-09 18:47:34.781 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5439)
+[2026-12-09 18:47:34.795 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5440)
+[2026-12-09 18:47:34.810 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5441)
+[2026-12-09 18:47:34.830 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5442)
+[2026-12-09 18:47:34.844 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5443)
+[2026-12-09 18:47:34.864 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5444)
+[2026-12-09 18:47:34.878 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5445)
+[2026-12-09 18:47:34.900 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5446)
+[2026-12-09 18:47:34.914 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5447)
+[2026-12-09 18:47:34.931 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=5448)
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] 窗口 #8 统计：
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu nr ms median=10.604 mean=10.676 min=8.558 max=12.960 n=240 dropped=0
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.261 mean=3.392 min=3.216 max=4.547 n=240 dropped=0
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu encode ms median=0.051 mean=0.095 min=0.039 max=0.566 n=240 dropped=0
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.317 mean=10.395 min=8.383 max=12.735 n=240 dropped=0
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu composite ms median=0.161 mean=0.161 min=0.089 max=0.560 n=240 dropped=0
+[2026-12-09 18:47:35.762 DBG][NeuroDragon] [nr] gpu rcas ms median=0.099 mean=0.102 min=0.096 max=0.268 n=240 dropped=0
+[2026-12-09 18:47:45.866 DBG][NeuroDragon] [nr] 窗口 #9 开始 f=8101..8160，dump 关闭（EXP-0147）
+[2026-12-09 18:47:45.866 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #9）
+[2026-12-09 18:47:45.866 DBG][NeuroDragon] [nr] 窗口 #9 首帧 f=8101 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:47:45.866 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=1920x1080 fmt=10 oversized=1 subrect=none
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] 窗口 #9 统计：
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu nr ms median=10.938 mean=10.907 min=9.440 max=12.235 n=240 dropped=0
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.788 mean=3.843 min=3.434 max=4.847 n=240 dropped=0
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu encode ms median=0.050 mean=0.063 min=0.043 max=0.281 n=240 dropped=0
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.664 mean=10.669 min=9.243 max=11.976 n=240 dropped=0
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu composite ms median=0.160 mean=0.160 min=0.139 max=0.388 n=240 dropped=0
+[2026-12-09 18:47:47.032 DBG][NeuroDragon] [nr] gpu rcas ms median=0.114 mean=0.115 min=0.100 max=0.590 n=240 dropped=0
+[2026-12-09 18:47:50.468 DBG][NeuroDragon] [nr] rebuild size: placement=1 colorDesc=1920x1026 fmt=10 outDesc=2560x1369 params=1920x1026 paramsOut=0x0 feature=2560x1369 current=1920x1026 tex=2560x1369
+[2026-12-09 18:47:50.737 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000160E7CA2F60 color=000001609FBF2A20
+[2026-12-09 18:47:50.737 DBG][NeuroDragon] [nr] 特征 1920x1026 → 2560x1369（placement after，域 2560x1369，guide 1920x1026，100%，第 3 次重建）
+[2026-12-09 18:47:50.738 DBG][NeuroDragon] [nr] placement 切换 → after（重建 + 双侧 Reset）
+[2026-12-09 18:47:50.739 DBG][NeuroDragon] [nr] reset f=8354 user=1 scheduled=0 everyFrame=0
+[2026-12-09 18:47:50.739 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=000001623D120650 写入=000001623D120650 ok
+[2026-12-09 18:47:50.740 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6307)
+[2026-12-09 18:47:50.740 DBG][NeuroDragon] [nr] 一次性重置：给引擎 DLSS 发一次 Reset=1（进存档或热键）
+[2026-12-09 18:47:50.753 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6308)
+[2026-12-09 18:47:50.777 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6309)
+[2026-12-09 18:47:50.797 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6310)
+[2026-12-09 18:47:50.821 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6311)
+[2026-12-09 18:47:50.842 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6312)
+[2026-12-09 18:47:50.867 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6313)
+[2026-12-09 18:47:50.887 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6314)
+[2026-12-09 18:47:50.911 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6315)
+[2026-12-09 18:47:50.931 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6316)
+[2026-12-09 18:47:50.956 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6317)
+[2026-12-09 18:47:50.976 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6318)
+[2026-12-09 18:47:51.002 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6319)
+[2026-12-09 18:47:51.026 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6320)
+[2026-12-09 18:47:51.052 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6321)
+[2026-12-09 18:47:51.077 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6322)
+[2026-12-09 18:47:51.101 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6323)
+[2026-12-09 18:47:51.127 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6324)
+[2026-12-09 18:47:51.152 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6325)
+[2026-12-09 18:48:04.927 DBG][NeuroDragon] [nr] rebuild size: placement=0 colorDesc=1920x1026 fmt=10 outDesc=1920x1026 params=1920x1026 paramsOut=0x0 feature=1920x1026 current=2560x1369 tex=1920x1026
+[2026-12-09 18:48:05.156 DBG][NeuroDragon] [nr] 特征 2560x1369 → 1920x1026（placement before，域 1920x1026，guide 1920x1026，100%，第 4 次重建）
+[2026-12-09 18:48:05.156 DBG][NeuroDragon] [nr] placement 切换 → before（重建 + 双侧 Reset）
+[2026-12-09 18:48:05.156 DBG][NeuroDragon] [nr] reset f=8919 user=1 scheduled=0 everyFrame=0
+[2026-12-09 18:48:05.156 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=000001623D120650 写入=000001623D120650 ok
+[2026-12-09 18:48:05.157 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6872)
+[2026-12-09 18:48:05.157 DBG][NeuroDragon] [nr] 一次性重置：给引擎 DLSS 发一次 Reset=1（进存档或热键）
+[2026-12-09 18:48:05.169 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6873)
+[2026-12-09 18:48:05.196 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6874)
+[2026-12-09 18:48:05.221 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6875)
+[2026-12-09 18:48:05.246 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6876)
+[2026-12-09 18:48:05.268 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6877)
+[2026-12-09 18:48:05.288 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6878)
+[2026-12-09 18:48:05.308 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6879)
+[2026-12-09 18:48:05.324 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6880)
+[2026-12-09 18:48:05.341 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6881)
+[2026-12-09 18:48:05.357 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6882)
+[2026-12-09 18:48:05.374 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6883)
+[2026-12-09 18:48:05.390 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6884)
+[2026-12-09 18:48:05.406 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6885)
+[2026-12-09 18:48:05.423 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6886)
+[2026-12-09 18:48:05.438 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6887)
+[2026-12-09 18:48:05.453 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6888)
+[2026-12-09 18:48:05.470 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6889)
+[2026-12-09 18:48:05.487 DBG][NeuroDragon] [nr] resize throttle: evaluated current extent (evalCount=6890)
+[2026-12-09 18:48:14.473 DBG][NeuroDragon] [nr] 窗口重新锚定 f=9419（此前窗口全部作废）
+[2026-12-09 18:48:14.473 DBG][NeuroDragon] [nr] 窗口 #0 开始 f=9419..9478，dump 关闭（EXP-0147）
+[2026-12-09 18:48:14.473 DBG][NeuroDragon] [nr] reset f=9419 user=1 scheduled=0 everyFrame=0
+[2026-12-09 18:48:14.473 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #0）
+[2026-12-09 18:48:14.474 DBG][NeuroDragon] [nr] 一次性重置：给引擎 DLSS 发一次 Reset=1（进存档或热键）
+[2026-12-09 18:48:14.474 DBG][NeuroDragon] [nr] 窗口 #0 首帧 f=9419 placement=before 指南=1920x1026 引擎渲染=1920x1026 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 18:48:14.474 IFO][NeuroDragon] [nr] size: guide=1920x1026 fed=2560x1369 fmt=10 oversized=1 subrect=none
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] 窗口 #0 统计：
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu nr ms median=10.876 mean=10.813 min=8.724 max=12.347 n=240 dropped=0
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=3.827 mean=3.846 min=3.153 max=4.858 n=240 dropped=0
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu encode ms median=0.050 mean=0.055 min=0.035 max=0.292 n=240 dropped=0
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu evaluate ms median=10.622 mean=10.581 min=8.545 max=12.120 n=240 dropped=0
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu composite ms median=0.161 mean=0.161 min=0.125 max=0.524 n=240 dropped=0
+[2026-12-09 18:48:16.059 DBG][NeuroDragon] [nr] gpu rcas ms median=0.114 mean=0.116 min=0.071 max=0.568 n=240 dropped=0
+[2026-12-09 18:48:18.965 DBG][NeuroDragon] [nr] 退出：保留 GPU 对象与 feature（不 Release，避免驱动在退出时崩溃）

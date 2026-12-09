@@ -71,7 +71,8 @@
             "waitingFrame": "等待帧",
             "error": "运行异常",
             "needsDlssSr": "请打开DLSS超分",
-            "needWorld": "请进入世界"
+            "needWorld": "请进入世界",
+            "nrCreateFailed": "NR 创建失败（{0}：{1}）"
         },
         "tab": {
             "overview": "概览",

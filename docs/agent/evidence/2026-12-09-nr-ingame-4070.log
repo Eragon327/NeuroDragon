@@ -1,0 +1,64 @@
+EXPERIMENT: EXP-0296 (4070 SUPER, in-game NR through the runtime path, model = Standard 310.8)
+SOURCE: D:\Downloads\2026-12-09 19-52.log  (662298 B)
+SOURCE_SHA256: 1738639c1e96a7428cca9028352925c2133ff087f41f54bea36d2c811deac0eb
+SELECTION: lines containing "[nr]", "NR ", "[ui]" (verbatim, unmodified)
+BUILD: NeuroDragon.dll sha256 13650984d2265d7a85cb631aae4761e5747cbf0e91f0de308297f78aab71eae4
+MODEL: mods/NeuroDragon/nvngx_dlssnr_310.8.dll -> materialised as nvngx_dlssnr.dll (sha256 8270b350...)
+USER: 看上去没有问题
+
+[2026-12-09 19:51:25.888 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 4070 SUPER" series=40 pci=PCI\VEN_10DE&DEV_2783&SUBSYS_18CA1771&REV_A1
+[2026-12-09 19:51:25.888 DBG][NeuroDragon] NR model already in place, skipping (H:\LeviLauncher\AppData\versions\1.26.51.01\nvngx_dlssnr.dll , 158 MB)
+[2026-12-09 19:51:25.888 IFO][NeuroDragon] [nr] model: load mode=manual series=40 pick=nvngx_dlssnr_310.8.dll reason=manual signature=unchecked replaced=0 target="H:\LeviLauncher\AppData\versions\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-09 19:51:25.888 WRN][NeuroDragon] [nr] model: NR is Blackwell-only: every NR snippet tested declares GPU architecture 0x1B0, a 40 series card reports 0x190, and changing the model file cannot move that floor
+[2026-12-09 19:51:25.888 WRN][NeuroDragon] 这张卡是 RTX 40 系。所有能拿到的 NR 模型（原厂 310.8 与 310.9.16）声明的 GPU 架构下限都是 0x1B0（Blackwell，50 系），20/30/40 系是 0x190，达不到；换模型文件不改变这条下限，所以 NGX 不会创建 NR。超分与帧生成不受影响。
+[2026-12-09 19:51:30.573 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-09 19:51:30.635 DBG][NeuroDragon] [nr] level 监听 join=true exit=true
+[2026-12-09 19:51:31.863 DBG][NeuroDragon] [nr] timestamp 频率 1000000000
+[2026-12-09 19:51:44.684 DBG][NeuroDragon] [nr] 窗口重新锚定 f=1（此前窗口全部作废）
+[2026-12-09 19:51:44.684 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：开始…
+[2026-12-09 19:51:44.684 IFO][NeuroDragon] [nr] render adapter: desc="NVIDIA GeForce RTX 4070 SUPER" vendor=0x10DE device=0x2783 series=40 chosenSeries=40 matches=1
+[2026-12-09 19:51:44.791 WRN][NeuroDragon] [nr] model: WinVerifyTrust 0x80096010 on "H:\LeviLauncher\AppData\versions\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-09 19:51:44.791 IFO][NeuroDragon] [nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=invalid
+[2026-12-09 19:51:44.791 WRN][NeuroDragon] 当前 NR 模型 nvngx_dlssnr.dll 没通过 NVIDIA 签名校验（被改过或没有签名），NGX 会在加载它时直接拒收；换回原厂 nvngx_dlssnr.dll 即可。
+[2026-12-09 19:51:44.792 DBG][NeuroDragon] [nr] create：placement=before 域 1408x885（guide 1408x885）→ 特征 1408x885（100%）
+[2026-12-09 19:51:45.052 IFO][NeuroDragon] [nr] encode shader compile diagnostics: H:\LeviLauncher\AppData\versions\1.26.51.01\nr_encode(176,16-32): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+[2026-12-09 19:51:45.073 DBG][NeuroDragon] [nr] encode PSO ok (162060 bytes)
+[2026-12-09 19:51:45.081 DBG][NeuroDragon] [nr] HDR↔LDR shader 就绪（Reinhard + gamma 2.2 / 反变换）
+[2026-12-09 19:51:45.081 DBG][NeuroDragon] [nr] core module=00007FFC0E8C0000
+[2026-12-09 19:51:45.082 WRN][NeuroDragon] [nr] core GetFeatureRequirements(0x12) ret=0xBAD00012 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x0 minOS=
+[2026-12-09 19:51:45.084 DBG][NeuroDragon] [nr] core GetFeatureRequirements(0x01) ret=0x00000001 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x160 minOS=10.0.0
+[2026-12-09 19:51:45.084 DBG][NeuroDragon] [nr] 引擎初始化上下文 appId=0 dataPath=<none>（0/空 表示没抓到）
+[2026-12-09 19:51:45.084 DBG][NeuroDragon] [nr] runtime module=0000000000000000（由 core 自己从应用目录加载）
+[2026-12-09 19:51:45.085 DBG][NeuroDragon] [nr] params vtable ours=00007FFC0E9779B8 engine=00007FFC0E9779B8 same=1
+[2026-12-09 19:51:45.085 DBG][NeuroDragon] [nr] create: networkPreset=0 (0=默认, 1=上一版)
+[2026-12-09 19:51:45.085 DBG][NeuroDragon] [nr] 参数往返 DLSSNR.Width=1408 期望=1408
+[2026-12-09 19:51:45.085 DBG][NeuroDragon] [nr] core CreateFeature(0x12) ret=0xBAD0000B 无法初始化功能（FAIL_UnableToInitializeFeature） (0 ms)
+[2026-12-09 19:51:45.086 IFO][NeuroDragon] [nr] runtime 未加载：LoadLibraryExW("H:\LeviLauncher\AppData\versions\1.26.51.01\nvngx_dlssnr.dll") -> 00007FFB3A700000 err=0
+[2026-12-09 19:51:45.086 IFO][NeuroDragon] [nr] module-path hook: 2 slot(s) target="C:\Windows\system32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\_nvngx.dll"
+[2026-12-09 19:51:45.087 DBG][NeuroDragon] [nr] runtime GetFeatureRequirements(0x12) ret=0x00000001 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x160 minOS=10.0.0
+[2026-12-09 19:51:45.087 WRN][NeuroDragon] [nr] runtime GetFeatureRequirements(0x01) ret=0xBAD00005 supported=0 (0=ok,1=check,2=driver,4=adapter,8=os,16=notimpl) minHW=0x0 minOS=
+[2026-12-09 19:51:45.087 DBG][NeuroDragon] [nr] runtime/未Init CreateFeature(0x12) ret=0xBAD00007 未初始化（FAIL_NotInitialized） (0 ms)
+[2026-12-09 19:51:45.087 DBG][NeuroDragon] [nr] runtime Init(appId=0x876232c) ret=0xBAD00001
+[2026-12-09 19:51:45.193 DBG][NeuroDragon] [nr] runtime Init_Ext(appId=0x876232c) ret=0x00000001
+[2026-12-09 19:51:45.429 IFO][NeuroDragon] NR 功能已创建（1408x885，经 runtime/Init_Ext后）
+[2026-12-09 19:51:45.429 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：完成，用时 745 ms
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] 窗口 #0 开始 f=1..60，dump 关闭（EXP-0147）
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] placement 切换 → before（重建 + 双侧 Reset）
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] MV scale 1.000,1.000 (guide 1408x885)
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] reset f=1 user=1 scheduled=0 everyFrame=0
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] 本窗参数 Style=0 Enabled=1 Intensity=1.00 Skin=1.00 DepthInverted=0 Replace=6 NrEncode=3 NRReset=0（窗口 #0）
+[2026-12-09 19:51:45.429 DBG][NeuroDragon] [nr] 资源往返校验 DLSSNR.Color=00000208E8A4EFD0 写入=00000208E8A4EFD0 ok
+[2026-12-09 19:51:45.430 DBG][NeuroDragon] [nr] 一次性重置：给引擎 DLSS 发一次 Reset=1（进存档或热键）
+[2026-12-09 19:51:45.430 DBG][NeuroDragon] [nr] 窗口 #0 首帧 f=1 placement=before 指南=1408x885 引擎渲染=1408x885 recorded=true（depthInverted=0 source=create-flag）
+[2026-12-09 19:51:45.430 IFO][NeuroDragon] [nr] size: guide=1408x885 fed=0x0 fmt=0 oversized=0 subrect=none
+[2026-12-09 19:51:45.676 DBG][NeuroDragon] [nr] Replace=6 placement=before 生效：TRP Ratio 合成（strength=0.00 white=1.00 colour=1.00 maxRatio=2.00）
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] 窗口 #0 统计：
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu nr ms median=7.394 mean=9.573 min=3.990 max=108.677 n=62 dropped=0
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu engine-dlss ms median=0.545 mean=0.942 min=0.369 max=6.947 n=240 dropped=0
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu encode ms median=0.033 mean=0.069 min=0.024 max=1.329 n=61 dropped=1
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu evaluate ms median=7.251 mean=9.385 min=3.905 max=106.979 n=62 dropped=0
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu composite ms median=0.088 mean=0.103 min=0.050 max=0.538 n=60 dropped=0
+[2026-12-09 19:51:47.209 DBG][NeuroDragon] [nr] gpu rcas: 没有可用样本 (recorded=0 dropped=0)
+[2026-12-09 19:51:48.466 IFO][NeuroDragon] [ui] fg panel: node=unavailable row=off max=0 enabled=0 state=unavailable reason=runtime-missing
+[2026-12-09 19:52:02.875 DBG][NeuroDragon] [nr] 把引擎 Color 交还：params=00000208BE8A30F0 color=000002088EF1F910
+[2026-12-09 19:52:15.222 DBG][NeuroDragon] [nr] 退出：保留 GPU 对象与 feature（不 Release，避免驱动在退出时崩溃）

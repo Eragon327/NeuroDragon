@@ -57,6 +57,7 @@ struct NrState {
     unsigned texHeight                = 0;
     unsigned rebuilds                 = 0; // resolution changes followed
     unsigned lastRebuildEval          = 0; // evalCount when the last one ran
+    unsigned failuresAtRebuild        = 0; // evalFailures when the last one ran
     bool     rebuildLimitLogged       = false;
     unsigned failedWidth              = 0; // new size that failed once
     unsigned failedHeight             = 0;

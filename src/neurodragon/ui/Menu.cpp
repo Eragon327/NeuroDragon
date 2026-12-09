@@ -11,6 +11,7 @@
 #include "neurodragon/fg/Streamline.h"
 #include "neurodragon/input/KeyBind.h"
 #include "neurodragon/nr/D3D12Bridge.h"
+#include "neurodragon/nr/NrLog.h"
 #include "neurodragon/probe/PrevWorldProbe.h"
 #include "neurodragon/probe/VvProbe.h"
 #include "neurodragon/sr/SrSharpening.h"
@@ -681,7 +682,19 @@ void drawPipeline(Layout const& layout, Live const& live) {
     // Configured (never created) and Created (created, but nothing evaluated lately) both
     // mean the same thing in practice: our DLSS SR is not passing frames, so NR cannot.
     if (live.nr == Stage::Configured || live.nr == Stage::Created) {
-        nrDetail = nextStep();
+        if (live.createFailed) {
+            // "Turn on DLSS SR" hides the real state when the create itself was
+            // refused: 2026-12-09, 4070 SUPER had SR running and the core answered
+            // 0xBAD00001 (a Blackwell-only model). Name the code instead.
+            char code[16];
+            std::snprintf(code, sizeof(code), "0x%08X", static_cast<unsigned>(live.stats.lastError));
+            nrDetail = "ui.state.nrCreateFailed"_tr(
+                nr::getReason(static_cast<std::uint32_t>(live.stats.lastError)),
+                std::string(code)
+            );
+        } else {
+            nrDetail = nextStep();
+        }
     } else if (live.nr == Stage::Running) {
         bool const after = live.stats.placement == 1 && !live.stats.afterFallback;
         nrDetail         = (after ? "ui.pipeline.nrAfter"_tr() : "ui.pipeline.nrBefore"_tr()) + " · " + nrDetail;
