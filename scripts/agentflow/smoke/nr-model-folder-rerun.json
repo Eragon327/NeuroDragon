@@ -1,0 +1,21 @@
+{
+  "name": "nr-model-folder-rerun",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 10,
+  "why": "Second start with nr-runtime already populated: the archive pass must be a no-op (nothing is left loose in the mod root, and the executable's copy is recognised as the mod's own materialisation), so the log carries no 'archived' line, the mainline is still the pick, and replaced=0 proves the restart did not delete and re-link 266 MB. This is the idempotence half of the folder migration.",
+  "requires": [
+    "\\[nr\\] gpu: count=\\d+ desc=\"NVIDIA[^\"]*\" series=50 pci=",
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline signature=unchecked replaced=0 target=",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed",
+    "\\[nr\\] model: archived "
+  ],
+  "min_occurrences": {
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline signature=unchecked replaced=0": 1
+  }
+}

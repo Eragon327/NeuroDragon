@@ -1,0 +1,23 @@
+{
+  "name": "nr-model-folder",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 10,
+  "why": "The NR models live in <mod>/nr-runtime like fg-runtime now. On the first start over an older layout the loose nvngx_dlssnr*.dll in the mod root and next to the executable are archived into nr-runtime and renamed from their content (the mainline keeps nvngx_dlssnr.dll, a 310.8-class build becomes nvngx_dlssnr_310.8.dll); this RTX 50 machine must still pick the mainline afterwards.",
+  "requires": [
+    "\\[nr\\] gpu: count=\\d+ desc=\"NVIDIA[^\"]*\" series=50 pci=",
+    "\\[nr\\] model: archived \"[^\"]+\" -> nr-runtime",
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed",
+    "\\[nr\\] model: .*reason=(missing|no-legacy-build)"
+  ],
+  "min_occurrences": {
+    "\\[nr\\] model: archived": 1,
+    "\\[nr\\] model: load mode=auto series=50 pick=nvngx_dlssnr\\.dll reason=mainline": 1
+  }
+}

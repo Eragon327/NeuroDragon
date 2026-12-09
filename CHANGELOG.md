@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 神经渲染（2026-12-09：模型收进 `nr-runtime/`，启动时自动归档并改名）
+
+- **NR 模型有了自己的文件夹**：模型统一放在 `mods/NeuroDragon/nr-runtime/`，与 `fg-runtime/` 同一种布局；
+  面板「使用的模型」、`nr.modelFile` 和自动选模都只读这个目录。NGX core 仍然只从 exe 同目录取
+  `nvngx_dlssnr.dll`，所以选定构建照旧硬链接/复制到那里。
+- **自动归档**：`load()` 先扫描模组根目录与游戏根目录，把散落的 `nvngx_dlssnr*.dll` 移进 `nr-runtime/`
+  （原路径自动化脚本、手放的文件、旧版本留下的副本都算）。同内容去重（同一硬链接或相同字节只留一份），
+  不同内容加 `_2`/`_3` 后缀；跨卷用 `MoveFileExW(MOVEFILE_COPY_ALLOWED)`；移动失败只告警并保持原位。
+  exe 同目录里与 `nr-runtime/` 中某份内容相同的文件视为模组自己的落位副本、保持不动，第二次启动
+  `replaced=0`（EXP-0302 首次迁移、EXP-0304 重跑不变）；游戏根目录里无法识别的构建不移动
+  （那里是 core 唯一会看的位置）。
+- **解决同名问题**：NVIDIA 给 310.9.16 和 310.8 类构建的**文件名都是 `nvngx_dlssnr.dll`**，过去要玩家
+  手动改成 `nvngx_dlssnr_310.8.dll`。现在归档按**文件内容**命名——原厂 266,424,944 B → `nvngx_dlssnr.dll`，
+  310.8 类 165,840,496 B / 165,830,144 B → `nvngx_dlssnr_310.8.dll`，名字里带 `_310.8`/`int8` 的按名字兜底；
+  面板选模与 `nr.modelFile` 的语义不变（文件名，位于 `nr-runtime/` 内）。日志
+  `[nr] model: archived "…" -> nr-runtime\… kind=mainline|legacy`。
+- 面板与安装文档同步：`modelHint`/`modelMissing`/40 系提示写明目录与「文件名随意、启动自动归档」；
+  README 安装步骤、`docs/specs/nr.md` §2.1/§2.3/§2.4 与 `scripts/release.py` 的发布提示一起改。
+
 ### 神经渲染（2026-12-09：40 系默认铺 310.8，走 runtime 路径）
 
 - **40 系开箱可用**：选模不再「一律不按代数换模型」——40 系（Ada）只要模组目录里有 310.8 类构建就铺到

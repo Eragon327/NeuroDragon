@@ -115,7 +115,7 @@ demo（`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`，不进 git）喂 148
 同一轮修掉两个缺陷：域改为以 Color 资源尺寸为上界（此前参数对象短暂报未缩放尺寸会让
 feature 大于资源，求值恒 `0xBAD00005`）；重建节流在 `evalFailures` 增长时放行（此前求值失败
 令 `evalCount` 冻结，重建被永久挡住）。
-**2026-12-09 选模定案（40 系开箱可用）。** 40 系不再判 `legacy-unusable`：模组目录里只要有 310.8 类构建
+**2026-12-09 选模定案（40 系开箱可用）。** 40 系不再判 `legacy-unusable`：`nr-runtime/` 里只要有 310.8 类构建
 （哪怕同时放着原版）就铺它、`reason=legacy-runtime`，由 runtime 路径创建；20/30 系维持「不铺、不白写
 165 MB」，50 系与面板手选不变。本机（5070 Laptop，TEST 构建用 `NEURODRAGON_NR_SERIES=40` 代理）三次实机启动：
 覆盖 40 时 `[nr] model: load mode=auto series=40 pick=nvngx_dlssnr_310.8.dll reason=legacy-runtime
@@ -133,12 +133,19 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
 
 **当前选模规则**（`nr/NrModel.cpp`）
 
+- 模型统一放在 `mods/NeuroDragon/nr-runtime/`（与 `fg-runtime/` 同一种布局）。`load()` 先做一次
+  **归档**：模组根目录与游戏根目录里散落的 `nvngx_dlssnr*.dll` 移进 `nr-runtime/`，目标名由
+  **文件内容**决定（原厂 266,424,944 B → `nvngx_dlssnr.dll`；310.8 类 165,840,496 / 165,830,144 B →
+  `nvngx_dlssnr_310.8.dll`；名字带 `_310.8`/`int8` 但尺寸未知的也按 310.8 类），同内容去重、
+  不同内容加 `_2`/`_3` 后缀；游戏根目录里无法识别的构建保持原位。exe 同目录里与 `nr-runtime/` 中
+  某份内容相同的文件视为模组自己的落位副本，保持不动（所以第二次启动 `replaced=0`，不删不重链）。
+  这样 NVIDIA 给同名文件起的同一个名字不再需要玩家手动改，两个代数的模型可以共存。
 - `load()` 按代数选：**40 系**优先 310.8 类构建（`reason=legacy-runtime`，原版同时存在也一样）；
-  **50 系/未知代数**用模组目录里的 `nvngx_dlssnr.dll`（`reason=mainline`）；**20/30 系**放了 310.8 也不铺
-  （`reason=legacy-unusable`，面板与日志说明原因；30 系走 runtime 路径是否可行尚未测过）。
+  **50 系/未知代数**用 `nr-runtime/` 里的 `nvngx_dlssnr.dll`（`reason=mainline`）；**20/30 系**放了 310.8
+  也不铺（`reason=legacy-unusable`，面板与日志说明原因；30 系走 runtime 路径是否可行尚未测过）。
   替换与否只看「与已就位文件是否同一份」（`sameFileContent`：同一硬链接对象，或 size + last-write 相同），
-  不会每次启动删一次 165 MB/266 MB。面板手选 `nr.modelFile` 永远优先且总是替换。
-- 50 系若模组目录里**完全没有原版**，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）。
+  不会每次启动删一次 165 MB/266 MB。面板手选 `nr.modelFile`（`nr-runtime/` 里的文件名）永远优先且总是替换。
+- 50 系若 `nr-runtime/` 里**完全没有原版**，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）。
 - TEST 构建支持 `NEURODRAGON_NR_SERIES=<10|20|30|40|50>`：把模型决策与面板用的代数置成该值，日志单独一行
   `[nr] model: TEST series override:` 声明，`[nr] render adapter:` 行标 `(TEST override)`；release 构建里这段
   被编译掉。它只用于在 50 系机器上代理验证 40 系分支，不是玩家开关。
@@ -154,6 +161,8 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
 
 ```
 [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&...
+[nr] model: archived "nvngx_dlssnr_310.8.dll" -> nr-runtime\nvngx_dlssnr_310.8.dll kind=legacy        ← 首次归档
+[nr] model: archived "nvngx_dlssnr.dll" -> nr-runtime\nvngx_dlssnr.dll kind=mainline                  ← 首次归档
 [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="...\nvngx_dlssnr.dll"
 [nr] model: load mode=auto series=40 pick=nvngx_dlssnr_310.8.dll reason=legacy-runtime signature=unchecked replaced=1 target="...\nvngx_dlssnr.dll"   ← 40 系
 [nr] model: 40 series runs the runtime path with "nvngx_dlssnr_310.8.dll" (...)                                                                       ← 40 系
@@ -195,7 +204,8 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
    610.88 的驱动直接返回 `0xBAD0000C`（OutOfDate）。下限按 615.64 记（2026-10-30 用户更正），
    610.88→615.64 之间的具体分界点没有逐个版本验过。
 2. **模型必须叫 `nvngx_dlssnr.dll`，放 exe 同目录**：用版本名（`nvngx_dlssnr_310.9.16.dll`）
-   返回 `0xBAD0000B`（找不到/初始化不了该库），改名后立刻 `0x00000001`。
+   返回 `0xBAD0000B`（找不到/初始化不了该库），改名后立刻 `0x00000001`。这条只约束**落到 exe 同目录
+   的那份副本**；`nr-runtime/` 里的源文件可以叫任意名字，归档会按内容改成正确的名字。
 3. **必须用 core 的 `CreateFeature`**（core 自己加载模型），不要直接调用 runtime 自己的 `Init_Ext` /
    `CreateFeature`——后者在**没有 TRP 的 module-path hook** 的干净进程里恒为 `0xBAD00002`（PlatformError），
    与 Minecraft 无关；原因与 2026-12-09 的 hook 复现见 §2.1。换句话说，`0xBAD00002` 是“调用方模块不是
@@ -223,7 +233,8 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
 
 ### 2.4 模型随包落地
 
-包内带 `mods\NeuroDragon\nvngx_dlssnr.dll`（或 `nr.modelFile` 选中的文件），`load()` 时按
+模型放在 `mods\NeuroDragon\nr-runtime\`（或 `nr.modelFile` 选中的文件）。`load()` 先归档散落的
+`nvngx_dlssnr*.dll`（模组根目录与游戏根目录，按内容命名/去重），再按
 **硬链接 → 复制 → 明示日志** 落到 `Minecraft.Windows.exe` 同级：
 
 1. 目标已存在时按选型结果决定：自动选型只在选中的构建与已就位文件**不是同一份**（同一个硬链接对象，或 size + last-write 相同）时才替换——这是换显卡代数后新模型能生效的唯一途径；显式选中有效模型时总是替换；删除失败则告警并沿用已有文件；
@@ -231,7 +242,7 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
 3. 失败 → `CopyFileW`；
 4. 再失败 → 打印"游戏目录不可写：请把 `<源>` 复制到 `<目标>`"，NR 报不可用，**不崩**。
 
-模型缺失（模组目录与游戏目录都没有）走 `nr.error.modelMissing`，与上面第 4 步一样只关 NR：会话标志
+模型缺失（nr-runtime 与游戏目录都没有）走 `nr.error.modelMissing`，与上面第 4 步一样只关 NR：会话标志
 `nr::markModelUnavailable()` 让所有 NR 启动门槛不再尝试创建，`load()` 继续，DLSS 超分与帧生成照常
 （2026-12-08，EXP-0274：L1 smoke 在模型缺失时通过，面板/探针安装行照常）。
 
@@ -419,7 +430,7 @@ Style 3–7（310.x 上 ≥2 全等于 Cinematic）。
 | `nr.skinStructure` | `1.0` | `-1..2`；MC 内容上无可辨差异，正式版面板不提供，TEST 保留 |
 | `nr.inputPercent` | `100` | NR 工作尺寸 = 渲染尺寸 × 50/66/100，guide 仍全分辨率 |
 | `nr.networkPreset` | `0` | 0 = 默认网络，1 = 上一版（创建时生效，需重启） |
-| `nr.modelFile` | 空 | 模组目录里的模型文件名；下次启动落到 exe 目录 |
+| `nr.modelFile` | 空 | nr-runtime 里的模型文件名；下次启动落到 exe 目录 |
 | `nr.compare` / `compareSplit` | 0 / 0.5 | 分屏对比合成：编码侧已实现，但**面板与热键都没有入口**，且 `Config.cpp:31` 在载入时清零——正式版等于不提供（2026-12-08 复查） |
 | `nr.adaptiveExposure` / `exposureBias` | false / 0 | 自适应白点 + EV 偏置 |
 | `nr.broad` / `detail` | 1 / 1 | Ratio 合成的宽域/局部分档 |

@@ -8,7 +8,7 @@ The NGX core applies two gates to the NR model file (docs/specs/nr.md, "RTX цибх
      on every card, before it ever looks at the GPU.
   2. Snippet metadata - the core refuses a 0x190 card (RTX 20/30/40) for every build
      tried, NVIDIA's own 310.8 and 310.9.16 included. 40 series only get NR through the
-     *runtime* path instead: the mod places the mod folder's 310.8-class build
+     *runtime* path instead: the mod places the 310.8-class build from nr-runtime
      (reason=legacy-runtime) and the model DLL's own Init_Ext/CreateFeature creates the
      feature (EXP-0296/EXP-0297). 20/30 series have no such path yet.
 

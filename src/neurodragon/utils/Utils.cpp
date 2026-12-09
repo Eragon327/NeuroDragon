@@ -6,6 +6,7 @@
 #include "ll/api/i18n/I18n.h"
 
 #include <algorithm>
+#include <cwctype>
 #include <system_error>
 
 namespace neurodragon::log {
@@ -176,49 +177,142 @@ namespace {
 // The one file name the NGX core looks for next to the executable (docs/D §6.17):
 // whatever build the user picks is materialised under this name.
 constexpr wchar_t const* kTargetModelName = L"nvngx_dlssnr.dll";
+// The name a 310.8-class build is archived under. The docs and the panel have used
+// it since the generation split; the selection reads it as "runtime path" without
+// opening the file.
+constexpr wchar_t const* kLegacyModelName = L"nvngx_dlssnr_310.8.dll";
+constexpr wchar_t const* kRuntimeFolder   = L"nr-runtime";
+
+// Sizes of the four NR builds measured on 2026-12-09 (docs/specs/nr.md "RTX 模型
+// 选择"). NVIDIA calls every one of them nvngx_dlssnr.dll, so the name cannot say
+// which generation it serves; the measured sizes can, without reading 266 MB.
+constexpr unsigned long long kMainlineBytes = 266424944ull; // 310.9.16 (CL 39025366)
+constexpr unsigned long long kLegacyBytes[] = {
+    165840496ull, // 310.8 stock (CL 38718415) and TheosRP Standard
+    165830144ull, // ShortFuse 310.8 (unsigned)
+};
+
+std::wstring lowerName(std::wstring text) {
+    for (wchar_t& c : text) {
+        c = static_cast<wchar_t>(::towlower(static_cast<wint_t>(c)));
+    }
+    return text;
+}
+
+bool hasLegacyMarker(std::wstring const& lower) {
+    // The suffix older docs and the panel used before sizes were measured. Still the
+    // fallback for builds whose size is not one of the four known ones.
+    return lower.rfind(L"nvngx_dlssnr_310.8", 0) == 0 || lower.rfind(L"nvngx_dlssnr_int8", 0) == 0;
+}
 } // namespace
 
+std::filesystem::path modDirectory(ll::mod::NativeMod& mod) {
+    std::error_code             error;
+    std::filesystem::path const absolute = std::filesystem::absolute(mod.getModDir(), error);
+    return error ? mod.getModDir() : absolute;
+}
+
+std::filesystem::path nrRuntimeDirectory(ll::mod::NativeMod& mod) {
+    return modDirectory(mod) / kRuntimeFolder;
+}
+
+NrModelKind nrModelKind(std::filesystem::path const& path) {
+    std::error_code error;
+    auto const      size = std::filesystem::file_size(path, error);
+    if (!error) {
+        if (size == kMainlineBytes) {
+            return NrModelKind::Mainline;
+        }
+        for (auto const legacy : kLegacyBytes) {
+            if (size == legacy) {
+                return NrModelKind::Legacy;
+            }
+        }
+    }
+
+    std::wstring const name = lowerName(path.filename().wstring());
+    if (name == kTargetModelName) {
+        return NrModelKind::Mainline;
+    }
+    if (hasLegacyMarker(name)) {
+        return NrModelKind::Legacy;
+    }
+    return NrModelKind::Other;
+}
+
+char const* nrModelKindName(NrModelKind kind) {
+    switch (kind) {
+    case NrModelKind::Mainline:
+        return "mainline";
+    case NrModelKind::Legacy:
+        return "legacy";
+    default:
+        return "other";
+    }
+}
+
+std::string nrModelArchiveName(std::filesystem::path const& path, NrModelKind kind) {
+    switch (kind) {
+    case NrModelKind::Mainline:
+        return toUtf8(kTargetModelName);
+    case NrModelKind::Legacy:
+        return toUtf8(kLegacyModelName);
+    default:
+        return toUtf8(path.filename().wstring());
+    }
+}
+
+unsigned long moveFile(std::filesystem::path const& source, std::filesystem::path const& target) {
+    std::error_code error;
+    std::filesystem::create_directories(target.parent_path(), error);
+    if (::MoveFileExW(source.c_str(), target.c_str(), MOVEFILE_COPY_ALLOWED) != 0) {
+        return 0;
+    }
+    return ::GetLastError();
+}
+
+std::filesystem::path uniqueFileIn(std::filesystem::path const& target) {
+    std::error_code error;
+    if (!std::filesystem::exists(target, error)) {
+        return target;
+    }
+    std::filesystem::path const directory = target.parent_path();
+    std::wstring const           stem      = target.stem().wstring();
+    std::wstring const           extension = target.extension().wstring();
+    for (int index = 2; index < 100; ++index) {
+        std::filesystem::path const candidate = directory / (stem + L"_" + std::to_wstring(index) + extension);
+        if (!std::filesystem::exists(candidate, error)) {
+            return candidate;
+        }
+    }
+    return {};
+}
+
 std::vector<std::string> listNrModelFiles() {
-    std::vector<std::string>    out;
-    auto const                  current = ll::mod::NativeMod::current();
+    std::vector<std::string> out;
+    auto const               current = ll::mod::NativeMod::current();
     if (!current) {
         return out;
     }
     std::error_code error;
-    for (auto const& entry : std::filesystem::directory_iterator(current->getModDir(), error)) {
+    for (auto const& entry : std::filesystem::directory_iterator(nrRuntimeDirectory(*current), error)) {
         if (error || !entry.is_regular_file(error)) {
             continue;
         }
-        auto const name = entry.path().filename().wstring();
-        if (name.rfind(L"nvngx_dlssnr", 0) != 0 || entry.path().extension() != L".dll") {
-            continue;
-        }
         // The canonical name is the picker's "default" entry already; listing it twice
-        // would just be a duplicate row.
-        if (name == kTargetModelName) {
+        // would just be a duplicate row. Everything else in the folder is a candidate:
+        // the folder is ours, so a build the player renamed by hand still shows up.
+        auto const name = entry.path().filename();
+        if (entry.path().extension() != L".dll" || name == kTargetModelName) {
             continue;
         }
-        int const needed = ::WideCharToMultiByte(CP_UTF8, 0, name.c_str(), -1, nullptr, 0, nullptr, nullptr);
-        std::string utf8(needed > 1 ? static_cast<std::size_t>(needed - 1) : 0, '\0');
-        if (needed > 1) {
-            ::WideCharToMultiByte(CP_UTF8, 0, name.c_str(), -1, utf8.data(), needed, nullptr, nullptr);
-        }
-        out.push_back(std::move(utf8));
+        out.push_back(toUtf8(name.wstring()));
     }
     std::sort(out.begin(), out.end());
     return out;
 }
 
-bool ensureApplicationModel(
-    ll::mod::NativeMod&          mod,
-    std::filesystem::path const& sourceName,
-    bool                         replaceExisting
-) {
-    std::error_code             error;
-    auto const                  modDir    = std::filesystem::absolute(mod.getModDir(), error);
-    std::filesystem::path const directory = error ? mod.getModDir() : modDir;
-    auto const                  source    = directory / sourceName;
-
+bool ensureApplicationModel(std::filesystem::path const& source, bool replaceExisting) {
     std::wstring const appDir = applicationDirectory();
     if (appDir.empty()) {
         log::write(2, "nr.error.noExeDir"_tr());

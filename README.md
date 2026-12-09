@@ -44,15 +44,21 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    mods/NeuroDragon/
    ├── NeuroDragon.dll
    ├── manifest.json
-   └── lang/
+   ├── lang/
+   ├── nr-runtime/          # NR 模型（放进来的 dll 会自动归档到这里）
+   └── fg-runtime/          # 可选：Streamline 运行时
    ```
 
-3. **放入 NR 模型**：原版 `nvngx_dlssnr.dll`（310.9.16，约 266 MB）放进 `mods/NeuroDragon/`，
+3. **放入 NR 模型**：原版 `nvngx_dlssnr.dll`（310.9.16，约 266 MB）放进 `mods/NeuroDragon/nr-runtime/`，
    模组会把它硬链接/复制成 exe 同目录的 `nvngx_dlssnr.dll`（不随模组发布，需要自己准备）。
+   40 系再放一份 310.8 类构建即可，**文件名随意**：启动时模组会把模组根目录和游戏根目录里散落的
+   `nvngx_dlssnr*.dll` 归档进 `nr-runtime/`，并按文件内容改名（310.8 类 → `nvngx_dlssnr_310.8.dll`，
+   原厂 → `nvngx_dlssnr.dll`），不需要手动重命名。
 
-   **NR 已在 RTX 5070 Laptop 上验证。** RTX 40 系实测的三份 310.8 均未能创建 NR。原厂文件要求
-   Blackwell（`0x1B0`），高于 Ada（`0x190`）。ShortFuse 报 `NotSigned`，TheosRP 报 `HashMismatch`。
-   SR 与帧生成各自判断支持情况。见 [NR 模型选型与原始日志](docs/specs/nr.md#nr-rtx-models)。
+   **NR 已在 RTX 5070 Laptop 上验证。** 40 系（Ada）走 310.8 类构建的 runtime 路径：`nr-runtime/`
+   里放一份 310.8 就会自动铺到游戏根，由模型 DLL 自己创建 NR（NGX core 会先拒它，属预期）；
+   20/30 系仍受 core 的 `0x1B0` 架构下限限制。SR 与帧生成各自判断支持情况。
+   见 [NR 模型选型与原始日志](docs/specs/nr.md#nr-rtx-models)。
 4. **放入 DLSS 超分载荷**：把 `nvngx_dlss.dll`（DLSS-SR 运行时，约 55–59 MB）放在**游戏根目录**
    （`Minecraft.Windows.exe` 同级）——NGX 从应用目录取它。NGX 核心 `_nvngx.dll` 由 NVIDIA 驱动
    提供，模组依次从驱动目录（`DriverStore\FileRepository\nv*.inf_amd64_*`，多个命中取最新一份）、
@@ -62,8 +68,10 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll`。`nvngx_dlssg.dll` 由驱动目录
    （`DriverStore\FileRepository`）自动查找，不需要手放。缺这个目录时游戏与超分照常，帧生成页显示
    「未接入」。
-6. 启动游戏。模组会在加载时把模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
-   跨卷则复制）。若游戏目录不可写，日志会打印目标路径，手动复制即可。
+6. 启动游戏。模组会在加载时把选定模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
+   跨卷则复制）。模组根目录与游戏根目录里散落的 `nvngx_dlssnr*.dll` 会先被归档进 `nr-runtime/`
+   （按内容改名、去重）；游戏目录里扫描不到对应构建的文件保持原位。若游戏目录不可写，日志会打印
+   目标路径，手动复制即可。
 
 > 落到游戏目录时文件名**必须是 `nvngx_dlssnr.dll`**——NGX 核心按这个名字找它，带版本号的名字会被拒绝。
 
@@ -104,9 +112,12 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **垂直同步要运行时先报告支持**：`DLSSGState::bIsVsyncSupportAvailable` 为假时，生成的帧固定
   以非同步呈现，面板把开关变灰、原因写在标签后的「!」上；游戏自己请求的间隔是 0 时，即使「垂直同步」
   开着，呈现仍是非同步——实际转发结果记在日志 `[fg] vsync` 里，面板不再单列一行读回。
-- **NR 加载诊断。** 在 RTX 20/30/40 系上，自动模式会跳过模组目录里的旧版候选文件并记录
-  `reason=legacy-unusable`。首次创建 NR 时，模组用 `WinVerifyTrust` 记录已就位文件的签名状态。
-  签名有效时，可在 NGX 日志的 `nvngx_dlssnr.dll` 段对照本卡架构与 `Snippet expects at least`。
+- **NR 加载诊断。** 模型统一放在 `nr-runtime/`；启动时模组根目录与游戏根目录里散落的
+  `nvngx_dlssnr*.dll` 会按文件内容归档并改名（日志 `[nr] model: archived … kind=…`），
+  已知构建按尺寸区分（原厂 310.9.16 / 310.8 类）。20/30 系自动模式不铺 310.8
+  （`reason=legacy-unusable`），40 系铺 310.8 走 runtime 路径（`reason=legacy-runtime`）。
+  首次创建 NR 时，模组用 `WinVerifyTrust` 记录已就位文件的签名状态；签名有效时，可在 NGX 日志的
+  `nvngx_dlssnr.dll` 段对照本卡架构与 `Snippet expects at least`。
   面板「神经渲染 → 使用的模型」第一项是「自动」，选具体文件则固定用它。
 - 完整游戏内效果已在 **RTX 5070 Laptop + 1.26.5101.0 + LeviLamina 26.51** 上验证。
   在别的机器上跑完把 `logs/latest.log` 发回即可判定，见 `scripts/analysis/nr-old-card-check.py`。

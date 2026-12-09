@@ -32,7 +32,7 @@ TEST_MARKERS = ("turnPose:", "turnPalette:", "prevworld offset: applied",
                 "commands.jsonl", "panel-script")
 # Files a player must supply themselves; never pack them even if they sit in bin/.
 PLAYER_SUPPLIED = ("nvngx_dlssnr.dll", "nvngx_dlss.dll")
-PLAYER_SUPPLIED_DIRS = ("fg-runtime",)
+PLAYER_SUPPLIED_DIRS = ("fg-runtime", "nr-runtime")
 
 
 def fail(code: int, message: str) -> "NoReturn":  # type: ignore[name-defined]
@@ -137,7 +137,7 @@ def main() -> int:
     print(f"\npackage {package}")
     print(f"zip     {zip_path}  ({zip_path.stat().st_size} bytes)")
     print("\nplayer must supply (never packed):")
-    print("  nvngx_dlssnr.dll  -> mods/NeuroDragon/           (NR model, ~266 MB)")
+    print("  nvngx_dlssnr.dll  -> mods/NeuroDragon/nr-runtime/  (NR model, ~266 MB; any file name, start-up archives it)")
     print("  nvngx_dlss.dll    -> game root, next to the exe   (DLSS-SR payload)")
     for name in ("sl.interposer.dll", "sl.common.dll", "sl.dlss_g.dll", "sl.reflex.dll", "sl.pcl.dll"):
         print(f"  {name:<17} -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)")

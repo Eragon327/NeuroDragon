@@ -5,8 +5,10 @@
 -- from <mod>/lang.
 --
 -- The 266 MB NR model (nvngx_dlssnr.dll) is deliberately NOT packaged: it is
--- dropped into the mod folder by hand. utils::ensureApplicationModel links it
--- next to the executable at load time, which is where the NGX core looks.
+-- dropped into mods/NeuroDragon/nr-runtime/ by hand (any file name; start-up
+-- archives loose copies and renames them by content). utils::ensureApplicationModel
+-- links the chosen build next to the executable at load time, which is where the
+-- NGX core looks.
 
 function string_formatter(str, variables)
     return str:gsub("%${(.-)}", function(var)
