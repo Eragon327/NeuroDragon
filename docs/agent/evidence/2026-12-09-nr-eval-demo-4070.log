@@ -1,0 +1,102 @@
+NeuroDragon NR evaluate demo
+  目的：不是「能不能 create」，而是「runtime 真的按我们的输入出图吗」
+  顺序：先 LoadLibrary(runtime) → 公共 Init_ProjectID → module-path hook → runtime Init_Ext
+        → CreateFeature(0x12) → EvaluateFeature × 2 → 读回 → 统计
+  进程 4408 · 64 位 · 无游戏 · 无注入
+
+[1] 显卡
+  adapter   NVIDIA GeForce RTX 4070 SUPER
+  vendor    0x10DE device 0x2783
+  VRAM      11997 MiB
+
+[2] D3D12 device 0000024887838040
+
+[3] 文件
+  runtime   H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval\nvngx_dlssnr.dll
+            版本 310.8.0.0
+            sha256 8270b350cd82de5ce89806872cdd6b6a9249b80836b91bbeb3573470744cc206
+  core      C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\_nvngx.dll
+            版本 32.0.16.2140
+            sha256 724266e0af2106ed771685b54bf19adefcf5d0dcb6541aa2cf49b58c07ce044a
+
+[4] 模块 runtime=00007FFBAE3C0000 core=00007FFC53A40000
+  公共 NGX Init_ProjectID(pathlist=runtime 目录) ret=0x00000001 Success
+  普通 loader（hook 目标）module=00007FFC53A40000 C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\_nvngx.dll
+  module-path hook              patched 2 IAT slot(s)
+  runtime exports              Init=00007FFBAE3D3F50 Init_Ext=00007FFBAE3D5DF0 Create=00007FFBAE3D5750 Evaluate=00007FFBAE3D59C0 Release=00007FFBAE3D6040
+  runtime Init                  ret=0xBAD00001 FeatureNotSupported
+  runtime Init_Ext              ret=0x00000001 Success
+  GetCapabilityParameters       ret=0x00000001 params=000002491B7C38F0
+  创建参数 Width=1485 Height=835 preset=0 ratio=1.0
+  runtime CreateFeature(0x12)   ret=0x00000001 Success handle=000002491B0EF160
+  纹理 color/depth/MVec/output 1485x835  RGBA16F / R32F / RG16F / RGBA16F(UAV)
+
+[5] 求值（2 帧）
+  frame 0 EvaluateFeature     ret=0x00000001 Success
+  frame 0 输出统计            min=0.0000 max=1.0000 mean=0.4281 nonZero=2406213 nan=0 inf=0 hash=0B8FBA9A0CC99148
+  frame 1 EvaluateFeature     ret=0x00000001 Success
+  frame 1 输出统计            min=-0.0071 max=1.0742 mean=0.3500 nonZero=2314703 nan=0 inf=0 hash=21AD436A4AAEDF79
+  frame 0 vs 1 输出差异      meanAbsDiff=0.161515 changedTexels=2192071
+
+[6] 输入/输出对照
+  input  mean=1.0316  output mean=0.3500  （Pearson r on luma = 0.7219）
+  input luma map（48x16）
+  |------------=========*#####*===============+++++|
+  |----=================*#####*======++++++++++++++|
+  |=====================*#####*++++++++++++++++++++|
+  |=================++++*######++++++++++++++++++++|
+  |=========++++++++++++#%%%%##++++++++++++++++++++|
+  |+++++++++++++++++++*#%%%%%%%*+++++++++++++++++++|
+  |++++++++++++++++++*##%%%%%%%##+++++++++++++++++*|
+  |++++++++++++++++++###%%%%%%%##++++++++**********|
+  |++++++++++++++++++###%%%%%%%##******************|
+  |++++++++++++++++++###%%%%%%%##******************|
+  |++++++++++++*******##%%%%%%%#*******************|
+  |++++*****************#%%%%%#********************|
+  |*********************#######********************|
+  |*********************#######********************|
+  |*********************#######********************|
+  |*********************#%%%%%#********************|
+  output luma map（48x16）
+  |         ........::::-======:::-----------------|
+  |         .......:::::-======:::-----------------|
+  |       .:---:::::::::=+++===:-------------------|
+  |.     .:====-::::::::=+++==-:--------===========|
+  |.     .:====-::::::::++**++=:--------===========|
+  |:...:::-=++==----::=********+-=-----====++++====|
+  |:::::--==++==----:+**********+=--=====++++++++++|
+  |-:-----==++=====-=************=--====+++++++++++|
+  |-------=++++======************=======+++++++++++|
+  |=-=---==+++++=====+**********+======++++++++++++|
+  |========++++++=====+********+====+++++++++++++++|
+  |========++++++++=====+****++=++==++++++++*++++++|
+  |=======++++++++======+++++++=+++++++++*********+|
+  |======+++++++++++====+++++++=++++++++***********|
+  |+=+=+++++++++++++=++++++++++++++++++************|
+  |+++++++++++++++++=++++++++++++++++**************|
+  ReleaseFeature               ret=0x00000001
+  BMP                          H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval\nr-eval-input.bmp=ok  H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval\nr-eval-output.bmp=ok
+
+[7] NGX 自己的日志（只留和 NR 有关的行）
+  C:\Users\Am242\AppData\Local\Temp\nvngx.log（相关 12 行，取尾部 12）
+  | [2026-12-09 17:04:34] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssnr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 17:04:34] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll' missing or corrupted - last error û����֤���������ǩ����
+  | [2026-12-09 17:04:34] [NGXLoadMetaDataViaGetFileVersionInfo:1420] swscanf_s() failed on snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll' missing or corrupted
+  | [2026-12-09 17:04:34] [NGXLoadAndValidateSnippet:1593] error: unable to load DLL metadata via FileVersionInfo for snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll'
+  | [2026-12-09 17:04:34] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll' missing or corrupted - last error û����֤���������ǩ����
+  | [2026-12-09 17:04:34] [NGXLoadMetaDataViaGetFileVersionInfo:1420] swscanf_s() failed on snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll' missing or corrupted
+  | [2026-12-09 17:04:34] [NGXLoadAndValidateSnippet:1593] error: unable to load DLL metadata via FileVersionInfo for snippet 'H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval/nvngx_dlssnr.dll'
+  | [2026-12-09 17:04:34] [NGXSecureLoadFeature:1332] ModuleName - nvngx_dlssnr.dll doesn't exist in embedded search path!
+  | [2026-12-09 17:04:34] [NGXSecureLoadFeature:1363] app ships no dlssnr snippet and has no override enabled - not launching the NGX Updater
+  | [2026-12-09 17:04:34] [NGXSecureLoadFeature:1444] Feature dlssnr failed to load (cmsid 141959980) from cache (location: C:\ProgramData\NVIDIA\NGX\models\dlssnr\versions\0\files, name: 160_876232C.bin)
+  | [2026-12-09 17:04:34] [NGXSecureLoadFeature:1444] Feature dlssnr failed to load (cmsid 241534723) from cache (location: C:\ProgramData\NVIDIA\NGX\models\dlssnr\versions\0\files, name: 160_E658703.bin)
+  | [2026-12-09 17:04:34] [NGXSecureLoadFeature:1542] warning: ModuleName - nvngx_dlssnr.dll doesn't exist in any of the search paths!
+
+[8] 判据
+  evaluate 全部返回 1                 PASS
+  输出非黑（mean>0.001 且非零>50%）  PASS
+  无 NaN/Inf                         PASS
+  与输入结构相关（r>=0.5）           PASS
+
+VERDICT: PASS  (eval=0x00000001 mean=0.3500 corr=0.722 frameDiff=0.1615 hook=2 pathRewrites=8)
+日志 H:\tep\2026-12-09-nr-trp\2026-12-09-nr-eval\NeuroDragon-nr-eval-demo.log

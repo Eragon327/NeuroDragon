@@ -1,0 +1,57 @@
+TRP source-owned NR loading on RTX 40 (Ada): the create step passes.
+Machine: RTX 4070 SUPER, NGX arch 0x190, driver 32.0.16.2140 (NGX log 621.40).
+Tool: NeuroDragon-selfcheck.exe  build Dec  9 2026 16:13:56  (the same binary as the
+5070 evidence).  Model: TheosRP Standard 310.8, 165,840,496 B,
+sha256=8270B350CD82DE5CE89806872CDD6B6A9249B80836B91BBEB3573470744CC206,
+Authenticode HashMismatch, fingerprint kernels sm_75/86/89/120.
+Raw logs: _local/scratch/2026-12-09-nr-trp/raw-4070/{core,trp}.log
+
+===== core path (old method) =====
+  core Init_ProjectID(pathlist=游戏目录)  ret=0x00000001
+  core GetCapabilityParameters         ret=0x00000001
+  core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+  [6b] GPU architecture : 0x190, Snippet expects at least : 0x1B0
+  [7] FAIL  CreateFeature(0x12)=0xBAD0000B 停在第一关：模型的 Authenticode 签名。
+  (The Standard file never reaches the arch gate; the core rejects its signature.)
+
+===== TRP path (new method), same file, fresh process =====
+[6] TRP 源路径实测（独立进程：先加载 runtime，再 Init 公共 NGX，再走 runtime 自己的 Init/CreateFeature）
+  runtime：H:\tep\2026-12-09-nr-trp\nvngx_dlssnr.dll
+  runtime                    165840496 B  version=310.8.0.0
+                             sha256=8270b350cd82de5ce89806872cdd6b6a9249b80836b91bbeb3573470744cc206
+  runtime 签名             INVALID (0x80096010) - the file was modified after signing
+
+  device 0000019881B05830（NVIDIA GeForce RTX 4070 SUPER）
+  LoadLibraryExW(runtime)              module=00007FFBAE3C0000
+  LoadLibraryExW(core)                 module=00007FFC53CC0000
+  公共 NGX Init_ProjectID(pathlist=runtime 目录) ret=0x00000001  <- Success
+  normal loader（TRP 的 hook 目标）      module=00007FFC53CC0000 C:\Windows\System32\DriverStore\FileRepository\nv_dispsi.inf_amd64_3480eef2065740bb\_nvngx.dll
+  module-path hook                     patched 2 IAT slot(s)（GetModuleFileNameW/A）
+  runtime exports                      init=00007FFBAE3D3F50 Init_Ext=00007FFBAE3D5DF0 CreateFeature=00007FFBAE3D5750 Evaluate=00007FFBAE3D59C0 Release=00007FFBAE3D6040
+  runtime Init（先调，310.x 是 stub）    ret=0xBAD00001
+  runtime Init_Ext                     ret=0x00000001  <- Success
+  core GetCapabilityParameters          ret=0x00000001 params=00000198D5B39A60（runtime 不导出，同 TRP 借 core 的参数对象）
+  创建参数                             Width=1485 Height=835 preset=0 ratio=1.0 Enabled=1
+  runtime CreateFeature(0x12)           ret=0x00000001 handle=00000198D542D8C0  <- Success
+  creation GPU work                    completed
+  runtime ReleaseFeature                ret=0x00000001
+[7] 结论
+  PASS  TRP 路径建成了 NR feature：runtime CreateFeature(0x12)=0x1 handle=00000198D542D8C0
+        hook 实际改写了 6 次 GetModuleFileName（runtime 的“调用方必须是 nvngx.dll”检查靠它通过）。
+
+Reading:
+  * This is the answer to "can TRP's loading method load the NR engine on RTX 40":
+    yes for the create/load step, on a 0x190 device, with a runtime whose metadata
+    declares 0x1B0 and whose signature the core refuses.  The hook is what makes
+    the runtime's own Init_Ext/CreateFeature accept the call; without it the same
+    run returns 0xBAD00002 (5070 control, EXP-0291).
+  * Not answered: EvaluateFeature / actual kernel output on Ada, and the in-engine
+    case where the engine already owns the NGX session.  Create succeeded and the
+    creation GPU work completed, but no EvaluateFeature was issued.
+  * The model is the modified Standard 310.8 (HashMismatch); the runtime path does
+    not verify the signature, and the core gate never runs.  Whether the sm_89
+    kernels render correctly on Ada is the next experiment, not this one.
+
+Raw files (sha256):
+  core.log  a3a0783997658ba5584680724692ebf7dbfc7286dc6d3fa9a6e65c0021111a6b
+  trp.log   996181a490866c07afb7eb62953b4c44558ef26d76f26c9a9c208d0cbcc86189

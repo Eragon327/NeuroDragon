@@ -1,0 +1,99 @@
+NeuroDragon NR evaluate demo
+  目的：不是「能不能 create」，而是「runtime 真的按我们的输入出图吗」
+  顺序：先 LoadLibrary(runtime) → 公共 Init_ProjectID → module-path hook → runtime Init_Ext
+        → CreateFeature(0x12) → EvaluateFeature × 2 → 读回 → 统计
+  进程 3144 · 64 位 · 无游戏 · 无注入
+
+[1] 显卡
+  adapter   NVIDIA GeForce RTX 5070 Laptop GPU
+  vendor    0x10DE device 0x2D58
+  VRAM      7891 MiB
+
+[2] D3D12 device 000002EF48C3F3D0
+
+[3] 文件
+  runtime   D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local\nvngx_dlssnr.dll
+            版本 310.8.0.0
+            sha256 8270b350cd82de5ce89806872cdd6b6a9249b80836b91bbeb3573470744cc206
+  core      C:\Windows\System32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73\_nvngx.dll
+            版本 32.0.16.2114
+            sha256 cbae4096b24e1beb0433955239a7efac4753a5a2a3686b4b5181058aec603055
+
+[4] 模块 runtime=00007FFC9FAE0000 core=00007FFD58290000
+  公共 NGX Init_ProjectID(pathlist=runtime 目录) ret=0x00000001 Success
+  普通 loader（hook 目标）module=00007FFD58290000 C:\Windows\System32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73\_nvngx.dll
+  module-path hook              patched 2 IAT slot(s)
+  runtime exports              Init=00007FFC9FAF3F50 Init_Ext=00007FFC9FAF5DF0 Create=00007FFC9FAF5750 Evaluate=00007FFC9FAF59C0 Release=00007FFC9FAF6040
+  runtime Init                  ret=0xBAD00001 FeatureNotSupported
+  runtime Init_Ext              ret=0x00000001 Success
+  GetCapabilityParameters       ret=0x00000001 params=000002EF41DF83F0
+  创建参数 Width=1485 Height=835 preset=0 ratio=1.0
+  runtime CreateFeature(0x12)   ret=0x00000001 Success handle=000002EF44C16FB0
+  纹理 color/depth/MVec/output 1485x835  RGBA16F / R32F / RG16F / RGBA16F(UAV)
+
+[5] 求值（2 帧）
+  frame 0 EvaluateFeature     ret=0x00000001 Success
+  frame 0 输出统计            min=0.0000 max=1.0000 mean=0.4324 nonZero=2411140 nan=0 inf=0 hash=180588D41F32BFBF
+  frame 1 EvaluateFeature     ret=0x00000001 Success
+  frame 1 输出统计            min=-0.0086 max=1.0723 mean=0.3586 nonZero=2364017 nan=0 inf=0 hash=07FE564A4829320A
+  frame 0 vs 1 输出差异      meanAbsDiff=0.162953 changedTexels=2181043
+
+[6] 输入/输出对照
+  input  mean=1.0316  output mean=0.3586  （Pearson r on luma = 0.7032）
+  input luma map（48x16）
+  |------------=========*#####*===============+++++|
+  |----=================*#####*======++++++++++++++|
+  |=====================*#####*++++++++++++++++++++|
+  |=================++++*######++++++++++++++++++++|
+  |=========++++++++++++#%%%%##++++++++++++++++++++|
+  |+++++++++++++++++++*#%%%%%%%*+++++++++++++++++++|
+  |++++++++++++++++++*##%%%%%%%##+++++++++++++++++*|
+  |++++++++++++++++++###%%%%%%%##++++++++**********|
+  |++++++++++++++++++###%%%%%%%##******************|
+  |++++++++++++++++++###%%%%%%%##******************|
+  |++++++++++++*******##%%%%%%%#*******************|
+  |++++*****************#%%%%%#********************|
+  |*********************#######********************|
+  |*********************#######********************|
+  |*********************#######********************|
+  |*********************#%%%%%#********************|
+  output luma map（48x16）
+  |        ........:::::-======:::-----------------|
+  |        .::::::::::::-======:::-----------------|
+  |.      .----:::::::::=+++===:---------==========|
+  |.     .:====-::::::::=+++==-:--------===========|
+  |:   ..:-=+==-::::::::++**++=:-------============|
+  |:...::--=++==::--::=********+-=---=-==++++==++==|
+  |-:::---=++++=----:+**********+=--=====++++++++++|
+  |-------=++++====-=************=======+++++++++++|
+  |=-----==+++++=====************======++++++++++++|
+  |========+++++====-+**********+====++++++++++++++|
+  |========++++++++===+********+=+==+++++++++++++++|
+  |=======++++++++++====+****++=++==+++++****+++***|
+  |======++++++++++=====+++++++=+++++++++**********|
+  |=====+++++++++++=====+++++++=++++++++***********|
+  |+=+++++++++++++++=++=+++++++++++++++************|
+  |+++++++++++++++++=++++++++++++++++**************|
+  ReleaseFeature               ret=0x00000001
+  BMP                          D:\Documents\NeuroDragon\_local\tools\nreval\nr-eval-input.bmp=ok  D:\Documents\NeuroDragon\_local\tools\nreval\nr-eval-output.bmp=ok
+
+[7] NGX 自己的日志（只留和 NR 有关的行）
+  C:\Users\Eragon\AppData\Local\Temp\nvngx.log（相关 9 行，取尾部 12）
+  | [2026-12-09 16:46:43] [NGXContextDenyListData::IsFeatureDenied:679] Feature dlssnr, denial value 0 for Cms ID 876232c
+  | [2026-12-09 16:46:43] [NGXLoadAndValidateSnippet:1586] nvLoadSignedLibraryW() failed on snippet 'D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local/nvngx_dlssnr.dll' missing or corrupted - last error û����֤���������ǩ����
+  | [2026-12-09 16:46:43] [NGXLoadMetaDataViaGetFileVersionInfo:1420] swscanf_s() failed on snippet 'D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local/nvngx_dlssnr.dll' missing or corrupted
+  | [2026-12-09 16:46:43] [NGXLoadAndValidateSnippet:1593] error: unable to load DLL metadata via FileVersionInfo for snippet 'D:\Documents\NeuroDragon\_local\scratch\2026-12-09-nr-series\run-3108-local/nvngx_dlssnr.dll'
+  | [2026-12-09 16:46:43] [NGXSecureLoadFeature:1332] ModuleName - nvngx_dlssnr.dll doesn't exist in embedded search path!
+  | [2026-12-09 16:46:43] [NGXSecureLoadFeature:1363] app ships no dlssnr snippet and has no override enabled - not launching the NGX Updater
+  | [2026-12-09 16:46:43] [NGXSecureLoadFeature:1444] Feature dlssnr failed to load (cmsid 141959980) from cache (location: C:\ProgramData\NVIDIA\NGX\models\dlssnr\versions\0\files, name: 160_876232C.bin)
+  | [2026-12-09 16:46:43] [NGXSecureLoadFeature:1444] Feature dlssnr failed to load (cmsid 241534723) from cache (location: C:\ProgramData\NVIDIA\NGX\models\dlssnr\versions\0\files, name: 160_E658703.bin)
+  | [2026-12-09 16:46:43] [NGXSecureLoadFeature:1542] warning: ModuleName - nvngx_dlssnr.dll doesn't exist in any of the search paths!
+
+[8] 判据
+  evaluate 全部返回 1                 PASS
+  输出非黑（mean>0.001 且非零>50%）  PASS
+  无 NaN/Inf                         PASS
+  与输入结构相关（r>=0.5）           PASS
+
+VERDICT: PASS  (eval=0x00000001 mean=0.3586 corr=0.703 frameDiff=0.1630 hook=2 pathRewrites=8)
+日志 D:\Documents\NeuroDragon\_local\tools\nreval\NeuroDragon-nr-eval-demo.log

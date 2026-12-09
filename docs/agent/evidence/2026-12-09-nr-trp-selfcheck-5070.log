@@ -1,0 +1,64 @@
+TRP source-owned NR loading, ported as a standalone probe, on this machine
+(RTX 5070 Laptop, NGX arch 0x1B0, driver 32.0.16.2114 = 621.14). 2026-12-09.
+Tool: _local/tools/selfcheck/NeuroDragon-selfcheck.exe  build Dec  9 2026 16:13:56
+Two processes per case: the existing core path, then --trp (TRP order + module-path
+hook).  One file per run; the "对照 core 路径" line in the TRP log is the A/B.
+Raw logs (verbatim source): _local/scratch/2026-12-09-nr-trp/raw/*.log
+
+Why the hook exists (static read of the 310.8 build, rva):
+  NVSDK_NGX_D3D12_Init_Ext       @ rva 0x15df0
+  NVSDK_NGX_D3D12_CreateFeature  @ rva 0x15750
+  both do GetModuleHandleExA(FROM_ADDRESS, _ReturnAddress()) -> GetModuleFileNameW
+  and refuse with 0xBAD00002 unless the caller's path contains "nvngx.dll".
+  TRP's NeuralRenderingModulePathHook rewrites the feature module's
+  GetModuleFileNameW/A imports to return the NGX core path.  That is the piece
+  the in-game borrow-the-engine-session path never had.
+
+===== A: TheosRP Standard 310.8（sha256 8270B350..., HashMismatch） =====
+  core path (same file, model in exe dir):
+    core CreateFeature(0x12)             ret=0xBAD0000B handle=0000000000000000
+    FAIL  CreateFeature(0x12)=0xBAD0000B 停在第一关：模型的 Authenticode 签名。
+  TRP path (hook installed):
+    module-path hook                     patched 2 IAT slot(s)（GetModuleFileNameW/A）
+    runtime Init（先调，310.x 是 stub）    ret=0xBAD00001
+    runtime Init_Ext                     ret=0x00000001  <- Success
+    runtime CreateFeature(0x12)           ret=0x00000001 handle=000001C6015BF410  <- Success
+    PASS  TRP 路径建成了 NR feature：runtime CreateFeature(0x12)=0x1 ...
+    hook 实际改写了 6 次 GetModuleFileName（runtime 的“调用方必须是 nvngx.dll”检查靠它通过）。
+  TRP path, same file, --no-hook control:
+    module-path hook                     被 --no-hook 禁用（对照：预期 runtime 报 0xBAD00002）
+    runtime Init_Ext                     ret=0xBAD00002
+    FAIL  TRP 路径没有建成 feature，停在：runtime-init
+          → 0xBAD00002 是“调用方不是 nvngx.dll”：module-path hook 没装上（槽数=0）。
+
+===== B: NVIDIA mainline 310.9.16（sha256 2BC19BC0..., valid） =====
+  core path:
+    core CreateFeature(0x12)             ret=0x00000001 handle=00000227808CFB40
+    PASS  CreateFeature(0x12)=0x1：这台机器能建 NR feature
+  TRP path:
+    runtime Init_Ext                     ret=0x00000001  <- Success
+    runtime CreateFeature(0x12)           ret=0x00000001 handle=00000134C0DBF1F0  <- Success
+    hook 实际改写了 3 次 GetModuleFileName（runtime 的“调用方必须是 nvngx.dll”检查靠它通过）。
+
+Reading:
+  * On 0x1B0 both builds create through both paths.  The TRP path is not
+    Blackwell-specific: it enters the same runtime code through the feature's
+    own exports instead of the core's secure loader.
+  * Without the hook the runtime answers exactly the 0xBAD00002 that the
+    in-game runtime-first fallback has always seen.  With it, Init_Ext and
+    CreateFeature both return 1.  The "rewrote N calls" counter is the positive
+    control; 0 patches means the call would fail as in the --no-hook row.
+  * The Standard 310.8 fingerprint carries sm_75/86/89/120 kernels, so the
+    remaining 40-series question is not "does the model have Ada code" but
+    "does the runtime path run it on a 0x190 device".  That is the 4070 run:
+    same exe, same file, --trp; core gate 2 (0x1B0 > 0x190) is expected to
+    fail, and is the reason this path exists.
+  * Not answered here: evaluate/render correctness on Ada, and integration
+    when the engine already owns the NGX session.
+
+Raw files (sha256):
+  standard-core.log       af12fb0e1dc5088703e678d866e2939e8ab99e9de0c70ecbd118f694bca70c93
+  standard-trp.log        a3d7e0c41e869e1dd3e1eef5d6c6d932f499e3c8feb53aa710ba079439aee16c
+  standard-nohook-trp.log aa399b40dc7997634cc679fa9a5d26e3ff45877741a971b8ad6bc728ff5e596d
+  310916-core.log         c985740dbe34e44da38e8942f06d3c50d21970554c535d17563434cef9e54a56
+  310916-trp.log          67056255feff34c4a1de651988b04f0b4b68c5fb6da1964d9789b8ebce4cc8f7

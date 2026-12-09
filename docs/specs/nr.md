@@ -55,7 +55,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 
 <a id="nr-rtx-models"></a>
 
-**RTX 模型选择（2026-12-09 定案：NR 只能在 Blackwell 上创建，换模型救不了旧卡）**
+**RTX 模型选择（2026-12-09，Bedrock 的 NGX core 加载路径）**
 
 NGX core 对模型文件做两道闸门，两道都由 core 自己的日志写出（`%TEMP%\nvngx.log`；`NgxProbe` 与
 `NeuroDragon-selfcheck` 走同一条路径）：
@@ -75,17 +75,40 @@ NGX core 对模型文件做两道闸门，两道都由 core 自己的日志写�
 | TheosRP Standard 310.8 | 165,840,496 / `8270B350` | `HashMismatch` | 未读到（闸门 1 就退出） | `0xBAD0000B` |
 | ShortFuse 310.8（`310.8.SF.0`） | 165,830,144 / `6EB209E7` | `NotSigned`（且版本串解析失败） | 未读到 | `0xBAD0000B` |
 
-两条结论，都是**已确认**（原始日志）：
+**40 系实测。** 用户在 Ada 上分别试了三份 310.8。原厂文件签名有效，但最低架构为 `0x1B0`，
+高于本卡的 `0x190`。ShortFuse 报 `NotSigned`，TheosRP 报 `HashMismatch`。后两份在签名检查时就退出，
+其架构下限仍未知。上表的 5070 Laptop 自检独立复核了原厂文件的下限与两份变体的签名状态。
+4070 的 core 日志摘录见 [原始记录](../agent/evidence/2026-12-09-nr-4070-gate-lines.log)。
 
-1. **架构下限与版本无关**：原厂 310.8 与 310.9.16 都声明 `0x1B0`。20/30/40 系（`0x190`）换哪一份都过不了
-   闸门 2——这条下限写在签名覆盖的元数据里，改了它签名就废。
-2. **旧卡没有可用构建**：能过闸门 1 的构建都过不了闸门 2，能过闸门 2 的改法会破坏闸门 1。要绕过去只能改
-   NGX core 本身（TheosRP 走的显然是这条路），不在本项目范围内。
+**TheosRP Standard 的加载流程。** 在本地源码 `ba3b0e8` 的 `src/FrameGen/NeuralRenderingFeatureSession.cpp`
+中，`FeatureSession::EnsureInitialized` 先识别所选 runtime，再加载该模块；它初始化公共 NGX，并使用所选
+runtime 自身导出的接口创建和求值 NR。兼容内核包另有 runtime 哈希和设备条件。Standard 的选模规则只能说明
+它会选择哪份 DLL。该流程在 Bedrock / Ada 上能否成功创建并连续求值 NR，仍缺实机证据。
+
+**2026-12-09 复现（5070 Laptop，0x1B0）。** 把这条流程单独做成自检（`NeuroDragon-selfcheck.exe --trp`）
+后，Standard 310.8 与 310.9.16 在 5070 上都以 `runtime Init_Ext=0x1` / `CreateFeature(0x12)=0x1`
+建成；同一份 Standard 文件走 core 仍是 `0xBAD0000B`（签名闸门）。关键不是“runtime 导出能用”，而是
+TRP 的 `ModulePathHook`：310.8 的 `Init_Ext`（rva `0x15df0`）与 `CreateFeature`（rva `0x15750`）
+会 `GetModuleHandleExA(FROM_ADDRESS, _ReturnAddress())` + `GetModuleFileNameW`，要求调用方路径含
+`nvngx.dll`，否则返回 `0xBAD00002`；hook 把这两个 import 改成返回 core 路径后即通过。`--no-hook`
+对照稳定复现 `0xBAD00002`。原始日志见
+[evidence](../agent/evidence/2026-12-09-nr-trp-selfcheck-5070.log)。
+**2026-12-09 定案（4070 SUPER，0x190）：evaluate 也成立。** 同一份 Standard 310.8，用独立
+demo（`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`，不进 git）喂 1485×835 假纹理
+（RGBA16F color / R32F depth / RG16F MVec / RGBA16F output）连求两帧：`Init_Ext=0x1`、
+`CreateFeature(0x12)=0x1`、两帧 `EvaluateFeature=0x1`，输出 mean 0.428 → 0.350、非零
+2406213 / 2314703、无 NaN/Inf，与输入 luma 的相关 r=0.722（5070 同工具 r=0.703，两边
+`nr-eval-input.bmp` 逐字节相同），BMP 里圆盘/竖条/渐变都在。证据
+[2026-12-09-nr-eval-demo-4070.log](../agent/evidence/2026-12-09-nr-eval-demo-4070.log) 与
+[5070](../agent/evidence/2026-12-09-nr-eval-demo-5070.log)。（本次 4070 没跑 `--no-hook`
+对照；5070 上两次复现 `0xBAD00002`，且本轮 hook 装了 2 个槽、改写 8 次路径。）
+**仍未验证**：Bedrock 内“引擎已持有 NGX 会话”时怎么接入（下一步：把 module-path hook 移植进
+`NrFeature` 的 runtime 回退路径，跑一次 L2），以及引擎的色调映射/UI 合成会不会吃掉 NR 的输出。
 
 **已证伪**：「20/30/40 系用 310.8 就能开」（2026-12-08 的判断，当时依据只有 TheosRP 的打包规则）。
 `EXP-0283`、`EXP-0289` 两条实验分别用旧卡原始日志与本机四构建复核，均为 fail。
 
-**怎么选**（`nr/NrModel.cpp`）：模型**不再按显卡代数选择**——没有任何构建值得按代数换。
+**当前选模规则**（`nr/NrModel.cpp`）
 
 - `load()` 只放模组目录里的 `nvngx_dlssnr.dll`（原厂模型）。面板手选（`nr.modelFile`）仍然优先且总是替换。
 - 只有模组目录里**完全没有原版**时，才会用一份 310.8 类构建顶上（`reason=legacy-fallback`）；替不替换只看
@@ -142,8 +165,10 @@ NGX core 对模型文件做两道闸门，两道都由 core 自己的日志写�
    610.88→615.64 之间的具体分界点没有逐个版本验过。
 2. **模型必须叫 `nvngx_dlssnr.dll`，放 exe 同目录**：用版本名（`nvngx_dlssnr_310.9.16.dll`）
    返回 `0xBAD0000B`（找不到/初始化不了该库），改名后立刻 `0x00000001`。
-3. **必须用 core 的 `CreateFeature`**（core 自己加载模型），不要用 runtime 自己的 `Init_Ext` /
-   `CreateFeature`——后者在干净进程里也恒为 `0xBAD00002`（PlatformError），与 Minecraft 无关。
+3. **必须用 core 的 `CreateFeature`**（core 自己加载模型），不要直接调用 runtime 自己的 `Init_Ext` /
+   `CreateFeature`——后者在**没有 TRP 的 module-path hook** 的干净进程里恒为 `0xBAD00002`（PlatformError），
+   与 Minecraft 无关；原因与 2026-12-09 的 hook 复现见 §2.1。换句话说，`0xBAD00002` 是“调用方模块不是
+   `nvngx.dll`”，不是 runtime 本身坏了。
 
 证据链（同一台机器，只改一个变量）：
 
@@ -521,6 +546,7 @@ transition 的 StateBefore 换成资源的真实状态再验证。
 | P7 | 自适应曝光是否让室内外一致 | 用户反馈肉眼无差异；结构性原因见 §8.2，**搁置**，等白点回读探针 |
 | P8 | 深度的正反向（`near/(1−d)` vs `DepthInverted`） | **非反向（flag=0）**。① TAA context 的 VP 反推 `z_ndc = 1.0010 − 0.1001/d`（near=0.1、远平面无穷）⇒ 近 0 远 1；② 60 份 `sr_depth_*_fmt44` dump：天空恒 1.000000、地面 0.9979–0.9996 随距离单调；③ 引擎自己的 SR 创建标志=3（bit3=0）。而 SR runtime 的字符串表里**没有** `DepthInverted` 参数（正对照 `Jitter.Offset.X`/`MV.Scale.X`/`DLSS.Feature.Create.Flags` 都在）⇒ EXP-0041 改的是死键；真凶是 VV 的创建标志 `11`（=IsHDR\|MVLowRes\|**DepthInverted**，注释误标成 AutoExposure=1<<6），NGX 创建日志写着 `Depth Inverted 1`。证据：`docs/agent/evidence/depth-flag-EXP-0109-scan.txt`、`depth-flag-EXP-0109-ngx-create.log` |
 | P9 | 看天空时植被冷移在哪一级形成 | EXP-0131 同帧四级 dump：raw NR 已形成，Ratio 非起点；EXP-0133 Reset 前后 −6.894/−7.414，历史非必要条件；EXP-0134 稳态网格开/关 −7.280/−7.571，jitter 非主因；EXP-0135 离线重放同一 `color_ref` + 合成 depth/MV 仍 −7.225（游戏 −7.284）⇒ **style 0 对当前编码颜色内容的固有响应**，不是固定颜色公式、Ratio、历史或 jitter 翻译错误。证据：`2026-11-15-EXP-013{1,3,4,5}-*` |
+| P10 | TRP 源路径（runtime 自导出 + module-path hook）在旧卡上能否 create 并出图 | 5070 上 Standard 310.8 与 310.9.16 均 `CreateFeature(0x12)=0x1`；`--no-hook` 对照 `Init_Ext=0xBAD00002`。**4070 SUPER（0x190）已确认 create=0x1 且两帧 evaluate=0x1**：1485×835 假纹理，输出 mean 0.428→0.350、无 NaN/Inf、与输入 luma `r=0.722`，BMP 有结构；引擎已持有 NGX 会话时的接入仍未验证。工具：`_local/tools/selfcheck/NeuroDragon-selfcheck.exe --trp`、`_local/tools/nreval/NeuroDragon-nr-eval-demo.exe`。证据：[5070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-5070.log) / [4070 create](../agent/evidence/2026-12-09-nr-trp-selfcheck-4070.log) / [5070 eval](../agent/evidence/2026-12-09-nr-eval-demo-5070.log) / [4070 eval](../agent/evidence/2026-12-09-nr-eval-demo-4070.log) |
 
 ## 10. 不做（结构性，逐条给理由）
 
