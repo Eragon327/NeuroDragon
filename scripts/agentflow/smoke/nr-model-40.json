@@ -1,0 +1,25 @@
+{
+  "name": "nr-model-40",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 10,
+  "why": "EXP-0297: for 40 series only, the model decision is per generation again - Ada gets a 310.8-class build placed next to the executable even when the mod folder also holds the mainline, because the runtime refuses 310.9.16 on a 0x190 card and creates/evaluates Standard 310.8 (EXP-0295/EXP-0296). This machine is a 5070; NEURODRAGON_NR_SERIES=40 (TEST build only) makes the decision run as Ada so the placement, the reason name and the release line are asserted without borrowing the 4070.",
+  "requires": [
+    "\\[nr\\] gpu: count=\\d+ desc=\"NVIDIA[^\"]*\" series=50 pci=",
+    "\\[nr\\] model: TEST series override: the gpu says 50, the model decision runs as 40",
+    "\\[nr\\] model: load mode=auto series=40 pick=nvngx_dlssnr_310\\.8\\.dll reason=legacy-runtime signature=unchecked replaced=\\d target=",
+    "\\[nr\\] model: 40 series runs the runtime path with \"nvngx_dlssnr_310\\.8\\.dll\"",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed",
+    "\\[nr\\] model: .*reason=(missing|no-legacy-build|legacy-unusable)",
+    "\\[nr\\] model: 40 series needs a 310\\.8-class build"
+  ],
+  "min_occurrences": {
+    "\\[nr\\] model: load mode=auto series=40 pick=nvngx_dlssnr_310\\.8\\.dll reason=legacy-runtime": 1,
+    "\\[nr\\] model: 40 series runs the runtime path with \"nvngx_dlssnr_310\\.8\\.dll\"": 1
+  }
+}
