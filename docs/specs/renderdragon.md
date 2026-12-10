@@ -216,8 +216,17 @@ RenderDragon 自己就是 bgfx 的调用方，帧图节点里存的是 bgfx 侧�
 
 VV 侦察发现：引擎提交的 command list，其 vtable 全落在 **`D3D12Core.dll`**，不是系统 `d3d12.dll`。
 所以钩 `d3d12.dll` 导出的 `D3D12CreateDevice` 只能抓到 overlay 自己的临时设备，引擎的设备和
-`CreateRenderTargetView` 一个都看不到。正确入口是拿引擎提交的某个 command list 调
-`ID3D12CommandList::GetDevice`，再钩那个设备（细节与坑见 [vv](vv.md) §5）。
+`CreateRenderTargetView` 一个都看不到。原因是时机：引擎的 device/factory 建在**早于 `enable()` 里
+装的钩子**、晚于 `load()`（不是「早于模组加载」）——FG 的钩子在 `load()` 就装（17.699 s），早于游戏建
+factory/设备（22.443/22.771 s），而 VV 的钩子到 `enable()` 才装（28.791 s）；`D3D12CreateDevice` 也只归
+`fg/SwapchainProbe`，VV 再钩同一目标只会得到 `MH_ERROR_ALREADY_CREATED`。正确入口是拿引擎提交的某个
+command list 调 `ID3D12CommandList::GetDevice`，再钩那个设备（细节与坑见 [vv](vv.md) §5）。
+
+（2026-12-11 更正：原文把「早于 `enable()` 里装的钩子」写成了「早于模组加载」；证据
+`docs/agent/evidence/smoke-boot-EXP-0308.log:24/34/35/94` 与 EXP-0119（[fg](fg.md) §4.1）。单一归属
+（把 VV 设备改由 FG 的钩子回传）本版不做、推迟到下一版，本版只删掉 VvProbe 那个从未生效的
+`D3D12CreateDevice` 导出钩子；启动期 RTV 清单为空、要按一次 F11 仍是已知限制。见 `CHANGELOG.md`
+0.3.0 的「发版收尾（2026-12-11）」；删除已由 EXP-0311 smoke boot 验证，单一归属方案仍是计划中。）
 
 ## 6. W1 六个结论（2026-10-20，Mac 1.26.32 取证 + Windows 交叉验证）
 

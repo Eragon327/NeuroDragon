@@ -194,9 +194,25 @@ Windows declarator 在 `0xB7505C0…0xB75060B` 按资源名 hash 绑定上述四
 - 正确入口：拿引擎提交的某个 command list 调 `ID3D12CommandList::GetDevice`（在独立 TU
   `probe/VvCalibrate.cpp` 里做，因为要用 `__uuidof`），再钩那个设备的 `CreateRenderTargetView`。
   **渲染目标清单从此可见**（仍需按一次 F11 触发引擎重建资源）。
-- 引擎的 D3D12 设备与渲染目标**在模组加载之前就建好了**，所以正常启动时 `D3D12CreateDevice` /
-  `CreateRenderTargetView` 钩子只能看到 overlay 自己的临时设备和它的后缓冲；**按一次 F11
+- 引擎的 D3D12 设备与渲染目标建在 **`load()` 之后、`enable()` 里装的钩子之前**（不是「模组加载之前」）：
+  FG 的 DXGI/设备钩子在 `load()` 阶段就装（17.699 s），早于游戏建 factory（22.443 s）与设备（22.771 s）；
+  VV 自己的钩子到 `enable()` 才装（28.791 s），那时设备与首批渲染目标已经建好。而且 `D3D12CreateDevice`
+  这个导出只归 `fg/SwapchainProbe`（`load()` 安装），VV 再钩同一目标只会得到 `MH_ERROR_ALREADY_CREATED`，
+  从未生效。所以正常启动时这些钩子只能看到 overlay 自己的临时设备和它的后缓冲；**按一次 F11
   （切全屏 → 引擎重建资源）之后，44 个渲染目标立刻全部出现在日志里**——这是以后抓引擎资源的通用手法。
+  （2026-12-11 更正：原写作「在模组加载之前就建好」；实测 FG 的 `load()` 钩子早于建 factory/设备，
+  VV 的钩子晚于两者，证据 `docs/agent/evidence/smoke-boot-EXP-0308.log:24/34/35/94`。）
+- 启动期 RTV 清单为空、要按一次 F11，是同一个原因：VV 的 RTV 钩子要等第一次引擎提交、从
+  `ID3D12CommandList::GetDevice` 拿到设备才装；启动时那批渲染目标建于钩子之前，只有引擎重建资源时才
+  会被看到。这是**已知限制**，靠提前装钩子绕不过去——见下一条。
+- 2026-12-11：把 VV 设备改由 FG 的 `D3D12CreateDevice` 钩子回传的**单一归属方案推迟到下一版**（本版
+  未实现）。前提是先能在交换链创建时认出后缓冲并排除：启动期 `gSwapChain` 要到首次 Present 才写、显示
+  尺寸也未知，1920×1080 一类 ≤2048×1200 的后缓冲会被当成渲染目标持有引用，`ResizeBuffers` 失败后
+  引擎 `abort()`（`0xC0000409`，见 EXP-0078 与 `VvProbe.cpp` 里 `isSwapChainBuffer` 的注释）。本版
+  （0.3.0）只删掉 VvProbe 自己那个从未生效的 `D3D12CreateDevice` 导出钩子：它每次安装都返回
+  `MH_ERROR_ALREADY_CREATED`，启动日志的 `[vv] D3D12CreateDevice not hooked … render targets stay
+  unresolved` 随之消失，行为不变；见 `CHANGELOG.md` 0.3.0 的「发版收尾（2026-12-11）」。
+  删除已由 EXP-0311 smoke boot 验证（WRN 消失、启动正常）；单一归属方案仍是计划中、未实现。
 
 实测清单（窗口 2560×1440、factor 0.33）：
 
@@ -377,7 +393,8 @@ command list**。钩子可以把这个调用**拆成「前缀 + 我们自己的 
 - 日志标记：`[vv] taau #N viewport=…`（每 300 次）、`[vv] taau #1/#2 …resText=[…]`（前两帧）、
   `[vv] presents=… taau=… seen=… dumps=…`（前 10 帧 + 每 600 帧）、`[vv] submit #N tid= lists= qpc=`（前 24 次）、
   `[vv] rtv res=<ptr> <w>x<h> fmt=<n>`（每个新渲染目标一次）、`[vv] close #N list=… qpc=…`（采样帧前 64 次）。
-- 触发引擎重建资源：**按一次 F11（全屏切换）或改窗口大小**；重建后清单才会完整（启动时的创建早于模组加载）。
+- 触发引擎重建资源：**按一次 F11（全屏切换）或改窗口大小**；重建后清单才会完整（启动时的渲染目标
+  建于 RTV 钩子装好之前——钩子要等第一次引擎提交拿到设备才装；见 §5.1 的 2026-12-11 更正）。
 - 工具（不进 mod 仓库）：`NeuroDragonWorkSpace\tools\vv_locate.py`、`vv_disasm_args2.py`、
   `rtti_names.py`、`vv_ngx_route.py`（均不依赖 IDA；capstone 走 pip 装）。
 - 版本约束：所有 RVA 只对 `1.26.5101.0` 成立；换版本先用 `vv_locate.py` 重新定位
@@ -1022,8 +1039,9 @@ device 的 `CreateGraphicsPipelineState=10`（存 bytecode）、list 的 `SetPip
 
 **第一次实机（2026-10-25 16:56–16:59）：钩子对了，句柄没找到。**
 `[vv] om rt #1 list=… count=1 single=1 handle0=… increment=32` ⇒ 槽 46 的形状完全正确；
-但 `bbHandles=0`、`back-buffer view handles=0`。原因：交换链后缓冲的 RTV 是**模组加载之前**创建的，
-`gRtvs`（CreateRenderTargetView 的句柄表）里没有它们；而重扫只在「交换链指针变化」时触发，
+但 `bbHandles=0`、`back-buffer view handles=0`。原因：交换链后缓冲的 RTV 是 **RTV 钩子装好之前**
+创建的（钩子要等第一次引擎提交拿到设备才装），`gRtvs`（CreateRenderTargetView 的句柄表）里没有
+它们；而重扫只在「交换链指针变化」时触发，
 16:59:11 引擎重新创建了两张 `2560x1440 fmt=28` 视图，却没有触发重扫。
 修复：**RTV 清单增长也触发重扫**（`rtv views=` 进日志）。这条同时也说明锚点能不能用，取决于
 「引擎会不会在钩子装好之后重建后缓冲视图」——B1d 的第二个不确定点。
@@ -1039,7 +1057,7 @@ device 的 `CreateGraphicsPipelineState=10`（存 bytecode）、list 的 `SetPip
 
 **第二次实机（17:03–17:04）：重扫生效，句柄仍然对不上。**
 `back-buffer view handles=8` 出现了（说明「RTV 清单增长也重扫」有效），但 `content boundary split=0`
-依旧，`marks` 大多 0、偶尔 1 —— 合成绑定的那个 RTV 句柄不在表里：后缓冲的视图是**模组加载前**建的；
+依旧，`marks` 大多 0、偶尔 1 —— 合成绑定的那个 RTV 句柄不在表里：后缓冲的视图是 **RTV 钩子装好前**建的；
 16:59 重建的几张又按「取最新 8 个」被后来的视图挤掉。已改为**按创建顺序取最早 32 个**，
 句柄日志只在数量变化时打（否则一次会话 3778 行）。
 
@@ -1696,7 +1714,9 @@ F7（TEST 热键，present 线程轮询，边沿触发；一对还在跑时拒�
 - 表是 `handle → native` 的定长数组（`0xFFFF` 无效），install 写入、destroy 清 `nullptr`；
   `atomic` 每槽一个，install/destroy 可在不同引擎线程调用。
 - 同时统计 install 的**上下文个数**（最多记 4 个）：>1 说明句柄可能来自另一张表，命中就不能算干净。
-- F11 的作用：mod 加载后引擎会重建渲染资源，只有按过 F11，install hook 才看得到这批新资源。
+- F11 的作用：`enable()` 装的 install hook 看不到启动期已经建好的那批纹理，按一次 F11（引擎重建
+  渲染资源）后才看得到这批新资源；原因是钩子装在 `enable()`，不是「模组加载晚于创建」
+  （2026-12-11 更正，见 §5.1）。
 
 ### 22.3 采样与日志
 

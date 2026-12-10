@@ -122,9 +122,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **验证边界**：改动来自 2026-10-30 测试者机器的实机日志（提交只有 `Verify: ok`，没有 EXP 号）；本机
   未复测。
 
-### 超分（VV 设备获取）
+### 发版收尾（2026-12-11：删掉不生效的 VV 设备钩子，诊断探针只留 TEST）
 
-（待补：主 agent 修复后填写）
+- **启动 WRN 消失**：每次启动都有的 `[vv] D3D12CreateDevice not hooked … render targets stay unresolved`
+  来自 VV 自己那个 `D3D12CreateDevice` 导出钩子——FG 在 `load()` 已经占了同一目标，MinHook 永远回
+  `MH_ERROR_ALREADY_CREATED`（`create=3`），而且 `enable()` 本来就晚于游戏建设备。钩子从未生效，现在删掉；
+  VV 照旧从引擎第一次提交的 command list 拿设备，**行为不变**。
+- **已知限制不变**：进世界后 VV 超分仍要按一次 F11 才拿到渲染分辨率输入（日志
+  `[vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once`）。在设备创建时就交给 VV
+  的方案推迟到下一版：那时交换链还没记录，1080p 一类 ≤2048×1200 的后缓冲会被当成渲染目标持有引用，
+  `ResizeBuffers` 失败会让引擎 abort（`0xC0000409`，同 EXP-0078）。
+- **设备丢失哨兵不再被临时设备顶替**：面板安装时模组自己建的一次性 D3D12 设备也会经过 FG 的钩子；
+  同一块显卡上 D3D12 返回的是同一个设备（EXP-0306 日志两次都是 `0x25b3c663610`），所以通常无害，但在
+  默认显卡≠游戏显卡的混合笔记本上，它会替换掉 removed-reason 检查盯着的设备。现在只记录游戏调用来的设备。
+  该场景本机不可复现，属代码层修正。
+- **启动崩溃探针（EXP-0307）只留 TEST**：12-10 的 `0x80070057` 启动 abort 在 12 次启动 + soak 中未再出现，
+  实验已取消；探针（引擎致命上报 hook、13 个 `ID3D12Device::Create*` detour、前 40 帧心跳）不再进正式版。
+  若复现：用 `xmake f -p windows -a x64 -m release --test=y -y` 构建交给报障者，读 `[assert] level=`、
+  `[d3d12] <入口> failed`、`[flip] n=` 三类行。
+- 验证：EXP-0311 release 构建 smoke boot 通过（FG bootstrap 与 `removed-reason watch armed` 照常、面板装完、
+  VV heartbeat 在跑，无上述 WRN 与任何探针行；DLL 内无探针字符串）。
 
 ### 面板（2026-12-08：面板安装串行化，复制提示画在按钮下）
 
