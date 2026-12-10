@@ -2,6 +2,7 @@
 #include "neurodragon/fg/FrameInputs.h"
 #include "neurodragon/fg/Streamline.h"
 #include "neurodragon/fg/SwapchainProbe.h"
+#include "neurodragon/probe/CrashProbe.h"
 #include "neurodragon/utils/Utils.h"
 
 #include "ll/api/memory/Hook.h"
@@ -24,6 +25,11 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     void
 ) {
     static std::atomic_bool logged{};
+    // EXP-0307: a first-flips heartbeat. The 2026-12-10 crashes all happened in the
+    // window where this hook already ran and the overlay was not installed yet, and
+    // the log could not say whether that was flip 1 or flip 900.
+    static std::atomic<unsigned> flips{};
+    ::neurodragon::probe::crash::noteFlip(flips.fetch_add(1, std::memory_order_relaxed) + 1, this->m_swapChain);
     if (!logged.exchange(true, std::memory_order_relaxed)) {
         ND_DEBUG(
             "[fg] first flip t={:.1f}ms context={:p} swapChain={:p}",

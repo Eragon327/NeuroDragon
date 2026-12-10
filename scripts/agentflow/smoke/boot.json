@@ -2,17 +2,23 @@
   "name": "boot",
   "tier": "L1",
   "timeout_s": 180,
-  "why": "The mod loaded and the level listeners registered. Catches the class of build that never reaches the render path, without asking anyone to look at the screen.",
+  "why": "A release build reaches the render loop with the FG bootstrap and the device-loss watch armed, the panel installed and the VV heartbeat running. Rewritten 2026-12-11: the old markers ([vv] session (install), [vv] level listeners) no longer exist or are debug-only, so this profile could never pass (smoke-boot-EXP-0308.log). It also guards the v0.3.0 release shape: no 'D3D12CreateDevice not hooked' warning (VvProbe's dead export hook is gone) and none of the EXP-0307 crash-probe lines (TEST-only now).",
   "requires": [
-    "\\[vv\\] session \\(install\\)",
-    "\\[vv\\] level listeners join=true exit=true"
+    "\\[fg\\] streamline: DXGI factory/device hooks installed",
+    "\\[fg\\] device: removed-reason watch armed 0x",
+    "安装游戏内面板：完成",
+    "\\[vv\\] heartbeat: 600 presents"
   ],
   "forbids": [
     "Unhandled exception",
     "Panic:",
-    "Assertion failed"
+    "Assertion failed",
+    "D3D12CreateDevice not hooked",
+    "\\[assert\\] probe armed",
+    "\\[d3d12\\] create probe armed",
+    "\\[flip\\] n="
   ],
   "min_occurrences": {
-    "\\[vv\\] session \\(install\\)": 1
+    "\\[fg\\] device: removed-reason watch armed 0x": 1
   }
 }

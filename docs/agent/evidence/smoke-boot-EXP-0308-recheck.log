@@ -1,0 +1,472 @@
+# agentflow smoke boot on EXP-0308
+# started 2026-12-10T19:34:07.694+08:00  verdict=FAIL elapsed=180s
+# tree 6fe9b8b160de5a52  head ad0d61d4
+# dll not deployed for this exp
+# profile D:\Documents\NeuroDragon\main\scripts\agentflow\smoke\boot.json
+# requires=['\\[vv\\] session \\(install\\)', '\\[vv\\] level listeners join=true exit=true']
+# missing=['\\[vv\\] session \\(install\\)', '\\[vv\\] level listeners join=true exit=true', '\\[vv\\] session \\(install\\) x0/1']  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01\logs\2026-12-10.2.log offset 0 -> 68986
+[2026-12-10 19:34:17.458 IFO][LeviLamina]                                                                       
+[2026-12-10 19:34:17.458 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-10 19:34:17.458 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-10 19:34:17.458 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-10 19:34:17.458 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-10 19:34:17.458 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-10 19:34:17.458 IFO][LeviLamina]                                                                       
+[2026-12-10 19:34:17.458 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-10 19:34:17.458 IFO][LeviLamina]                                                                       
+[2026-12-10 19:34:17.458 IFO][LeviLamina]                                                                       
+[2026-12-10 19:34:17.458 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-10 19:34:17.458 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-10 19:34:17.468 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-10 19:34:17.468 IFO][LeviLamina] 正在加载模组……
+[2026-12-10 19:34:17.469 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-10 19:34:17.699 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-10 19:34:17.700 IFO][NeuroDragon] [assert] probe armed at exe+0xB720C10
+[2026-12-10 19:34:17.705 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-10 19:34:17.706 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-10 19:34:17.706 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-10 19:34:17.706 IFO][LeviLamina] 正在加载 OreUIGuard v0.0.0
+[2026-12-10 19:34:17.710 IFO][LeviLamina] OreUIGuard 已加载
+[2026-12-10 19:34:17.710 IFO][LeviLamina] 已加载 2 个模组
+[2026-12-10 19:34:20.338 WRN][Server] <LVL|3826712576> Migration started
+[2026-12-10 19:34:20.342 WRN][Server] <LVL|3826712576> Migration completed in 0.003000 seconds
+[2026-12-10 19:34:22.443 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-10 19:34:22.771 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x142fcf21b70
+[2026-12-10 19:34:23.016 IFO][NeuroDragon] [d3d12] create probe armed on device 0x142fcf21b70
+[2026-12-10 19:34:25.530 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-10 19:34:25.530 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-10 19:34:25.530 IFO][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-12-10 19:34:25.559 IFO][NeuroDragon] [d3d12] CreatePlacedResource ok caller=Minecraft.Windows.exe+0xE014E9E dim=1 fmt=0 32768x1 mips=1 samples=1 flags=0x0 heap=00000142D77EF560 offset=0 state=0
+[2026-12-10 19:34:25.919 IFO][NeuroDragon] [flip] n=1 chain=0x14569b0da10
+[2026-12-10 19:34:26.053 IFO][NeuroDragon] [fg] streamline: SL proxy chain hooked
+[2026-12-10 19:34:26.070 IFO][NeuroDragon] [flip] n=2 chain=0x14569b0da10
+[2026-12-10 19:34:26.073 IFO][NeuroDragon] [flip] n=3 chain=0x14569b0da10
+[2026-12-10 19:34:26.566 IFO][NeuroDragon] [flip] n=4 chain=0x14569b0da10
+[2026-12-10 19:34:26.804 IFO][NeuroDragon] [flip] n=5 chain=0x14569b0da10
+[2026-12-10 19:34:26.805 IFO][NeuroDragon] [flip] n=6 chain=0x14569b0da10
+[2026-12-10 19:34:26.808 IFO][NeuroDragon] [flip] n=7 chain=0x14569b0da10
+[2026-12-10 19:34:26.859 IFO][NeuroDragon] [flip] n=8 chain=0x14569b0da10
+[2026-12-10 19:34:26.862 IFO][NeuroDragon] [flip] n=9 chain=0x14569b0da10
+[2026-12-10 19:34:26.866 IFO][NeuroDragon] [flip] n=10 chain=0x14569b0da10
+[2026-12-10 19:34:26.868 IFO][NeuroDragon] [flip] n=11 chain=0x14569b0da10
+[2026-12-10 19:34:26.978 IFO][NeuroDragon] [flip] n=12 chain=0x14569b0da10
+[2026-12-10 19:34:26.979 IFO][NeuroDragon] [flip] n=13 chain=0x14569b0da10
+[2026-12-10 19:34:26.982 IFO][NeuroDragon] [flip] n=14 chain=0x14569b0da10
+[2026-12-10 19:34:26.983 IFO][NeuroDragon] [flip] n=15 chain=0x14569b0da10
+[2026-12-10 19:34:26.985 IFO][NeuroDragon] [flip] n=16 chain=0x14569b0da10
+[2026-12-10 19:34:26.986 IFO][NeuroDragon] [flip] n=17 chain=0x14569b0da10
+[2026-12-10 19:34:26.987 IFO][NeuroDragon] [flip] n=18 chain=0x14569b0da10
+[2026-12-10 19:34:26.989 IFO][NeuroDragon] [flip] n=19 chain=0x14569b0da10
+[2026-12-10 19:34:26.991 IFO][NeuroDragon] [flip] n=20 chain=0x14569b0da10
+[2026-12-10 19:34:26.997 IFO][NeuroDragon] [flip] n=21 chain=0x14569b0da10
+[2026-12-10 19:34:27.001 IFO][NeuroDragon] [flip] n=22 chain=0x14569b0da10
+[2026-12-10 19:34:27.006 IFO][NeuroDragon] [flip] n=23 chain=0x14569b0da10
+[2026-12-10 19:34:27.011 IFO][NeuroDragon] [flip] n=24 chain=0x14569b0da10
+[2026-12-10 19:34:27.017 IFO][NeuroDragon] [flip] n=25 chain=0x14569b0da10
+[2026-12-10 19:34:27.023 IFO][NeuroDragon] [flip] n=26 chain=0x14569b0da10
+[2026-12-10 19:34:27.027 IFO][NeuroDragon] [flip] n=27 chain=0x14569b0da10
+[2026-12-10 19:34:27.031 IFO][NeuroDragon] [flip] n=28 chain=0x14569b0da10
+[2026-12-10 19:34:27.036 IFO][NeuroDragon] [flip] n=29 chain=0x14569b0da10
+[2026-12-10 19:34:27.041 IFO][NeuroDragon] [flip] n=30 chain=0x14569b0da10
+[2026-12-10 19:34:27.047 IFO][NeuroDragon] [flip] n=31 chain=0x14569b0da10
+[2026-12-10 19:34:27.052 IFO][NeuroDragon] [flip] n=32 chain=0x14569b0da10
+[2026-12-10 19:34:27.057 IFO][NeuroDragon] [flip] n=33 chain=0x14569b0da10
+[2026-12-10 19:34:27.061 IFO][NeuroDragon] [flip] n=34 chain=0x14569b0da10
+[2026-12-10 19:34:27.066 IFO][NeuroDragon] [flip] n=35 chain=0x14569b0da10
+[2026-12-10 19:34:27.071 IFO][NeuroDragon] [flip] n=36 chain=0x14569b0da10
+[2026-12-10 19:34:27.076 IFO][NeuroDragon] [flip] n=37 chain=0x14569b0da10
+[2026-12-10 19:34:27.081 IFO][NeuroDragon] [flip] n=38 chain=0x14569b0da10
+[2026-12-10 19:34:27.086 IFO][NeuroDragon] [flip] n=39 chain=0x14569b0da10
+[2026-12-10 19:34:27.091 IFO][NeuroDragon] [flip] n=40 chain=0x14569b0da10
+[2026-12-10 19:34:28.000 WRN][Server] <LVL|3826712576> Time played notifier not required for 'zh_CN'
+[2026-12-10 19:34:28.013 IFO][LeviLamina] 正在启用模组……
+[2026-12-10 19:34:28.013 IFO][LeviLamina] 正在启用 NeuroDragon v0.2.0
+[2026-12-10 19:34:28.013 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-10 19:34:28.013 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-12-10 19:34:28.013 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:28.013 WRN][NeuroDragon] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:28.014 IFO][NeuroDragon] [fg] Reflex requested=1 result=0 active=1
+[2026-12-10 19:34:28.014 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:34:28.283 IFO][NeuroDragon] [sr] DLSS runtime: E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll (58956912 bytes)
+[2026-12-10 19:34:28.284 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-10 19:34:28.728 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-10 19:34:28.791 WRN][NeuroDragon] [vv] D3D12CreateDevice not hooked (export=1 create=3 enable=3); render targets stay unresolved
+[2026-12-10 19:34:28.900 IFO][NeuroDragon] overlay: install already in progress; waiting
+[2026-12-10 19:34:29.109 IFO][NeuroDragon] 安装游戏内面板：完成，用时 826 ms
+[2026-12-10 19:34:29.109 IFO][LeviLamina] 正在启用 OreUIGuard v0.0.0
+[2026-12-10 19:34:29.299 IFO][LeviLamina] 已在 1.3 秒内启用 2 个模组
+[2026-12-10 19:34:29.326 WRN][OreUIGuard] Suspicious resource pack (hbui + content.zipe): ".\Minecraft Bedrock\minecraftpe\packcache\resource\CycqGnvMda4="
+[2026-12-10 19:34:29.326 WRN][OreUIGuard] Resource pack scan finished, 1 suspicious pack(s) found
+[2026-12-10 19:34:29.331 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:34:29.335 WRN][NeuroDragon] [fg] inputs: frame=2 token=2 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:29.336 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+[2026-12-10 19:34:29.588 IFO][NeuroDragon] [sr] ctx call #1 engine=0000014280006040 ctx=00000142EF902DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:29.891 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-10 19:34:29.891 WRN][NeuroDragon] [vv] inject: arg10 writer not found yet (split=0/47); TAAU runs this frame
+[2026-12-10 19:34:29.891 WRN][NeuroDragon] [vv] inject skipped (1): no arg10 writer in this submission; TAAU restored
+[2026-12-10 19:34:29.895 WRN][NeuroDragon] [fg] inputs: frame=3 token=3 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:29.900 IFO][NeuroDragon] [sr] ctx call #2 engine=0000014280006040 ctx=00000142F0783780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.098 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-10 19:34:30.098 WRN][NeuroDragon] [vv] inject skipped (2): recording the injected work failed
+[2026-12-10 19:34:30.106 IFO][NeuroDragon] [sr] ctx call #3 engine=0000014280006040 ctx=00000142EF902DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.107 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x1456abdd2e0 target=handle
+[2026-12-10 19:34:30.107 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-10 19:34:30.107 WRN][NeuroDragon] [vv] inject skipped (3): recording the injected work failed
+[2026-12-10 19:34:30.124 IFO][NeuroDragon] [sr] ctx call #4 engine=0000014280006040 ctx=00000142F0783780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.127 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-10 19:34:30.132 IFO][NeuroDragon] [sr] ctx call #5 engine=0000014280006040 ctx=00000142EF902DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.308 IFO][NeuroDragon] [sr] ctx call #6 engine=0000014280006040 ctx=00000142F0783780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.319 IFO][NeuroDragon] [sr] ctx call #7 engine=0000014280006040 ctx=00000142EF902DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.337 IFO][NeuroDragon] [sr] ctx call #8 engine=0000014280006040 ctx=00000142F0783780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.353 IFO][NeuroDragon] [sr] ctx call #9 engine=0000014280006040 ctx=00000142EF902DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.371 IFO][NeuroDragon] [sr] ctx call #10 engine=0000014280006040 ctx=00000142F0783780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-10 19:34:30.494 WRN][Server] <LVL|3826712576> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-10 19:34:30.494 WRN][Server] <LVL|3826712576> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-10 19:34:30.852 WRN][Server] <LVL|3826712576> Connecting to websocket at: wss://signaling-tm-eastasia.franchise.minecraft-services.net/ws/v1.0/messaging/connect
+[2026-12-10 19:34:31.132 IFO][NeuroDragon] [flip] n=300 chain=0x14569b0da10
+[2026-12-10 19:34:32.824 IFO][NeuroDragon] [flip] n=600 chain=0x14569b0da10
+[2026-12-10 19:34:33.736 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:33.736 WRN][NeuroDragon] [fg] inputs: frame=600 token=600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:33.744 IFO][NeuroDragon] [vv] heartbeat: 600 presents, injected +0 skipped +599 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=598 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:33.744 IFO][NeuroDragon] [vv] frame time: avg=7.36 ms min=3.41 max=559.76 long=4 over 599 presents
+[2026-12-10 19:34:34.556 IFO][NeuroDragon] [flip] n=900 chain=0x14569b0da10
+[2026-12-10 19:34:36.196 IFO][NeuroDragon] [flip] n=1200 chain=0x14569b0da10
+[2026-12-10 19:34:37.072 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:37.072 WRN][NeuroDragon] [fg] inputs: frame=1200 token=1200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:37.078 IFO][NeuroDragon] [vv] heartbeat: 1200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1198 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:37.078 IFO][NeuroDragon] [vv] frame time: avg=5.56 ms min=2.96 max=8.41 long=0 over 600 presents
+[2026-12-10 19:34:37.846 IFO][NeuroDragon] [flip] n=1500 chain=0x14569b0da10
+[2026-12-10 19:34:38.958 IFO][NeuroDragon] [fg] clock: rendered=163.5 ms=6.12 output=163.5 generating=0
+[2026-12-10 19:34:39.324 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:34:39.526 IFO][NeuroDragon] [flip] n=1800 chain=0x14569b0da10
+[2026-12-10 19:34:40.324 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:40.324 WRN][NeuroDragon] [fg] inputs: frame=1800 token=1800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:40.324 IFO][NeuroDragon] [fg] state: frame=1800 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:34:40.330 IFO][NeuroDragon] [vv] heartbeat: 1800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1798 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:40.330 IFO][NeuroDragon] [vv] frame time: avg=5.42 ms min=3.14 max=8.78 long=0 over 600 presents
+[2026-12-10 19:34:41.029 IFO][NeuroDragon] [flip] n=2100 chain=0x14569b0da10
+[2026-12-10 19:34:42.526 IFO][NeuroDragon] [flip] n=2400 chain=0x14569b0da10
+[2026-12-10 19:34:43.342 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=2400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:43.342 WRN][NeuroDragon] [fg] inputs: frame=2400 token=2400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:43.352 IFO][NeuroDragon] [vv] heartbeat: 2400 presents, injected +0 skipped +601 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=2399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:43.352 IFO][NeuroDragon] [vv] frame time: avg=5.04 ms min=3.13 max=9.81 long=0 over 600 presents
+[2026-12-10 19:34:44.049 IFO][NeuroDragon] [flip] n=2700 chain=0x14569b0da10
+[2026-12-10 19:34:45.572 IFO][NeuroDragon] [flip] n=3000 chain=0x14569b0da10
+[2026-12-10 19:34:46.373 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=3000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:46.373 WRN][NeuroDragon] [fg] inputs: frame=3000 token=3000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:46.382 IFO][NeuroDragon] [vv] heartbeat: 3000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=2999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:46.382 IFO][NeuroDragon] [vv] frame time: avg=5.05 ms min=3.00 max=8.04 long=0 over 600 presents
+[2026-12-10 19:34:47.075 IFO][NeuroDragon] [flip] n=3300 chain=0x14569b0da10
+[2026-12-10 19:34:48.578 IFO][NeuroDragon] [flip] n=3600 chain=0x14569b0da10
+[2026-12-10 19:34:49.012 IFO][NeuroDragon] [fg] clock: rendered=196.6 ms=5.09 output=196.6 generating=0
+[2026-12-10 19:34:49.322 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:34:49.385 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=3600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:49.385 WRN][NeuroDragon] [fg] inputs: frame=3600 token=3600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:49.385 IFO][NeuroDragon] [fg] state: frame=3600 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:34:49.395 IFO][NeuroDragon] [vv] heartbeat: 3600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=3599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:49.395 IFO][NeuroDragon] [vv] frame time: avg=5.02 ms min=2.98 max=7.87 long=0 over 600 presents
+[2026-12-10 19:34:50.085 IFO][NeuroDragon] [flip] n=3900 chain=0x14569b0da10
+[2026-12-10 19:34:51.627 IFO][NeuroDragon] [flip] n=4200 chain=0x14569b0da10
+[2026-12-10 19:34:52.426 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=4200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:52.426 WRN][NeuroDragon] [fg] inputs: frame=4200 token=4200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:52.439 IFO][NeuroDragon] [vv] heartbeat: 4200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:52.439 IFO][NeuroDragon] [vv] frame time: avg=5.07 ms min=3.02 max=10.38 long=0 over 600 presents
+[2026-12-10 19:34:53.143 IFO][NeuroDragon] [flip] n=4500 chain=0x14569b0da10
+[2026-12-10 19:34:54.654 IFO][NeuroDragon] [flip] n=4800 chain=0x14569b0da10
+[2026-12-10 19:34:55.451 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=4800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:55.451 WRN][NeuroDragon] [fg] inputs: frame=4800 token=4800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:55.462 IFO][NeuroDragon] [vv] heartbeat: 4800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:55.462 IFO][NeuroDragon] [vv] frame time: avg=5.04 ms min=2.93 max=8.40 long=0 over 600 presents
+[2026-12-10 19:34:56.157 IFO][NeuroDragon] [flip] n=5100 chain=0x14569b0da10
+[2026-12-10 19:34:57.677 IFO][NeuroDragon] [flip] n=5400 chain=0x14569b0da10
+[2026-12-10 19:34:58.477 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=5400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:34:58.477 WRN][NeuroDragon] [fg] inputs: frame=5400 token=5400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:34:58.477 IFO][NeuroDragon] [fg] state: frame=5400 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:34:58.487 IFO][NeuroDragon] [vv] heartbeat: 5400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=5399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:34:58.488 IFO][NeuroDragon] [vv] frame time: avg=5.04 ms min=3.07 max=8.38 long=0 over 600 presents
+[2026-12-10 19:34:59.070 IFO][NeuroDragon] [fg] clock: rendered=199.4 ms=5.02 output=199.4 generating=0
+[2026-12-10 19:34:59.185 IFO][NeuroDragon] [flip] n=5700 chain=0x14569b0da10
+[2026-12-10 19:34:59.320 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:00.693 IFO][NeuroDragon] [flip] n=6000 chain=0x14569b0da10
+[2026-12-10 19:35:01.497 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=6000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:01.497 WRN][NeuroDragon] [fg] inputs: frame=6000 token=6000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:01.507 IFO][NeuroDragon] [vv] heartbeat: 6000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=5999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:01.507 IFO][NeuroDragon] [vv] frame time: avg=5.03 ms min=2.93 max=8.48 long=0 over 600 presents
+[2026-12-10 19:35:02.209 IFO][NeuroDragon] [flip] n=6300 chain=0x14569b0da10
+[2026-12-10 19:35:03.724 IFO][NeuroDragon] [flip] n=6600 chain=0x14569b0da10
+[2026-12-10 19:35:04.520 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=6600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:04.520 WRN][NeuroDragon] [fg] inputs: frame=6600 token=6600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:04.528 IFO][NeuroDragon] [vv] heartbeat: 6600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=6599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:04.528 IFO][NeuroDragon] [vv] frame time: avg=5.04 ms min=3.00 max=7.83 long=0 over 600 presents
+[2026-12-10 19:35:05.237 IFO][NeuroDragon] [flip] n=6900 chain=0x14569b0da10
+[2026-12-10 19:35:06.740 IFO][NeuroDragon] [flip] n=7200 chain=0x14569b0da10
+[2026-12-10 19:35:07.545 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=7200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:07.545 WRN][NeuroDragon] [fg] inputs: frame=7200 token=7200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:07.545 IFO][NeuroDragon] [fg] state: frame=7200 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:07.556 IFO][NeuroDragon] [vv] heartbeat: 7200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=7199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:07.556 IFO][NeuroDragon] [vv] frame time: avg=5.04 ms min=2.97 max=8.14 long=0 over 600 presents
+[2026-12-10 19:35:08.258 IFO][NeuroDragon] [flip] n=7500 chain=0x14569b0da10
+[2026-12-10 19:35:09.113 IFO][NeuroDragon] [fg] clock: rendered=199.8 ms=5.01 output=199.8 generating=0
+[2026-12-10 19:35:09.322 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:09.757 IFO][NeuroDragon] [flip] n=7800 chain=0x14569b0da10
+[2026-12-10 19:35:10.554 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=7800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:10.554 WRN][NeuroDragon] [fg] inputs: frame=7800 token=7800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:10.562 IFO][NeuroDragon] [vv] heartbeat: 7800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=7799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:10.562 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=2.91 max=8.48 long=0 over 600 presents
+[2026-12-10 19:35:11.259 IFO][NeuroDragon] [flip] n=8100 chain=0x14569b0da10
+[2026-12-10 19:35:12.767 IFO][NeuroDragon] [flip] n=8400 chain=0x14569b0da10
+[2026-12-10 19:35:13.563 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=8400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:13.563 WRN][NeuroDragon] [fg] inputs: frame=8400 token=8400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:13.572 IFO][NeuroDragon] [vv] heartbeat: 8400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=8399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:13.572 IFO][NeuroDragon] [vv] frame time: avg=5.02 ms min=2.79 max=8.06 long=0 over 600 presents
+[2026-12-10 19:35:14.276 IFO][NeuroDragon] [flip] n=8700 chain=0x14569b0da10
+[2026-12-10 19:35:15.782 IFO][NeuroDragon] [flip] n=9000 chain=0x14569b0da10
+[2026-12-10 19:35:16.578 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=9000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:16.578 WRN][NeuroDragon] [fg] inputs: frame=9000 token=9000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:16.578 IFO][NeuroDragon] [fg] state: frame=9000 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:16.590 IFO][NeuroDragon] [vv] heartbeat: 9000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=8999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:16.590 IFO][NeuroDragon] [vv] frame time: avg=5.03 ms min=2.94 max=8.40 long=0 over 600 presents
+[2026-12-10 19:35:17.294 IFO][NeuroDragon] [flip] n=9300 chain=0x14569b0da10
+[2026-12-10 19:35:18.803 IFO][NeuroDragon] [flip] n=9600 chain=0x14569b0da10
+[2026-12-10 19:35:19.159 IFO][NeuroDragon] [fg] clock: rendered=199.6 ms=5.01 output=199.6 generating=0
+[2026-12-10 19:35:19.324 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:19.599 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=9600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:19.599 WRN][NeuroDragon] [fg] inputs: frame=9600 token=9600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:19.607 IFO][NeuroDragon] [vv] heartbeat: 9600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=9599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:19.607 IFO][NeuroDragon] [vv] frame time: avg=5.03 ms min=3.15 max=7.52 long=0 over 600 presents
+[2026-12-10 19:35:20.305 IFO][NeuroDragon] [flip] n=9900 chain=0x14569b0da10
+[2026-12-10 19:35:21.810 IFO][NeuroDragon] [flip] n=10200 chain=0x14569b0da10
+[2026-12-10 19:35:22.604 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=10200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:22.605 WRN][NeuroDragon] [fg] inputs: frame=10200 token=10200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:22.614 IFO][NeuroDragon] [vv] heartbeat: 10200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=10199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:22.615 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=2.91 max=7.83 long=0 over 600 presents
+[2026-12-10 19:35:23.309 IFO][NeuroDragon] [flip] n=10500 chain=0x14569b0da10
+[2026-12-10 19:35:24.811 IFO][NeuroDragon] [flip] n=10800 chain=0x14569b0da10
+[2026-12-10 19:35:25.603 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=10800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:25.603 WRN][NeuroDragon] [fg] inputs: frame=10800 token=10800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:25.603 IFO][NeuroDragon] [fg] state: frame=10800 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:25.615 IFO][NeuroDragon] [vv] heartbeat: 10800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=10799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:25.615 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.12 max=8.27 long=0 over 600 presents
+[2026-12-10 19:35:26.318 IFO][NeuroDragon] [flip] n=11100 chain=0x14569b0da10
+[2026-12-10 19:35:27.829 IFO][NeuroDragon] [flip] n=11400 chain=0x14569b0da10
+[2026-12-10 19:35:28.625 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=11400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:28.625 WRN][NeuroDragon] [fg] inputs: frame=11400 token=11400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:28.636 IFO][NeuroDragon] [vv] heartbeat: 11400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=11399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:28.636 IFO][NeuroDragon] [vv] frame time: avg=5.03 ms min=2.95 max=8.30 long=0 over 600 presents
+[2026-12-10 19:35:29.224 IFO][NeuroDragon] [fg] clock: rendered=200.9 ms=4.98 output=200.9 generating=0
+[2026-12-10 19:35:29.324 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:29.330 IFO][NeuroDragon] [flip] n=11700 chain=0x14569b0da10
+[2026-12-10 19:35:30.830 IFO][NeuroDragon] [flip] n=12000 chain=0x14569b0da10
+[2026-12-10 19:35:31.640 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=12000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:31.640 WRN][NeuroDragon] [fg] inputs: frame=12000 token=12000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:31.650 IFO][NeuroDragon] [vv] heartbeat: 12000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=11999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:31.650 IFO][NeuroDragon] [vv] frame time: avg=5.02 ms min=3.09 max=8.13 long=0 over 600 presents
+[2026-12-10 19:35:32.344 IFO][NeuroDragon] [flip] n=12300 chain=0x14569b0da10
+[2026-12-10 19:35:33.861 IFO][NeuroDragon] [flip] n=12600 chain=0x14569b0da10
+[2026-12-10 19:35:34.654 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=12600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:34.654 WRN][NeuroDragon] [fg] inputs: frame=12600 token=12600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:34.654 IFO][NeuroDragon] [fg] state: frame=12600 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:34.665 IFO][NeuroDragon] [vv] heartbeat: 12600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=12599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:34.665 IFO][NeuroDragon] [vv] frame time: avg=5.03 ms min=2.91 max=7.74 long=0 over 600 presents
+[2026-12-10 19:35:35.360 IFO][NeuroDragon] [flip] n=12900 chain=0x14569b0da10
+[2026-12-10 19:35:36.861 IFO][NeuroDragon] [flip] n=13200 chain=0x14569b0da10
+[2026-12-10 19:35:37.657 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=13200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:37.657 WRN][NeuroDragon] [fg] inputs: frame=13200 token=13200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:37.667 IFO][NeuroDragon] [vv] heartbeat: 13200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=13199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:37.667 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=2.92 max=7.51 long=0 over 600 presents
+[2026-12-10 19:35:38.360 IFO][NeuroDragon] [flip] n=13500 chain=0x14569b0da10
+[2026-12-10 19:35:39.294 IFO][NeuroDragon] [fg] clock: rendered=198.9 ms=5.03 output=198.9 generating=0
+[2026-12-10 19:35:39.320 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:39.862 IFO][NeuroDragon] [flip] n=13800 chain=0x14569b0da10
+[2026-12-10 19:35:40.655 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=13800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:40.655 WRN][NeuroDragon] [fg] inputs: frame=13800 token=13800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:40.665 IFO][NeuroDragon] [vv] heartbeat: 13800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=13799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:40.665 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.07 max=8.03 long=0 over 600 presents
+[2026-12-10 19:35:41.360 IFO][NeuroDragon] [flip] n=14100 chain=0x14569b0da10
+[2026-12-10 19:35:42.860 IFO][NeuroDragon] [flip] n=14400 chain=0x14569b0da10
+[2026-12-10 19:35:43.655 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=14400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:43.655 WRN][NeuroDragon] [fg] inputs: frame=14400 token=14400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:43.655 IFO][NeuroDragon] [fg] state: frame=14400 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:43.667 IFO][NeuroDragon] [vv] heartbeat: 14400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=14399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:43.667 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.03 max=7.95 long=0 over 600 presents
+[2026-12-10 19:35:44.440 IFO][NeuroDragon] [flip] n=14700 chain=0x14569b0da10
+[2026-12-10 19:35:46.240 IFO][NeuroDragon] [flip] n=15000 chain=0x14569b0da10
+[2026-12-10 19:35:47.213 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=15000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:47.214 WRN][NeuroDragon] [fg] inputs: frame=15000 token=15000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:47.224 IFO][NeuroDragon] [vv] heartbeat: 15000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=14999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:47.224 IFO][NeuroDragon] [vv] frame time: avg=5.93 ms min=3.34 max=8.37 long=0 over 600 presents
+[2026-12-10 19:35:48.060 IFO][NeuroDragon] [flip] n=15300 chain=0x14569b0da10
+[2026-12-10 19:35:49.320 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:49.336 IFO][NeuroDragon] [fg] clock: rendered=159.8 ms=6.26 output=159.8 generating=0
+[2026-12-10 19:35:49.890 IFO][NeuroDragon] [flip] n=15600 chain=0x14569b0da10
+[2026-12-10 19:35:50.862 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=15600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:50.862 WRN][NeuroDragon] [fg] inputs: frame=15600 token=15600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:50.874 IFO][NeuroDragon] [vv] heartbeat: 15600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=15599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:50.874 IFO][NeuroDragon] [vv] frame time: avg=6.08 ms min=4.45 max=8.61 long=0 over 600 presents
+[2026-12-10 19:35:51.735 IFO][NeuroDragon] [flip] n=15900 chain=0x14569b0da10
+[2026-12-10 19:35:53.575 IFO][NeuroDragon] [flip] n=16200 chain=0x14569b0da10
+[2026-12-10 19:35:54.554 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=16200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:54.554 WRN][NeuroDragon] [fg] inputs: frame=16200 token=16200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:54.554 IFO][NeuroDragon] [fg] state: frame=16200 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:35:54.565 IFO][NeuroDragon] [vv] heartbeat: 16200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=16199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:54.566 IFO][NeuroDragon] [vv] frame time: avg=6.15 ms min=4.66 max=8.54 long=0 over 600 presents
+[2026-12-10 19:35:55.417 IFO][NeuroDragon] [flip] n=16500 chain=0x14569b0da10
+[2026-12-10 19:35:57.247 IFO][NeuroDragon] [flip] n=16800 chain=0x14569b0da10
+[2026-12-10 19:35:58.232 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=16800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:35:58.232 WRN][NeuroDragon] [fg] inputs: frame=16800 token=16800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:35:58.245 IFO][NeuroDragon] [vv] heartbeat: 16800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=16799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:35:58.245 IFO][NeuroDragon] [vv] frame time: avg=6.13 ms min=4.54 max=7.81 long=0 over 600 presents
+[2026-12-10 19:35:59.083 IFO][NeuroDragon] [flip] n=17100 chain=0x14569b0da10
+[2026-12-10 19:35:59.322 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:35:59.387 IFO][NeuroDragon] [fg] clock: rendered=163.3 ms=6.12 output=163.3 generating=0
+[2026-12-10 19:36:00.910 IFO][NeuroDragon] [flip] n=17400 chain=0x14569b0da10
+[2026-12-10 19:36:01.892 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=17400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:01.892 WRN][NeuroDragon] [fg] inputs: frame=17400 token=17400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:01.905 IFO][NeuroDragon] [vv] heartbeat: 17400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=17399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:01.905 IFO][NeuroDragon] [vv] frame time: avg=6.10 ms min=4.48 max=8.38 long=0 over 600 presents
+[2026-12-10 19:36:02.757 IFO][NeuroDragon] [flip] n=17700 chain=0x14569b0da10
+[2026-12-10 19:36:04.557 IFO][NeuroDragon] [flip] n=18000 chain=0x14569b0da10
+[2026-12-10 19:36:05.545 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=18000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:05.545 WRN][NeuroDragon] [fg] inputs: frame=18000 token=18000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:05.545 IFO][NeuroDragon] [fg] state: frame=18000 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:05.558 IFO][NeuroDragon] [vv] heartbeat: 18000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=17999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:05.558 IFO][NeuroDragon] [vv] frame time: avg=6.09 ms min=4.46 max=8.20 long=0 over 600 presents
+[2026-12-10 19:36:06.406 IFO][NeuroDragon] [flip] n=18300 chain=0x14569b0da10
+[2026-12-10 19:36:08.266 IFO][NeuroDragon] [flip] n=18600 chain=0x14569b0da10
+[2026-12-10 19:36:09.247 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=18600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:09.247 WRN][NeuroDragon] [fg] inputs: frame=18600 token=18600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:09.261 IFO][NeuroDragon] [vv] heartbeat: 18600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=18599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:09.261 IFO][NeuroDragon] [vv] frame time: avg=6.17 ms min=4.40 max=8.09 long=0 over 600 presents
+[2026-12-10 19:36:09.325 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:09.464 IFO][NeuroDragon] [fg] clock: rendered=161.8 ms=6.18 output=161.8 generating=0
+[2026-12-10 19:36:10.120 IFO][NeuroDragon] [flip] n=18900 chain=0x14569b0da10
+[2026-12-10 19:36:11.950 IFO][NeuroDragon] [flip] n=19200 chain=0x14569b0da10
+[2026-12-10 19:36:12.901 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=19200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:12.901 WRN][NeuroDragon] [fg] inputs: frame=19200 token=19200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:12.913 IFO][NeuroDragon] [vv] heartbeat: 19200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=19199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:12.913 IFO][NeuroDragon] [vv] frame time: avg=6.09 ms min=4.52 max=8.30 long=0 over 600 presents
+[2026-12-10 19:36:13.757 IFO][NeuroDragon] [flip] n=19500 chain=0x14569b0da10
+[2026-12-10 19:36:15.591 IFO][NeuroDragon] [flip] n=19800 chain=0x14569b0da10
+[2026-12-10 19:36:16.565 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=19800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:16.565 WRN][NeuroDragon] [fg] inputs: frame=19800 token=19800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:16.565 IFO][NeuroDragon] [fg] state: frame=19800 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:16.579 IFO][NeuroDragon] [vv] heartbeat: 19800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=19799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:16.579 IFO][NeuroDragon] [vv] frame time: avg=6.11 ms min=4.52 max=8.14 long=0 over 600 presents
+[2026-12-10 19:36:17.399 IFO][NeuroDragon] [flip] n=20100 chain=0x14569b0da10
+[2026-12-10 19:36:18.928 IFO][NeuroDragon] [flip] n=20400 chain=0x14569b0da10
+[2026-12-10 19:36:19.322 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:19.531 IFO][NeuroDragon] [fg] clock: rendered=199.8 ms=5.00 output=199.8 generating=0
+[2026-12-10 19:36:19.727 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=20400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:19.727 WRN][NeuroDragon] [fg] inputs: frame=20400 token=20400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:19.735 IFO][NeuroDragon] [vv] heartbeat: 20400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=20399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:19.735 IFO][NeuroDragon] [vv] frame time: avg=5.26 ms min=2.84 max=7.94 long=0 over 600 presents
+[2026-12-10 19:36:20.428 IFO][NeuroDragon] [flip] n=20700 chain=0x14569b0da10
+[2026-12-10 19:36:21.929 IFO][NeuroDragon] [flip] n=21000 chain=0x14569b0da10
+[2026-12-10 19:36:22.723 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=21000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:22.723 WRN][NeuroDragon] [fg] inputs: frame=21000 token=21000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:22.735 IFO][NeuroDragon] [vv] heartbeat: 21000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=20999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:22.735 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=2.95 max=7.47 long=0 over 600 presents
+[2026-12-10 19:36:23.437 IFO][NeuroDragon] [flip] n=21300 chain=0x14569b0da10
+[2026-12-10 19:36:24.938 IFO][NeuroDragon] [flip] n=21600 chain=0x14569b0da10
+[2026-12-10 19:36:25.734 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=21600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:25.734 WRN][NeuroDragon] [fg] inputs: frame=21600 token=21600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:25.734 IFO][NeuroDragon] [fg] state: frame=21600 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:25.745 IFO][NeuroDragon] [vv] heartbeat: 21600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=21599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:25.745 IFO][NeuroDragon] [vv] frame time: avg=5.02 ms min=2.97 max=7.93 long=0 over 600 presents
+[2026-12-10 19:36:26.439 IFO][NeuroDragon] [flip] n=21900 chain=0x14569b0da10
+[2026-12-10 19:36:27.946 IFO][NeuroDragon] [flip] n=22200 chain=0x14569b0da10
+[2026-12-10 19:36:28.741 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=22200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:28.741 WRN][NeuroDragon] [fg] inputs: frame=22200 token=22200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:28.751 IFO][NeuroDragon] [vv] heartbeat: 22200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=22199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:28.751 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.02 max=7.58 long=0 over 600 presents
+[2026-12-10 19:36:29.323 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:29.444 IFO][NeuroDragon] [flip] n=22500 chain=0x14569b0da10
+[2026-12-10 19:36:29.592 IFO][NeuroDragon] [fg] clock: rendered=199.9 ms=5.00 output=199.9 generating=0
+[2026-12-10 19:36:30.945 IFO][NeuroDragon] [flip] n=22800 chain=0x14569b0da10
+[2026-12-10 19:36:31.742 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=22800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:31.742 WRN][NeuroDragon] [fg] inputs: frame=22800 token=22800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:31.753 IFO][NeuroDragon] [vv] heartbeat: 22800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=22799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:31.753 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.01 max=8.09 long=0 over 600 presents
+[2026-12-10 19:36:32.449 IFO][NeuroDragon] [flip] n=23100 chain=0x14569b0da10
+[2026-12-10 19:36:33.951 IFO][NeuroDragon] [flip] n=23400 chain=0x14569b0da10
+[2026-12-10 19:36:34.744 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=23400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:34.744 WRN][NeuroDragon] [fg] inputs: frame=23400 token=23400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:34.744 IFO][NeuroDragon] [fg] state: frame=23400 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:34.756 IFO][NeuroDragon] [vv] heartbeat: 23400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=23399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:34.756 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=2.99 max=7.91 long=0 over 600 presents
+[2026-12-10 19:36:35.450 IFO][NeuroDragon] [flip] n=23700 chain=0x14569b0da10
+[2026-12-10 19:36:36.952 IFO][NeuroDragon] [flip] n=24000 chain=0x14569b0da10
+[2026-12-10 19:36:37.745 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=24000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:37.745 WRN][NeuroDragon] [fg] inputs: frame=24000 token=24000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:37.755 IFO][NeuroDragon] [vv] heartbeat: 24000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=23999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:37.755 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.14 max=8.48 long=0 over 600 presents
+[2026-12-10 19:36:38.450 IFO][NeuroDragon] [flip] n=24300 chain=0x14569b0da10
+[2026-12-10 19:36:39.324 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:39.660 IFO][NeuroDragon] [fg] clock: rendered=200.3 ms=4.99 output=200.3 generating=0
+[2026-12-10 19:36:39.951 IFO][NeuroDragon] [flip] n=24600 chain=0x14569b0da10
+[2026-12-10 19:36:40.746 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=24600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:40.746 WRN][NeuroDragon] [fg] inputs: frame=24600 token=24600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:40.756 IFO][NeuroDragon] [vv] heartbeat: 24600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=24599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:40.756 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.07 max=7.78 long=0 over 600 presents
+[2026-12-10 19:36:41.451 IFO][NeuroDragon] [flip] n=24900 chain=0x14569b0da10
+[2026-12-10 19:36:42.950 IFO][NeuroDragon] [flip] n=25200 chain=0x14569b0da10
+[2026-12-10 19:36:43.745 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=25200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:43.745 WRN][NeuroDragon] [fg] inputs: frame=25200 token=25200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:43.745 IFO][NeuroDragon] [fg] state: frame=25200 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:43.757 IFO][NeuroDragon] [vv] heartbeat: 25200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=25199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:43.757 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.09 max=7.99 long=0 over 600 presents
+[2026-12-10 19:36:44.453 IFO][NeuroDragon] [flip] n=25500 chain=0x14569b0da10
+[2026-12-10 19:36:45.953 IFO][NeuroDragon] [flip] n=25800 chain=0x14569b0da10
+[2026-12-10 19:36:46.750 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=25800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:46.750 WRN][NeuroDragon] [fg] inputs: frame=25800 token=25800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:46.761 IFO][NeuroDragon] [vv] heartbeat: 25800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=25799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:46.761 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.01 max=7.14 long=0 over 600 presents
+[2026-12-10 19:36:47.455 IFO][NeuroDragon] [flip] n=26100 chain=0x14569b0da10
+[2026-12-10 19:36:48.963 IFO][NeuroDragon] [flip] n=26400 chain=0x14569b0da10
+[2026-12-10 19:36:49.320 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:49.713 IFO][NeuroDragon] [fg] clock: rendered=199.5 ms=5.01 output=199.5 generating=0
+[2026-12-10 19:36:49.756 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=26400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:49.756 WRN][NeuroDragon] [fg] inputs: frame=26400 token=26400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:49.767 IFO][NeuroDragon] [vv] heartbeat: 26400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=26399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:49.767 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.02 max=7.51 long=0 over 600 presents
+[2026-12-10 19:36:50.462 IFO][NeuroDragon] [flip] n=26700 chain=0x14569b0da10
+[2026-12-10 19:36:51.966 IFO][NeuroDragon] [flip] n=27000 chain=0x14569b0da10
+[2026-12-10 19:36:52.768 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=27000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:52.768 WRN][NeuroDragon] [fg] inputs: frame=27000 token=27000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:52.768 IFO][NeuroDragon] [fg] state: frame=27000 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:36:52.777 IFO][NeuroDragon] [vv] heartbeat: 27000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=26999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:52.777 IFO][NeuroDragon] [vv] frame time: avg=5.02 ms min=2.92 max=8.14 long=0 over 600 presents
+[2026-12-10 19:36:53.472 IFO][NeuroDragon] [flip] n=27300 chain=0x14569b0da10
+[2026-12-10 19:36:54.972 IFO][NeuroDragon] [flip] n=27600 chain=0x14569b0da10
+[2026-12-10 19:36:55.766 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=27600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:55.766 WRN][NeuroDragon] [fg] inputs: frame=27600 token=27600 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:55.778 IFO][NeuroDragon] [vv] heartbeat: 27600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=27599 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:55.778 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=3.03 max=7.58 long=0 over 600 presents
+[2026-12-10 19:36:56.472 IFO][NeuroDragon] [flip] n=27900 chain=0x14569b0da10
+[2026-12-10 19:36:57.973 IFO][NeuroDragon] [flip] n=28200 chain=0x14569b0da10
+[2026-12-10 19:36:58.768 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=28200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:36:58.768 WRN][NeuroDragon] [fg] inputs: frame=28200 token=28200 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:36:58.778 IFO][NeuroDragon] [vv] heartbeat: 28200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=28199 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:36:58.778 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=2.98 max=7.64 long=0 over 600 presents
+[2026-12-10 19:36:59.320 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-10 19:36:59.478 IFO][NeuroDragon] [flip] n=28500 chain=0x14569b0da10
+[2026-12-10 19:36:59.757 IFO][NeuroDragon] [fg] clock: rendered=196.7 ms=5.08 output=196.7 generating=0
+[2026-12-10 19:37:00.977 IFO][NeuroDragon] [flip] n=28800 chain=0x14569b0da10
+[2026-12-10 19:37:01.776 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=28800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:37:01.776 WRN][NeuroDragon] [fg] inputs: frame=28800 token=28800 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:37:01.776 IFO][NeuroDragon] [fg] state: frame=28800 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-10 19:37:01.786 IFO][NeuroDragon] [vv] heartbeat: 28800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=28799 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:37:01.786 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.03 max=7.78 long=0 over 600 presents
+[2026-12-10 19:37:02.483 IFO][NeuroDragon] [flip] n=29100 chain=0x14569b0da10
+[2026-12-10 19:37:03.982 IFO][NeuroDragon] [flip] n=29400 chain=0x14569b0da10
+[2026-12-10 19:37:04.779 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=29400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:37:04.779 WRN][NeuroDragon] [fg] inputs: frame=29400 token=29400 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:37:04.788 IFO][NeuroDragon] [vv] heartbeat: 29400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=29399 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:37:04.788 IFO][NeuroDragon] [vv] frame time: avg=5.00 ms min=2.94 max=8.07 long=0 over 600 presents
+[2026-12-10 19:37:05.483 IFO][NeuroDragon] [flip] n=29700 chain=0x14569b0da10
+[2026-12-10 19:37:06.988 IFO][NeuroDragon] [flip] n=30000 chain=0x14569b0da10
+[2026-12-10 19:37:07.789 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=30000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+[2026-12-10 19:37:07.789 WRN][NeuroDragon] [fg] inputs: frame=30000 token=30000 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-10 19:37:07.797 IFO][NeuroDragon] [vv] heartbeat: 30000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1920x1080 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=29999 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-10 19:37:07.797 IFO][NeuroDragon] [vv] frame time: avg=5.01 ms min=3.05 max=7.61 long=0 over 600 presents

@@ -98,8 +98,11 @@ DrawFn gOriginalDraw{};
 bool        readable(void const* p, std::size_t bytes);
 std::string moduleOf(std::uint64_t value);
 //
-//   * D3D12CreateDevice (d3d12.dll export) -> the engine's device, taken early
-//     enough that the render-target views created afterwards are all seen;
+//   * the engine's device, reached through its first submitted command list
+//     (hookCommandList). The d3d12.dll D3D12CreateDevice export hook that used to sit
+//     here was removed on 2026-12-11: fg's SwapchainProbe owns that target from load(),
+//     so MH_CreateHook always answered MH_ERROR_ALREADY_CREATED, and enable() runs
+//     after the device exists anyway;
 //   * ID3D12GraphicsCommandList::OMSetRenderTargets (vtable 46) -> the render target
 //     each list writes. The method's `this` IS the list object, so every write is
 //     self-labelled;
@@ -110,7 +113,6 @@ std::string moduleOf(std::uint64_t value);
 //
 // Every detour is observation only: it forwards immediately. No method is marshalled,
 // no resource state is touched.
-using CreateDeviceFn = long(WINAPI*)(void* adapter, int minFeatureLevel, void const* riid, void** device);
 using CreateRtvFn    = void (*)(void* device, void* resource, void const* desc, std::uintptr_t handle);
 using OmSetRtvFn = void (*)(void* list, unsigned count, std::uintptr_t const* rtvs, int single, std::uintptr_t const* dsv);
 // Same reason for the draw call: a fullscreen triangle is DrawInstanced(3,1,0,0),
@@ -184,7 +186,6 @@ constexpr unsigned kHookedVtables = 4;
 void*              gHookedRtvTargets[kHookedVtables]{};
 unsigned           gHookCount = 0;
 
-CreateDeviceFn gOriginalCreateDevice{};
 CreateRtvFn    gOriginalCreateRtv{};
 CreateRtvFn    gOriginalCreateDsv{};
 OmSetRtvFn     gOriginalOmSetRtv{};
@@ -1071,14 +1072,6 @@ void hookCommandList(void* list) {
     }
 }
 
-long WINAPI createDeviceDetour(void* adapter, int minFeatureLevel, void const* riid, void** device) {
-    long const result = gOriginalCreateDevice(adapter, minFeatureLevel, riid, device);
-    if (result >= 0 && device && *device) {
-        hookDevice(*device);
-    }
-    return result;
-}
-
 // Guarded read: a wrong pointer must not fault the render thread. Every access in
 // this file goes through it.
 bool readable(void const* p, std::size_t bytes) {
@@ -1839,25 +1832,14 @@ bool install() {
     installSetTextureHook(base);
     probe::prevworld::install(base);
 
-    // v4: take the engine's D3D12 device early. LeviLamina loads mods before the
-    // renderer is built, so the export hook is normally in place before the first
-    // device exists; if it is not, the render-target map stays empty and the log says
-    // so instead of the probe pretending it has textures.
-    if (HMODULE const d3d12 = LoadLibraryW(L"d3d12.dll")) {
-        auto* const create = reinterpret_cast<void*>(GetProcAddress(d3d12, "D3D12CreateDevice"));
-        if (create
-            && MH_CreateHook(
-                   create,
-                   reinterpret_cast<void*>(&createDeviceDetour),
-                   reinterpret_cast<void**>(&gOriginalCreateDevice)
-               )
-                   == MH_OK
-            && MH_EnableHook(create) == MH_OK) {
-            ND_DEBUG("[vv] D3D12CreateDevice hooked");
-        } else {
-            utils::logger().warn("[vv] D3D12CreateDevice not hooked; render targets stay unresolved");
-        }
-    }
+    // No D3D12CreateDevice export hook here (removed 2026-12-11). fg::probe installs
+    // one in load() and owns that target, so a second MH_CreateHook only ever returned
+    // MH_ERROR_ALREADY_CREATED; and enable() runs after the engine created its device
+    // (smoke-boot-EXP-0308.log: device 22.77 s, this install 28.79 s). The device comes
+    // from the first engine submission (hookCommandList). Taking it at creation time
+    // instead is deferred: the CreateRenderTargetView hook would then see the swap
+    // chain's back buffers before gSwapChain is known, hold one at 1080p and make
+    // ResizeBuffers abort (see isSwapChainBuffer).
     return true;
 }
 

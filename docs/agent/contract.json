@@ -1,28 +1,28 @@
 {
-  "goal": "修掉 FG 那个已知崩溃：设备丢失（TDR/驱动重置/显示切换）后，游戏重建 device/swapchain 时 Streamline 的 DLSS-G 用失效队列重建 fake swapchain 并崩在 sl.common/d3d11。修法是在第一次 GetDeviceRemovedReason 失败时锁存 FG 停用，之后所有 factory/swapchain/present 走原生链路，面板给出原因；FG 未丢失设备时的行为不变",
+  "goal": "v0.3.0 本地发版收尾：清掉发版前的诊断残留与 VV 设备重复挂钩，补齐文档与 CHANGELOG，按发布清单完成实机验收、打 tag 并本地打包（不含对外发布）",
   "criteria": [
     {
       "kind": "stage",
       "stage": 1,
-      "id": "FG-DEVICE-LOST-CODE",
-      "text": "设备丢失根因修复落地：GetDeviceRemovedReason 失败时锁存 deviceLost（原生设备持引用，避免查询悬空指针）；此后不再调用 Streamline——maybeUpgradeFactory 返回原生 factory、CreateSwapChainForHwnd 空设备直接 DXGI_ERROR_INVALID_CALL、proxy Present/Present1 回落原生链、ensureDevice/setDlssgEnabled/FrameInputs::presentFrame 全部短路；面板 reason=device-lost，中英文案同步。release 与 TEST 构建通过、flow verify 通过"
+      "id": "REL-CODE",
+      "text": "发版前代码收口：CrashProbe（EXP-0307 诊断）整块限 TEST，release DLL 不装引擎致命上报 hook 与 13 个 device Create* detour（release L1 boot 日志无 [assert] probe armed / [d3d12] create probe armed）；D3D12CreateDevice 单一归属 fg SwapchainProbe，向 VvProbe 回调原生设备并删除 VvProbe 自己的导出钩子，noteDevice 跳过本 DLL 自建的临时设备；release 日志不再出现 'D3D12CreateDevice not hooked'；smoke/boot.json 断言与源码一致；flow verify 通过"
     },
     {
       "kind": "stage",
       "stage": 2,
-      "id": "FG-DEVICE-LOST-L2",
-      "text": "真实触发边界测清并写进文档：Win+Ctrl+Shift+B 在本机不产生设备丢失（2026-12-09 23:58 会话整段 4x 连续、无 [fg] device lost 行、事件日志无 TDR/4101），因此回落链路以 TEST 强制丢失验收（EXP-0306：出现 device lost 行 + presenting the native chain、面板安装完成、无崩溃、无新增 dump），release 另打两行诊断说明检测是否在跑（armed / idle）；docs/specs/fg.md 明确写「真实 TDR 后的引擎重建未验证」，不冒充已通过"
+      "id": "REL-L2",
+      "text": "实机验收：按 docs/release-checklist.md §5 在主实例用 release 构建跑一次（面板 4x、DLSS_G presented=4、4x 骑乘拐弯无残影的用户结论词、退出 shutdown result=0 无 crash 文件）；同一会话确认进世界后不按 F11 VV 超分即取到渲染分辨率输入（日志判据）；EXP-0297 以原始日志 close 或以原因 cancel，CHANGELOG 中 40 系措辞与其结论一致"
     },
     {
       "kind": "final",
       "stage": 3,
-      "id": "FG-DEVICE-LOST-DONE",
-      "text": "收尾：证据原件入 docs/agent/evidence/，docs/specs/fg.md 记录「崩溃栈/触发条件/修复与未证伪部分/真实触发不可得」，CHANGELOG 与 README 已知限制同步（含 armed/idle 两行诊断与未验证说明）；确认无 FG 设备丢失时的正常会话不受影响（既有冒烟或用户正常使用）"
+      "id": "REL-DONE",
+      "text": "收尾：CHANGELOG 折成 [0.3.0] 段并补齐 v0.2.0 以来缺失条目（12-07/08 面板第二批、安装串行化、六页签）；docs/specs/vv.md 与 renderdragon.md、AGENTS.md 中『引擎设备在模组加载前建好』更正为『早于 enable() 的钩子』；发布清单 §1 四条全绿（verify/doctor/unittest/fg_sanitize）；工作区干净后打 tag v0.3.0，release 构建 manifest version=0.3.0，scripts/release.py 产出 dist/NeuroDragon-0.3.0.zip"
     }
   ],
   "out_of_scope": [
-    "对外发布|驱动修改|绕过或 patch Streamline / NGX|FG 倍率与画质行为改动|SR / NR 的选型与门槛改动|旧卡（20/30 系）验证"
+    "对外发布与传播方式|DLSS/NR 运行时 DLL 的分发|新功能|FG 倍率与画质行为改动|SR/NR 选型与门槛改动|旧卡（20/30 系）验证|CrashProbe 进 release 构建"
   ],
-  "stage": 2,
-  "updated": "2026-12-10T16:53:06.149+08:00"
+  "stage": 1,
+  "updated": "2026-12-11T07:00:53.846+08:00"
 }

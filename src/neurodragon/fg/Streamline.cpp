@@ -4,6 +4,7 @@
 #include "neurodragon/fg/streamline-sdk/sl_dlss_g.h"
 #include "neurodragon/fg/streamline-sdk/sl_pcl.h"
 #include "neurodragon/fg/streamline-sdk/sl_reflex.h"
+#include "neurodragon/probe/CrashProbe.h"
 #include "neurodragon/utils/Utils.h"
 
 #include <Windows.h>
@@ -596,6 +597,9 @@ void noteDevice(void* device) {
             reinterpret_cast<std::uintptr_t>(device)
         );
     }
+    // EXP-0307: arm the D3D12 create probe on the first device, before any flip can
+    // fail a creation. The probe keeps its own once-guard, so repeated calls are free.
+    neurodragon::probe::crash::installDeviceProbe(device);
     if (g.ready) {
         ensureDevice(device);
     }

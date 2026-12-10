@@ -2,6 +2,7 @@
 
 #include "neurodragon/fg/FrameInputs.h"
 #include "neurodragon/fg/Streamline.h"
+#include "neurodragon/probe/CrashProbe.h"
 #include "neurodragon/utils/Utils.h"
 
 #include <Windows.h>
@@ -489,7 +490,17 @@ HRESULT WINAPI createDeviceDetour(IUnknown* adapter, int level, REFIID riid, voi
                 reinterpret_cast<std::uintptr_t>(native)
             );
         }
-        neurodragon::fg::streamline::noteDevice(native);
+        // The overlay's throw-away device (ui/Overlay.cpp createTempD3D12) comes through
+        // this detour too. D3D12 hands back the same object per adapter, so usually it
+        // is the game's device again; but on a hybrid laptop where the default adapter
+        // is not the game's, it would replace the device the removed-reason watch reads
+        // and a real loss would never latch. Only a call made from this DLL with no game
+        // frame above it is skipped.
+        if (gameCaller() || !internalCaller()) {
+            neurodragon::fg::streamline::noteDevice(native);
+        } else {
+            ND_DEBUG("[fg] device: own throw-away 0x{:x} not recorded", reinterpret_cast<std::uintptr_t>(native));
+        }
     }
     return hr;
 }
@@ -853,6 +864,11 @@ void install(std::wstring const& modDir) {
         return;
     }
     utils::logger().info("[fg] streamline: DXGI factory/device hooks installed (release bootstrap)");
+    // EXP-0307: the engine's fatal reporter is the only consumer of the message
+    // that names a failed renderer resource, and its sink terminates the process, so
+    // the text never reaches a log. Arm the capture next to the DXGI hooks: mod load
+    // is early enough for every report after the renderer exists.
+    neurodragon::probe::crash::installEngineAssertHook();
 }
 
 void uninstall() {

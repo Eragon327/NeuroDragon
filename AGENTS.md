@@ -113,7 +113,9 @@ python scripts/agentflow/flow.py exp close EXP-xxxx --pass|--fail --result "<原
 - 测试实例只由本检出的 `scripts/agentflow/config.local.json`（git-ignored，`instance` 字段）给出：
   `main` → `E:\LeviLauncher\Instances\1.26.51.01`，`agent2` → `E:\LeviLauncher\Instances\1.26.51.01-agent2`。
   不写回 tracked 的 `config.json`，不用 `--instance` 指向别人的实例。
-- 引擎渲染目标在模组加载前就建好：RTV/DSV 清单要等一次 F11 重建才有渲染分辨率资源。
+- 引擎设备与渲染目标建在 `load()` 之后、`enable()` 之前（`smoke-boot-EXP-0308.log`：钩子 17.7 s / 设备 22.8 s /
+  enable 28.8 s）：`enable()` 里装的钩子看不到启动期创建，RTV/DSV 清单要等一次 F11 重建才有渲染分辨率资源。
+  `D3D12CreateDevice` 只归 `fg/SwapchainProbe`（`load()` 安装），别处再钩同一目标只会得到 `MH_ERROR_ALREADY_CREATED`。
 - `scripts/agentflow/` 是 `sys.path[0]`：里面的文件不能和标准库同名（`re`/`json`/`types`/`code`/`copy`/`io`/`abc`…）。
 - `scripts/agentflow/` 只放流程工具。某次实验的分析脚本放 `scripts/analysis/`；
   实验结束后不再用的 smoke 配置移进 `smoke/archive/`（按名字仍可 `--profile` 找到）。

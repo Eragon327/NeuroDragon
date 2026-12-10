@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+（暂无）
+
+## [0.3.0] - 2026-12-11
+
 ### 帧生成（2026-12-09：设备丢失后停用 FG，不再跟 Streamline 一起崩）
 
 - **设备丢失崩溃修复**：FG 4x 生效时 GPU 设备丢失（`GetDeviceRemovedReason` 报
@@ -23,6 +27,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   EXP-0306）验证；真实 TDR 路径仍是「未验证」。同时加了两行 release 诊断，免得再把沉默当成
   「没丢」：`[fg] device: removed-reason watch armed 0x…`（检测已武装）与
   `[fg] device: no device recorded yet…; the removed-reason check is idle`（检测空转）。
+
+### 帧生成（2026-12-08：呈现与延迟——低延迟随 FG 自动打开，垂直同步只在生成帧生效）
+
+- **「呈现与延迟」组随「应用」生效，左栏的两行读回删掉**：那两行只是复述开关，唯一的增量是运行时
+  实际接受的值；与开关不一致时读起来像自相矛盾（12-08 截图那一刻：帧生成关着、垂直同步开关是开、
+  行里写跟随游戏同步）。实际接受值与转发结果仍逐次进日志：`[fg] Reflex`、`[fg] vsync`、`[fg] state`。
+- **低延迟（Reflex）是开关，不跟帧生成绑定**：`fg.reflex` 0/1；不开帧生成也能单独打开（有有效 token
+  且接口就绪时，每个真实 flip 在 PresentEnd 后 sleep 一次）。打开帧生成时它自动打开并随「应用」保存，
+  那一行显示为开、不可点，标签后的「!」写原因（EXP-0274/0275、EXP-0280）。
+- **「增强」档退役**：延迟先做成三档（关 / 低延迟 / 增强，EXP-0279），当天实测运行时接受
+  `eLowLatencyWithBoost`（`[fg] Reflex requested=2 result=0 active=2`）但无可感知变化，产品侧也无从
+  读回驱动是否应用，于是改回开关（EXP-0280）。
+- **垂直同步只作用于本模组生成的帧**：钩子只能重定自己生成的帧，其余帧由游戏决定；所以帧生成关闭时
+  这个偏好为 false（存下的就是 false，不是「存着开、显示灰」），开启后才能打开，且要运行时先报告
+  `bIsVsyncSupportAvailable`。开启且运行时支持时，代理透传游戏请求的间隔、正间隔清除 present tearing
+  标志；无有效世界输入的帧直通（EXP-0274）。
+- **灰化原因走「!」**：帧生成页那行解释性灰字删掉——它讲的是 Reflex 分段，却排在「跟随游戏垂直同步」
+  下面，读不出在说哪个控件；不可用的控件变灰，标签后一个「!」、悬停看原因，整行/整段悬停弹框与重复的
+  琥珀行一并移除（EXP-0279）。
+- **验证边界**：以上只有 EXP-0274/0275/0279/0280 四次会话；跟随垂直同步只覆盖本机一次会话的呈现结果，
+  不同游戏 interval / 显示器组合与长时间 soak 未验证，混合显卡下 `bIsVsyncSupportAvailable` 为假的
+  分支没有实机样本。
+
+### 功能（2026-11-29：DLSS 帧生成 2–6x）
+
+- **帧生成正式可用**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 合成之后、原始 Present 之前
+  dispatch；菜单、加载、Resize、缺有效世界输入的帧一律直通。日志逐次记录
+  `requested/accepted/rollback/restored` 与实际呈现帧数（`presented=`），本次运行 2x/3x/4x/5x/6x
+  全部 `accepted=1`、`presented` 分别为 2/3/4/5/6（EXP-0214）。
+- **面板与配置**：新增「帧生成」页——开关、倍率下拉（只列运行时支持的档位，`max` 由
+  `numFramesToGenerateMax+1` 决定，本机 6x）、设备上限与当前生效值；未接入时下拉禁用并显示
+  `unavailable`。配置升到 v9，新增 `fg.multiplier`（默认 2x，越界回退 2x，旧文件由现有加载路径
+  补齐），「保存为默认」后重启仍生效（EXP-0213/0215）。
+- **缺运行库时直通**：没有 `fg-runtime/sl.interposer.dll` 时面板显示「未接入」、日志标
+  `reason=exports-missing`，游戏与超分照常，不伪报已生效（EXP-0217/0251）。
+- **交付前修掉的黑边与卡顿**：三个命令槽配合 VvSr/NR 逐槽描述符，消掉共享描述符造成的画面边缘
+  黑边与 FG 队列阻塞（EXP-0200）。
+- **4x 骑乘拐弯残影已修**：根因是半圈翻转帧用了**上一帧**的车体变换，MV 端点偏 283–335 存储像素；
+  用骨骼两段 span + World 组合定量复现后，把骨矩阵的水平偏移补回 `PrevWorld`，同弯 A/B 无可见残影
+  （EXP-0255/0256/0258/0259）。补偿在 release 路径（不是 TEST-only），守卫按骨骼结构判定，
+  不用机型魔数；实机 4x 约 148 s、翻转 584 次补偿 583 次、守卫未命中 0（EXP-0260）。
+- 已知：请求被运行时**拒绝**后的回退路径在本机没有实机样本——能力上限内 2–6x 全部被接受，
+  `rollback=1` 只有代码路径，日志字段按原样记录（[spec §4.2](docs/specs/fg.md)）。
 
 ### 神经渲染（2026-12-09：模型收进 `nr-runtime/`，启动时自动归档并改名）
 
@@ -49,7 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   游戏可执行文件旁（原版同时放着也优先 310.8），走模型 DLL 自己的 `Init_Ext`/`CreateFeature`；20/30 系
   仍不铺（core 的两道闸门换模型解决不了），50 系与面板手选不变。日志 `reason=legacy-runtime`；替换与否只看
   是否同一份文件（EXP-0298/EXP-0299/EXP-0300 三次实机启动，`replaced=0/1`，且 `replaced=1` 那次把已就位的
-  310.9.16 换成了 310.8）。
+  310.9.16 换成了 310.8）。（4070 实机默认配置的复核：EXP-0297，待收口）
 - **面板与日志说清路线**：NR 页在 40 系且已铺 310.8 时写「40 系用 310.8 走 runtime 路径」，缺少时直接指名
   要放 `nvngx_dlssnr_310.8.dll`；20/30 系的说明改成「core 的架构下限」并注明 40 系是例外。中英文键一起改，
   字符集重生成（512 字）。
@@ -58,15 +105,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   编译掉。
 - 顺手修掉超分页「DLSS 模型」下面挂着 NR 选模说明的错文案（`ui.sr.modelHint` 是从 NR 那儿复制来的）。
 
-### 稳定性（2026-12-08：缺 NR 模型只关 NR，不再拖垮整个模组）
+### 超分（2026-10-30：NGX 核心优先从驱动目录取，日志说清「接管是否真的成立」）
 
-- **模型落位失败收敛为「本次运行 NR 不可用」**：`load()` 以前在 `ensureApplicationModel()` 失败时直接
-  `return false`——游戏目录与模组目录都没有 `nvngx_dlssnr.dll` 时整个模组不加载，只用 DLSS 超分或帧生成
-  的玩家也跟着失去功能。现在记录会话级标志并继续加载，日志写明「NR 模型不可用，模组继续加载：本次运行只
-  跳过神经渲染，超分与帧生成不受影响」；`RenderProbe` 的创建门槛与 `VvProbe` 的「没有 NGX evaluate」
-  警告都改读这个标志（L1 smoke `nr-model-missing`，EXP-0274）。
-- **面板如实写「不可用」**：NR 状态新增 `Unavailable`（`PanelStats::modelAvailable` 为 false），管线节点
-  写「不可用」，神经渲染页在 NR 开启时写明模型缺失的原因与恢复方法（放入 `nvngx_dlssnr.dll` 后重启）。
+- **核心查找**：`_nvngx.dll` 依次从驱动目录（`DriverStore\FileRepository\nv*.inf_amd64_*`，多个命中按
+  文件写入时间取最新一份——升级驱动会留下旧包）、`System32`、模组自己的目录找；游戏根目录**故意不查**
+  （往 exe 旁边塞一份只会在下次升级驱动后被旧副本遮蔽）。此前只认本机那份驱动包的 INF 名，测试者的
+  默认驱动包（`nv_dispi.inf_amd64_*`）明明有文件却报 `no _nvngx.dll found`，VV 的 SR 一直停在 TAAU 档；
+  TEST 构建会打一行 `[vvsr] sr core: <选中的路径>`（e500beb；驱动包名归属在 812543d 更正：本机华硕 =
+  `nvami`，测试者 = 默认 `nv_dispi`）。
+- **日志说清接管**：开关改成 `sr enabled (armed; TAAU runs until the first arg10 frame)`，不再把「跳过
+  TAAU draw」当既成事实；第一次真正注入成功才打
+  `inject: arg10 captured (split=n/m); the TAAU draw is skipped from here`（release 日志也保留）；连续
+  600 帧没有 writer 时打一条结论行——进程里有 `nvngx_dlss.dll` 就说明引擎自己在跑 DLSS，否则提示上采样
+  是关闭或 100%（988e078）。
+- **前提写进文档**：`docs/specs/vv.md` 开头写明「引擎上采样必须是 TAAU 且比例 < 100%」。
+- **验证边界**：改动来自 2026-10-30 测试者机器的实机日志（提交只有 `Verify: ok`，没有 EXP 号）；本机
+  未复测。
+
+### 超分（VV 设备获取）
+
+（待补：主 agent 修复后填写）
+
+### 面板（2026-12-08：面板安装串行化，复制提示画在按钮下）
+
+- **被安装两次的崩溃修掉**：22:37 那次崩溃的日志显示 `enable()` 与渲染探针看门狗线程都能进
+  `Overlay::install()`，而 `gInstalled` 只在函数末尾置位——两对重叠 stage，第二次打
+  `overlay: key-up guard failed`，几秒后出现经 `sl.common ← sl.dlss_g` 的 d3d11 空写。改用递归互斥量
+  串行化：看门狗撞上就排队并复用结果，日志写 `overlay: install already in progress; waiting`（EXP-0281）。
+- **复制提示就地显示**：复制诊断摘要的结果从屏幕角落的 toast 改到按钮下方，画 3 秒后自己消失
+  （成功一行提示 / 失败一行琥珀）（EXP-0281）。
+- **验证边界**：正式构建「面板每个操作都能用、摘要复制出完整内容」与 TEST 构建限时运动矢量对照
+  30 秒后自动恢复，都是 EXP-0281 的一次实机会话（`好了，没有问题`）；没有长时 soak。
+
+### 面板（2026-12-08：正式版只留只读诊断，新增「复制诊断摘要」）
+
+- **测试仪器收回 TEST**：维护者回滚 EXP-0276 的正式构建（测试仪器占了玩家面板）。正式版「帧生成测试」
+  折叠区只剩运动矢量清理一项；限时运动矢量对照与开发采集移进 `#ifdef TEST`；诊断页改读 Live 快照，
+  不再自取统计（EXP-0276）。
+- **「复制诊断摘要」**：「性能与诊断」页新增一个只读按钮，把 SR/NR 后端、渲染与输出尺寸、帧生成状态与
+  原因、实际呈现帧数、倍率上限、Reflex、渲染/输出 FPS、帧时间、运动矢量对照与清理开关复制到剪贴板
+  （`ui.diag.copyReport`），反馈问题时直接粘贴。
+- **规格与文档同步**：`docs/specs/ui.md` 写下六页签分工（概览 / 神经渲染 / 超分辨率 / 帧生成 /
+  性能与诊断 / 设置）；README 把「四个页签」改成六个，并去掉分屏对比说法——`nr.compare` 的编码侧还在，
+  但面板与热键都没有入口、载入时清零（`Config.cpp:31`），正式版等于不提供分屏（141b2fd）。
+- **验证边界**：EXP-0276 只做了两种 x64 release 构建与打包扫描（正式构建无 TEST 标记、TEST 构建标记
+  齐全）；复制按钮的实机点击与内容完整性由 EXP-0281 的一次会话覆盖，没有逐项长时 soak。
 
 ### 面板（2026-12-07：左栏重排，状态只说能做的事）
 
@@ -106,24 +189,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 退出崩溃现状：EXP-0191~0193 的 `nvngx_dlssg` 卸载崩溃自 EXP-0198/0200（先卸载 DLSS_G 再
   `slShutdown`）后未再出现；今天 4 次退出（含 3 次 FG 运行过的会话）无新 dump。
 
-### 功能（2026-11-29：DLSS 帧生成 2–6x）
+### 面板（2026-10-30：六页签重构，配置状态分 draft / running / saved）
 
-- **帧生成正式可用**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 合成之后、原始 Present 之前
-  dispatch；菜单、加载、Resize、缺有效世界输入的帧一律直通。日志逐次记录
-  `requested/accepted/rollback/restored` 与实际呈现帧数（`presented=`），本次运行 2x/3x/4x/5x/6x
-  全部 `accepted=1`、`presented` 分别为 2/3/4/5/6（EXP-0214）。
-- **面板与配置**：新增「帧生成」页——开关、倍率下拉（只列运行时支持的档位，`max` 由
-  `numFramesToGenerateMax+1` 决定，本机 6x）、设备上限与当前生效值；未接入时下拉禁用并显示
-  `unavailable`。配置升到 v9，新增 `fg.multiplier`（默认 2x，越界回退 2x，旧文件由现有加载路径
-  补齐），「保存为默认」后重启仍生效（EXP-0213/0215）。
-- **缺运行库时直通**：没有 `fg-runtime/sl.interposer.dll` 时面板显示「未接入」、日志标
-  `reason=exports-missing`，游戏与超分照常，不伪报已生效（EXP-0217/0251）。
-- **4x 骑乘拐弯残影已修**：根因是半圈翻转帧用了**上一帧**的车体变换，MV 端点偏 283–335 存储像素；
-  用骨骼两段 span + World 组合定量复现后，把骨矩阵的水平偏移补回 `PrevWorld`，同弯 A/B 无可见残影
-  （EXP-0255/0256/0258/0259）。补偿在 release 路径（不是 TEST-only），守卫按骨骼结构判定，
-  不用机型魔数；实机 4x 约 148 s、翻转 584 次补偿 583 次、守卫未命中 0（EXP-0260）。
-- 已知：请求被运行时**拒绝**后的回退路径在本机没有实机样本——能力上限内 2–6x 全部被接受，
-  `rollback=1` 只有代码路径，日志字段按原样记录（[spec §4.2](docs/specs/fg.md)）。
+- **页签从四个变六个**：概览 / 神经渲染 / 超分辨率 / 帧生成 / 性能（原「诊断」）/ 设置（原「高级」）。
+  新增的帧生成页这时只是占位，写「尚未接入」，不创建也不修改 FG（EXP-0116）。
+- **配置状态说清「未应用」与「未保存」**：面板用 draft / running / saved 三方比较——改了没按「应用」
+  标「未应用」，应用了没「保存为默认」标「未保存」；「应用」只改本次运行，「保存为默认」才写
+  `mods/NeuroDragon/config/config.json`（EXP-0116）。
+- **视觉与控件布局统一**：实时监控集中到概览（帧率、帧时间等），其他页面不再各带一份（EXP-0116）。
+- **验证边界**：EXP-0116 只过了静态门禁与两种 x64 构建（`test=n` / `test=y`），没有逐页的实机点击
+  验收记录。
+
+### 稳定性（2026-12-08：缺 NR 模型只关 NR，不再拖垮整个模组）
+
+- **模型落位失败收敛为「本次运行 NR 不可用」**：`load()` 以前在 `ensureApplicationModel()` 失败时直接
+  `return false`——游戏目录与模组目录都没有 `nvngx_dlssnr.dll` 时整个模组不加载，只用 DLSS 超分或帧生成
+  的玩家也跟着失去功能。现在记录会话级标志并继续加载，日志写明「NR 模型不可用，模组继续加载：本次运行只
+  跳过神经渲染，超分与帧生成不受影响」；`RenderProbe` 的创建门槛与 `VvProbe` 的「没有 NGX evaluate」
+  警告都改读这个标志（L1 smoke `nr-model-missing`，EXP-0274）。
+- **面板如实写「不可用」**：NR 状态新增 `Unavailable`（`PanelStats::modelAvailable` 为 false），管线节点
+  写「不可用」，神经渲染页在 NR 开启时写明模型缺失的原因与恢复方法（放入 `nvngx_dlssnr.dll` 后重启）。
+
+### 稳定性（2026-11-15：NR 在尺寸连续变化时继续求值）
+
+- **NR 不再因尺寸抖动永久等待**：`nrEnsureRenderSize` 的「20 次求值后重建」节流本应只推迟重建，却把
+  现有 feature 的求值也停了，`evalCount` 到不了门槛就永远等下去；现在尺寸快速变化时继续在旧尺寸上求值
+  （EXP-0125，用户结论「应该好了，我看没问题」），非 TEST 的 75% 比例回归通过（EXP-0126）。
+- **VV 注入只保持一次在飞**：单槽 fence 等待，避免 FenceBusy 回跳（EXP-0123）。
+- **验证边界**：EXP-0125 是一次实机会话 + smoke，EXP-0123/0126 只有提交信息；没有本机长时 soak。
+
+### 稳定性（2026-10-31：VV 注入在 fence 卡死后自愈）
+
+- **卡死自愈**：fence 连续 120 次提交仍未完成（约 2 s @60 fps）即判定卡死，退役旧对象、重建注入；
+  allocator 只退役不 reset（GPU 可能还在执行，EXP-0064 的教训）。同一 arm 内最多重建 8 次，再犯就把
+  `sr.vvEnabled` 置 false 并写 `turning VV super resolution off (restart to try again)`，面板与实际
+  一致（EXP-0118）。
+- **连锁后果写进注释**：VV 注入停摆会饿死 NR 的创建门（创建门只在我们的 evaluate 里跑）；同批把 NR
+  创建门那行日志从 debug 提到 info（`[vvsr] sr CreateFeature(1) ret=…`），release 日志才判得出
+  「NR 为什么没创建」（EXP-0117）。
+- **TEST 复现**：`NEURODRAGON_SIGNAL_FAULT=<n>` 让接下来 n 次注入只推进 `fenceValue`、不调 `Signal()`，
+  确定性复现测试者那台的日志；smoke `vv-stall-recover` 通过（EXP-0118）。
+- **验证边界**：本机只有 smoke 复现，测试者那台 5090 的现场未复测。
+
+## [0.2.0] - 2026-10-30
 
 ### 修复（2026-10-29：VV 画面抖动 = 喂给 DLSS 的 jitter）
 
@@ -649,6 +757,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   重建期间 sizing 回调把渲染尺寸和动态范围钉在当前比例，所以分辨率不动，只有模型被重载。
 - 其他参数仍是每帧读取，应用后立即生效。
 
+## [0.1.0] - 2026-10-23
+
 ### Added（2026-10-23：DLSS 模型预设，还原 TRP 的超分选项）
 
 - 「超分」页新增「DLSS 模型（预设）」：驱动默认 / E / F / J / K / L / M，写入
@@ -1088,7 +1198,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   用它在任意 `Replace` 模式下单独验证“域不匹配”和“时序”。
 - 新增 `fed_wN.bmp` + `[dump] fed` 统计：这是**实际喂给引擎 DLSS** 的那张图。画面冻结时，它若
   停更就是我们这边写挂；它若在变而引擎 `Output` 不变，才是 upscaler 不更新。
-
 
 ### Fixed（2026-10-22 晚：幽灵的真正根因）
 

@@ -1,0 +1,20 @@
+{
+  "name": "crashprobe-boot",
+  "tier": "L1",
+  "timeout_s": 240,
+  "why": "EXP-0307/0308: the crash probe must arm in a release boot and the flip heartbeat must reach the render loop. A probe that silently fails to install (build mismatch, MinHook refusal, no device yet) looks exactly like a clean run in the log, so the guarding check is the armed lines themselves, not the absence of a crash. Forbidding fatal=1 makes a boot that hits the engine's fatal reporter a failure instead of a pass.",
+  "requires": [
+    "\\[assert\\] probe armed at exe\\+0xB720C10",
+    "\\[d3d12\\] create probe armed on device",
+    "\\[flip\\] n=1 chain="
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "\\[assert\\] level=[0-9]+ fatal=1"
+  ],
+  "min_occurrences": {
+    "\\[assert\\] probe armed at exe\\+0xB720C10": 1,
+    "\\[d3d12\\] create probe armed on device": 1
+  }
+}

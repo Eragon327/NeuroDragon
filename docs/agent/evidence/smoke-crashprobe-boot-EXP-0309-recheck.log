@@ -1,0 +1,81 @@
+# agentflow smoke crashprobe-boot on EXP-0309
+# started 2026-12-10T19:38:35.102+08:00  verdict=PASS elapsed=28s
+# tree 1c2d0a25ecae9450  head ad0d61d4
+# dll not deployed for this exp
+# profile D:\Documents\NeuroDragon\main\scripts\agentflow\smoke\crashprobe-boot.json
+# requires=['\\[assert\\] probe armed at exe\\+0xB720C10', '\\[d3d12\\] create probe armed on device', '\\[flip\\] n=1 chain=']
+# missing=[]  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01\logs\2026-12-10.3.log offset 0 -> 6477
+[2026-12-10 19:38:48.343 IFO][LeviLamina]                                                                       
+[2026-12-10 19:38:48.343 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-10 19:38:48.343 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-10 19:38:48.343 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-10 19:38:48.343 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-10 19:38:48.343 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-10 19:38:48.343 IFO][LeviLamina]                                                                       
+[2026-12-10 19:38:48.343 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-10 19:38:48.343 IFO][LeviLamina]                                                                       
+[2026-12-10 19:38:48.343 IFO][LeviLamina]                                                                       
+[2026-12-10 19:38:48.343 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-10 19:38:48.343 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-10 19:38:48.364 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-10 19:38:48.364 IFO][LeviLamina] 正在加载模组……
+[2026-12-10 19:38:48.366 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-10 19:38:48.746 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-10 19:38:48.747 IFO][NeuroDragon] [assert] probe armed at exe+0xB720C10
+[2026-12-10 19:38:48.754 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-10 19:38:48.756 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-10 19:38:48.756 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-10 19:38:48.756 IFO][LeviLamina] 正在加载 OreUIGuard v0.0.0
+[2026-12-10 19:38:48.762 IFO][LeviLamina] OreUIGuard 已加载
+[2026-12-10 19:38:48.762 IFO][LeviLamina] 已加载 2 个模组
+[2026-12-10 19:38:51.211 WRN][Server] <LVL|3389784064> Migration started
+[2026-12-10 19:38:51.214 WRN][Server] <LVL|3389784064> Migration completed in 0.002000 seconds
+[2026-12-10 19:38:55.227 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-10 19:38:56.018 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x263e9c51500
+[2026-12-10 19:38:56.513 IFO][NeuroDragon] [d3d12] create probe armed on device 0x263e9c51500
+[2026-12-10 19:39:01.218 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-10 19:39:01.218 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-10 19:39:01.218 IFO][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=0
+[2026-12-10 19:39:01.246 IFO][NeuroDragon] [d3d12] CreatePlacedResource ok caller=Minecraft.Windows.exe+0xE014E9E dim=1 fmt=0 32768x1 mips=1 samples=1 flags=0x0 heap=00000263E9E57430 offset=0 state=0
+[2026-12-10 19:39:01.711 IFO][NeuroDragon] [flip] n=1 chain=0x2666aefe250
+[2026-12-10 19:39:01.945 IFO][NeuroDragon] [fg] streamline: SL proxy chain hooked
+[2026-12-10 19:39:01.966 IFO][NeuroDragon] [flip] n=2 chain=0x2666aefe250
+[2026-12-10 19:39:01.969 IFO][NeuroDragon] [flip] n=3 chain=0x2666aefe250
+[2026-12-10 19:39:02.607 IFO][NeuroDragon] [flip] n=4 chain=0x2666aefe250
+[2026-12-10 19:39:02.961 IFO][NeuroDragon] [flip] n=5 chain=0x2666aefe250
+[2026-12-10 19:39:02.964 IFO][NeuroDragon] [flip] n=6 chain=0x2666aefe250
+[2026-12-10 19:39:02.966 IFO][NeuroDragon] [flip] n=7 chain=0x2666aefe250
+[2026-12-10 19:39:03.061 IFO][NeuroDragon] [flip] n=8 chain=0x2666aefe250
+[2026-12-10 19:39:03.062 IFO][NeuroDragon] [flip] n=9 chain=0x2666aefe250
+[2026-12-10 19:39:03.068 IFO][NeuroDragon] [flip] n=10 chain=0x2666aefe250
+[2026-12-10 19:39:03.070 IFO][NeuroDragon] [flip] n=11 chain=0x2666aefe250
+[2026-12-10 19:39:03.078 IFO][NeuroDragon] [flip] n=12 chain=0x2666aefe250
+[2026-12-10 19:39:03.080 IFO][NeuroDragon] [flip] n=13 chain=0x2666aefe250
+[2026-12-10 19:39:03.084 IFO][NeuroDragon] [flip] n=14 chain=0x2666aefe250
+[2026-12-10 19:39:03.086 IFO][NeuroDragon] [flip] n=15 chain=0x2666aefe250
+[2026-12-10 19:39:03.088 IFO][NeuroDragon] [flip] n=16 chain=0x2666aefe250
+[2026-12-10 19:39:03.091 IFO][NeuroDragon] [flip] n=17 chain=0x2666aefe250
+[2026-12-10 19:39:03.093 IFO][NeuroDragon] [flip] n=18 chain=0x2666aefe250
+[2026-12-10 19:39:03.095 IFO][NeuroDragon] [flip] n=19 chain=0x2666aefe250
+[2026-12-10 19:39:03.096 IFO][NeuroDragon] [flip] n=20 chain=0x2666aefe250
+[2026-12-10 19:39:03.099 IFO][NeuroDragon] [flip] n=21 chain=0x2666aefe250
+[2026-12-10 19:39:03.105 IFO][NeuroDragon] [flip] n=22 chain=0x2666aefe250
+[2026-12-10 19:39:03.110 IFO][NeuroDragon] [flip] n=23 chain=0x2666aefe250
+[2026-12-10 19:39:03.114 IFO][NeuroDragon] [flip] n=24 chain=0x2666aefe250
+[2026-12-10 19:39:03.119 IFO][NeuroDragon] [flip] n=25 chain=0x2666aefe250
+[2026-12-10 19:39:03.124 IFO][NeuroDragon] [flip] n=26 chain=0x2666aefe250
+[2026-12-10 19:39:03.130 IFO][NeuroDragon] [flip] n=27 chain=0x2666aefe250
+[2026-12-10 19:39:03.134 IFO][NeuroDragon] [flip] n=28 chain=0x2666aefe250
+[2026-12-10 19:39:03.139 IFO][NeuroDragon] [flip] n=29 chain=0x2666aefe250
+[2026-12-10 19:39:03.145 IFO][NeuroDragon] [flip] n=30 chain=0x2666aefe250
+[2026-12-10 19:39:03.150 IFO][NeuroDragon] [flip] n=31 chain=0x2666aefe250
+[2026-12-10 19:39:03.154 IFO][NeuroDragon] [flip] n=32 chain=0x2666aefe250
+[2026-12-10 19:39:03.159 IFO][NeuroDragon] [flip] n=33 chain=0x2666aefe250
+[2026-12-10 19:39:03.165 IFO][NeuroDragon] [flip] n=34 chain=0x2666aefe250
+[2026-12-10 19:39:03.169 IFO][NeuroDragon] [flip] n=35 chain=0x2666aefe250
+[2026-12-10 19:39:03.175 IFO][NeuroDragon] [flip] n=36 chain=0x2666aefe250
+[2026-12-10 19:39:03.179 IFO][NeuroDragon] [flip] n=37 chain=0x2666aefe250
+[2026-12-10 19:39:03.184 IFO][NeuroDragon] [flip] n=38 chain=0x2666aefe250
+[2026-12-10 19:39:03.189 IFO][NeuroDragon] [flip] n=39 chain=0x2666aefe250
+[2026-12-10 19:39:03.195 IFO][NeuroDragon] [flip] n=40 chain=0x2666aefe250
