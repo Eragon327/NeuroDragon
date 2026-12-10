@@ -570,15 +570,17 @@ class FlowV2Tests(unittest.TestCase):
     def test_smoke_replay_scores_a_log_against_a_profile(self):
         good = self.ws.evidence(
             "boot-ok.log",
-            "[vv] session (install): shim=0x1\n"
-            "[vv] level listeners join=true exit=true\n")
+            "[fg] streamline: DXGI factory/device hooks installed (release bootstrap)\n"
+            "[fg] device: removed-reason watch armed 0x221bc6406d0\n"
+            "安装游戏内面板：完成，用时 766 ms\n"
+            "[vv] heartbeat: 600 presents, injected +0 skipped +599\n")
         out = self.ws.run("smoke", "--profile", "boot", "--replay", str(good))
         self.assertEqual(out.returncode, 0, out.stdout)
 
-        partial = self.ws.evidence("boot-partial.log", "[vv] session (install): shim=0x1\n")
+        partial = self.ws.evidence("boot-partial.log", "[fg] streamline: DXGI factory/device hooks installed (release bootstrap)\n")
         out = self.ws.run("smoke", "--profile", "boot", "--replay", str(partial))
         self.assertEqual(out.returncode, 1)
-        self.assertIn("level listeners", out.stdout)
+        self.assertIn("removed-reason watch armed", out.stdout)
 
         crashed = self.ws.evidence(
             "boot-crash.log",
