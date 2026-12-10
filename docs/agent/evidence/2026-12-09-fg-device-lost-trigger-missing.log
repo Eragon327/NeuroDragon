@@ -1,0 +1,30 @@
+## 2026-12-09 23:58:58-00:00:17 session: Win+Ctrl+Shift+B did NOT remove the device
+## build: release, NeuroDragon.dll sha256=fbcf0f4bb689c6bd (deployed 22:37, EXP-0305)
+## source: instance logs/2026-12-10.log + logs/2026-12-09.14.log (rotated pair, one session)
+## user report: "一直都是4x啊，黑一下自己就恢复了"
+## grep -nE "device lost|device removed|GetDeviceRemovedReason|stays native|0x887" over both files -> no match
+## Display/nvlddmkm/Dxgkrnl events 23:50-00:05 -> only Display 4127 (auto-HDR hint) at 23:59:11, no TDR/4101
+## excerpt (filtered: fg state / panel / CreateFeature / device lines):
+
+[2026-12-09 23:58:58.601 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-09 23:59:10.422 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=4 max=6 active=0 presented=1 reflex=1 code=0
+[2026-12-09 23:59:19.289 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1920x1026 -> 2560x1369
+[2026-12-09 23:59:19.290 IFO][NeuroDragon] [nr] render adapter: desc="NVIDIA GeForce RTX 5070 Laptop GPU" vendor=0x10DE device=0x2D58 series=50 chosenSeries=50 matches=1
+[2026-12-09 23:59:21.954 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=off reason=off
+[2026-12-09 23:59:25.492 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-12-09 23:59:26.213 IFO][NeuroDragon] [fg] state: frame=1109 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-09 23:59:26.228 IFO][NeuroDragon] [ui] fg panel: node=4x row=4x max=6 enabled=1 state=active reason=ok
+[2026-12-09 23:59:36.105 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-12-09 23:59:36.710 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1920x1120 -> 2560x1494
+[2026-12-09 23:59:36.871 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-12-09 23:59:44.052 IFO][NeuroDragon] [fg] state: frame=1800 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-09 23:59:46.321 IFO][NeuroDragon] [fg] state: frame=1918 state=waiting reason=not-presenting requested=1 req=4 max=6 active=4 presented=1 reflex=1 code=0
+[2026-12-09 23:59:46.321 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=1 state=waiting reason=not-presenting
+[2026-12-09 23:59:51.985 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0
+[2026-12-09 23:59:52.404 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1920x1026 -> 2560x1369
+[2026-12-09 23:59:52.585 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+[2026-12-09 23:59:54.069 IFO][NeuroDragon] [fg] state: frame=2104 state=active reason=ok requested=1 req=4 max=6 active=4 presented=4 reflex=1 code=0
+[2026-12-09 23:59:54.069 IFO][NeuroDragon] [ui] fg panel: node=4x row=4x max=6 enabled=1 state=active reason=ok
+[2026-12-10 00:00:13.389 IFO][NeuroDragon] [fg] state: frame=3021 state=waiting reason=no-world requested=1 req=4 max=6 active=4 presented=1 reflex=1 code=0
+[2026-12-10 00:00:14.959 IFO][LeviLamina] 正在禁用 NeuroDragon v0.2.0
+[2026-12-10 00:00:14.959 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=1 requested=2 max=6 accepted=0 rollback=0 restored=0

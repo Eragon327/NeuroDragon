@@ -159,6 +159,24 @@ P6 flip / Present：FG dispatch → 原始 Present
   实机 19:15:54 requested=4 accepted=1 到 19:18:22 requested=2 之间持续 4x（约 148 s），计数窗口
   覆盖 140 s 内翻转 584 次、补偿 583 次、守卫未命中 0 次；无 crash 文件、`shutdown result=0`，用户结论词
   「好了，看不出鬼影」。
+- 2026-12-09（设备丢失崩溃与修复）：FG 4x 生效时设备丢失（`GetDeviceRemovedReason` 报
+  `0x887a002b`，18:36:21）后，游戏重建 device/factory；此前每个新 factory 都被升级成 Streamline
+  代理，DLSS-G 用失效队列重建 fake swapchain（`CreateSwapChainForHwnd device=0x0` → `0x887A0001`），
+  随后崩在 `d3d11 ← sl.common ← sl.dlss_g`（dump `2026-12-09_18-36-22`，12-08 22:37 同一栈）。
+  修复：第一次失败即锁存 `deviceLost`——新 factory 保持原生、空设备创建直接
+  `DXGI_ERROR_INVALID_CALL`、proxy Present/Present1 回落原生链、`ensureDevice`/`setDlssgEnabled`/
+  `FrameInputs::presentFrame` 全部短路，面板 `reason=device-lost`；原生设备持一个引用，避免
+  `GetDeviceRemovedReason` 撞上已释放对象。**未证伪**：崩溃栈里仍没有本模组的帧，因果是失败链
+  日志与「锁存后不再复现」的一致推断。
+  **真实触发不可得（2026-12-09/10 实测）**：混合显卡下面板挂在核显，`Win+Ctrl+Shift+B` 只重启
+  显示输出——23:58 会话整段 4x 连续（`state=active active=4`），没有 `device lost` 行、没有链重建，
+  系统事件日志也没有 TDR/4101（证据
+  [2026-12-09-fg-device-lost-trigger-missing.log](../agent/evidence/2026-12-09-fg-device-lost-trigger-missing.log)）。
+  因此回落链路用 TEST 强制丢失验证（EXP-0306：`0x887a0006` + `presenting the native chain` +
+  面板安装完成、无崩溃）；真实 TDR 后的引擎重建**未验证**，只是同一条锁存后的代码路径。
+  为避免再把「检测空转的沉默」读成「没有设备丢失」，release 打两行诊断：
+  `[fg] device: removed-reason watch armed 0x…`（首次登记设备）与
+  `[fg] device: no device recorded yet at <when>; the removed-reason check is idle`（flip 时还没有设备）。
 
 ### 4.2 未解决，不能当事实写死
 

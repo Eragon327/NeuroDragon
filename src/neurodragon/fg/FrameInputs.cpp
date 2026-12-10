@@ -1005,6 +1005,7 @@ void presentFrame(void* swapChain) {
     // A failed token this flip must not leave the previous frame's token for the markers.
     g.lastToken.store(nullptr, std::memory_order_release);
     if (!g.installed.load(std::memory_order_acquire)) return;
+    if (streamline::deviceLost()) return; // no slSetTag/slSetConstants on a dead device
 #ifdef TEST
     if (!gAwaitingSecond) pair::poll();
     recorder::poll();

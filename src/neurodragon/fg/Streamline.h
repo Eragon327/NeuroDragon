@@ -91,6 +91,7 @@ enum class Unavailable : unsigned {
     DeviceFailed,   ///< slSetD3DDevice failed (code = sl::Result)
     NotLoaded,      ///< DLSS_G feature did not load (code = sl::Result of the load)
     OptionsMissing, ///< DLSS_G loaded but its option functions did not resolve
+    DeviceLost,     ///< the native device reported a failed removed reason (TDR/reset)
     Unloaded,       ///< unloaded on purpose (shutdown path)
 };
 
@@ -130,8 +131,14 @@ struct DlssgStatus {
 /// the last accepted options. This never repeats options frame-by-frame (EXP-0143).
 bool setDlssgEnabled(bool enabled, unsigned multiplier = 2, int reflexMode = 0);
 
-/// Log a non-S_OK removed reason for the native game device.
+/// Notice a failed removed reason on the game's device. The first failure latches FG
+/// off for the session (release-visible line): the game rebuilds its device and swap
+/// chain after a removal, and Streamline's DLSS-G would otherwise try to rebuild its
+/// fake swap chain on a stale queue and take the process down (2026-12-09 18:36).
 void logDeviceRemovedReason(char const* when);
+
+/// True once a device-loss latch was taken; every FG path stops touching Streamline.
+[[nodiscard]] bool deviceLost();
 
 /// Fallback for the swap-chain path: the queue's device via ID3D12CommandQueue::GetDevice.
 bool ensureDeviceFromQueue(void* queue);

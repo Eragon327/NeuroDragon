@@ -128,6 +128,7 @@
                 "os-outdated": "This Windows version is too old for DLSS Frame Generation.",
                 "gpu-unsupported": "This GPU does not support DLSS Frame Generation (RTX 40 series or newer).",
                 "device-failed": "Streamline could not take over the game's D3D12 device; see the log.",
+                "device-lost": "The graphics device was lost (driver reset / TDR / display change): frame generation is off for this run and the game is back on the native chain. Restart the game to restore FG.",
                 "not-loaded": "The DLSS Frame Generation module did not load (nvngx_dlssg missing from the driver, or the GPU is unsupported).",
                 "options-missing": "The DLSS Frame Generation module loaded but its interface is incomplete; see the log.",
                 "unloaded": "Frame generation was unloaded (game exiting or mod reloaded); restart the game to restore it.",

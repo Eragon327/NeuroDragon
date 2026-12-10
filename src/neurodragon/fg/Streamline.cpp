@@ -30,6 +30,18 @@
 namespace neurodragon::fg::streamline {
 namespace {
 
+#ifdef TEST
+// Diagnostics build only: NEURODRAGON_FG_DEVICE_LOST=1 makes the first flip behave as
+// if the device had been removed. The real trigger (TDR / Win+Ctrl+Shift+B) cannot be
+// produced from a smoke run, and the fallback must be exercised before asking the user
+// to reset their display driver. Release compiles this out.
+bool forcedDeviceLoss() {
+    wchar_t text[8]{};
+    DWORD const length = ::GetEnvironmentVariableW(L"NEURODRAGON_FG_DEVICE_LOST", text, 8);
+    return length != 0 && length < 8 && text[0] == L'1';
+}
+#endif
+
 struct State {
     HMODULE                        module{};
     PFun_slInit*                   init{};
@@ -61,7 +73,8 @@ struct State {
     int                            dlssgMode{-1}; ///< last accepted DLSSGMode; -1 = not established
     int                            dlssgFrames{-1}; ///< last accepted numFramesToGenerate
     bool                           dlssgRunAccepted{};
-    void*                          pendingDevice{};
+    std::atomic<void*>             pendingDevice{}; ///< last game device, kept alive so the reason query is safe
+    std::atomic<bool>              deviceLost{};    ///< a failed removed reason latched FG off
 };
 
 State g;
@@ -323,8 +336,8 @@ bool init(std::wstring const& modDir) {
     );
 
     g.ready = true;
-    if (g.pendingDevice) {
-        ensureDevice(g.pendingDevice);
+    if (void* const pending = g.pendingDevice.load(std::memory_order_acquire)) {
+        ensureDevice(pending);
     }
     return g.ready;
 }
@@ -384,6 +397,11 @@ void* nativeInterface(void* proxy) {
 }
 
 bool ensureDevice(void* device) {
+    if (g.deviceLost.load(std::memory_order_acquire)) {
+        // A device that reported a removed reason cannot take new work, and a rebuild
+        // does not make the old Streamline device state valid again.
+        return false;
+    }
     if (!g.ready || !g.setDevice || !device) {
         return false;
     }
@@ -560,7 +578,24 @@ void noteDevice(void* device) {
     if (!device) {
         return;
     }
-    g.pendingDevice = device;
+    // Keep one reference: the removed-reason query runs on the render path after the
+    // game may already have released its own reference (device teardown), and reading
+    // a freed COM object is exactly the kind of crash this file cannot afford.
+    auto* incoming = static_cast<IUnknown*>(device);
+    incoming->AddRef();
+    auto* previous = static_cast<IUnknown*>(g.pendingDevice.exchange(device, std::memory_order_acq_rel));
+    if (previous) {
+        previous->Release();
+    }
+    if (!previous) {
+        // Release-visible on purpose: with no recorded device the removed-reason check
+        // is idle, and an idle check looks exactly like "no device loss happened"
+        // (2026-12-09 22:30 session was judged on that silence). One line, first note.
+        utils::logger().info(
+            "[fg] device: removed-reason watch armed 0x{:x}",
+            reinterpret_cast<std::uintptr_t>(device)
+        );
+    }
     if (g.ready) {
         ensureDevice(device);
     }
@@ -635,19 +670,56 @@ FrameState queryFrameState(unsigned frame) {
 }
 
 void logDeviceRemovedReason(char const* when) {
-    if (!g.pendingDevice) {
+    if (g.deviceLost.load(std::memory_order_acquire)) {
         return;
     }
-    auto*        device = static_cast<ID3D12Device*>(g.pendingDevice);
-    HRESULT const reason = device->GetDeviceRemovedReason();
-    if (FAILED(reason)) {
-        ND_DEBUG(
-            "[fg] device removed reason after {}: 0x{:08x}",
-            when ? when : "unknown",
-            static_cast<unsigned>(reason)
-        );
+    auto*          device = static_cast<ID3D12Device*>(g.pendingDevice.load(std::memory_order_acquire));
+    HRESULT        reason = S_OK;
+    if (device) {
+        reason = device->GetDeviceRemovedReason();
+    } else {
+        // Say it out loud once: no recorded device means this check is idle, and an idle
+        // check produces exactly the same silence as a healthy device. The 2026-12-09
+        // 22:30 and 23:58 runs were read as "no loss happened" with no way to tell.
+        static std::atomic<bool> warnedIdle{false};
+        if (!warnedIdle.exchange(true, std::memory_order_relaxed)) {
+            utils::logger().warn(
+                "[fg] device: no device recorded yet at {}; the removed-reason check is idle",
+                when ? when : "unknown"
+            );
+        }
     }
+#ifdef TEST
+    if (!FAILED(reason) && forcedDeviceLoss()) {
+        utils::logger().info("[fg] device lost: TEST forced by NEURODRAGON_FG_DEVICE_LOST");
+        reason = static_cast<HRESULT>(0x887A0006); // DXGI_ERROR_DEVICE_HUNG, synthetic
+    }
+#endif
+    if (!FAILED(reason)) {
+        return;
+    }
+
+    // Latch once. Any failed reason means the device cannot take new work (AccessDenied
+    // included - it is what a shared resource reports on a lost adapter). After a
+    // removal the game rebuilds its device and swap chain, and Streamline's DLSS-G
+    // would try to rebuild its fake swap chain through a stale queue: that failure
+    // cascade crashed the process on 2026-12-09 18:36 (d3d11 <- sl.common <-
+    // sl.dlss_g). Keeping every later factory native removes the path entirely.
+    if (g.deviceLost.exchange(true, std::memory_order_acq_rel)) {
+        return;
+    }
+    utils::logger().warn(
+        "[fg] device lost (0x{:08x}) after {}; FG stops for this session and every new swap chain stays native",
+        static_cast<unsigned>(reason),
+        when ? when : "unknown"
+    );
+    setUnavailable(Unavailable::DeviceLost, static_cast<int>(reason));
+    gActiveMultiplier.store(0, std::memory_order_relaxed);
+    gDlssgAccepted.store(false, std::memory_order_relaxed);
+    gPresented.store(0, std::memory_order_relaxed);
 }
+
+bool deviceLost() { return g.deviceLost.load(std::memory_order_acquire); }
 
 bool ensureDeviceFromQueue(void* queue) {
     if (!queue) {
@@ -660,6 +732,10 @@ bool ensureDeviceFromQueue(void* queue) {
         return false;
     }
     bool const ok = ensureDevice(device);
+    // The engine may create its device before our D3D12CreateDevice detour is in place
+    // (2026-12-09 22:30 session: no "[fg] device created" line at all). The queue is the
+    // same device, so take it here too - this is also what arms the removed-reason latch.
+    noteDevice(device);
     device->Release();
     return ok;
 }
@@ -753,6 +829,7 @@ char const* unavailableToken(Unavailable reason, int code) {
     case Unavailable::LoadFailed:     return "load-failed";
     case Unavailable::ExportMissing:  return "export-missing";
     case Unavailable::DeviceFailed:   return "device-failed";
+    case Unavailable::DeviceLost:     return "device-lost";
     case Unavailable::NotLoaded:      return "not-loaded";
     case Unavailable::OptionsMissing: return "options-missing";
     case Unavailable::Unloaded:       return "unloaded";
@@ -798,6 +875,11 @@ static sl::Result setReflex(int mode) {
 }
 
 bool setDlssgEnabled(bool enabled, unsigned multiplier, int reflexMode) {
+    if (g.deviceLost.load(std::memory_order_acquire)) {
+        // The panel may still hold an "on" request from before the loss; applying it
+        // would hand the dead device to Streamline again. Recovery is a restart.
+        return false;
+    }
     unsigned const requested = multiplier < 2 ? 2 : (multiplier > 6 ? 6 : multiplier);
     unsigned const max       = gMaxMultiplier.load(std::memory_order_relaxed);
     unsigned const effective = max >= 2 && requested > max ? max : requested;

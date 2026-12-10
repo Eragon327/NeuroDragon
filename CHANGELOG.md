@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 帧生成（2026-12-09：设备丢失后停用 FG，不再跟 Streamline 一起崩）
+
+- **设备丢失崩溃修复**：FG 4x 生效时 GPU 设备丢失（`GetDeviceRemovedReason` 报
+  `0x887a002b`，2026-12-09 18:36；12-08 22:37 同一栈），游戏重建 device/factory 后，此前每个新
+  factory 都会被升级成 Streamline 代理，DLSS-G 用失效队列重建 fake swapchain
+  （`CreateSwapChainForHwnd device=0x0` → `0x887A0001`），随后崩在 `d3d11 ← sl.common ← sl.dlss_g`。
+  现在第一次失败即锁存 `deviceLost`：新 factory 保持原生、空设备创建直接拒、Present/Present1
+  回落原生链、`ensureDevice`/`setDlssgEnabled`/帧标签全部短路，面板写 `reason=device-lost`；
+  原生设备持一个引用，避免 removed-reason 查询撞上已释放对象。
+- **恢复语义**：FG 只在本次运行停用（不自动重连），重启游戏即恢复；未丢失设备的会话行为不变。
+- **验证边界（不冒充通过）**：本机没有可复现的真实设备丢失触发——混合显卡下面板走核显，
+  `Win+Ctrl+Shift+B` 只重启显示输出（2026-12-09 23:58 会话整段 4x 连续、无 `[fg] device lost`
+  行、事件日志无 TDR/4101）。回落链路改用 TEST 强制丢失（`NEURODRAGON_FG_DEVICE_LOST=1`，
+  EXP-0306）验证；真实 TDR 路径仍是「未验证」。同时加了两行 release 诊断，免得再把沉默当成
+  「没丢」：`[fg] device: removed-reason watch armed 0x…`（检测已武装）与
+  `[fg] device: no device recorded yet…; the removed-reason check is idle`（检测空转）。
+
 ### 神经渲染（2026-12-09：模型收进 `nr-runtime/`，启动时自动归档并改名）
 
 - **NR 模型有了自己的文件夹**：模型统一放在 `mods/NeuroDragon/nr-runtime/`，与 `fg-runtime/` 同一种布局；

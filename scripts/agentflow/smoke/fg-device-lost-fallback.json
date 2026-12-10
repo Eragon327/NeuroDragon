@@ -1,0 +1,22 @@
+{
+  "name": "fg-device-lost-fallback",
+  "tier": "L1",
+  "timeout_s": 180,
+  "dwell_s": 10,
+  "why": "The device-lost fallback has to be proven without a real TDR. TEST build only: NEURODRAGON_FG_DEVICE_LOST=1 latches the same state the removed-reason check would, so the session must log the device-lost line, then present through the native chain instead of the Streamline proxy, and keep running with no crash. Release builds compile the override out.",
+  "requires": [
+    "\\[fg\\] device lost: TEST forced by NEURODRAGON_FG_DEVICE_LOST",
+    "\\[fg\\] device lost \\(0x887a0006\\) after flip; FG stops for this session",
+    "\\[fg\\] device lost: presenting the native chain; FG stays off",
+    "安装游戏内面板：完成"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ],
+  "min_occurrences": {
+    "\\[fg\\] device lost: presenting the native chain; FG stays off": 1,
+    "\\[fg\\] device lost \\(0x887a0006\\) after flip; FG stops for this session": 1
+  }
+}

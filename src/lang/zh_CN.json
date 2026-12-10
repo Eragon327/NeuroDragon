@@ -128,6 +128,7 @@
                 "os-outdated": "Windows 版本太旧，不支持 DLSS 帧生成。",
                 "gpu-unsupported": "这块显卡不支持 DLSS 帧生成（需要 RTX 40 系及更新）。",
                 "device-failed": "Streamline 没能接管游戏的 D3D12 设备，详情见日志。",
+                "device-lost": "显卡设备丢失（驱动重置 / TDR / 显示切换）：本次运行的帧生成已停用，画面走原生链路；重启游戏后恢复。",
                 "not-loaded": "DLSS 帧生成模块没有加载（驱动里缺 nvngx_dlssg 或显卡不支持）。",
                 "options-missing": "DLSS 帧生成模块已加载，但接口不完整，详情见日志。",
                 "unloaded": "帧生成已卸载（游戏退出或模组重载）；重启游戏后恢复。",

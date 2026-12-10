@@ -1,28 +1,28 @@
 {
-  "goal": "NR 模型与 FG 一样收进独立文件夹 mods/NeuroDragon/nr-runtime/：启动时把模组根目录与游戏根目录里散落的 nvngx_dlssnr*.dll 自动归档进该目录、按文件内容规范命名（解决 NVIDIA 同名 310.9.16/310.8 的问题），选模、面板、落位与既有代数判定（40 legacy-runtime / 50 mainline / 20/30 不铺）保持不变",
+  "goal": "修掉 FG 那个已知崩溃：设备丢失（TDR/驱动重置/显示切换）后，游戏重建 device/swapchain 时 Streamline 的 DLSS-G 用失效队列重建 fake swapchain 并崩在 sl.common/d3d11。修法是在第一次 GetDeviceRemovedReason 失败时锁存 FG 停用，之后所有 factory/swapchain/present 走原生链路，面板给出原因；FG 未丢失设备时的行为不变",
   "criteria": [
     {
       "kind": "stage",
       "stage": 1,
-      "id": "NR-FOLDER-CODE",
-      "text": "NR 模型统一收进 mods/NeuroDragon/nr-runtime/：load() 先把模组根目录与游戏根目录里散落的 nvngx_dlssnr*.dll 归档进去并按文件内容命名（原厂 266,424,944 B -> nvngx_dlssnr.dll；310.8 类 165,840,496/165,830,144 B -> nvngx_dlssnr_310.8.dll；名字带 _310.8/int8 的兜底），同内容去重、不同内容加 _N 后缀、跨卷用 MoveFileExW(COPY_ALLOWED)；游戏根目录里无法识别的构建保持原位。选模、面板 nr.modelFile、runtime 落位都只读该目录，行为不变：40 系 legacy-runtime、50 系/未知 mainline、20/30 不铺。release 与 TEST 构建均通过、flow verify 通过，面板/日志/README/docs/release.py 文案同步"
+      "id": "FG-DEVICE-LOST-CODE",
+      "text": "设备丢失根因修复落地：GetDeviceRemovedReason 失败时锁存 deviceLost（原生设备持引用，避免查询悬空指针）；此后不再调用 Streamline——maybeUpgradeFactory 返回原生 factory、CreateSwapChainForHwnd 空设备直接 DXGI_ERROR_INVALID_CALL、proxy Present/Present1 回落原生链、ensureDevice/setDlssgEnabled/FrameInputs::presentFrame 全部短路；面板 reason=device-lost，中英文案同步。release 与 TEST 构建通过、flow verify 通过"
     },
     {
       "kind": "stage",
       "stage": 2,
-      "id": "NR-FOLDER-PROOF",
-      "text": "本机 L1 smoke 证明迁移与幂等：旧布局首次启动日志出现 [nr] model: archived ... -> nr-runtime...，随后 50 系仍是 pick=nvngx_dlssnr.dll reason=mainline；第二次启动没有 archived 行且 pick/reason 不变（nr-model-folder / nr-model-folder-rerun 两个冒烟配置）"
+      "id": "FG-DEVICE-LOST-L2",
+      "text": "真实触发边界测清并写进文档：Win+Ctrl+Shift+B 在本机不产生设备丢失（2026-12-09 23:58 会话整段 4x 连续、无 [fg] device lost 行、事件日志无 TDR/4101），因此回落链路以 TEST 强制丢失验收（EXP-0306：出现 device lost 行 + presenting the native chain、面板安装完成、无崩溃、无新增 dump），release 另打两行诊断说明检测是否在跑（armed / idle）；docs/specs/fg.md 明确写「真实 TDR 后的引擎重建未验证」，不冒充已通过"
     },
     {
       "kind": "final",
       "stage": 3,
-      "id": "NR-FOLDER-DONE",
-      "text": "回归与收尾：nr-model-auto 与 nr-model-40 两个既有冒烟仍通过（50 系 mainline、40 系 legacy-runtime 的选择语义未被目录改造破坏），证据原件入 docs/agent/evidence/，结论写进 CHANGELOG 与 docs/specs/nr.md"
+      "id": "FG-DEVICE-LOST-DONE",
+      "text": "收尾：证据原件入 docs/agent/evidence/，docs/specs/fg.md 记录「崩溃栈/触发条件/修复与未证伪部分/真实触发不可得」，CHANGELOG 与 README 已知限制同步（含 armed/idle 两行诊断与未验证说明）；确认无 FG 设备丢失时的正常会话不受影响（既有冒烟或用户正常使用）"
     }
   ],
   "out_of_scope": [
-    "对外发布|驱动修改|新渲染算法|NR 选型的代数规则改动|SR / FG 的选型与门槛改动|修改 NGX core 或给模型重新签名|30 系及更早代数的实机验证"
+    "对外发布|驱动修改|绕过或 patch Streamline / NGX|FG 倍率与画质行为改动|SR / NR 的选型与门槛改动|旧卡（20/30 系）验证"
   ],
   "stage": 2,
-  "updated": "2026-12-09T22:02:53.930+08:00"
+  "updated": "2026-12-10T16:53:06.149+08:00"
 }

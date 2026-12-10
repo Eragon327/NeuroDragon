@@ -109,6 +109,11 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **FG 的「请求被拒 → 回退」路径没有实机样本**：本机 2–6x 全部被接受（`accepted=1 rollback=0`），
   `rollback=1` 只是代码路径；日志会如实记录，但不把「未触发」当作已验证。
 - **FG 只在世界内生效**：菜单、加载、Resize 与无有效输入时直通原始 Present。
+- **设备丢失后 FG 停用**：驱动重置 / TDR / 显示切换让 `GetDeviceRemovedReason` 报错时，本次运行
+  不再接回 FG（新 factory 与呈现走原生链），面板「帧生成」写明设备丢失；重启游戏恢复。本机没有
+  可复现的真实设备丢失触发（`Win+Ctrl+Shift+B` 只重启核显输出，见 `docs/specs/fg.md`），这条回落
+  是用合成丢失验证的；日志里 `[fg] device: removed-reason watch armed 0x…` 说明检测在跑、
+  `… the removed-reason check is idle` 说明它没跑到。
 - **垂直同步要运行时先报告支持**：`DLSSGState::bIsVsyncSupportAvailable` 为假时，生成的帧固定
   以非同步呈现，面板把开关变灰、原因写在标签后的「!」上；游戏自己请求的间隔是 0 时，即使「垂直同步」
   开着，呈现仍是非同步——实际转发结果记在日志 `[fg] vsync` 里，面板不再单列一行读回。

@@ -224,6 +224,17 @@ void* maybeUpgradeFactory(void* native) {
     if (!native || internalCaller() || !gameCaller()) {
         return native;
     }
+    if (neurodragon::fg::streamline::deviceLost()) {
+        // After a device removal the game rebuilds its device and swap chain. Streamline's
+        // DLSS-G has no valid queue to rebuild its fake swap chain with, and swapping the
+        // factory is what puts the recovery chain through it (2026-12-09 18:36 crash:
+        // d3d11 <- sl.common <- sl.dlss_g). The rest of this session stays native.
+        static std::atomic<bool> loggedNativeFallback{false};
+        if (!loggedNativeFallback.exchange(true, std::memory_order_relaxed)) {
+            utils::logger().info("[fg] device lost: new factories stay native; FG is off for this session");
+        }
+        return native;
+    }
     if (!ensureStreamline()) {
         return native;
     }
@@ -515,10 +526,22 @@ HRESULT STDMETHODCALLTYPE createForHwndDetour(
     IDXGIOutput*                          restrictToOutput,
     IDXGISwapChain1**                     out
 ) {
-    if (desc) {
-        if (viaInterposer()) {
-            neurodragon::fg::streamline::ensureDeviceFromQueue(device);
+    if (!device) {
+        // DXGI rejects this shape anyway, but Streamline is the caller right after a
+        // device removal (it rebuilds its fake swap chain through the hooked factory
+        // with no queue). Forwarding it to the proxy starts the failure cascade that
+        // ended in sl.common (2026-12-09 18:36); refuse before touching Streamline.
+        static std::atomic<bool> loggedNullDevice{false};
+        if (!loggedNullDevice.exchange(true, std::memory_order_relaxed)) {
+            utils::logger().warn("[fg] CreateSwapChainForHwnd without a device; refused without calling the proxy");
         }
+        return DXGI_ERROR_INVALID_CALL;
+    }
+    if (desc) {
+        // Take the device from the queue every time, not only through the interposer:
+        // the engine can create its device before our D3D12CreateDevice detour exists,
+        // and this call is the one that arms the device-lost latch.
+        neurodragon::fg::streamline::ensureDeviceFromQueue(device);
         logRequest(
             "CreateSwapChainForHwnd",
             self,
@@ -640,6 +663,18 @@ HRESULT STDMETHODCALLTYPE proxyPresentDetour(IDXGISwapChain* self, UINT interval
     // EXP-0188 fallback: the native Overlay Present draws the panel. No usable
     // backbuffer exists at this earlier proxy boundary, so do not draw or count twice.
     // Streamline's proxy Present itself performs DLSS-G when the frame is ready.
+    if (neurodragon::fg::streamline::deviceLost()) {
+        // DLSS-G must not see a lost device; present the native chain until the game
+        // rebuilds its swap chain (which will stay native).
+        auto* native = static_cast<IDXGISwapChain*>(neurodragon::fg::streamline::nativeInterface(self));
+        if (native && native != self) {
+            static std::atomic<bool> loggedNativePresent{false};
+            if (!loggedNativePresent.exchange(true, std::memory_order_relaxed)) {
+                utils::logger().warn("[fg] device lost: presenting the native chain; FG stays off");
+            }
+            return native->Present(interval, flags);
+        }
+    }
     applyFgVsync(interval, flags);
     return gProxyPresent ? gProxyPresent(self, interval, flags) : E_FAIL;
 }
@@ -652,6 +687,18 @@ HRESULT STDMETHODCALLTYPE proxyPresent1Detour(
 ) {
     // EXP-0188 fallback: the native Overlay Present draws the panel. No usable
     // backbuffer exists at this earlier proxy boundary, so do not draw or count twice.
+    if (neurodragon::fg::streamline::deviceLost()) {
+        auto* native = static_cast<IDXGISwapChain*>(neurodragon::fg::streamline::nativeInterface(self));
+        if (native && native != static_cast<IDXGISwapChain*>(self)) {
+            static std::atomic<bool> loggedNativePresent1{false};
+            if (!loggedNativePresent1.exchange(true, std::memory_order_relaxed)) {
+                utils::logger().warn("[fg] device lost: presenting the native chain; FG stays off");
+            }
+            // Present1's dirty rects are dropped on this fallback: the chain is being
+            // rebuilt anyway and a stale rect must not be forwarded to a lost device.
+            return native->Present(interval, flags);
+        }
+    }
     applyFgVsync(interval, flags);
     return gProxyPresent1 ? gProxyPresent1(self, interval, flags, parameters) : E_FAIL;
 }
