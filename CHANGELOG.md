@@ -96,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   游戏可执行文件旁（原版同时放着也优先 310.8），走模型 DLL 自己的 `Init_Ext`/`CreateFeature`；20/30 系
   仍不铺（core 的两道闸门换模型解决不了），50 系与面板手选不变。日志 `reason=legacy-runtime`；替换与否只看
   是否同一份文件（EXP-0298/EXP-0299/EXP-0300 三次实机启动，`replaced=0/1`，且 `replaced=1` 那次把已就位的
-  310.9.16 换成了 310.8）。（4070 实机默认配置的复核：EXP-0297，待收口）
+  310.9.16 换成了 310.8）；4070 SUPER 真机默认配置复核通过（EXP-0297，2026-12-11：`mode=auto series=40 …
+  reason=legacy-runtime`，经 runtime/Init_Ext 建成 NR）。
 - **面板与日志说清路线**：NR 页在 40 系且已铺 310.8 时写「40 系用 310.8 走 runtime 路径」，缺少时直接指名
   要放 `nvngx_dlssnr_310.8.dll`；20/30 系的说明改成「core 的架构下限」并注明 40 系是例外。中英文键一起改，
   字符集重生成（512 字）。
@@ -128,10 +129,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   来自 VV 自己那个 `D3D12CreateDevice` 导出钩子——FG 在 `load()` 已经占了同一目标，MinHook 永远回
   `MH_ERROR_ALREADY_CREATED`（`create=3`），而且 `enable()` 本来就晚于游戏建设备。钩子从未生效，现在删掉；
   VV 照旧从引擎第一次提交的 command list 拿设备，**行为不变**。
-- **已知限制不变**：进世界后 VV 超分仍要按一次 F11 才拿到渲染分辨率输入（日志
-  `[vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once`）。在设备创建时就交给 VV
-  的方案推迟到下一版：那时交换链还没记录，1080p 一类 ≤2048×1200 的后缓冲会被当成渲染目标持有引用，
-  `ResizeBuffers` 失败会让引擎 abort（`0xC0000409`，同 EXP-0078）。
+- **行为不变**：主菜单阶段 VV 超分没有渲染分辨率输入（日志
+  `[vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once`）；**进世界或按一次 F11**
+  （二者任一，都会让引擎重建渲染资源）之后即正常（4070 实机 2026-12-11：进世界后 `injected +300 … fail=0`，
+  未按 F11）。在设备创建时就交给 VV 的方案不做：收益只有主菜单，而那时交换链还没记录，1080p 一类
+  ≤2048×1200 的后缓冲会被当成渲染目标持有引用，`ResizeBuffers` 失败会让引擎 abort（`0xC0000409`，同 EXP-0078）。
 - **设备丢失哨兵不再被临时设备顶替**：面板安装时模组自己建的一次性 D3D12 设备也会经过 FG 的钩子；
   同一块显卡上 D3D12 返回的是同一个设备（EXP-0306 日志两次都是 `0x25b3c663610`），所以通常无害，但在
   默认显卡≠游戏显卡的混合笔记本上，它会替换掉 removed-reason 检查盯着的设备。现在只记录游戏调用来的设备。

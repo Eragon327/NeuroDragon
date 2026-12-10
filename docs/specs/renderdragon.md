@@ -224,9 +224,9 @@ command list 调 `ID3D12CommandList::GetDevice`，再钩那个设备（细节与
 
 （2026-12-11 更正：原文把「早于 `enable()` 里装的钩子」写成了「早于模组加载」；证据
 `docs/agent/evidence/smoke-boot-EXP-0308.log:24/34/35/94` 与 EXP-0119（[fg](fg.md) §4.1）。单一归属
-（把 VV 设备改由 FG 的钩子回传）本版不做、推迟到下一版，本版只删掉 VvProbe 那个从未生效的
-`D3D12CreateDevice` 导出钩子；启动期 RTV 清单为空、要按一次 F11 仍是已知限制。见 `CHANGELOG.md`
-0.3.0 的「发版收尾（2026-12-11）」；删除已由 EXP-0311 smoke boot 验证，单一归属方案仍是计划中。）
+（把 VV 设备改由 FG 的钩子回传）不做（收益只有主菜单），本版只删掉 VvProbe 那个从未生效的
+`D3D12CreateDevice` 导出钩子；主菜单阶段 RTV 清单为空，进世界或按一次 F11（二者任一）引擎重建资源后即完整，单一归属因此不做。见 `CHANGELOG.md`
+0.3.0 的「发版收尾（2026-12-11）」；删除已由 EXP-0311 smoke boot 验证，单一归属方案不做。）
 
 ## 6. W1 六个结论（2026-10-20，Mac 1.26.32 取证 + Windows 交叉验证）
 

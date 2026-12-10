@@ -193,7 +193,7 @@ Windows declarator 在 `0xB7505C0…0xB75060B` 按资源名 hash 绑定上述四
   `CreateRenderTargetView` 一个都看不到**；
 - 正确入口：拿引擎提交的某个 command list 调 `ID3D12CommandList::GetDevice`（在独立 TU
   `probe/VvCalibrate.cpp` 里做，因为要用 `__uuidof`），再钩那个设备的 `CreateRenderTargetView`。
-  **渲染目标清单从此可见**（仍需按一次 F11 触发引擎重建资源）。
+  **渲染目标清单从此可见**（仍需引擎重建一次资源：进世界或按一次 F11，二者任一）。
 - 引擎的 D3D12 设备与渲染目标建在 **`load()` 之后、`enable()` 里装的钩子之前**（不是「模组加载之前」）：
   FG 的 DXGI/设备钩子在 `load()` 阶段就装（17.699 s），早于游戏建 factory（22.443 s）与设备（22.771 s）；
   VV 自己的钩子到 `enable()` 才装（28.791 s），那时设备与首批渲染目标已经建好。而且 `D3D12CreateDevice`
@@ -202,17 +202,18 @@ Windows declarator 在 `0xB7505C0…0xB75060B` 按资源名 hash 绑定上述四
   （切全屏 → 引擎重建资源）之后，44 个渲染目标立刻全部出现在日志里**——这是以后抓引擎资源的通用手法。
   （2026-12-11 更正：原写作「在模组加载之前就建好」；实测 FG 的 `load()` 钩子早于建 factory/设备，
   VV 的钩子晚于两者，证据 `docs/agent/evidence/smoke-boot-EXP-0308.log:24/34/35/94`。）
-- 启动期 RTV 清单为空、要按一次 F11，是同一个原因：VV 的 RTV 钩子要等第一次引擎提交、从
+- 主菜单阶段 RTV 清单为空是同一个原因：VV 的 RTV 钩子要等第一次引擎提交、从
   `ID3D12CommandList::GetDevice` 拿到设备才装；启动时那批渲染目标建于钩子之前，只有引擎重建资源时才
-  会被看到。这是**已知限制**，靠提前装钩子绕不过去——见下一条。
-- 2026-12-11：把 VV 设备改由 FG 的 `D3D12CreateDevice` 钩子回传的**单一归属方案推迟到下一版**（本版
-  未实现）。前提是先能在交换链创建时认出后缓冲并排除：启动期 `gSwapChain` 要到首次 Present 才写、显示
+  会被看到。**进世界或按一次 F11（二者任一）都会触发重建**，之后清单完整（用户确认一贯如此；4070 实机
+  2026-12-11 进世界未按 F11 即 `injected +300 … fail=0`）。所以实际只影响主菜单。
+- 2026-12-11：把 VV 设备改由 FG 的 `D3D12CreateDevice` 钩子回传的**单一归属方案不做**：收益只有主菜单，
+  且要先能在交换链创建时认出后缓冲并排除，否则有崩溃风险：启动期 `gSwapChain` 要到首次 Present 才写、显示
   尺寸也未知，1920×1080 一类 ≤2048×1200 的后缓冲会被当成渲染目标持有引用，`ResizeBuffers` 失败后
   引擎 `abort()`（`0xC0000409`，见 EXP-0078 与 `VvProbe.cpp` 里 `isSwapChainBuffer` 的注释）。本版
   （0.3.0）只删掉 VvProbe 自己那个从未生效的 `D3D12CreateDevice` 导出钩子：它每次安装都返回
   `MH_ERROR_ALREADY_CREATED`，启动日志的 `[vv] D3D12CreateDevice not hooked … render targets stay
   unresolved` 随之消失，行为不变；见 `CHANGELOG.md` 0.3.0 的「发版收尾（2026-12-11）」。
-  删除已由 EXP-0311 smoke boot 验证（WRN 消失、启动正常）；单一归属方案仍是计划中、未实现。
+  删除已由 EXP-0311 smoke boot 验证（WRN 消失、启动正常）；单一归属方案不做（见上一条）。
 
 实测清单（窗口 2560×1440、factor 0.33）：
 
