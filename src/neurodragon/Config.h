@@ -20,8 +20,20 @@ enum ReflexChoice : int { kReflexOff = 0, kReflexLowLatency = 1 };
 // file is deserialised as-is and fails on the new keys. There is no value
 // migration: v1's single-key `ui.openKey`/... are simply dropped and the four
 // hotkeys start from their defaults again (v2 turned them into combinations).
+
+// A fresh install must render exactly what vanilla would (2026-12-11, user): NR, the VV
+// SR replacement, frame generation and RCAS sharpening all change the picture or the
+// frame the player sees, so every one of them is opt-in. These names are the contract the
+// panel starts from; the compile-time check after Config makes flipping one a deliberate
+// act instead of a quiet drift back to "everything on out of the box" (the v0.1.0 shape,
+// when NR was the whole mod).
+inline constexpr bool kDefaultNrEnabled   = false;
+inline constexpr bool kDefaultVvSrEnabled = false;
+inline constexpr bool kDefaultSharpening  = false;
+inline constexpr bool kDefaultFgEnabled   = false;
+
 struct Nr {
-    bool enabled = false;
+    bool enabled = kDefaultNrEnabled;
 
     // Placement (docs/N), the position axis: 0 = before the engine's upscaler
     // (NR sees Color at the render size and its result becomes the upscaler's
@@ -124,7 +136,7 @@ struct Sr {
     // writes arg10 and the engine's TAAU draw is skipped; off = the engine's own TAAU.
     // The RT path has no equivalent - there the engine owns DLSS and there is nothing
     // for us to switch.
-    bool vvEnabled = false;
+    bool vvEnabled = kDefaultVvSrEnabled;
 
     // DLSS model preset request (NGX DLSS.Hint.Render.Preset.*): 0 = driver
     // default, 5/6 = legacy E/F, 10 = J, 11 = K, 12 = L, 13 = M. Written into all
@@ -144,7 +156,7 @@ struct Sr {
     // Runs after DLSS and before the engine's colour grading/UI, in a Reinhard-
     // encoded domain because the DLSS output is linear HDR (src/neurodragon/sr/
     // SrSharpening.h). Off by default: an image-changing post-process is opt-in.
-    bool sharpening = false;
+    bool sharpening = kDefaultSharpening;
     // 0..1, TRP's default. Ignored while `sharpening` is false; 0 also records
     // nothing, so "on but 0" costs exactly what "off" costs. The value scales the
     // RCAS delta by 0..4x (see sr/SrSharpening.h), not only the lobe: the first
@@ -155,7 +167,10 @@ struct Sr {
 struct Fg {
     // Changes apply to the running renderer; saving still requires the panel's
     // "Save as default". Invalid or missing frame inputs pass through.
-    bool enabled = true;
+    // Opt-in (2026-12-11, user): DLSS-G doubles the presented frames, so a fresh install
+    // must not generate any until the player turns it on. A saved config from an older
+    // build keeps whatever it says - only the defaults and a missing file change here.
+    bool enabled = kDefaultFgEnabled;
     // Total presented frames per rendered frame, not the number of generated frames.
     // The renderer clamps this preference to the runtime's advertised capability.
     int multiplier = 2;
@@ -215,6 +230,14 @@ struct Config {
     Fg  fg{};
     Ui  ui{};
 };
+
+// The compile-time half of the install-default rule (2026-12-11, user): constructing a
+// default Config must describe vanilla rendering. If this fails, the change is violating
+// the rule, not the check - name the user-facing reason in that commit.
+static_assert(
+    !Config{}.nr.enabled && !Config{}.fg.enabled && !Config{}.sr.vvEnabled && !Config{}.sr.sharpening,
+    "a fresh install must render vanilla; NR / VV SR replacement / FG / RCAS are opt-in"
+);
 
 Config& get();
 
