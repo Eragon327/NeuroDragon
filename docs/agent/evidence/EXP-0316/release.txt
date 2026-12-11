@@ -1,0 +1,26 @@
+release: NeuroDragon 0.3.0
+  dll    D:\Documents\NeuroDragon\main\bin\NeuroDragon\NeuroDragon.dll
+  size   1413632
+  sha256 3d694f3651a33e8c43a0415e3f612fb08fcc674512c36b974527ca60dd83c4b1
+  markers:
+  release marker 'pivots=': 1
+  release marker 'unmapped=': 1
+  TEST marker    'turnPose:': 0
+  TEST marker    'turnPalette:': 0
+  TEST marker    'prevworld offset: applied': 0
+  TEST marker    'commands.jsonl': 0
+  TEST marker    'panel-script': 0
+
+package D:\Documents\NeuroDragon\main\dist\NeuroDragon-0.3.0
+zip     D:\Documents\NeuroDragon\main\dist\NeuroDragon-0.3.0.zip  (659482 bytes)
+
+player must supply (never packed):
+  nvngx_dlssnr.dll  -> mods/NeuroDragon/nr-runtime/  (NR model, ~266 MB; any file name, start-up archives it)
+  nvngx_dlss.dll    -> game root, next to the exe   (DLSS-SR payload)
+  sl.interposer.dll -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)
+  sl.common.dll     -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)
+  sl.dlss_g.dll     -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)
+  sl.reflex.dll     -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)
+  sl.pcl.dll        -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)
+
+not done here: signing, uploading, deploying to an instance, or testing in game.

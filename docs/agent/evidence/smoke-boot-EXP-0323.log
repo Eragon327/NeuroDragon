@@ -1,0 +1,8 @@
+# agentflow smoke boot on EXP-0323
+# started 2026-12-11T11:21:20.004+08:00  verdict=FAIL elapsed=60s
+# tree 736e881f74e54a25  head 78feb329
+# dll 47302f82602078b0
+# profile D:\Documents\NeuroDragon\main\scripts\agentflow\smoke\boot.json
+# requires=['\\[fg\\] streamline: DXGI factory/device hooks installed', '\\[fg\\] device: removed-reason watch armed 0x', '安装游戏内面板：完成', '\\[vv\\] heartbeat: 600 presents']
+# missing=['\\[fg\\] streamline: DXGI factory/device hooks installed', '\\[fg\\] device: removed-reason watch armed 0x', '安装游戏内面板：完成', '\\[vv\\] heartbeat: 600 presents', '\\[fg\\] device: removed-reason watch armed 0x x0/1']  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01\logs\latest.log offset 21355 -> 21355

@@ -977,9 +977,11 @@ bool recordInternal(void* commandListVoid, void* arg10Void, unsigned descriptorS
         // The engine creates its render graph before the mod loads, so the RTV
         // inventory is empty until it rebuilds once (F11 / fullscreen toggle). Say it
         // instead of failing mute.
+        // One user-facing warning; the next two go to the diagnostic log (they used to
+        // print three times within 30 ms of each other).
         static std::atomic<unsigned> warned{0};
-        if (warned.fetch_add(1) < 3) {
-            utils::logger().warn(
+        if (unsigned const n = warned.fetch_add(1); n < 3) {
+            (n == 0 ? utils::logger() : utils::diagLogger()).warn(
                 "[vvsr] sr: no render-resolution colour/depth in the inventory yet"
                 " - press F11 once (fullscreen toggle) so the engine rebuilds its render graph"
             );

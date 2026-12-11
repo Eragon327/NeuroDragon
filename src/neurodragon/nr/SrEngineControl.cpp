@@ -132,7 +132,7 @@ void srDriveFrameContext(void* engine, void* ctx) {
     gSrEngineObject.store(engine, std::memory_order_relaxed);
     if (calls <= 10) {
         nrLog(
-            0,
+            4,
             "[sr] ctx call #%u engine=%p ctx=%p mode=%u q=%u flags=0x%x f=%.3f extra=%.3f | aq=%u rq=%u af=%.3f "
             "rf=%.3f render=%ux%u tail=%.3f valid=%d",
             calls,

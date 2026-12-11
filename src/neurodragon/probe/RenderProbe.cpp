@@ -710,7 +710,7 @@ std::size_t probeFrameBuilderFactor(void* fb) {
         gFbIndexOffset.store(0x57c, std::memory_order_relaxed);
         gFbObject.store(fb, std::memory_order_relaxed);
         nr::srSetFactorTable(true);
-        utils::logger().info(
+        utils::diagLogger().info(
             "[sr] fb factor table_rva={:#x} index={} current={:.3f}",
             taddr - begin,
             index,

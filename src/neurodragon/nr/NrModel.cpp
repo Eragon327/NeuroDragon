@@ -619,7 +619,7 @@ void modelPrepareForCreate() {
     gState.signature.store(int(signature));
 
     std::string const name = utils::toUtf8(target.filename().wstring());
-    nrLog(0, "[nr] model: core gate 1: file=\"%s\" signature=%s", name.c_str(), signatureName(signature));
+    nrLog(4, "[nr] model: core gate 1: file=\"%s\" signature=%s", name.c_str(), signatureName(signature));
     if (signature == Signature::Invalid) {
         // Worth a player-facing line: this is the one gate a hand-placed build trips
         // over without any visible error of its own.
@@ -648,7 +648,7 @@ void modelNoteRenderAdapter(unsigned vendorId, unsigned deviceId, std::string co
     gState.renderKnown.store(true, std::memory_order_relaxed);
 
     nrLog(
-        0,
+        4,
         "[nr] render adapter: desc=\"%s\" vendor=0x%04X device=0x%04X series=%d%s chosenSeries=%d matches=%d",
         description.c_str(),
         vendorId & 0xFFFFu,

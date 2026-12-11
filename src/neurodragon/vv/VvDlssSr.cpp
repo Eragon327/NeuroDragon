@@ -250,7 +250,7 @@ void logParamReadback(void* params, char const* name) {
     auto** const vt = *reinterpret_cast<void***>(params);
     float       f  = 0.0f;
     int const   rf = reinterpret_cast<GetF32Fn>(vt[14])(params, name, &f);
-    utils::logger().debug("[vvsr] sr readback {}: u32 ret={} val={} | f32 ret={} val={:.3f}", name, ru, u, rf, f);
+    utils::diagLogger().debug("[vvsr] sr readback {}: u32 ret={} val={} | f32 ret={} val={:.3f}", name, ru, u, rf, f);
 #else
     (void)params;
     (void)name;

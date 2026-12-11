@@ -16,11 +16,18 @@ namespace neurodragon::utils {
 // writes to stdout, a file or the debugger directly.
 ll::io::Logger& logger();
 
-// Debug line in fmt style ("{}"), compiled out when TEST is not defined
-// (src/neurodragon/Test.h). A dropped macro does not evaluate its arguments, so
-// a release build pays neither formatting nor the expression's own cost.
+// Diagnostic logger: writes to <instance>/logs/NeuroDragon/diag-<date>.log.
+// initDiagLogger() must be called once from load() before the first render-thread
+// frame; until then diagLogger() falls back to logger(). Unlike logger(), this
+// path is for high-frequency telemetry (heartbeats, per-frame inputs, periodic
+// counters) that is useful for debugging but too verbose for latest.log.
+void             initDiagLogger(std::filesystem::path const& dir);
+ll::io::Logger&  diagLogger();
+
+// Debug line in fmt style ("{}"). In a TEST build it goes to the diagnostic
+// logger (diagLogger); in a release build the macro compiles to nothing.
 #ifdef TEST
-#    define ND_DEBUG(...) ::neurodragon::utils::logger().debug(__VA_ARGS__)
+#    define ND_DEBUG(...) ::neurodragon::utils::diagLogger().debug(__VA_ARGS__)
 #else
 #    define ND_DEBUG(...) ((void) 0)
 #endif

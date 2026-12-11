@@ -1516,6 +1516,33 @@ def _active_game_log(inst: Path) -> Path:
     return max(candidates, key=lambda path: path.stat().st_mtime, default=latest)
 
 
+DIAG_TITLE = "[NeuroDragon:diag]"
+
+
+def _diag_text(inst: Path, since: float) -> str:
+    """Telemetry lines of the newest diag log started after `since` (EXP-0323).
+
+    The mod writes heartbeats, per-frame inputs and periodic counters to
+    logs/NeuroDragon/diag-<start>.log instead of latest.log. That file also mirrors the
+    mod's latest.log lines; only the diag-titled ones are returned, so a pattern that
+    lives in latest.log is not counted twice by min_occurrences.
+    """
+    folder = inst / "logs" / "NeuroDragon"
+    files = [p for p in folder.glob("diag-*.log") if p.is_file() and p.stat().st_mtime >= since]
+    if not files:
+        return ""
+    newest = max(files, key=lambda p: p.name)
+    try:
+        text = newest.read_bytes().decode("utf-8", "replace")
+    except OSError:  # held exclusively by an older build: no telemetry this poll
+        return ""
+    return "".join(line for line in text.splitlines(keepends=True) if DIAG_TITLE in line)
+
+
+def _merge_diag(text: str, diag: str) -> str:
+    return text if not diag else text.rstrip("\n") + "\n" + diag
+
+
 def cmd_smoke(root: Path, args) -> int:
     profile, error = _load_profile(root, args.profile)
     if profile is None:
@@ -1600,6 +1627,7 @@ def cmd_smoke(root: Path, args) -> int:
 
     offset = log.stat().st_size
     started = now()
+    launch_ts = time.time() - 2
     write_json(lease_path, {"exp": args.exp, "profile": profile["name"], "ts": started,
                             "offset": offset})
     try:
@@ -1628,6 +1656,7 @@ def cmd_smoke(root: Path, args) -> int:
                 offset = 0
                 print(f"agentflow: switched to new game log {log.name}")
             text, _ = _read_since(log, offset)
+            text = _merge_diag(text, _diag_text(inst, launch_ts))
             ok, missing, forbidden = _eval_profile(profile, text)
             if _smoke_stop(ok, forbidden, first_ok, time.time(), dwell):
                 break
@@ -1635,6 +1664,7 @@ def cmd_smoke(root: Path, args) -> int:
                 first_ok = time.time()
             time.sleep(1.0)
         text, size_now = _read_since(log, offset)
+        text = _merge_diag(text, _diag_text(inst, launch_ts))
         ok, missing, forbidden = _eval_profile(profile, text)
     finally:
         lease_path.unlink(missing_ok=True)

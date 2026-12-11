@@ -411,7 +411,7 @@ bool ensurePipeline(ID3D12Resource* output) {
     g.stride = g.device->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
     gReady.store(true, std::memory_order_relaxed);
     srLog(
-        0,
+        4,
         "[sr] RCAS 就绪：cs_5_1 编译 + 根签名 + PSO 用时 %llu ms（只在第一次启用时发生）",
         static_cast<unsigned long long>(::GetTickCount64() - started)
     );

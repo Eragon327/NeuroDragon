@@ -561,7 +561,7 @@ void traceInputEvent(UINT message, WPARAM wParam) {
                 repeat = gHeldKeys[static_cast<size_t>(code)];
             }
         }
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} key msg={} vk=0x{:02X}({}) name=\"{}\" state={} repeat={} held=\"{}\" panel={} imgui={} capture={}",
             GetTickCount64(),
             messageName(message),
@@ -579,7 +579,7 @@ void traceInputEvent(UINT message, WPARAM wParam) {
     }
 
     if (isCharMessage(message)) {
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} char msg={} cp={} panel={} imgui={} capture={}",
             GetTickCount64(),
             messageName(message),
@@ -599,7 +599,7 @@ void traceDispatch(UINT message, WPARAM wParam, char const* verb, char const* re
     if (code == 0 && !isCharMessage(message)) return;
 
     if (code == 0) {
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} dispatch {} msg={} reason={} panel={}",
             GetTickCount64(),
             verb,
@@ -609,7 +609,7 @@ void traceDispatch(UINT message, WPARAM wParam, char const* verb, char const* re
         );
         return;
     }
-    logger().debug(
+    utils::diagLogger().debug(
         "[input] t={} dispatch {} msg={} vk=0x{:02X}({}) reason={} panel={}",
         GetTickCount64(),
         verb,
@@ -738,7 +738,7 @@ void performHotkeyAction(HWND window, HotkeyAction action) {
 // could change it; the panel line (or the dispatch line) right after it shows the
 // state the action left behind.
 void traceShortcut(char const* action, std::string const& combo, bool panelOpen) {
-    logger().debug(
+    utils::diagLogger().debug(
         "[input] t={} shortcut action={} combo=\"{}\" held=\"{}\" panel={}",
         GetTickCount64(),
         action,
@@ -781,7 +781,7 @@ void finishCapture(std::optional<input::KeyBind> result) {
 #endif
     }
 #ifdef TEST
-    logger().debug("[input] t={} capture end: {}", GetTickCount64(), trace);
+    utils::diagLogger().debug("[input] t={} capture end: {}", GetTickCount64(), trace);
 #endif
 }
 
@@ -792,7 +792,7 @@ bool handleCaptureMessage(UINT message, WPARAM wParam) {
     if (code == 0) return false;
     if (!input::isValidKey(code)) {
 #ifdef TEST
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} capture swallow msg={} vk=0x{:02X}({}) note=outside-vk-range",
             GetTickCount64(),
             messageName(message),
@@ -831,7 +831,7 @@ bool handleCaptureMessage(UINT message, WPARAM wParam) {
         }
 #ifdef TEST
         // Logged while the candidate is still intact: finishCapture() clears it.
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} capture release msg={} vk=0x{:02X}({}) name=\"{}\" candidate=\"{}\" commit={}",
             GetTickCount64(),
             messageName(message),
@@ -850,7 +850,7 @@ bool handleCaptureMessage(UINT message, WPARAM wParam) {
         // Esc is "unbind", not "cancel": the commit is an empty combination. The real
         // cancel (panel closed, overlay uninstalled) goes through cancelKeyCapture().
 #ifdef TEST
-        logger().debug("[input] t={} capture: Esc means unbind, not cancel", GetTickCount64());
+        utils::diagLogger().debug("[input] t={} capture: Esc means unbind, not cancel", GetTickCount64());
 #endif
         finishCapture(input::KeyBind{});
         return true;
@@ -867,7 +867,7 @@ bool handleCaptureMessage(UINT message, WPARAM wParam) {
     }
     gCaptureDown[index] = true;
 #ifdef TEST
-    logger().debug(
+    utils::diagLogger().debug(
         "[input] t={} capture press msg={} vk=0x{:02X}({}) name=\"{}\" repeat={} candidate=\"{}\"",
         GetTickCount64(),
         messageName(message),
@@ -903,7 +903,7 @@ LRESULT CALLBACK windowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         ClipCursor(nullptr);
         Overlay::getInstance().cancelKeyCapture();
 #ifdef TEST
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} focus lost msg={}: held keys and any running capture were dropped",
             GetTickCount64(),
             messageName(message)
@@ -2012,7 +2012,7 @@ bool Overlay::install() {
     if (!installLock.owns_lock()) {
         // The watcher got here while the first install was still running: wait for it and
         // reuse its result instead of building the overlay twice (2026-12-08).
-        logger().info("overlay: install already in progress; waiting");
+        utils::diagLogger().info("overlay: install already in progress; waiting");
         installLock.lock();
     }
     if (gInstalled.load(std::memory_order_acquire)) return true;
@@ -2138,7 +2138,7 @@ void Overlay::setVisible(bool visible) {
 #ifdef TEST
     // Only real transitions reach here, so this is one line per open/close and the
     // tick matches the shortcut line that caused it.
-    logger().debug("[input] t={} panel visible={}", GetTickCount64(), visible ? 1 : 0);
+    utils::diagLogger().debug("[input] t={} panel visible={}", GetTickCount64(), visible ? 1 : 0);
 #endif
 
     if (visible) menu::onOpened();
@@ -2225,7 +2225,7 @@ void Overlay::beginKeyCapture() {
     }
     gCapturingKey.store(true, std::memory_order_release);
 #ifdef TEST
-    logger().debug(
+    utils::diagLogger().debug(
         "[input] t={} capture begin: the panel's key row asked for a combination; every key and mouse button is "
         "consumed until all of them are released",
         GetTickCount64()
@@ -2245,7 +2245,7 @@ void Overlay::cancelKeyCapture() {
     gCapturingKey.store(false, std::memory_order_release);
 #ifdef TEST
     if (wasCapturing) {
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} capture cancel: nothing committed (panel closing, focus lost or uninstall)",
             GetTickCount64()
         );
@@ -2273,7 +2273,7 @@ std::optional<input::KeyBind> Overlay::takeCapturedKeys() {
     // Only an engaged result is worth a line: the panel polls this every frame while
     // it waits for the capture to finish.
     if (result) {
-        logger().debug(
+        utils::diagLogger().debug(
             "[input] t={} capture result taken by the panel: {}",
             GetTickCount64(),
             result->empty() ? std::string{"unbind"} : fmt::format("combo=\"{}\"", result->display())

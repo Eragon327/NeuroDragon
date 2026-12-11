@@ -492,7 +492,7 @@ void install(std::uintptr_t base) {
         gBatchHooked = BatchInsertHook::hook() == 0;
     }
     if (!gGenerateHooked) gGenerateHooked = GenerateFrameHook::hook() == 0;
-    utils::logger().info("[fg] prevworld: hooks actor={} batch={} generateFrame={}", gActorHooked ? 1 : 0,
+    utils::diagLogger().info("[fg] prevworld: hooks actor={} batch={} generateFrame={}", gActorHooked ? 1 : 0,
                          gBatchHooked ? 1 : 0, gGenerateHooked ? 1 : 0);
 }
 
@@ -554,7 +554,7 @@ void noteDraw(float const* camera, float const* current) {
         unsigned const stepMatch  = gStepMatch.load(std::memory_order_relaxed);
         bool const     verified   = stepMatch >= 30 && stepMatch * 10 >= movedCount * 9;
         if (verified != gVerified.exchange(verified, std::memory_order_relaxed)) {
-            utils::logger().info("[fg] prevworld: source verified={} (moved={} stepMatch={})", verified ? 1 : 0,
+            utils::diagLogger().info("[fg] prevworld: source verified={} (moved={} stepMatch={})", verified ? 1 : 0,
                                  movedCount, stepMatch);
         }
     }
@@ -567,7 +567,7 @@ void noteDraw(float const* camera, float const* current) {
         unsigned const rejected = gRejected.load(std::memory_order_relaxed);
         unsigned const pivots   = gPivots.load(std::memory_order_relaxed);
         unsigned const unmapped = gPivotUnmapped.load(std::memory_order_relaxed);
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] prevworld: enabled={} verified={} inserts={} flips={} moved={} stepMatch={} applied={} rejected={} "
             "pivots={} unmapped={}",
             gFix.load() ? 1 : 0, gVerified.load() ? 1 : 0, inserts - gPrevInserts, flips - gPrevFlips,

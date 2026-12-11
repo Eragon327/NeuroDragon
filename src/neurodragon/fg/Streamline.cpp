@@ -537,7 +537,7 @@ bool ensureDevice(void* device) {
                 } else {
                     setUnavailable(Unavailable::OptionsMissing, static_cast<int>(optionsResult));
                 }
-                utils::logger().info(
+                utils::diagLogger().info(
                     "[fg] streamline: DLSS_G options set={} state={} mode={} frames={} status=0x{:x} maxFrames={} presented={}",
                     static_cast<int>(optionsResult),
                     static_cast<int>(stateResult),
@@ -592,7 +592,7 @@ void noteDevice(void* device) {
         // Release-visible on purpose: with no recorded device the removed-reason check
         // is idle, and an idle check looks exactly like "no device loss happened"
         // (2026-12-09 22:30 session was judged on that silence). One line, first note.
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] device: removed-reason watch armed 0x{:x}",
             reinterpret_cast<std::uintptr_t>(device)
         );
@@ -651,7 +651,7 @@ FrameState queryFrameState(unsigned frame) {
         // One status line per ~10 s (the same cadence as [vv] heartbeat): release needs
         // the actual presented frame count to check a multiplier without a TEST build.
         if (out.result == 0) {
-            utils::logger().info(
+            utils::diagLogger().info(
                 "[fg] streamline: DLSS_G state frame={} result=0 mode={} frames={} status=0x{:x} maxFrames={} presented={}",
                 frame, static_cast<int>(current.mode), current.numFramesToGenerate,
                 out.status, state.numFramesToGenerateMax, out.presented
@@ -873,7 +873,7 @@ static sl::Result setReflex(int mode) {
     options.mode = static_cast<sl::ReflexMode>(mode);
     auto const result = g.reflexSetOptions(options);
     if (result == sl::Result::eOk) gReflexMode.store(mode, std::memory_order_relaxed);
-    utils::logger().info("[fg] Reflex requested={} result={} active={}", mode, static_cast<int>(result),
+    utils::diagLogger().info("[fg] Reflex requested={} result={} active={}", mode, static_cast<int>(result),
                          gReflexMode.load(std::memory_order_relaxed));
     return result;
 }

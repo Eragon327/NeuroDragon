@@ -891,7 +891,7 @@ bool logFrame(
     uint64_t const fenceValue = g.fenceValue.load(std::memory_order_relaxed);
     void* const    fence      = g.fence.load(std::memory_order_relaxed);
     if (valid) {
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] inputs: frame={} token={} size={}x{} depth={:#x} mv={:#x} hud={:#x} const={} tag={} status={:#x} fence={}/{}",
             sequence,
             tokenIndex,
@@ -911,7 +911,7 @@ bool logFrame(
     // A failing frame is reported with its code and reason; the count of the same
     // failure is available in the gate, not in a line per frame.
     ++g.loggedFailures;
-    utils::logger().warn(
+    utils::diagLogger().warn(
         "[fg] inputs: frame={} token={} skip={} reason={} const={} tag={} status={:#x} fence={}/{}",
         sequence,
         tokenIndex,
@@ -1041,7 +1041,7 @@ void presentFrame(void* swapChain) {
     }
     if (!g.readyLogged) {
         g.readyLogged = true;
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] inputs: ready=1 token=1 const=1 tag=1 state={} off={}",
             api.getState ? 1 : 0,
             streamline::dlssgOff() ? 1 : 0
@@ -1184,7 +1184,7 @@ void presentFrame(void* swapChain) {
             static unsigned withoutHud = 0;
             unsigned const  count      = ++withoutHud;
             if (count <= 3 || count % 600 == 0) {
-                utils::logger().info("[fg] inputs: tagged without hudless copy frame={} count={}", sequence, count);
+                utils::diagLogger().info("[fg] inputs: tagged without hudless copy frame={} count={}", sequence, count);
             }
         }
         // The constants detail rides on the same gate: it is what makes the decoded
@@ -1304,7 +1304,7 @@ void awaitInputsFence(void* queue) {
     static bool loggedFirstWait = false;
     if (!loggedFirstWait) {
         loggedFirstWait = true;
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] inputs: queue wait on the DLSS-G fence value={} completed={}",
             value,
             completed
@@ -1408,8 +1408,9 @@ std::atomic<char const*> gShownReason{"not-started"};
 unsigned                 gCandidateState{~0u};
 unsigned                 gCandidateFlips{};
 
-void logShown(unsigned sequence, PanelState const& now) {
-    utils::logger().info(
+void logShown(unsigned sequence, PanelState const& now, bool periodic = false) {
+    // A change is a user-facing fact (latest.log); the unchanged repeat is telemetry.
+    (periodic ? utils::diagLogger() : utils::logger()).info(
         "[fg] state: frame={} state={} reason={} requested={} req={} max={} active={} presented={} reflex={} code={}",
         sequence,
         stateToken(now.state),
@@ -1433,7 +1434,7 @@ void publishState(unsigned sequence) {
         gCandidateFlips = 0;
         // Heartbeat while nothing changes (every 1800 flips): a run that reaches 4x after the
         // transition line still logs the settled presented count (review #6).
-        if (sequence % 1800 == 0) logShown(sequence, now);
+        if (sequence % 1800 == 0) logShown(sequence, now, true);
         return;
     }
     // The hold counts flips spent *away* from what is shown in the same computed state;

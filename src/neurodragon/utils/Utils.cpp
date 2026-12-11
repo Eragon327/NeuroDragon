@@ -4,9 +4,16 @@
 #include "neurodragon/Test.h"
 
 #include "ll/api/i18n/I18n.h"
+#include "ll/api/io/LoggerRegistry.h"
+#include "ll/api/io/Sink.h"
 
 #include <algorithm>
+#include <cstdio>
+#include <ctime>
 #include <cwctype>
+#include <memory>
+#include <mutex>
+#include <share.h>
 #include <system_error>
 
 namespace neurodragon::log {
@@ -14,12 +21,16 @@ namespace neurodragon::log {
 void write(int level, std::string_view message) {
     auto& log = utils::logger();
     switch (level) {
+    case 4:
+        // Telemetry: the diagnostic file only (utils::diagLogger), never latest.log.
+        utils::diagLogger().info("{}", message);
+        break;
     case 3:
         // Diagnostics never reach a release build (src/neurodragon/Test.h). The
         // call sites are already compiled out; this is the choke point that keeps
         // an accidental level-3 write out of a shipped log too.
 #ifdef TEST
-        log.debug("{}", message);
+        utils::diagLogger().debug("{}", message);
 #endif
         break;
     case 2:
@@ -63,6 +74,119 @@ ll::io::Logger& logger() {
     static ll::io::Logger* cached = &ll::mod::NativeMod::current()->getLogger();
     return *cached;
 }
+
+namespace {
+
+// Plain file sink for the diagnostic log. LeviLamina's FileSink wants a Formatter and
+// a rotation policy whose output layout we would have to guess; this one writes the
+// same "[date time.ms LVL][title] message" shape as latest.log, so a smoke regex and
+// a human read both files the same way. Appends arrive on LeviLamina's log thread;
+// the mutex only guards against a second logger sharing the sink.
+class DiagSink final : public ll::io::SinkBase {
+public:
+    explicit DiagSink(std::FILE* file) : file_(file) {}
+    ~DiagSink() override {
+        if (file_) std::fclose(file_);
+    }
+
+    void append(ll::io::LogMessageView const& view) override {
+        static constexpr char const* kLevels[] = {"FTL", "ERR", "WRN", "IFO", "DBG", "TRC"};
+        int const   index = static_cast<int>(view.lvl);
+        char const* level = index >= 0 && index < 6 ? kLevels[index] : "???";
+        char        stamp[32]{};
+        std::strftime(stamp, sizeof(stamp), "%Y-%m-%d %H:%M:%S", &view.tm);
+        std::lock_guard lock(mutex_);
+        if (!file_) return;
+        std::fprintf(
+            file_,
+            "[%s.%03u %s][%.*s] %.*s\n",
+            stamp,
+            static_cast<unsigned>(view.tm.ms),
+            level,
+            static_cast<int>(view.tit.size()),
+            view.tit.data(),
+            static_cast<int>(view.msg.size()),
+            view.msg.data()
+        );
+        // Few lines per second; flushing each keeps the file useful after a crash.
+        std::fflush(file_);
+    }
+
+    void flush() override {
+        std::lock_guard lock(mutex_);
+        if (file_) std::fflush(file_);
+    }
+
+    void setFormatter(ll::Polymorphic<ll::io::Formatter>) override {}
+
+private:
+    std::mutex mutex_;
+    std::FILE* file_;
+};
+
+// The title smoke uses to tell diagnostic lines from the mirrored latest.log ones
+// (scripts/agentflow/flow.py _merge_diag).
+constexpr std::string_view kDiagTitle = "NeuroDragon:diag";
+constexpr std::size_t      kDiagKeep  = 5; // newest diag-*.log files kept
+
+ll::io::Logger* gDiag = nullptr;
+
+void pruneDiagFiles(std::filesystem::path const& dir) {
+    std::error_code                    error;
+    std::vector<std::filesystem::path> files;
+    for (auto const& entry : std::filesystem::directory_iterator(dir, error)) {
+        auto const name = entry.path().filename().wstring();
+        if (entry.is_regular_file(error) && name.starts_with(L"diag-") && name.ends_with(L".log")) {
+            files.push_back(entry.path());
+        }
+    }
+    if (files.size() < kDiagKeep) return;
+    // The names carry the start time, so name order is age order.
+    std::sort(files.begin(), files.end());
+    for (std::size_t i = 0; i + kDiagKeep <= files.size(); ++i) {
+        std::filesystem::remove(files[i], error);
+    }
+}
+
+} // namespace
+
+void initDiagLogger(std::filesystem::path const& dir) {
+    if (gDiag) return;
+    auto logger = ll::io::LoggerRegistry::getInstance().getOrCreate(kDiagTitle);
+    // No console, no latest.log: this logger exists to keep telemetry out of both.
+    logger->clearSink();
+#ifdef TEST
+    logger->setLevel(ll::io::LogLevel::Debug);
+#else
+    logger->setLevel(ll::io::LogLevel::Info);
+#endif
+    std::error_code error;
+    std::filesystem::create_directories(dir, error);
+    pruneDiagFiles(dir);
+
+    std::time_t const now = std::time(nullptr);
+    std::tm           local{};
+    localtime_s(&local, &now);
+    char name[48]{};
+    std::strftime(name, sizeof(name), "diag-%Y%m%d-%H%M%S.log", &local);
+    // _wfsopen + _SH_DENYNO: _wfopen_s opens exclusively, which kept the file unreadable
+    // (smoke, a text editor) for as long as the game ran (EXP-0324).
+    std::FILE* file = _wfsopen((dir / name).c_str(), L"wb", _SH_DENYNO);
+    if (file) {
+        auto sink = std::make_shared<DiagSink>(file);
+        logger->addSink(sink);
+        // Mirror the user-facing lines too, so one diag file tells the whole story in order.
+        utils::logger().addSink(sink);
+    }
+    gDiag = logger.get();
+    // The registry keeps the shared_ptr; this pin only covers a registry that lets go.
+    static std::shared_ptr<ll::io::Logger> pin = std::move(logger);
+    if (!file) {
+        utils::logger().warn("could not open the diagnostic log in {}", toUtf8(dir.wstring()));
+    }
+}
+
+ll::io::Logger& diagLogger() { return gDiag ? *gDiag : logger(); }
 
 // Directory of the running executable, with a trailing separator.
 std::wstring applicationDirectory() {

@@ -101,7 +101,12 @@ void setReason(SkipReason reason) {
     // the same cause is one fact, not one line per frame.
     unsigned const last = gLastLoggedReason.exchange(static_cast<unsigned>(reason) + 1, std::memory_order_relaxed);
     if (text && (n <= 3 || last != static_cast<unsigned>(reason) + 1)) {
-        utils::logger().warn("[vv] inject skipped ({}): {}", n, text);
+        // Before the first injection a skip is the expected warm-up (no world, no
+        // arg10 yet): diagnostic log only. Once injection has worked, a new skip reason
+        // is a real regression and belongs in latest.log.
+        bool const regressed = gInjected.load(std::memory_order_relaxed) > 0 && probe::levelInWorld()
+                            && last != static_cast<unsigned>(reason) + 1;
+        (regressed ? utils::logger() : utils::diagLogger()).warn("[vv] inject skipped ({}): {}", n, text);
     }
 }
 
@@ -445,7 +450,7 @@ unsigned prepare(void* queueVoid, unsigned listCount, void* const* lists) {
         if (n < 4) {
             // Normal for the first frames after arming: the split is resolved from the
             // lists that bound arg10 in the previous armed frame.
-            utils::logger().warn(
+            utils::diagLogger().warn(
                 "[vv] inject: arg10 writer not found yet (split={}/{}); TAAU runs this frame",
                 split,
                 listCount
@@ -498,7 +503,7 @@ unsigned prepare(void* queueVoid, unsigned listCount, void* const* lists) {
     if (injected % 600 == 0) {
         // One line per 600 world frames: read it against the present counter to see
         // whether injection kept a 1:1 pace (EXP-0144's acceptance signal).
-        utils::logger().info(
+        utils::diagLogger().info(
             "[vv] inject: {} injected, {} skipped since arm",
             injected,
             gSkipped.load(std::memory_order_relaxed)
@@ -661,7 +666,7 @@ void notePresentHeartbeat() {
             ++inFlight;
         }
     }
-    utils::logger().info(
+    utils::diagLogger().info(
         "[vv] heartbeat: {} presents, injected +{} skipped +{} | reason={} split={}/{} "
         "render={}x{} display={}x{} | sr colours={} depths={} mv={}x{} fmt={} fail={} sinceOk={} "
         "ready={} create=0x{:08X} eval=0x{:08X} | ngx={} nrOn={} evalNr={} gate=0x{:02X} params={} "

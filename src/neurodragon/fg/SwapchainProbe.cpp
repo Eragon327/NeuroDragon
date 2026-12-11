@@ -652,7 +652,7 @@ void applyFgVsync(UINT& interval, UINT& flags) {
         static std::atomic<int> applied{-1};
         int const               now = interval ? 1 : 0;
         if (applied.exchange(now, std::memory_order_relaxed) != now) {
-            utils::logger().info(
+            utils::diagLogger().info(
                 "[fg] vsync follow={} supported={} requested={} forwarded={}",
                 follow,
                 supported,
@@ -787,7 +787,7 @@ void installSwapChainHook(void* swapChain) {
         utils::logger().warn("[fg] streamline: SL proxy Present hooks failed; FG present gating is off");
         return;
     }
-    utils::logger().info("[fg] streamline: SL proxy chain hooked");
+    utils::diagLogger().info("[fg] streamline: SL proxy chain hooked");
 }
 
 void install(std::wstring const& modDir) {
@@ -863,7 +863,7 @@ void install(std::wstring const& modDir) {
         gInstalled.store(false, std::memory_order_release);
         return;
     }
-    utils::logger().info("[fg] streamline: DXGI factory/device hooks installed (release bootstrap)");
+    utils::diagLogger().info("[fg] streamline: DXGI factory/device hooks installed (release bootstrap)");
     // EXP-0307: the engine's fatal reporter is the only consumer of the message
     // that names a failed renderer resource, and its sink terminates the process, so
     // the text never reaches a log. Arm the capture next to the DXGI hooks: mod load

@@ -2022,7 +2022,7 @@ void logPreUiCut(
         lastSplit          = split;
         lastMatch          = static_cast<unsigned>(match);
         if (matches == 1 || (matches <= 3 && changed)) {
-            utils::logger().info(
+            utils::diagLogger().info(
                 "[fg] hudless cut: split={}/{} world={} handle={:#x} target={}",
                 split,
                 listCount,
@@ -2044,7 +2044,7 @@ void logPreUiCut(
     }
     ++misses;
     if (misses == 1) {
-        utils::logger().info(
+        utils::diagLogger().info(
             "[fg] hudless cut: none lists={} (no adjacent world-write/UI pair on a shared target in the tail)",
             listCount
         );
@@ -2340,7 +2340,7 @@ void onPresent() {
         bool const report = presents % 600 == 0;
 #endif
         if (frames > 0 && report) {
-            utils::logger().info(
+            utils::diagLogger().info(
                 "[vv] frame time: avg={:.2f} ms min={:.2f} max={:.2f} long={} over {} presents",
                 sumMs / static_cast<double>(frames),
                 minMs,

@@ -42,14 +42,13 @@ bool NeuroDragon::load() {
     // the loader's log thread, never on the render thread, so it cannot hitch a
     // frame.
     getSelf().getLogger().setFlushLevel(ll::io::LogLevel::Info);
-#ifdef TEST
-    // The diagnostic build's whole point is its probe lines, and they are written at
-    // debug level (NR_DEBUG / ND_DEBUG). LeviLamina's logger drops debug at its default
-    // level, which made every probe invisible in latest.log - the reason P2/P4 could not
-    // be answered from a run. Release builds keep the default level and flush policy.
-    getSelf().getLogger().setLevel(ll::io::LogLevel::Debug);
-    getSelf().getLogger().setFlushLevel(ll::io::LogLevel::Debug);
-#endif
+    // Telemetry (heartbeats, per-frame inputs, periodic counters) goes to its own file,
+    // <instance>/logs/NeuroDragon/diag-<start>.log, so latest.log keeps lifecycle and
+    // state changes only. First thing in load(): the render thread logs from here on.
+    utils::initDiagLogger(std::filesystem::path(utils::applicationDirectory()) / L"logs" / L"NeuroDragon");
+    // TEST builds: debug lines (NR_DEBUG / ND_DEBUG / log::write(3)) go to the diagnostic
+    // logger, which initDiagLogger() raises to debug level. latest.log keeps the default
+    // level in both builds, so the probe lines no longer bury the user-facing ones.
 
     // F0-a: the renderer is already presenting when enable() runs (EXP-0117: first
     // flip at t=15.0 s, enable() at t=17.0 s), so the DXGI factory hook has to be

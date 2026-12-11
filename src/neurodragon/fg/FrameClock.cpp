@@ -81,7 +81,7 @@ void onFlip(unsigned presented) {
         // log can check output = rendered x presented without the panel open.
         static unsigned windows = 0;
         if (++windows % 20 == 0) {
-            utils::logger().info(
+            utils::diagLogger().info(
                 "[fg] clock: rendered={:.1f} ms={:.2f} output={:.1f} generating={}",
                 gWindowFlips / gWindowSeconds,
                 gWindowSeconds * 1000.0 / gWindowFlips,

@@ -181,7 +181,7 @@ bool ensureEncoder(ID3D12Device* device, D3D12_RESOURCE_DESC const& colorDesc) {
         // D3DCompile hands back its diagnostics blob even when it succeeds (warnings),
         // so this must not claim a failure unless the HRESULT actually failed.
         nrLog(
-            FAILED(hr) ? 2 : 0,
+            FAILED(hr) ? 2 : 4, // warnings only: the diagnostic log
             "[nr] encode shader %s: %s",
             FAILED(hr) ? "compile failed" : "compile diagnostics",
             static_cast<char const*>(blob->GetBufferPointer())
