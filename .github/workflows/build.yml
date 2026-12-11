@@ -12,6 +12,8 @@ jobs:
           - client
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: xmake-io/github-action-setup-xmake@v1
         # with:
@@ -34,7 +36,7 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m release -p windows -v --target_type=${{ matrix.target_type }} -y
+          xmake f -a x64 -m release -p windows -v --test=n --target_type=${{ matrix.target_type }} -y
 
       - run: |
           xmake -v -y

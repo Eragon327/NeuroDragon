@@ -2,7 +2,10 @@ on:
   release:
     types:
       - published
-  
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -12,6 +15,11 @@ jobs:
           - client
     steps:
       - uses: actions/checkout@v7
+        with:
+          # `scripts/release.py` and the after_build version stamp both read
+          # `git describe --tags --match=v*`; a shallow checkout would make the
+          # manifest say 0.0.0 and the zip/tag check would fail.
+          fetch-depth: 0
 
       - uses: xmake-io/github-action-setup-xmake@v1
         # with:
@@ -34,28 +42,32 @@ jobs:
           xmake repo -u
 
       - run: |
-          xmake f -a x64 -m release -p windows --target_type=${{ matrix.target_type }} -y
+          xmake f -a x64 -m release -p windows --test=n --target_type=${{ matrix.target_type }} -y
 
       - run: |
-          xmake -w -y
+          xmake -y
+
+      - name: Package the player-facing zip
+        run: |
+          python scripts/release.py
+
+      - name: Extract release notes
+        id: notes
+        uses: ffurrer2/extract-release-notes@v3
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ github.event.repository.name }}-${{ github.sha }}-${{ matrix.target_type }}-windows-x64
           path: |
             bin/
+            dist/
 
-  update-release-notes:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - id: extract-release-notes
-        uses: ffurrer2/extract-release-notes@v3
-
-      - uses: softprops/action-gh-release@v3
+      - name: Attach zip and pdb to the release
+        uses: softprops/action-gh-release@v3
         with:
           body: |
-            ${{ steps.extract-release-notes.outputs.release_notes }}
+            ${{ steps.notes.outputs.release_notes }}
+          files: |
+            dist/NeuroDragon-*.zip
+            dist/NeuroDragon-*.pdb
+          overwrite_files: true
