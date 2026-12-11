@@ -11,7 +11,7 @@
       "kind": "stage",
       "stage": 2,
       "id": "REL-L2",
-      "text": "实机验收：按 docs/release-checklist.md §5 在主实例用 release 构建跑一次（面板 4x、DLSS_G presented=4、4x 骑乘拐弯无残影的用户结论词、退出 shutdown result=0 无 crash 文件）；同一会话确认进世界后不按 F11 VV 超分即取到渲染分辨率输入（日志判据）；EXP-0297 以原始日志 close 或以原因 cancel，CHANGELOG 中 40 系措辞与其结论一致"
+      "text": "实机验收：按 docs/release-checklist.md §5 在主实例用 release 构建跑一次（面板 4x、DLSS_G presented=4、4x 骑乘矿车直行+拐弯残影的用户结论词——未彻底消除时按用户决定写入 CHANGELOG『已知限制』与 docs/specs/fg.md 状态而不阻塞、退出日志有『正在禁用 NeuroDragon』且无 crash 文件）；同一会话确认进世界后不按 F11 VV 超分即取到渲染分辨率输入（日志判据）；EXP-0297 以原始日志 close 或以原因 cancel，CHANGELOG 中 40 系措辞与其结论一致"
     },
     {
       "kind": "final",
@@ -24,5 +24,5 @@
     "对外发布与传播方式|DLSS/NR 运行时 DLL 的分发|新功能|FG 倍率与画质行为改动|SR/NR 选型与门槛改动|旧卡（20/30 系）验证|CrashProbe 进 release 构建"
   ],
   "stage": 1,
-  "updated": "2026-12-11T07:00:53.846+08:00"
+  "updated": "2026-12-11T12:18:57.464+08:00"
 }

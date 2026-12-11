@@ -1,0 +1,38 @@
+# EXP-0326 final release L2 (dll b89de5f6, tag v0.3.0 -> f2f44d6)
+## latest.log
+325:[2026-12-11 12:13:35.163 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+326:[2026-12-11 12:13:36.011 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+333:[2026-12-11 12:13:43.489 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=off reason=off
+337:[2026-12-11 12:13:44.492 IFO][NeuroDragon] [world] level: joined; NR/FG world gate open
+339:[2026-12-11 12:13:45.144 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=waiting reason=no-sr-snapshot
+340:[2026-12-11 12:13:45.450 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1920x1080 -> 2560x1440
+346:[2026-12-11 12:13:46.252 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+348:[2026-12-11 12:13:47.065 IFO][NeuroDragon] [ui] fg panel: node=4x row=4x max=6 enabled=1 state=active reason=ok
+349:[2026-12-11 12:16:14.497 IFO][NeuroDragon] [world] level: exited; NR/FG world gate closed
+351:[2026-12-11 12:16:15.082 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=0 options=0 reflex=0 frames=3 requested=4 max=6 accepted=0 rollback=0 restored=0
+355:[2026-12-11 12:16:18.770 IFO][LeviLamina] 正在禁用 NeuroDragon v0.3.0
+356:[2026-12-11 12:16:20.349 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)
+## diag-20261211-121323.log
+12:[2026-12-11 12:13:33.714 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+44:[2026-12-11 12:13:39.255 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+48:[2026-12-11 12:13:42.711 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+92:[2026-12-11 12:13:55.573 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+107:[2026-12-11 12:14:08.183 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=2400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+120:[2026-12-11 12:14:20.914 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=3000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+133:[2026-12-11 12:14:33.521 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=3600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+148:[2026-12-11 12:14:46.113 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=4200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+162:[2026-12-11 12:14:58.728 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=4800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+175:[2026-12-11 12:15:11.284 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=5400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+189:[2026-12-11 12:15:23.803 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=6000 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+203:[2026-12-11 12:15:36.452 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=6600 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+216:[2026-12-11 12:15:49.218 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=7200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+231:[2026-12-11 12:16:01.932 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=7800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+250:[2026-12-11 12:16:16.177 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=8400 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=1
+## logs/crash
+0
+## latest.log [vvsr]/[vv] (world joined 12:13:44, no F11 pressed)
+325:[2026-12-11 12:13:35.163 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+326:[2026-12-11 12:13:36.011 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+340:[2026-12-11 12:13:45.450 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1920x1080 -> 2560x1440
+345:[2026-12-11 12:13:46.245 IFO][NeuroDragon] [vv] inject: arg10 captured (split=37/60); the TAAU draw is skipped from here
+356:[2026-12-11 12:16:20.349 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)

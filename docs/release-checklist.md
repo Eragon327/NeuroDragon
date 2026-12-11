@@ -62,9 +62,11 @@ python scripts/release.py
 干净实例，装上 §4 的包 + 玩家自备文件（NR 模型、`nvngx_dlss.dll`、`fg-runtime/*`）：
 
 1. 进世界，面板「帧生成」页显示设备上限 6x、当前 4x，日志有
-   `[ui] fg panel: node=4x row=4x max=6 enabled=1`。
-2. 日志有 `[fg] streamline: DLSS_G transition … requested=4 … accepted=1 rollback=0`，
-   之后 `[fg] streamline: DLSS_G state … presented=4` 至少两次。
+   `[ui] fg panel: node=4x row=4x max=6 enabled=1`。帧生成默认关闭（0.3.0 起）：
+   新装/没有 `config.json` 时先在该页打开并选 4x「应用」；主界面不生成（世界门），进世界才生效。
+2. 主日志（`logs/latest.log`）有 `[fg] streamline: DLSS_G transition … requested=4 … accepted=1 rollback=0`；
+   诊断日志 `logs/NeuroDragon/diag-<日期>.log`（0.3.0 起遥测不进主日志）有
+   `[fg] streamline: DLSS_G state … presented=4` 至少两次。
 3. **4x 骑乘矿车直行 + 拐弯**：车厢近景无上一帧残影（感知项，用户结论词即判据，
    要写清倍率与动作）。
 4. 退出游戏：日志有 `正在禁用 NeuroDragon` 且 `logs/crash/` 无新 dump。
