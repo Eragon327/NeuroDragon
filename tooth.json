@@ -8,7 +8,8 @@
     "description": "Description of NeuroDragon",
     "tags": [
       "platform:levilamina",
-      "type:mod"
+      "type:mod",
+      "utility"
     ]
   },
   "variants": [
