@@ -20,7 +20,7 @@ NR 是我们自己的 feature 0x12，用 core 的 CreateFeature 建、在引擎�
 | 创建方式 | **core**（`_nvngx.dll`）的 `CreateFeature`；core 拒收时回退到模型 DLL 自己的 `Init_Ext`/`CreateFeature`（40 系走这条，见 2.1） |
 | 硬性前提 | 驱动 **≥ 616.56**（本机实测 617.42）；模型文件**必须叫 `nvngx_dlssnr.dll`** 且位于 **exe 同目录 / mod 同目录** |
 | 上屏 | 前档：改引擎参数对象的 `Color`，由引擎 DLSS 放大；后档：直接写回引擎 `Output` |
-| 默认 | `nr.enabled=false`（面板手动开启；安装后与原版一致，2026-12-11）、`replace=6`（TRP Ratio）、`placement=0`（放大前） |
+| 默认 | `nr.enabled=false`（面板手动开启；安装后与原版一致，2026-12-11）、`replace=6`（TRP Ratio）、`placement=0`（放大前）；出世界默认停止求值（`nr.runInMenu=false`） |
 | 成本 | 前档 **3.5–3.8 ms @1485×835**（~29% 帧预算）、100% 时 8.75 ms；后档 **9.78 ms @2560×1440** |
 | 同帧引擎 DLSS | 1.2–1.8 ms（1485×835 → 2560×1440） |
 
@@ -424,6 +424,7 @@ Style 3–7（310.x 上 ≥2 全等于 Cinematic）。
 | 键 | 默认 | 说明 |
 |---|---|---|
 | `nr.enabled` | `false` | 总开关（面板「神经渲染 → 启用神经渲染」） |
+| `nr.runInMenu` | `false` | 出世界后仍运行 NR（面板「神经渲染 → 主界面也运行」）；关 = 出存档即停求值，进世界自动恢复 |
 | `nr.placement` | `0` | 0 = 放大前，1 = 放大后；切档重建 feature |
 | `nr.replace` | `6` | 只有 TRP Ratio 一种合成；键保留兼容旧文件，载入时任何值归一到 6 |
 | `nr.style` / `intensity` / `localToneStrength` / `localStructureStrength` | 0 / 1 / 1 / 1 | 网络风格与强度 |

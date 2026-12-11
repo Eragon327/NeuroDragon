@@ -1,0 +1,64 @@
+{
+    "version": 12,
+    "nr": {
+        "enabled": false,
+        "runInMenu": false,
+        "placement": 0,
+        "replace": 6,
+        "style": 0,
+        "intensity": 1.0,
+        "localToneStrength": 1.0,
+        "localStructureStrength": 1.0,
+        "modelFile": "",
+        "skinStructure": 1.0,
+        "depthInverted": -1,
+        "inputPercent": 100,
+        "networkPreset": 0,
+        "compare": 0,
+        "compareSplit": 0.5,
+        "sweep": 0,
+        "mvecScale": -1.0,
+        "nrEncode": -1,
+        "whitePoint": 1.0,
+        "transferStrength": 1.0,
+        "colourStrength": 1.0,
+        "maxRatio": 2.0,
+        "broad": 1.0,
+        "detail": 1.0,
+        "adaptiveExposure": false,
+        "exposureBias": 0.0,
+        "resetEveryFrame": false,
+        "srResetEveryFrame": false,
+        "paramLog": false
+    },
+    "sr": {
+        "scalePercent": 0,
+        "vvPercent": 0,
+        "vvEnabled": false,
+        "preset": 0,
+        "jitterSource": 1,
+        "sharpening": false,
+        "sharpness": 0.671999990940094
+    },
+    "fg": {
+        "enabled": false,
+        "runInMenu": false,
+        "multiplier": 2,
+        "followGameVsync": false,
+        "reflex": 0
+    },
+    "ui": {
+        "openKeys": [
+            35
+        ],
+        "nrKeys": [
+            219
+        ],
+        "resetKeys": [
+            221
+        ],
+        "screenshotKeys": [
+            113
+        ]
+    }
+}

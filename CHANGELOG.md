@@ -24,6 +24,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `config.json` 里写了什么就按什么跑，升级不会把玩家自己打开的开关关掉。想回到原版默认：
   删掉 `mods/NeuroDragon/config/config.json` 后重启，或在面板里逐项关闭再「保存为默认」。
 
+### 世界门（2026-12-11：出存档默认关 NR / 帧生成，进世界自动恢复）
+
+- **世界门**：`ClientExitLevelEvent` 之后 NR 停止求值、DLSS-G 关闭（不再保持「请求着但空转」），
+  `ClientJoinLevelEvent` 之后自动恢复；主界面不再为一张黑画面付 NR 的求值时间。每次转换记一行
+  `[world] level: joined/exited; NR/FG world gate open/closed`。
+- **两个开关**：`nr.runInMenu` / `fg.runInMenu`（默认 `false`），面板「神经渲染」
+  与「帧生成」页显示为「主界面也运行」；打开后主界面也按原样运行。配置版本 11 → 12。
+- **NR 显存**：这次只停求值；feature 与 264 MB 模型仍常驻到本次运行结束（卸载路径只有
+  「保存为默认」在关掉 NR 时请求，出存档时还缺一个安全的卸载时机，未做）。
+- **升级**：旧 `config.json` 走 LeviLamina 的默认 updater，新键取 `false`，已有值不变。
+
 ### 帧生成（2026-12-09：设备丢失后停用 FG，不再跟 Streamline 一起崩）
 
 - **设备丢失崩溃修复**：FG 4x 生效时 GPU 设备丢失（`GetDeviceRemovedReason` 报

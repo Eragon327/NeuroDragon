@@ -43,6 +43,9 @@ RT 的“资源更直接”不足以抵消新的帧渲染器和 UI 边界 RE；�
 - **默认关闭**：`fg.enabled = false`（2026-12-11，用户：安装后默认与原版一致，NR / VV 超分替换 /
   FG 都要手动开启）。此前默认 2x，装完第一次启动就多生成一帧；`kDefaultFgEnabled` 与
   `Config.h` 末尾的 `static_assert` 一起把这条钉住。已有 `config.json` 里的值不受影响。
+- **世界门**：`fg.enabled` 只表示「世界内要不要」。没有 level（主界面/加载）时默认
+  停止请求 DLSS-G 并把它置回 off，不再保持「请求着但空转」；`ClientJoinLevelEvent` 后自动恢复。
+  `fg.runInMenu`（默认 `false`，2026-12-11 用户）打开后主界面也保持请求。
 - 固定 2x 基线：`numFramesToGenerate = 1`。
 - 正式功能开放 2–6x：总呈现倍率为 N 时 `numFramesToGenerate = N - 1`；默认 2x，
   配置随“保存为默认”持久化，运行时按 `numFramesToGenerateMax + 1` 限制实际可选范围。
