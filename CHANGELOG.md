@@ -11,6 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0] - 2026-12-11
 
+### 默认值（2026-12-11：安装后与原版一致，功能改为手动开启）
+
+- **原则**：装好模组第一次启动时，画面与帧节奏必须和原版一致。NR、VV 超分替换、帧生成、
+  RCAS 锐化都改变画面或呈现帧，因此全部是 opt-in：到面板对应页签打开并「应用」才生效，
+  「保存为默认」才跨重启保留。
+- **帧生成默认关闭**：`fg.enabled` 由 `true` 改为 `false`。此前默认 2x 会在第一次启动就请求
+  DLSS-G、把呈现帧加倍；现在只有玩家在「帧生成」页打开后才生成（Reflex 与垂直同步随
+  `config::normalised` 联动归位）。NR、VV 超分替换与锐化的默认值本来就是关闭；这次把它们
+  收进 `Config.h` 的 `kDefault*` 常量和编译期 `static_assert`，防止以后又漂回「默认全开」。
+- **升级不重置用户设置**：默认值只写进新建的 `config/config.json`（文件缺失时）。已有的
+  `config.json` 里写了什么就按什么跑，升级不会把玩家自己打开的开关关掉。想回到原版默认：
+  删掉 `mods/NeuroDragon/config/config.json` 后重启，或在面板里逐项关闭再「保存为默认」。
+
 ### 帧生成（2026-12-09：设备丢失后停用 FG，不再跟 Streamline 一起崩）
 
 - **设备丢失崩溃修复**：FG 4x 生效时 GPU 设备丢失（`GetDeviceRemovedReason` 报
