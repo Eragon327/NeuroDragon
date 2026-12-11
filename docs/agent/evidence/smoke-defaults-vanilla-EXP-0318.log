@@ -1,0 +1,42 @@
+# agentflow smoke defaults-vanilla on EXP-0318
+# started 2026-12-11T08:39:49.142+08:00  verdict=FAIL elapsed=20s
+# tree 79168fcd1e759721  head 184a19f9
+# dll cda64bb314a5511f
+# profile D:\Documents\NeuroDragon\agent2\scripts\agentflow\smoke\defaults-vanilla.json
+# requires=['安装游戏内面板：完成', 'nr\\.enabled = false']
+# missing=['安装游戏内面板：完成', 'nr\\.enabled = false']  forbidden=['nr\\.enabled = true']
+# log E:\LeviLauncher\Instances\1.26.51.01-agent2\logs\latest.log offset 27238240 -> 27241820
+[2026-12-11 08:40:02.907 IFO][LeviLamina]                                                                       
+[2026-12-11 08:40:02.907 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-11 08:40:02.907 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-11 08:40:02.907 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-11 08:40:02.907 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-11 08:40:02.907 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-11 08:40:02.907 IFO][LeviLamina]                                                                       
+[2026-12-11 08:40:02.907 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-11 08:40:02.907 IFO][LeviLamina]                                                                       
+[2026-12-11 08:40:02.907 IFO][LeviLamina]                                                                       
+[2026-12-11 08:40:02.907 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-11 08:40:02.907 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-11 08:40:02.926 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-11 08:40:02.928 IFO][LeviLamina] 正在加载模组……
+[2026-12-11 08:40:02.929 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-11 08:40:03.306 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-11 08:40:03.310 WRN][NeuroDragon] config.json is incomplete, saving defaults
+[2026-12-11 08:40:03.316 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-11 08:40:03.321 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01-agent2\nvngx_dlssnr.dll"
+[2026-12-11 08:40:03.321 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-11 08:40:03.321 IFO][LeviLamina] 已加载 1 个模组
+[2026-12-11 08:40:04.767 WRN][Server] <LVL|1334378496> Migration started
+[2026-12-11 08:40:04.772 WRN][Server] <LVL|1334378496> Migration completed in 0.003000 seconds
+[2026-12-11 08:40:05.323 WRN][NeuroDragon] [fg] streamline: runtime not found at E:\LeviLauncher\Instances\1.26.51.01-agent2\mods\NeuroDragon\fg-runtime
+[2026-12-11 08:40:06.050 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x2d26c2705e0
+[2026-12-11 08:40:06.404 WRN][NeuroDragon] [fg] streamline: native swapchain 0x2d2e339c440; FG stays on the native present
+[2026-12-11 08:40:08.304 WRN][Server] <LVL|1334378496> Time played notifier not required for 'zh_CN'
+[2026-12-11 08:40:08.318 IFO][LeviLamina] 正在启用模组……
+[2026-12-11 08:40:08.318 IFO][LeviLamina] 正在启用 NeuroDragon v0.2.0
+[2026-12-11 08:40:08.318 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-11 08:40:08.320 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1 reason=exports-missing
+[2026-12-11 08:40:08.320 IFO][NeuroDragon] [fg] state: frame=1 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:40:08.909 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-11 08:40:08.957 IFO][NeuroDragon] 安装游戏内面板：开始…

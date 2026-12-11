@@ -13,6 +13,10 @@ bool install();
 /// injected", because the engine only loads NGX in RT mode (EXP-0118).
 [[nodiscard]] std::uint64_t nrEvaluateSerial();
 
+/// True between ClientJoinLevelEvent and ClientExitLevelEvent. The world gate that
+/// keeps NR and FG off in the main menu reads this (2026-12-11, user).
+[[nodiscard]] bool levelInWorld();
+
 struct NrDiagnostic {
     std::uint64_t evaluateSerial{};
     unsigned      gateMask{};

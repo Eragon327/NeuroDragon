@@ -11,6 +11,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.0] - 2026-12-11
 
+### 默认值（2026-12-11：安装后与原版一致，功能改为手动开启）
+
+- **原则**：装好模组第一次启动时，画面与帧节奏必须和原版一致。NR、VV 超分替换、帧生成、
+  RCAS 锐化都改变画面或呈现帧，因此全部是 opt-in：到面板对应页签打开并「应用」才生效，
+  「保存为默认」才跨重启保留。
+- **帧生成默认关闭**：`fg.enabled` 由 `true` 改为 `false`。此前默认 2x 会在第一次启动就请求
+  DLSS-G、把呈现帧加倍；现在只有玩家在「帧生成」页打开后才生成（Reflex 与垂直同步随
+  `config::normalised` 联动归位）。NR、VV 超分替换与锐化的默认值本来就是关闭；这次把它们
+  收进 `Config.h` 的 `kDefault*` 常量和编译期 `static_assert`，防止以后又漂回「默认全开」。
+- **升级不重置用户设置**：默认值只写进新建的 `config/config.json`（文件缺失时）。已有的
+  `config.json` 里写了什么就按什么跑，升级不会把玩家自己打开的开关关掉。想回到原版默认：
+  删掉 `mods/NeuroDragon/config/config.json` 后重启，或在面板里逐项关闭再「保存为默认」。
+
+### 世界门（2026-12-11：出存档默认关 NR / 帧生成，进世界自动恢复）
+
+- **世界门**：`ClientExitLevelEvent` 之后 NR 停止求值、DLSS-G 关闭（不再保持「请求着但空转」），
+  `ClientJoinLevelEvent` 之后自动恢复；主界面不再为一张黑画面付 NR 的求值时间。每次转换记一行
+  `[world] level: joined/exited; NR/FG world gate open/closed`。
+- **两个开关**：`nr.runInMenu` / `fg.runInMenu`（默认 `false`），面板「神经渲染」
+  与「帧生成」页显示为「主界面也运行」；打开后主界面也按原样运行。配置版本 11 → 12。
+- **NR 显存**：这次只停求值；feature 与 264 MB 模型仍常驻到本次运行结束（卸载路径只有
+  「保存为默认」在关掉 NR 时请求，出存档时还缺一个安全的卸载时机，未做）。
+- **升级**：旧 `config.json` 走 LeviLamina 的默认 updater，新键取 `false`，已有值不变。
+
 ### Fixed（2026-12-11：F2 截图保证是引擎真帧）
 
 - `F2` 不再在 Present 时刻读后缓冲（DLSS-G 开启时那一钩子对每张上屏帧都会跑，4x 下 3/4 是插值帧；

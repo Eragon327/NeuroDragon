@@ -1,0 +1,19 @@
+{
+  "name": "defaults-vanilla",
+  "tier": "L1",
+  "timeout_s": 180,
+  "why": "A fresh install must import the vanilla defaults and change nothing (2026-12-11, user): NR, the VV SR replacement, frame generation and RCAS sharpening are all opt-in. Run after deleting the instance's config/config.json. This instance has no fg-runtime/nr-runtime, so the assertions are the boot shape plus the config import: the panel installs, the NR startup line says nr.enabled = false, and no NR feature line / [vvsr] sr pick / FG request appears. The written config.json (all four switches false) is kept as the experiment's secondary evidence. EXP-0312 added fg-runtime and the client froze at the 97% loading screen before the panel installed; that run is why this profile no longer requires the [fg] read-back here.",
+  "requires": [
+    "安装游戏内面板：完成",
+    "nr\\.enabled = false"
+  ],
+  "forbids": [
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed",
+    "nr\\.enabled = true",
+    "\\[fg\\] state: .*requested=1",
+    "\\[fg\\] state: .*state=active",
+    "\\[vvsr\\] sr pick"
+  ]
+}

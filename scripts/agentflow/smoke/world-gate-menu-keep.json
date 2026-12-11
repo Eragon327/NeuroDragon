@@ -1,0 +1,16 @@
+{
+  "name": "world-gate-menu-keep",
+  "tier": "L1",
+  "timeout_s": 180,
+  "why": "World gate override on the main menu (2026-12-11, user): the same config with fg.runInMenu=true and no level loaded must report requested=1, proving the panel switch is what keeps FG alive in the menu. The instance has no fg-runtime, so the shown state is unavailable/runtime-missing; requested still comes from the gate. The config is written by hand before the launch.",
+  "requires": [
+    "安装游戏内面板：完成",
+    "\\[fg\\] state: frame=\\d+ .*requested=1\\b"
+  ],
+  "forbids": [
+    "\\[fg\\] state: .*requested=0\\b",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ]
+}

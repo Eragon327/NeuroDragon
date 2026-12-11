@@ -75,6 +75,9 @@ int              gHookCount = 0;
 std::thread      gWatcherThread;
 std::atomic_bool gNgxHooked{false};
 std::atomic_bool gActive{true};
+// Set by the client level events (below). Read per frame by NR's gate and by FG's
+// requested mode: the mod treats "no level" as "the screen is the main menu".
+std::atomic_bool gInWorld{false};
 
 // ---------------------------------------------------------------------------
 // Parameter object helpers. The vtable slot table is measured, not copied from
@@ -421,8 +424,10 @@ void nrToneDumpName(char* buffer, std::size_t size, unsigned long long tick, cha
 // whole NR measurement is gated on the client level actually being there.
 // Building the feature in the menu would also bake the menu's frame in before
 // the first real frame, and any window spent there would only dump black.
-// A level change only resets temporal history and restarts the dump/timing
-// window schedule; it never delays NR (that gate was removed on purpose).
+// A level change resets temporal history and restarts the dump/timing window
+// schedule. Since 2026-12-11 the level also drives the world gate the player asked
+// for: NR and FG stop at ClientExitLevelEvent and start again at ClientJoinLevelEvent
+// (Config.h nrActive/fgActive), with one `[world]` line per transition as evidence.
 std::atomic_bool       gRestartWindows{false};
 ll::event::ListenerPtr gJoinLevelListener;
 ll::event::ListenerPtr gExitLevelListener;
@@ -430,10 +435,14 @@ ll::event::ListenerPtr gExitLevelListener;
 void registerLevelListeners() {
     auto& bus          = ll::event::EventBus::getInstance();
     gJoinLevelListener = bus.emplaceListener<ll::event::client::ClientJoinLevelEvent>([](auto&) {
+        gInWorld.store(true, std::memory_order_relaxed);
+        utils::logger().info("[world] level: joined; NR/FG world gate open");
         nr::nrNotifyLevelLoaded();
         gRestartWindows.store(true, std::memory_order_relaxed);
     });
     gExitLevelListener = bus.emplaceListener<ll::event::client::ClientExitLevelEvent>([](auto&) {
+        gInWorld.store(false, std::memory_order_relaxed);
+        utils::logger().info("[world] level: exited; NR/FG world gate closed");
         gRestartWindows.store(true, std::memory_order_relaxed);
     });
     ND_DEBUG("[nr] level 监听 join={} exit={}", gJoinLevelListener != nullptr, gExitLevelListener != nullptr);
@@ -857,7 +866,7 @@ int         ngxEvaluateDetour(void* cmdList, void* handle, void const* params, v
     // NR itself and the diagnostic window schedule, so read it per frame. A model
     // that load() could not materialise also keeps NR off: only NR is unavailable
     // then, and creating a feature the NGX core has no model for would only fail.
-    gNrEnabled      = config::get().nr.enabled && nr::modelAvailable();
+    gNrEnabled      = config::nrActive(gInWorld.load(std::memory_order_relaxed)) && nr::modelAvailable();
     // Turning NR off (panel Apply or the in-game hotkey) has to give the engine its own
     // Color back: the parameter object may still be handing out our composited
     // texture. One call on the falling edge, using the resource remembered at the first
@@ -1710,7 +1719,7 @@ bool install() {
         }
     }
     gActive.store(true, std::memory_order_relaxed);
-    gNrEnabled = config::get().nr.enabled && nr::modelAvailable();
+    gNrEnabled = config::nrActive(levelInWorld()) && nr::modelAvailable();
 #ifdef TEST
     // Only the dump writer needs the mod directory; the NR model itself is
     // materialised next to the executable by utils::ensureApplicationModel.
@@ -1764,6 +1773,8 @@ void uninstall() {
 bool isInstalled() { return gNgxHooked.load(std::memory_order_relaxed); }
 
 std::uint64_t nrEvaluateSerial() { return gFrame.load(std::memory_order_relaxed); }
+
+bool levelInWorld() { return gInWorld.load(std::memory_order_relaxed); }
 
 #ifdef TEST
 void requestNrToneDump() { gNrToneDumpRequested.store(true, std::memory_order_release); }

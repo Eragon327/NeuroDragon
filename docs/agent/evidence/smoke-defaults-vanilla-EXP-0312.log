@@ -1,0 +1,45 @@
+# agentflow smoke defaults-vanilla on EXP-0312
+# started 2026-12-11T07:56:53.748+08:00  verdict=FAIL elapsed=181s
+# tree 7cf50f1e4010a44c  head 71f72f91
+# dll 7b9b8cdc434df70b
+# profile D:\Documents\NeuroDragon\agent2\scripts\agentflow\smoke\defaults-vanilla.json
+# requires=['安装游戏内面板：完成', 'nr\\.enabled = false', '\\[fg\\] inputs: ready=1', '\\[fg\\] state: frame=\\d+ state=off reason=off requested=0\\b']
+# missing=['安装游戏内面板：完成']  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01-agent2\logs\latest.log offset 27191376 -> 27195351
+[2026-12-11 07:57:08.957 IFO][LeviLamina]                                                                       
+[2026-12-11 07:57:08.957 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-11 07:57:08.957 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-11 07:57:08.957 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-11 07:57:08.957 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-11 07:57:08.957 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-11 07:57:08.957 IFO][LeviLamina]                                                                       
+[2026-12-11 07:57:08.957 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-11 07:57:08.957 IFO][LeviLamina]                                                                       
+[2026-12-11 07:57:08.957 IFO][LeviLamina]                                                                       
+[2026-12-11 07:57:08.957 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-11 07:57:08.957 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-11 07:57:09.003 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-11 07:57:09.004 IFO][LeviLamina] 正在加载模组……
+[2026-12-11 07:57:09.005 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-11 07:57:09.381 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-11 07:57:09.391 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-11 07:57:09.395 IFO][NeuroDragon] [nr] model: archived "nvngx_dlssnr.dll" -> nr-runtime\nvngx_dlssnr.dll kind=mainline
+[2026-12-11 07:57:09.410 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=1 target="E:\LeviLauncher\Instances\1.26.51.01-agent2\nvngx_dlssnr.dll"
+[2026-12-11 07:57:09.410 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-11 07:57:09.410 IFO][LeviLamina] 已加载 1 个模组
+[2026-12-11 07:57:11.398 WRN][Server] <LVL|1169948672> Migration started
+[2026-12-11 07:57:11.400 WRN][Server] <LVL|1169948672> Migration completed in 0.001000 seconds
+[2026-12-11 07:57:14.137 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01-agent2\mods\NeuroDragon\fg-runtime
+[2026-12-11 07:57:14.696 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x19f664540e0
+[2026-12-11 07:57:17.840 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-11 07:57:17.840 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-11 07:57:17.840 IFO][NeuroDragon] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=0
+[2026-12-11 07:57:18.358 IFO][NeuroDragon] [fg] streamline: SL proxy chain hooked
+[2026-12-11 07:57:20.507 WRN][Server] <LVL|1169948672> Time played notifier not required for 'zh_CN'
+[2026-12-11 07:57:20.525 IFO][LeviLamina] 正在启用模组……
+[2026-12-11 07:57:20.525 IFO][LeviLamina] 正在启用 NeuroDragon v0.2.0
+[2026-12-11 07:57:20.525 IFO][NeuroDragon] NR 未启用：config/config.json 里 nr.enabled = false
+[2026-12-11 07:57:20.526 IFO][NeuroDragon] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-12-11 07:57:20.526 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=1
+[2026-12-11 07:57:20.526 WRN][NeuroDragon] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-11 07:57:20.526 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=2 max=2 active=0 presented=1 reflex=0 code=0

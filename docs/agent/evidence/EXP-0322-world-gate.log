@@ -1,0 +1,174 @@
+[2026-12-11 08:43:56.207 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-11 08:43:56.210 WRN][NeuroDragon] config.json is incomplete, saving defaults
+[2026-12-11 08:43:56.214 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-11 08:43:56.216 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01-agent2\nvngx_dlssnr.dll"
+[2026-12-11 08:43:58.288 WRN][NeuroDragon] [fg] streamline: runtime not found at E:\LeviLauncher\Instances\1.26.51.01-agent2\mods\NeuroDragon\fg-runtime
+[2026-12-11 08:43:58.834 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x1a20fd2ec70
+[2026-12-11 08:43:59.103 WRN][NeuroDragon] [fg] streamline: native swapchain 0x1a2cdcadd60; FG stays on the native present
+[2026-12-11 08:44:00.807 IFO][NeuroDragon] NR 已启用（config/config.json：nr.enabled = true）
+[2026-12-11 08:44:00.808 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1 reason=exports-missing
+[2026-12-11 08:44:00.808 IFO][NeuroDragon] [fg] state: frame=1 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:44:01.468 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-11 08:44:01.530 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-11 08:44:02.284 IFO][NeuroDragon] 安装游戏内面板：完成，用时 754 ms
+[2026-12-11 08:44:02.344 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:02.346 IFO][NeuroDragon] [fg] inputs: ready=0 frame=2 reason=exports-missing
+[2026-12-11 08:44:02.346 IFO][NeuroDragon] [vvsr] sr enabled (armed; TAAU runs until the first arg10 frame)
+[2026-12-11 08:44:02.420 IFO][NeuroDragon] [sr] ctx call #1 engine=000001A20B6F1040 ctx=000001A200E94780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:02.955 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-11 08:44:02.956 WRN][NeuroDragon] [vv] inject: arg10 writer not found yet (split=0/47); TAAU runs this frame
+[2026-12-11 08:44:02.956 WRN][NeuroDragon] [vv] inject skipped (1): no arg10 writer in this submission; TAAU restored
+[2026-12-11 08:44:02.961 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3 reason=exports-missing
+[2026-12-11 08:44:03.050 IFO][NeuroDragon] [sr] ctx call #2 engine=000001A20B6F1040 ctx=000001A200013DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.154 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-11 08:44:03.154 WRN][NeuroDragon] [vv] inject skipped (2): recording the injected work failed
+[2026-12-11 08:44:03.162 IFO][NeuroDragon] [sr] ctx call #3 engine=000001A20B6F1040 ctx=000001A200E94780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.167 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-11 08:44:03.167 WRN][NeuroDragon] [vv] inject skipped (3): recording the injected work failed
+[2026-12-11 08:44:03.174 IFO][NeuroDragon] [sr] ctx call #4 engine=000001A20B6F1040 ctx=000001A200013DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.176 WRN][NeuroDragon] [vvsr] sr: no render-resolution colour/depth in the inventory yet - press F11 once (fullscreen toggle) so the engine rebuilds its render graph
+[2026-12-11 08:44:03.193 IFO][NeuroDragon] [sr] ctx call #5 engine=000001A20B6F1040 ctx=000001A200E94780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.197 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x1a2d7dc3ce0 target=handle
+[2026-12-11 08:44:03.214 IFO][NeuroDragon] [sr] ctx call #6 engine=000001A20B6F1040 ctx=000001A200013DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.222 IFO][NeuroDragon] [sr] ctx call #7 engine=000001A20B6F1040 ctx=000001A200E94780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.233 IFO][NeuroDragon] [sr] ctx call #8 engine=000001A20B6F1040 ctx=000001A200013DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.244 IFO][NeuroDragon] [sr] ctx call #9 engine=000001A20B6F1040 ctx=000001A200E94780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:03.398 IFO][NeuroDragon] [sr] ctx call #10 engine=000001A20B6F1040 ctx=000001A200013DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:44:08.910 IFO][NeuroDragon] [fg] inputs: ready=0 frame=600 reason=exports-missing
+[2026-12-11 08:44:08.921 IFO][NeuroDragon] [vv] heartbeat: 600 presents, injected +0 skipped +599 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=598 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:08.921 IFO][NeuroDragon] [vv] frame time: avg=10.98 ms min=4.28 max=614.32 long=3 over 599 presents
+[2026-12-11 08:44:10.152 IFO][NeuroDragon] [ui] fg panel: node=unavailable row=off max=0 enabled=0 state=unavailable reason=runtime-missing
+[2026-12-11 08:44:12.117 IFO][NeuroDragon] [fg] clock: rendered=99.8 ms=10.02 output=99.8 generating=0
+[2026-12-11 08:44:12.334 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:14.997 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1200 reason=exports-missing
+[2026-12-11 08:44:15.007 IFO][NeuroDragon] [vv] heartbeat: 1200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1198 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:15.008 IFO][NeuroDragon] [vv] frame time: avg=10.14 ms min=7.27 max=85.24 long=1 over 600 presents
+[2026-12-11 08:44:20.996 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1800 reason=exports-missing
+[2026-12-11 08:44:20.996 IFO][NeuroDragon] [fg] state: frame=1800 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:44:21.007 IFO][NeuroDragon] [vv] heartbeat: 1800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=1798 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:21.007 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.71 max=12.20 long=0 over 600 presents
+[2026-12-11 08:44:22.227 IFO][NeuroDragon] [fg] clock: rendered=99.9 ms=10.01 output=99.9 generating=0
+[2026-12-11 08:44:22.335 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:26.997 IFO][NeuroDragon] [fg] inputs: ready=0 frame=2400 reason=exports-missing
+[2026-12-11 08:44:27.008 IFO][NeuroDragon] [vv] heartbeat: 2400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=2398 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:27.008 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.58 max=12.59 long=0 over 600 presents
+[2026-12-11 08:44:32.329 IFO][NeuroDragon] [fg] clock: rendered=100.1 ms=9.99 output=100.1 generating=0
+[2026-12-11 08:44:32.335 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:32.997 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3000 reason=exports-missing
+[2026-12-11 08:44:33.007 IFO][NeuroDragon] [vv] heartbeat: 3000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=2998 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:33.007 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.77 max=12.02 long=0 over 600 presents
+[2026-12-11 08:44:38.998 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3600 reason=exports-missing
+[2026-12-11 08:44:38.998 IFO][NeuroDragon] [fg] state: frame=3600 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:44:39.007 IFO][NeuroDragon] [vv] heartbeat: 3600 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=3598 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:39.007 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.76 max=11.89 long=0 over 600 presents
+[2026-12-11 08:44:42.341 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:42.423 IFO][NeuroDragon] [fg] clock: rendered=100.0 ms=10.00 output=100.0 generating=0
+[2026-12-11 08:44:44.943 IFO][NeuroDragon] [fg] inputs: ready=0 frame=4200 reason=exports-missing
+[2026-12-11 08:44:44.952 IFO][NeuroDragon] [vv] heartbeat: 4200 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4198 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:44.952 IFO][NeuroDragon] [vv] frame time: avg=9.91 ms min=4.58 max=13.12 long=0 over 600 presents
+[2026-12-11 08:44:50.943 IFO][NeuroDragon] [fg] inputs: ready=0 frame=4800 reason=exports-missing
+[2026-12-11 08:44:50.955 IFO][NeuroDragon] [vv] heartbeat: 4800 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=4798 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:50.955 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.69 max=12.31 long=0 over 600 presents
+[2026-12-11 08:44:52.342 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:44:52.524 IFO][NeuroDragon] [fg] clock: rendered=99.9 ms=10.01 output=99.9 generating=0
+[2026-12-11 08:44:56.944 IFO][NeuroDragon] [fg] inputs: ready=0 frame=5400 reason=exports-missing
+[2026-12-11 08:44:56.944 IFO][NeuroDragon] [fg] state: frame=5400 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:44:56.954 IFO][NeuroDragon] [vv] heartbeat: 5400 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=5398 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:44:56.954 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=7.61 max=12.37 long=0 over 600 presents
+[2026-12-11 08:45:02.338 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:02.764 IFO][NeuroDragon] [fg] clock: rendered=91.4 ms=10.95 output=91.4 generating=0
+[2026-12-11 08:45:04.416 IFO][NeuroDragon] [fg] inputs: ready=0 frame=6000 reason=exports-missing
+[2026-12-11 08:45:04.422 IFO][NeuroDragon] [vv] heartbeat: 6000 presents, injected +0 skipped +600 | reason=record-failed split=0/48 render=1689x950 display=2560x1440 | sr colours=0 depths=0 mv=0x0 fmt=0 fail=1 sinceOk=5998 ready=false create=0x00000000 eval=0x00000000 | ngx=0 nrOn=true evalNr=false gate=0x00 params=false tried=false attempted=false created=false nrEval=0 err=0x00000000 | fence=0/0 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:04.422 IFO][NeuroDragon] [vv] frame time: avg=12.45 ms min=3.79 max=245.62 long=15 over 600 presents
+[2026-12-11 08:45:04.468 IFO][NeuroDragon] [world] level: joined; NR/FG world gate open
+[2026-12-11 08:45:09.509 IFO][NeuroDragon] [vvsr] sr CreateFeature(1) ret=0x00000001 1689x950 -> 2560x1440
+[2026-12-11 08:45:09.509 IFO][NeuroDragon] [sr] fb factor table_rva=0xe9776e0 index=1 current=0.580
+[2026-12-11 08:45:09.509 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：开始…
+[2026-12-11 08:45:09.509 IFO][NeuroDragon] [nr] render adapter: desc="NVIDIA GeForce RTX 5070 Laptop GPU" vendor=0x10DE device=0x2D58 series=50 chosenSeries=50 matches=1
+[2026-12-11 08:45:09.679 IFO][NeuroDragon] [nr] model: core gate 1: file="nvngx_dlssnr.dll" signature=valid
+[2026-12-11 08:45:09.946 IFO][NeuroDragon] [nr] encode shader compile diagnostics: E:\LeviLauncher\Instances\1.26.51.01-agent2\nr_encode(176,16-32): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+[2026-12-11 08:45:10.386 IFO][NeuroDragon] NR 功能已创建（1689x950，经 core）
+[2026-12-11 08:45:10.386 IFO][NeuroDragon] 创建 NR 功能（纹理、着色器、模型）：完成，用时 877 ms
+[2026-12-11 08:45:11.928 IFO][NeuroDragon] [vv] inject: arg10 captured (split=81/102); the TAAU draw is skipped from here
+[2026-12-11 08:45:12.351 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:19.628 IFO][NeuroDragon] [fg] clock: rendered=39.5 ms=25.32 output=39.5 generating=0
+[2026-12-11 08:45:22.362 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=1 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:24.657 IFO][NeuroDragon] [fg] inputs: ready=0 frame=6600 reason=exports-missing
+[2026-12-11 08:45:24.671 IFO][NeuroDragon] [vv] heartbeat: 6600 presents, injected +562 skipped +38 | reason=none split=43/64 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=562 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=562 err=0x00000000 | fence=187/188 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-12-11 08:45:24.671 IFO][NeuroDragon] [vv] frame time: avg=23.00 ms min=4.93 max=159.83 long=173 over 599 presents
+[2026-12-11 08:45:25.244 IFO][NeuroDragon] [vv] inject: 600 injected, 6037 skipped since arm
+[2026-12-11 08:45:29.835 IFO][NeuroDragon] [fg] clock: rendered=61.3 ms=16.32 output=61.3 generating=0
+[2026-12-11 08:45:32.264 IFO][NeuroDragon] [world] level: exited; NR/FG world gate closed
+[2026-12-11 08:45:32.517 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:33.875 IFO][NeuroDragon] [fg] inputs: ready=0 frame=7200 reason=exports-missing
+[2026-12-11 08:45:33.875 IFO][NeuroDragon] [fg] state: frame=7200 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:45:33.886 IFO][NeuroDragon] [vv] heartbeat: 7200 presents, injected +597 skipped +0 | reason=none split=30/51 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=1159 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=387/387 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:33.886 IFO][NeuroDragon] [vv] frame time: avg=15.36 ms min=5.17 max=199.16 long=12 over 600 presents
+[2026-12-11 08:45:34.291 IFO][NeuroDragon] [vv] inject: 1200 injected, 6037 skipped since arm
+[2026-12-11 08:45:39.898 IFO][NeuroDragon] [fg] inputs: ready=0 frame=7800 reason=exports-missing
+[2026-12-11 08:45:39.907 IFO][NeuroDragon] [vv] heartbeat: 7800 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=1759 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=587/587 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:39.907 IFO][NeuroDragon] [vv] frame time: avg=10.03 ms min=7.54 max=15.89 long=0 over 600 presents
+[2026-12-11 08:45:40.078 IFO][NeuroDragon] [fg] clock: rendered=99.9 ms=10.01 output=99.9 generating=0
+[2026-12-11 08:45:40.313 IFO][NeuroDragon] [vv] inject: 1800 injected, 6037 skipped since arm
+[2026-12-11 08:45:42.507 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:45.922 IFO][NeuroDragon] [fg] inputs: ready=0 frame=8400 reason=exports-missing
+[2026-12-11 08:45:45.933 IFO][NeuroDragon] [vv] heartbeat: 8400 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=2359 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=787/787 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:45.933 IFO][NeuroDragon] [vv] frame time: avg=10.04 ms min=7.28 max=15.46 long=0 over 600 presents
+[2026-12-11 08:45:46.338 IFO][NeuroDragon] [vv] inject: 2400 injected, 6037 skipped since arm
+[2026-12-11 08:45:50.188 IFO][NeuroDragon] [fg] clock: rendered=99.1 ms=10.09 output=99.1 generating=0
+[2026-12-11 08:45:51.927 IFO][NeuroDragon] [fg] inputs: ready=0 frame=9000 reason=exports-missing
+[2026-12-11 08:45:51.927 IFO][NeuroDragon] [fg] state: frame=9000 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:45:51.938 IFO][NeuroDragon] [vv] heartbeat: 9000 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=2959 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=987/987 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:51.938 IFO][NeuroDragon] [vv] frame time: avg=10.01 ms min=7.27 max=13.67 long=0 over 600 presents
+[2026-12-11 08:45:52.343 IFO][NeuroDragon] [vv] inject: 3000 injected, 6037 skipped since arm
+[2026-12-11 08:45:52.506 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:45:57.949 IFO][NeuroDragon] [fg] inputs: ready=0 frame=9600 reason=exports-missing
+[2026-12-11 08:45:57.957 IFO][NeuroDragon] [vv] heartbeat: 9600 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=3559 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=1187/1187 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:45:57.957 IFO][NeuroDragon] [vv] frame time: avg=10.03 ms min=7.69 max=14.10 long=0 over 600 presents
+[2026-12-11 08:45:58.364 IFO][NeuroDragon] [vv] inject: 3600 injected, 6037 skipped since arm
+[2026-12-11 08:46:00.268 IFO][NeuroDragon] [fg] clock: rendered=100.0 ms=10.00 output=100.0 generating=0
+[2026-12-11 08:46:02.510 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:03.958 IFO][NeuroDragon] [fg] inputs: ready=0 frame=10200 reason=exports-missing
+[2026-12-11 08:46:03.970 IFO][NeuroDragon] [vv] heartbeat: 10200 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=4159 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=1387/1387 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:46:03.970 IFO][NeuroDragon] [vv] frame time: avg=10.02 ms min=7.56 max=14.15 long=0 over 600 presents
+[2026-12-11 08:46:04.373 IFO][NeuroDragon] [vv] inject: 4200 injected, 6037 skipped since arm
+[2026-12-11 08:46:09.968 IFO][NeuroDragon] [fg] inputs: ready=0 frame=10800 reason=exports-missing
+[2026-12-11 08:46:09.968 IFO][NeuroDragon] [fg] state: frame=10800 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:46:09.980 IFO][NeuroDragon] [vv] heartbeat: 10800 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=4759 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=1587/1587 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:46:09.980 IFO][NeuroDragon] [vv] frame time: avg=10.02 ms min=7.88 max=13.72 long=0 over 600 presents
+[2026-12-11 08:46:10.369 IFO][NeuroDragon] [fg] clock: rendered=100.1 ms=9.99 output=100.1 generating=0
+[2026-12-11 08:46:10.383 IFO][NeuroDragon] [vv] inject: 4800 injected, 6037 skipped since arm
+[2026-12-11 08:46:12.503 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:15.974 IFO][NeuroDragon] [fg] inputs: ready=0 frame=11400 reason=exports-missing
+[2026-12-11 08:46:15.984 IFO][NeuroDragon] [vv] heartbeat: 11400 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=5359 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=1787/1787 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:46:15.984 IFO][NeuroDragon] [vv] frame time: avg=10.01 ms min=6.80 max=12.87 long=0 over 600 presents
+[2026-12-11 08:46:16.389 IFO][NeuroDragon] [vv] inject: 5400 injected, 6037 skipped since arm
+[2026-12-11 08:46:20.474 IFO][NeuroDragon] [fg] clock: rendered=100.0 ms=10.00 output=100.0 generating=0
+[2026-12-11 08:46:21.974 IFO][NeuroDragon] [fg] inputs: ready=0 frame=12000 reason=exports-missing
+[2026-12-11 08:46:21.984 IFO][NeuroDragon] [vv] heartbeat: 12000 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=5959 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1057 err=0x00000000 | fence=1987/1987 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:46:21.984 IFO][NeuroDragon] [vv] frame time: avg=10.00 ms min=6.68 max=12.29 long=0 over 600 presents
+[2026-12-11 08:46:22.390 IFO][NeuroDragon] [vv] inject: 6000 injected, 6037 skipped since arm
+[2026-12-11 08:46:22.502 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:29.283 IFO][NeuroDragon] [fg] inputs: ready=0 frame=12600 reason=exports-missing
+[2026-12-11 08:46:29.283 IFO][NeuroDragon] [fg] state: frame=12600 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:46:29.296 IFO][NeuroDragon] [vv] heartbeat: 12600 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=6559 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=1329 err=0x00000000 | fence=2186/2187 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-12-11 08:46:29.296 IFO][NeuroDragon] [vv] frame time: avg=12.19 ms min=8.01 max=17.77 long=0 over 600 presents
+[2026-12-11 08:46:29.907 IFO][NeuroDragon] [vv] inject: 6600 injected, 6037 skipped since arm
+[2026-12-11 08:46:30.647 IFO][NeuroDragon] [fg] clock: rendered=66.7 ms=15.00 output=66.7 generating=0
+[2026-12-11 08:46:32.505 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=2 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:36.689 IFO][NeuroDragon] [fg] inputs: ready=0 frame=13200 reason=exports-missing
+[2026-12-11 08:46:36.699 IFO][NeuroDragon] [vv] heartbeat: 13200 presents, injected +600 skipped +0 | reason=none split=27/48 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=7159 nrOn=true evalNr=false gate=0x1F params=true tried=true attempted=true created=true nrEval=1605 err=0x00000000 | fence=2387/2387 rebuilds=0 queues=0 slots=3 inFlight=0
+[2026-12-11 08:46:36.699 IFO][NeuroDragon] [vv] frame time: avg=12.34 ms min=7.51 max=29.31 long=1 over 600 presents
+[2026-12-11 08:46:37.105 IFO][NeuroDragon] [vv] inject: 7200 injected, 6037 skipped since arm
+[2026-12-11 08:46:39.023 IFO][NeuroDragon] [world] level: joined; NR/FG world gate open
+[2026-12-11 08:46:40.889 IFO][NeuroDragon] [fg] clock: rendered=65.9 ms=15.18 output=65.9 generating=0
+[2026-12-11 08:46:42.506 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=3 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:45.603 IFO][NeuroDragon] [fg] inputs: ready=0 frame=13800 reason=exports-missing
+[2026-12-11 08:46:45.619 IFO][NeuroDragon] [vv] heartbeat: 13800 presents, injected +600 skipped +0 | reason=none split=43/64 render=1689x950 display=2560x1440 | sr colours=0 depths=1 mv=1689x950 fmt=10 fail=0 sinceOk=0 ready=true create=0x00000001 eval=0x00000001 | ngx=7759 nrOn=true evalNr=true gate=0x1F params=true tried=true attempted=true created=true nrEval=2026 err=0x00000000 | fence=2586/2587 rebuilds=0 queues=0 slots=3 inFlight=1
+[2026-12-11 08:46:45.619 IFO][NeuroDragon] [vv] frame time: avg=14.87 ms min=6.73 max=243.26 long=8 over 600 presents
+[2026-12-11 08:46:46.230 IFO][NeuroDragon] [vv] inject: 7800 injected, 6037 skipped since arm
+[2026-12-11 08:46:49.670 IFO][NeuroDragon] [world] level: exited; NR/FG world gate closed
+[2026-12-11 08:46:51.526 IFO][NeuroDragon] [fg] clock: rendered=93.0 ms=10.75 output=93.0 generating=0
+[2026-12-11 08:46:52.506 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=4 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:46:54.560 IFO][NeuroDragon] [vvsr] sr disabled (TAAU draw restored)
+[2026-12-11 08:46:54.982 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）

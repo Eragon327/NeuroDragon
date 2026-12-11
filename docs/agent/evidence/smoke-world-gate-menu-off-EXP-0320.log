@@ -1,0 +1,58 @@
+# agentflow smoke world-gate-menu-off on EXP-0320
+# started 2026-12-11T08:41:01.656+08:00  verdict=PASS elapsed=21s
+# tree 79168fcd1e759721  head 184a19f9
+# dll cda64bb314a5511f
+# profile D:\Documents\NeuroDragon\agent2\scripts\agentflow\smoke\world-gate-menu-off.json
+# requires=['安装游戏内面板：完成', '\\[fg\\] state: frame=\\d+ .*requested=0\\b']
+# missing=[]  forbidden=[]
+# log E:\LeviLauncher\Instances\1.26.51.01-agent2\logs\latest.log offset 27253639 -> 27260058
+[2026-12-11 08:41:15.574 IFO][LeviLamina]                                                                       
+[2026-12-11 08:41:15.574 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-11 08:41:15.574 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-11 08:41:15.574 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-11 08:41:15.574 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-11 08:41:15.574 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-11 08:41:15.574 IFO][LeviLamina]                                                                       
+[2026-12-11 08:41:15.574 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-11 08:41:15.574 IFO][LeviLamina]                                                                       
+[2026-12-11 08:41:15.574 IFO][LeviLamina]                                                                       
+[2026-12-11 08:41:15.574 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-11 08:41:15.574 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-11 08:41:15.588 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-11 08:41:15.588 IFO][LeviLamina] 正在加载模组……
+[2026-12-11 08:41:15.589 IFO][LeviLamina] 正在加载 NeuroDragon v0.2.0
+[2026-12-11 08:41:15.998 IFO][NeuroDragon] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-11 08:41:16.004 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-11 08:41:16.008 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01-agent2\nvngx_dlssnr.dll"
+[2026-12-11 08:41:16.008 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-11 08:41:16.008 IFO][LeviLamina] 已加载 1 个模组
+[2026-12-11 08:41:16.829 WRN][Server] <LVL|2804088832> Migration started
+[2026-12-11 08:41:16.832 WRN][Server] <LVL|2804088832> Migration completed in 0.002000 seconds
+[2026-12-11 08:41:17.413 WRN][NeuroDragon] [fg] streamline: runtime not found at E:\LeviLauncher\Instances\1.26.51.01-agent2\mods\NeuroDragon\fg-runtime
+[2026-12-11 08:41:18.045 IFO][NeuroDragon] [fg] device: removed-reason watch armed 0x210c39b55e0
+[2026-12-11 08:41:18.372 WRN][NeuroDragon] [fg] streamline: native swapchain 0x2117caedc60; FG stays on the native present
+[2026-12-11 08:41:20.083 WRN][Server] <LVL|2804088832> Time played notifier not required for 'zh_CN'
+[2026-12-11 08:41:20.102 IFO][LeviLamina] 正在启用模组……
+[2026-12-11 08:41:20.102 IFO][LeviLamina] 正在启用 NeuroDragon v0.2.0
+[2026-12-11 08:41:20.102 IFO][NeuroDragon] NR 未启用：config/config.json 里 nr.enabled = false
+[2026-12-11 08:41:20.102 IFO][NeuroDragon] [fg] inputs: ready=0 frame=1 reason=exports-missing
+[2026-12-11 08:41:20.102 IFO][NeuroDragon] [fg] state: frame=1 state=unavailable reason=runtime-missing requested=0 req=2 max=0 active=0 presented=0 reflex=0 code=0
+[2026-12-11 08:41:20.695 IFO][NeuroDragon] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-11 08:41:20.742 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-11 08:41:21.294 IFO][NeuroDragon] 安装游戏内面板：完成，用时 552 ms
+[2026-12-11 08:41:21.294 IFO][LeviLamina] 已在 1.2 秒内启用 1 个模组
+[2026-12-11 08:41:21.348 IFO][NeuroDragon] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-11 08:41:21.350 IFO][NeuroDragon] [fg] inputs: ready=0 frame=2 reason=exports-missing
+[2026-12-11 08:41:21.403 IFO][NeuroDragon] [sr] ctx call #1 engine=00000210BF393040 ctx=00000210B2647DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:21.902 IFO][NeuroDragon] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-11 08:41:21.906 IFO][NeuroDragon] [fg] inputs: ready=0 frame=3 reason=exports-missing
+[2026-12-11 08:41:21.978 IFO][NeuroDragon] [sr] ctx call #2 engine=00000210BF393040 ctx=00000210B34C8780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.089 IFO][NeuroDragon] [sr] ctx call #3 engine=00000210BF393040 ctx=00000210B2647DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.103 IFO][NeuroDragon] [sr] ctx call #4 engine=00000210BF393040 ctx=00000210B34C8780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.108 IFO][NeuroDragon] [fg] hudless cut: split=45/48 world=45 handle=0x2117ed653f0 target=handle
+[2026-12-11 08:41:22.115 IFO][NeuroDragon] [sr] ctx call #5 engine=00000210BF393040 ctx=00000210B2647DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.122 IFO][NeuroDragon] [sr] ctx call #6 engine=00000210BF393040 ctx=00000210B34C8780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.135 IFO][NeuroDragon] [sr] ctx call #7 engine=00000210BF393040 ctx=00000210B2647DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.142 IFO][NeuroDragon] [sr] ctx call #8 engine=00000210BF393040 ctx=00000210B34C8780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.153 IFO][NeuroDragon] [sr] ctx call #9 engine=00000210BF393040 ctx=00000210B2647DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-11 08:41:22.161 IFO][NeuroDragon] [sr] ctx call #10 engine=00000210BF393040 ctx=00000210B34C8780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1

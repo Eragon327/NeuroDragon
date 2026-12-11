@@ -13,6 +13,7 @@
 #include "neurodragon/nr/D3D12Bridge.h"
 #include "neurodragon/nr/NrLog.h"
 #include "neurodragon/probe/PrevWorldProbe.h"
+#include "neurodragon/probe/RenderProbe.h"
 #include "neurodragon/probe/VvProbe.h"
 #include "neurodragon/sr/SrSharpening.h"
 #include "neurodragon/sr/SrStatus.h"
@@ -266,7 +267,7 @@ Live sampleLive() {
     gNrFailures.observe(live.stats.evalFailures, now);
     gSrFailures.observe(live.srStats.evalFailures, now);
 
-    if (!config::get().nr.enabled) {
+    if (!config::nrActive(probe::levelInWorld())) {
         live.nr = Stage::Off;
     } else if (!live.stats.modelAvailable) {
         // load() could not materialise the model: NR cannot start this run. SR and FG
@@ -398,7 +399,8 @@ void reloadKeyDrafts() {
 }
 
 bool same(config::Nr const& a, config::Nr const& b) {
-    return a.enabled == b.enabled && a.placement == b.placement && a.replace == b.replace && a.style == b.style
+    return a.enabled == b.enabled && a.runInMenu == b.runInMenu
+        && a.placement == b.placement && a.replace == b.replace && a.style == b.style
         && a.intensity == b.intensity && a.localToneStrength == b.localToneStrength
         && a.localStructureStrength == b.localStructureStrength && a.modelFile == b.modelFile
         && a.skinStructure == b.skinStructure && a.depthInverted == b.depthInverted && a.inputPercent == b.inputPercent
@@ -422,8 +424,9 @@ bool same(config::Ui const& a, config::Ui const& b) {
 }
 
 bool same(config::Fg const& a, config::Fg const& b) {
-    return a.enabled == b.enabled && a.multiplier == b.multiplier
-        && a.followGameVsync == b.followGameVsync && a.reflex == b.reflex;
+    return a.enabled == b.enabled && a.runInMenu == b.runInMenu
+        && a.multiplier == b.multiplier && a.followGameVsync == b.followGameVsync
+        && a.reflex == b.reflex;
 }
 
 bool same(config::Config const& a, config::Config const& b) {
@@ -1003,6 +1006,13 @@ void drawTabNeural() {
     // however the toggles below are set. Say that here instead of letting the section
     // look functional until it silently stays "configured, never created".
     if (gDraft.enabled && !nr::modelAvailable()) widgets::hint("ui.neural.modelUnavailableHint"_tr().c_str());
+    // World gate (Config.h nrActive): off outside a world unless this switch says the
+    // menu should keep paying for NR. The switch is the player's override, never the
+    // in-world behaviour.
+    if (widgets::toggle("ui.neural.runInMenu"_tr().c_str(), &gDraft.runInMenu)) {
+        onDraftEdited();
+    }
+    widgets::hint("ui.neural.runInMenuHint"_tr().c_str());
 
     // Which card renders and which model build NGX will load. Read-only: the choice
     // is made from the adapter (docs/specs/nr.md "RTX 模型选择"), the dropdown below
@@ -1456,6 +1466,12 @@ void drawFgSettingsColumn(Live const& live) {
         gDraftFg = config::normalised(gDraftFg);
         onDraftEdited();
     }
+    // World gate (Config.h fgActive): with this off, leaving the level turns DLSS-G off
+    // instead of leaving it requested-but-idle; joining turns it back on.
+    if (widgets::toggle("ui.fg.runInMenu"_tr().c_str(), &gDraftFg.runInMenu, nullptr, !unavailable)) {
+        onDraftEdited();
+    }
+    widgets::hint("ui.fg.runInMenuHint"_tr().c_str());
     ImGui::Spacing();
 
     static char const* const kItems[] = {"2x", "3x", "4x", "5x", "6x"};
