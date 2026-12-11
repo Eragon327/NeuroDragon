@@ -67,7 +67,8 @@ python scripts/release.py
    之后 `[fg] streamline: DLSS_G state … presented=4` 至少两次。
 3. **4x 骑乘矿车直行 + 拐弯**：车厢近景无上一帧残影（感知项，用户结论词即判据，
    要写清倍率与动作）。
-4. 退出游戏：日志 `shutdown result=0`，无 crash 文件。
+4. 退出游戏：日志有 `正在禁用 NeuroDragon` 且 `logs/crash/` 无新 dump。
+   （release 构建没有 TEST 的 `shutdown result=0` 行——那是 `ND_DEBUG`，release 编译掉。）
 
 判据：1–4 全成立才算这一版可发。缺 `fg-runtime/` 时另跑一次，应显示「未接入」且游戏正常。
 

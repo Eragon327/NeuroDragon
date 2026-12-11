@@ -1,0 +1,8 @@
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.8.log:150:[2026-12-11 09:59:33.842 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.8.log:163:[2026-12-11 09:59:37.636 IFO][NeuroDragon] [ui] fg panel: node=4x row=4x max=6 enabled=1 state=active reason=ok
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.8.log:170:[2026-12-11 09:59:46.337 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=7200 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.8.log:184:[2026-12-11 09:59:58.386 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=7800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.8.log:206:[2026-12-11 10:00:11.799 IFO][LeviLamina] 正在禁用 NeuroDragon v0.3.0
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.9.log:106:[2026-12-11 10:02:13.216 IFO][NeuroDragon] [fg] streamline: DLSS_G transition mode=1 options=0 reflex=0 frames=3 requested=4 max=6 accepted=1 rollback=0 restored=1
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.9.log:125:[2026-12-11 10:02:25.412 IFO][NeuroDragon] [fg] streamline: DLSS_G state frame=1800 result=0 mode=0 frames=1 status=0x0 maxFrames=5 presented=4
+E:/LeviLauncher/Instances/1.26.51.01/logs/2026-12-11.9.log:139:[2026-12-11 10:02:31.475 IFO][LeviLamina] 正在禁用 NeuroDragon v0.3.0
