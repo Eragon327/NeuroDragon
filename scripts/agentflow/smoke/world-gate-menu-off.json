@@ -1,0 +1,16 @@
+{
+  "name": "world-gate-menu-off",
+  "tier": "L1",
+  "timeout_s": 180,
+  "why": "World gate on the main menu (2026-12-11, user): the config has fg.enabled=true and fg.runInMenu=false, and no level is loaded yet, so the FG path must report requested=0 (DLSS-G stays off) instead of the old requested=1. The instance has no fg-runtime, so the shown state is unavailable/runtime-missing; requested still comes from the gate. The config is written by hand before the launch.",
+  "requires": [
+    "安装游戏内面板：完成",
+    "\\[fg\\] state: frame=\\d+ .*requested=0\\b"
+  ],
+  "forbids": [
+    "\\[fg\\] state: .*requested=1",
+    "Unhandled exception",
+    "Panic:",
+    "Assertion failed"
+  ]
+}
