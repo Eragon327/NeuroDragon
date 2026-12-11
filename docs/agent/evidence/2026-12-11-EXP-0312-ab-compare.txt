@@ -1,0 +1,17 @@
+ab dir: E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab
+arm 1: frames {f1:1, f2:1, f3:1} (p<n> = present captures per frame)
+arm 2: frames {f1:1, f2:1, f3:3} (p<n> = present captures per frame)
+
+A a1_f1 == NONE (closest arm1_f1_p1 mean=14.32 over3=70.9%)
+A a1_f2 == NONE (closest arm1_f1_p1 mean=13.94 over3=69.2%)
+A a1_f3 == NONE (closest arm1_f2_p1 mean=13.81 over3=70.1%)
+A a2_f1 == NONE (closest arm2_f1_p1 mean=11.58 over3=64.8%)
+A a2_f2 == NONE (closest arm2_f2_p1 mean=2.99 over3=19.7%)
+A a2_f3 == p1 of same-frame (arm2_f3)
+
+arm 1: flip==same-frame [] | flip==previous-frame [] | no match [1, 2, 3]
+arm 2: flip==same-frame [3] | flip==previous-frame [] | no match [1, 2]
+
+arm2_f3 presents: p1 vs p2: mean=4.82 over3=42.1% | p1 vs p3: mean=7.30 over3=57.6%
+
+reading: A == p of the same frame -> $flip read is the real frame (capture point can move there). A == p of the previous frame -> the $flip copy is one frame late. NONE -> different resource/state (proxy fake buffer); use the engine-tracked display resource or inject the copy into the engine queue.

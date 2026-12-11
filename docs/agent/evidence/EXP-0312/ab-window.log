@@ -1,0 +1,56 @@
+[2026-12-11 08:58:41.183 DBG][NeuroDragon] [res] Output f=2813 -> null
+[2026-12-11 08:58:41.195 DBG][NeuroDragon] [res] Color f=2816 -> set
+[2026-12-11 08:58:41.195 DBG][NeuroDragon] [res] Depth f=2816 -> set
+[2026-12-11 08:58:41.195 DBG][NeuroDragon] [res] MotionVectors f=2816 -> set
+[2026-12-11 08:58:41.195 DBG][NeuroDragon] [res] Output f=2816 -> set
+[2026-12-11 08:58:41.197 DBG][NeuroDragon] [input] t=237899593 key msg=WM_KEYDOWN vk=0x76(118) name="F7" state=down repeat=0 held="-" panel=0 imgui=1 capture=0
+[2026-12-11 08:58:41.197 DBG][NeuroDragon] [ab] armed arm=2 frames=3 fg=1 presented=4
+[2026-12-11 08:58:41.218 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_flip.png（2560x1440，格式 28，读回+转换 14.1 ms，编码在后台）
+[2026-12-11 08:58:41.218 DBG][NeuroDragon] [ab] arm=2 f1 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.219 DBG][NeuroDragon] [res] Color f=2817 -> null
+[2026-12-11 08:58:41.219 DBG][NeuroDragon] [res] Depth f=2817 -> null
+[2026-12-11 08:58:41.219 DBG][NeuroDragon] [res] MotionVectors f=2817 -> null
+[2026-12-11 08:58:41.219 DBG][NeuroDragon] [res] Output f=2817 -> null
+[2026-12-11 08:58:41.220 DBG][NeuroDragon] [vv] long frame 32.3 ms at present #4184
+[2026-12-11 08:58:41.222 DBG][NeuroDragon] [res] Color f=2818 -> set
+[2026-12-11 08:58:41.222 DBG][NeuroDragon] [res] Depth f=2818 -> set
+[2026-12-11 08:58:41.222 DBG][NeuroDragon] [res] MotionVectors f=2818 -> set
+[2026-12-11 08:58:41.222 DBG][NeuroDragon] [res] Output f=2818 -> set
+[2026-12-11 08:58:41.239 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_p1.png（2560x1440，格式 28，读回+转换 18.5 ms，编码在后台）
+[2026-12-11 08:58:41.239 DBG][NeuroDragon] [ab] arm=2 f1 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.239 DBG][NeuroDragon] [res] Color f=2819 -> null
+[2026-12-11 08:58:41.239 DBG][NeuroDragon] [res] Depth f=2819 -> null
+[2026-12-11 08:58:41.239 DBG][NeuroDragon] [res] MotionVectors f=2819 -> null
+[2026-12-11 08:58:41.239 DBG][NeuroDragon] [res] Output f=2819 -> null
+[2026-12-11 08:58:41.244 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_flip.png（2560x1440，格式 28，读回+转换 14.2 ms，编码在后台）
+[2026-12-11 08:58:41.244 DBG][NeuroDragon] [ab] arm=2 f2 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.249 DBG][NeuroDragon] [res] Color f=2820 -> set
+[2026-12-11 08:58:41.249 DBG][NeuroDragon] [res] Depth f=2820 -> set
+[2026-12-11 08:58:41.249 DBG][NeuroDragon] [res] MotionVectors f=2820 -> set
+[2026-12-11 08:58:41.249 DBG][NeuroDragon] [res] Output f=2820 -> set
+[2026-12-11 08:58:41.256 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_p1.png（2560x1440，格式 28，读回+转换 16.0 ms，编码在后台）
+[2026-12-11 08:58:41.257 DBG][NeuroDragon] [ab] arm=2 f2 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.257 DBG][NeuroDragon] [res] Color f=2821 -> null
+[2026-12-11 08:58:41.257 DBG][NeuroDragon] [res] Depth f=2821 -> null
+[2026-12-11 08:58:41.257 DBG][NeuroDragon] [res] MotionVectors f=2821 -> null
+[2026-12-11 08:58:41.257 DBG][NeuroDragon] [res] Output f=2821 -> null
+[2026-12-11 08:58:41.270 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_flip.png（2560x1440，格式 28，读回+转换 13.5 ms，编码在后台）
+[2026-12-11 08:58:41.271 DBG][NeuroDragon] [ab] arm=2 f3 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.272 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p1.png（2560x1440，格式 28，读回+转换 14.7 ms，编码在后台）
+[2026-12-11 08:58:41.272 DBG][NeuroDragon] [ab] arm=2 f3 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.287 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p2.png（2560x1440，格式 28，读回+转换 13.6 ms，编码在后台）
+[2026-12-11 08:58:41.288 DBG][NeuroDragon] [ab] arm=2 f3 present p=2 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p2.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.303 DBG][NeuroDragon] [res] Color f=2823 -> set
+[2026-12-11 08:58:41.303 DBG][NeuroDragon] [res] Depth f=2823 -> set
+[2026-12-11 08:58:41.303 DBG][NeuroDragon] [res] MotionVectors f=2823 -> set
+[2026-12-11 08:58:41.303 DBG][NeuroDragon] [res] Output f=2823 -> set
+[2026-12-11 08:58:41.316 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p3.png（2560x1440，格式 28，读回+转换 26.2 ms，编码在后台）
+[2026-12-11 08:58:41.316 DBG][NeuroDragon] [ab] arm=2 f3 present p=3 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p3.png size=2560x1440 fmt=28 fg=1 presented=4
+[2026-12-11 08:58:41.317 DBG][NeuroDragon] [res] Color f=2824 -> null
+[2026-12-11 08:58:41.317 DBG][NeuroDragon] [res] Depth f=2824 -> null
+[2026-12-11 08:58:41.317 DBG][NeuroDragon] [res] MotionVectors f=2824 -> null
+[2026-12-11 08:58:41.317 DBG][NeuroDragon] [res] Output f=2824 -> null
+[2026-12-11 08:58:41.318 DBG][NeuroDragon] [vv] long frame 27.7 ms at present #4189
+[2026-12-11 08:58:41.336 DBG][NeuroDragon] [res] Color f=2832 -> set
+[2026-12-11 08:58:41.336 DBG][NeuroDragon] [res] Depth f=2832 -> set
+[2026-12-11 08:58:41.336 DBG][NeuroDragon] [res] MotionVectors f=2832 -> set

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed（2026-12-11：F2 截图保证是引擎真帧）
+
+- `F2` 不再在 Present 时刻读后缓冲（DLSS-G 开启时那一钩子对每张上屏帧都会跑，4x 下 3/4 是插值帧；
+  EXP-0312 实测 5/6 抓到的不是本帧），改为在引擎提交内、显示资源 `RT→PRESENT` 之后 copy，
+  下一帧 `$flip` 读回写 PNG。EXP-0313 验证该 copy 与下一帧第一张 Present 逐像素相同（4/4，含 4x）。
+  代价是最多晚一帧出文件，以及每帧一条 copy 命令。
+
 （暂无）
 
 ## [0.3.0] - 2026-12-11

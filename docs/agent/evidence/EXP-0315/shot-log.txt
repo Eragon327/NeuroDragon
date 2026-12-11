@@ -1,0 +1,10 @@
+2575:[2026-12-11 09:46:33.482 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34867770 2560x1440 fmt=28
+2594:[2026-12-11 09:46:33.493 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34868100 2560x1440 fmt=28
+2608:[2026-12-11 09:46:33.501 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34866de0 2560x1440 fmt=28
+2620:[2026-12-11 09:46:33.508 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34867770 2560x1440 fmt=28
+2631:[2026-12-11 09:46:33.515 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34868100 2560x1440 fmt=28
+2642:[2026-12-11 09:46:33.522 DBG][NeuroDragon] [fg] shot: record split=45/48 resource=0x24f34866de0 2560x1440 fmt=28
+12206:[2026-12-11 09:47:12.659 DBG][NeuroDragon] [fg] shot: frame=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\20261211-094712-659-0.png 2560x1440
+13480:[2026-12-11 09:47:21.192 DBG][NeuroDragon] overlay: uninstalled
+13588:[2026-12-11 09:47:22.361 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload begin
+15668:[2026-12-11 09:47:23.211 DBG][NeuroDragon] [fg] streamline: shutdown after DLSS_G unload result=0

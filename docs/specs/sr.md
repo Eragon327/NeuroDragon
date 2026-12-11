@@ -210,8 +210,15 @@ TRP 0.5.3 的做法是钩住游戏自己的截图保存、再用成品帧覆盖�
 等价物是「自己按一个键、在 Present 里抓当前后缓冲」。实现：`src/neurodragon/ui/Screenshot.{h,cpp}`
 （D3D11 + WIC，独立编译单元），由 `Overlay` 在 **drawFrame 之前**调用。
 
-- **时机**：Present 钩子里、画我们的面板之前 ⇒ 文件是「屏幕所见」：DLSS/NR 之后的成品帧、
-  含 HUD、**不含面板**、输出分辨率。
+- **时机（2026-12-11 改）**：不再是「Present 里读后缓冲」，而是**引擎提交内的一次 copy**：
+  `fg/FinalShot` 在该提交显示资源 `RT→PRESENT` 那条 list 之后插一条 `CopyTextureRegion` 到
+  READBACK buffer，下一帧 `$flip` 时读回写 PNG。原因（EXP-0312/0313/0314）：DLSS-G 开启时一帧会
+  Present 多次，Present 钩子对**每一张**都会跑（4x 时 3 张是插值帧），而 Present 与 flip 是并发的，
+  「flip 后第一张 Present」这条门控实测会落到第二张（EXP-0314 抓到的文件与 p2 逐像素相同）。
+  引擎提交内的 copy 排在引擎本帧工作之后，EXP-0313 里它 4/4 精确等于下一帧的第一张 Present。
+  文件仍是：DLSS/NR 之后的成品帧、含 HUD、**不含面板**、输出分辨率；最多比按键晚一帧。
+- **实现**：`src/neurodragon/fg/FinalShot.{h,cpp}`；`$flip`（`ui::noteFlipBoundary`）发布，
+  `ui::Overlay` 的 ExecuteCommandLists 钩子负责把 copy list 插到正确位置。
 - **键**：`ui.screenshotKeys`（默认 `VK_F2`，Bedrock 不用这个键）；面板开/关都生效，按键被吞掉；
   「高级」页可直接改键（与面板键/NR 键同一个捕获机制）。
 - **落盘**：`<version>/screenshots/YYYYMMDD-HHMMSS-mmm-N.png`（**游戏根目录**，与 `mods/`、`logs/` 同级）。

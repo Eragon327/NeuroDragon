@@ -1,0 +1,53 @@
+ab dir: E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab
+arm 1: frames {f1:1, f2:1, f3:1} (p<n> = present captures per frame)
+arm 2: frames {f1:1, f2:1, f3:3} (p<n> = present captures per frame)
+
+A a1_f1 == NONE (closest arm1_f1_p1 mean=14.32 over3=70.9%)
+A a1_f2 == NONE (closest arm1_f1_p1 mean=13.94 over3=69.2%)
+A a1_f3 == NONE (closest arm1_f2_p1 mean=13.81 over3=70.1%)
+A a2_f1 == NONE (closest arm2_f1_p1 mean=11.58 over3=64.8%)
+A a2_f2 == NONE (closest arm2_f2_p1 mean=2.99 over3=19.7%)
+A a2_f3 == p1 of same-frame (arm2_f3)
+
+arm 1: flip==same-frame [] | flip==previous-frame [] | no match [1, 2, 3]
+arm 2: flip==same-frame [3] | flip==previous-frame [] | no match [1, 2]
+
+arm2_f3 presents: p1 vs p2: mean=4.82 over3=42.1% | p1 vs p3: mean=7.30 over3=57.6%
+
+reading: A == p of the same frame -> $flip read is the real frame (capture point can move there). A == p of the previous frame -> the $flip copy is one frame late. NONE -> different resource/state (proxy fake buffer); use the engine-tracked display resource or inject the copy into the engine queue.
+
+=== A vs every B (mean |diff| over RGB, 0-255) ===
+arm1 (FG off)      b_f1_p1  b_f2_p1  b_f3_p1
+  a1_f1_flip         14.32    14.64    14.35
+  a1_f2_flip         13.94    14.46    14.49
+  a1_f3_flip         12.91    13.81    13.89
+arm2 (FG 4x)       b_f1_p1  b_f2_p1  b_f3_p1  b_f3_p2  b_f3_p3
+  a2_f1_flip         11.58    13.14    13.38    13.94    14.03
+  a2_f2_flip          7.90     2.99     6.45     8.65     9.36
+  a2_f3_flip         11.42     4.58     0.00     4.82     7.30
+
+=== where a1_f1_flip differs from a1_f1_p1 (band means) ===
+rows top/mid/bottom = 15.9 / 16.6 / 32.9; cols left/center/right = 18.8 / 20.7 / 12.9
+identical pixels 4.6%  -> the whole scene is a different (older) frame; only static HUD matches.
+a2_f2_flip vs a2_f2_p1: identical 72.5%, top rows 13.2, mid 2.3, bottom 0.0
+  -> almost the same frame (static HUD identical), scene still moving: a near miss, not an exact one.
+a2_f3_flip vs a2_f3_p1: 0 difference, 100% identical (sha256 of the two PNGs is equal in size only;
+  the compare is pixel-exact).
+
+=== reading ===
+- FG off, 3/3 flips differ from the frame's only present by 12.9-14.6 mean: the 11on12
+  copy taken at $flip entry is NOT the frame being presented. It is queued before the
+  frame's own GPU work (the engine submits inside the original flip), so it reads older
+  back-buffer content. Only static HUD pixels coincide.
+- FG on, 1/3 flips is pixel-exact with the FIRST present of the same frame (a2_f3), one is
+  a near miss (2.99, same frame but slightly later content), one is an older frame (11.58).
+  So the read is a race, not a capture point: it depends on whether the engine had already
+  submitted the frame when the copy reached the queue.
+- The probe's own readback (14-26 ms each, logged in ab-window.log) perturbed DLSS-G's
+  pacing: f1/f2 presented once, f3 presented three times. Present-order statements from
+  this run are therefore weak; only the "flip read == first present when it is fresh"
+  observation (a2_f3) is a real data point.
+- Verdict: moving the screenshot capture to the $flip entry does NOT guarantee a real
+  frame. A deterministic capture has to be ordered after the engine's own submission
+  (inject the copy into the engine command stream after the UI composite, HudlessProbe
+  style), not read the swap-chain there.

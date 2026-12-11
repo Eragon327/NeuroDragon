@@ -1,0 +1,7 @@
+10724:[2026-12-11 09:40:17.828 DBG][NeuroDragon] [ab] arm=1 f2 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+10730:[2026-12-11 09:40:17.842 DBG][NeuroDragon] [ab] arm=1 f2 present p=2 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_p2.png size=2560x1440 fmt=28 fg=1 presented=4
+10731:[2026-12-11 09:40:17.842 DBG][NeuroDragon] [shot] served at the first present after a flip (EXP-0314)
+10732:[2026-12-11 09:40:17.851 IFO][NeuroDragon] [shot] 已排队 E:\LeviLauncher\Instances\1.26.51.01\screenshots\20261211-094017-851-0.png（2560x1440，格式 28，读回+转换 9.4 ms，编码在后台）
+10735:[2026-12-11 09:40:17.867 DBG][NeuroDragon] [ab] arm=1 f2 present p=3 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_p3.png size=2560x1440 fmt=28 fg=1 presented=4
+10737:[2026-12-11 09:40:17.878 DBG][NeuroDragon] [ab] arm=1 f2 present p=4 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_p4.png size=2560x1440 fmt=28 fg=1 presented=4
+11650:[2026-12-11 09:40:20.075 IFO][NeuroDragon] [shot] 已写入 E:\LeviLauncher\Instances\1.26.51.01\screenshots\20261211-094017-851-0.png（2560x1440，编码 300.5 ms，14.1 MB）

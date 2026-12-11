@@ -1,0 +1,16 @@
+== a1
+        f1_p1.png f2_p1.png f3_p1.png
+f1_final.      9.67      0.00     13.79
+f2_final.     14.32     13.79      0.00
+f3_final.     15.19     14.70     11.80
+
+== a2
+        f1_p1.png f2_p1.png f2_p2.png f3_p1.png f3_p2.png f3_p3.png
+f1_final.      9.24      0.00     17.98      9.85     23.00     22.86
+f2_final.     12.27      9.85     18.88      0.00     23.56     23.43
+f3_final.     14.86     13.64     20.04     11.09     24.44     24.27
+
+0.00 = pixel-identical. final(fN) == p1(fN+1) in 4/4 cases with a next frame captured:
+a1_f1==a1_f2_p1, a1_f2==a1_f3_p1, a2_f1==a2_f2_p1, a2_f2==a2_f3_p1.
+f3 has no next frame in the arm; p1 vs p2 within a frame differ by ~23, so the
+first present is the engine frame and the generated ones follow it.

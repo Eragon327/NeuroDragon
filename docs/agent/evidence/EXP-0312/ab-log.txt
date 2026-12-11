@@ -1,0 +1,16 @@
+4106:[2026-12-11 08:58:26.572 DBG][NeuroDragon] [ab] armed arm=1 frames=3 fg=0 presented=1
+4108:[2026-12-11 08:58:26.590 DBG][NeuroDragon] [ab] arm=1 f1 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f1_flip.png size=2560x1440 fmt=28 fg=0 presented=1
+4110:[2026-12-11 08:58:26.602 DBG][NeuroDragon] [ab] arm=1 f1 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f1_p1.png size=2560x1440 fmt=28 fg=0 presented=1
+4112:[2026-12-11 08:58:26.625 DBG][NeuroDragon] [ab] arm=1 f2 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_flip.png size=2560x1440 fmt=28 fg=0 presented=1
+4115:[2026-12-11 08:58:26.637 DBG][NeuroDragon] [ab] arm=1 f2 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f2_p1.png size=2560x1440 fmt=28 fg=0 presented=1
+4117:[2026-12-11 08:58:26.661 DBG][NeuroDragon] [ab] arm=1 f3 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f3_flip.png size=2560x1440 fmt=28 fg=0 presented=1
+4120:[2026-12-11 08:58:26.672 DBG][NeuroDragon] [ab] arm=1 f3 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a1_f3_p1.png size=2560x1440 fmt=28 fg=0 presented=1
+9526:[2026-12-11 08:58:41.197 DBG][NeuroDragon] [ab] armed arm=2 frames=3 fg=1 presented=4
+9528:[2026-12-11 08:58:41.218 DBG][NeuroDragon] [ab] arm=2 f1 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+9539:[2026-12-11 08:58:41.239 DBG][NeuroDragon] [ab] arm=2 f1 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f1_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+9545:[2026-12-11 08:58:41.244 DBG][NeuroDragon] [ab] arm=2 f2 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+9551:[2026-12-11 08:58:41.257 DBG][NeuroDragon] [ab] arm=2 f2 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f2_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+9557:[2026-12-11 08:58:41.271 DBG][NeuroDragon] [ab] arm=2 f3 flip p=0 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_flip.png size=2560x1440 fmt=28 fg=1 presented=4
+9559:[2026-12-11 08:58:41.272 DBG][NeuroDragon] [ab] arm=2 f3 present p=1 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p1.png size=2560x1440 fmt=28 fg=1 presented=4
+9561:[2026-12-11 08:58:41.288 DBG][NeuroDragon] [ab] arm=2 f3 present p=2 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p2.png size=2560x1440 fmt=28 fg=1 presented=4
+9567:[2026-12-11 08:58:41.316 DBG][NeuroDragon] [ab] arm=2 f3 present p=3 file=E:\LeviLauncher\Instances\1.26.51.01\screenshots\ab\a2_f3_p3.png size=2560x1440 fmt=28 fg=1 presented=4
