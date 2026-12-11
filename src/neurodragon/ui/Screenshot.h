@@ -1,6 +1,8 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
+#include <vector>
 
 struct ID3D11Device;
 struct ID3D11DeviceContext;
@@ -19,14 +21,36 @@ namespace neurodragon::ui::screenshot {
 // Copies the frame in `buffer` into a PNG under `directory` and returns the path
 // written (empty on failure). Present thread only; the GPU readback is
 // synchronous, so one capture stalls that frame (the cost is logged).
+// `name` overrides the generated `YYYYMMDD-HHMMSS-mmm-N.png` (TEST A/B probe);
+// an empty name keeps the product naming.
 [[nodiscard]] std::wstring save(
     ID3D11Device*          device,
     ID3D11DeviceContext*   context,
     ID3D11Texture2D*       buffer,
-    std::wstring const&    directory
+    std::wstring const&    directory,
+    std::wstring const&    name = {}
 );
 
 // Drops the cached staging texture (called on overlay uninstall).
 void releaseCache();
+
+// EXP-0313: the same conversion and the same PNG writer, for a capture that is read
+// back outside this module (the engine-queue copy probe). `format` is a DXGI_FORMAT,
+// passed as unsigned so this header stays free of the DXGI types.
+[[nodiscard]] std::vector<std::uint8_t> convertToBgra8(
+    std::uint8_t const* source,
+    unsigned            sourcePitch,
+    unsigned            width,
+    unsigned            height,
+    unsigned            format
+);
+
+[[nodiscard]] std::wstring saveBgra8(
+    std::vector<std::uint8_t>&& bgra,
+    unsigned                   width,
+    unsigned                   height,
+    std::wstring const&        directory,
+    std::wstring const&        name = {}
+);
 
 } // namespace neurodragon::ui::screenshot

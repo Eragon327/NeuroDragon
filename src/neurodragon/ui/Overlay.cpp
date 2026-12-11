@@ -5,7 +5,9 @@
 #include "neurodragon/Test.h"
 #include "neurodragon/fg/FrameInputs.h"
 #include "neurodragon/fg/FrameRecorder.h"
+#include "neurodragon/fg/FinalShot.h"
 #include "neurodragon/fg/HudlessProbe.h"
+#include "neurodragon/fg/Streamline.h"
 #include "neurodragon/input/KeyBind.h"
 #include "neurodragon/nr/D3D12Bridge.h"
 #include "neurodragon/probe/RenderProbe.h"
@@ -184,7 +186,9 @@ std::optional<input::KeyBind>           gCapturedKeys{};
 // Screenshot request. The window thread raises it, the render thread consumes it at
 // the next Present and copies the frame *before* drawing the panel, so the PNG never
 // contains the overlay.
-std::atomic_bool gScreenshotRequested{false};
+// The screenshot key's feedback path: the engine-side copy is published at the next
+// $flip (fg/finalshot), so the request/notice live there and here is only the "saved"
+// chat line (see notifyScreenshot).
 std::wstring     gScreenshotDirectory;
 
 // Toast.
@@ -679,7 +683,7 @@ void performHotkeyAction(HWND window, HotkeyAction action) {
         log::write(0, "nr.info.hotkeyReset"_tr());
         break;
     case HotkeyAction::Screenshot:
-        gScreenshotRequested.store(true, std::memory_order_release);
+        fg::finalshot::requestScreenshot();
 #ifdef TEST
         if (gHeldKeys[VK_CONTROL]) {
             nr::nrRequestReset();
@@ -1265,17 +1269,9 @@ void notifyScreenshot(std::wstring const& path) {
     notice::chat("ui.toast.shotSaved"_tr(toUtf8(path)));
 }
 
-void drawOnSwapChain(IDXGISwapChain* swapChain, bool screenshot) {
+void drawOnSwapChain(IDXGISwapChain* swapChain) {
     ID3D11Texture2D* backBuffer{};
     if (FAILED(swapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), reinterpret_cast<void**>(&backBuffer)))) return;
-
-    // Capture before anything of ours is drawn, so the file is the game's finished
-    // frame (docs/K §2.2 ②). The chat line is the only feedback the key has: the
-    // encode itself runs on a worker thread.
-    if (screenshot) {
-        auto const path = screenshot::save(gDevice, gDeviceContext, backBuffer, gScreenshotDirectory);
-        notifyScreenshot(path);
-    }
 
     ID3D11RenderTargetView* target{};
     auto const              result = gDevice->CreateRenderTargetView(backBuffer, nullptr, &target);
@@ -1287,7 +1283,7 @@ void drawOnSwapChain(IDXGISwapChain* swapChain, bool screenshot) {
 }
 
 // Bedrock's case: wrap the current flip-model back buffer for D3D11 use.
-void drawOnWrappedBackBuffer(IDXGISwapChain* swapChain, bool screenshot) {
+void drawOnWrappedBackBuffer(IDXGISwapChain* swapChain) {
     UINT             index{};
     IDXGISwapChain3* swapChain3{};
     if (SUCCEEDED(swapChain->QueryInterface(__uuidof(IDXGISwapChain3), reinterpret_cast<void**>(&swapChain3)))) {
@@ -1314,20 +1310,6 @@ void drawOnWrappedBackBuffer(IDXGISwapChain* swapChain, bool screenshot) {
     ID3D11RenderTargetView* target{};
     if (SUCCEEDED(gDevice->CreateRenderTargetView(wrappedBuffer, nullptr, &target)) && target) {
         gDevice11On12->AcquireWrappedResources(&wrappedBuffer, 1);
-        if (screenshot) {
-            ID3D11Texture2D* frame = nullptr;
-            if (SUCCEEDED(wrappedBuffer->QueryInterface(
-                    __uuidof(ID3D11Texture2D),
-                    reinterpret_cast<void**>(&frame)
-                ))
-                && frame) {
-                auto const path = screenshot::save(gDevice, gDeviceContext, frame, gScreenshotDirectory);
-                notifyScreenshot(path);
-                frame->Release();
-            } else {
-                notice::chat("ui.toast.shotFailed"_tr());
-            }
-        }
         drawFrame(target);
         gDevice11On12->ReleaseWrappedResources(&wrappedBuffer, 1);
         gDeviceContext->Flush();
@@ -1350,23 +1332,17 @@ void render(IDXGISwapChain* swapChain) {
 
     bool const visible = Overlay::getInstance().isVisible();
 
-    // Consumed here (not in the window proc): the render thread is the one that can
-    // read the back buffer, and doing it before drawFrame keeps the panel out of
-    // the file.
-    bool const screenshot = gScreenshotRequested.exchange(false, std::memory_order_acq_rel);
-
     if (gVisibleLastFrame && !visible) releaseImGuiInputState();
     gVisibleLastFrame = visible;
 
     // Panel hidden and nothing to show: no ImGui frame at all (except the warm-up
-    // frames that pay for the font atlas, and a screenshot request, which must not
-    // be dropped just because the panel is closed).
+    // frames that pay for the font atlas, and a TEST stamp request).
     if (gWarmupFrames > 0) {
         --gWarmupFrames;
 #ifdef TEST
-    } else if (unsigned stampValue = 0; !visible && !toastAlive() && !screenshot && !fg::recorder::stamp(&stampValue)) {
+    } else if (unsigned stampValue = 0; !visible && !toastAlive() && !fg::recorder::stamp(&stampValue)) {
 #else
-    } else if (!visible && !toastAlive() && !screenshot) {
+    } else if (!visible && !toastAlive()) {
 #endif
         return;
     }
@@ -1378,9 +1354,9 @@ void render(IDXGISwapChain* swapChain) {
     // measured 16 ms on 2026-10-23, so no stage marker: start-up's one large stall is
     // the temporary objects in hookSwapChainEntryPoints(), which has its own stage.
     if (gDevice11On12) {
-        drawOnWrappedBackBuffer(swapChain, screenshot);
+        drawOnWrappedBackBuffer(swapChain);
     } else {
-        drawOnSwapChain(swapChain, screenshot);
+        drawOnSwapChain(swapChain);
     }
 }
 
@@ -1851,6 +1827,7 @@ resizeBuffersHook(IDXGISwapChain* swapChain, UINT count, UINT width, UINT height
     // of ours is released, not after.
     fg::inputs::invalidate("resize");
     fg::hudless::invalidate("resize");
+    fg::finalshot::invalidate("resize");
     // The probe holds references into the old render graph; release them before
     // ResizeBuffers or the engine aborts on its failure (2026-10-25 03:14).
     probe::vv::onSwapChainResize();
@@ -1879,6 +1856,7 @@ HRESULT __stdcall resizeBuffers1Hook(
     std::unique_lock lock(gResourceMutex);
     fg::inputs::invalidate("resize");
     fg::hudless::invalidate("resize");
+    fg::finalshot::invalidate("resize");
     probe::vv::onSwapChainResize();
     releaseGraphics();
     lock.unlock();
@@ -1935,60 +1913,96 @@ void __stdcall executeCommandListsHook(ID3D12CommandQueue* queue, UINT count, ID
     // it is recorded independently of the arg10 injection. Both lists can be submitted
     // in one frame: [0..a) inject [a..b) copy [b..end). It declines outside a world.
     unsigned const copySplit = fg::hudless::prepare(queue, count, reinterpret_cast<void* const*>(lists), preUiSplit);
+#ifdef TEST
+    // EXP-0313: the finished-frame copy is submitted right after the engine's own
+    // RT -> PRESENT list (the list whose barrier trace proves the display resource),
+    // so queue order puts it after the UI composite and before the present. A copy
+    // taken at $flip instead raced that submission in EXP-0312 (FG off: 3/3 older
+    // frames); this one cannot.
+    unsigned const finalSplit = fg::finalshot::prepare(queue, count, reinterpret_cast<void* const*>(lists), preUiSplit);
+#else
+    unsigned const finalSplit = 0;
+#endif
 
-    if ((injectSplit || copySplit) && injectSplit <= count && copySplit <= count) {
-        ID3D12CommandList* const injectList =
-            injectSplit ? static_cast<ID3D12CommandList*>(probe::vv::inject::list()) : nullptr;
-        ID3D12CommandList* const copyList =
-            copySplit ? static_cast<ID3D12CommandList*>(fg::hudless::list()) : nullptr;
-        if ((!injectSplit || injectList) && (!copySplit || copyList)) {
-            if (injectSplit && copySplit && injectSplit != copySplit) {
-                unsigned const     first     = injectSplit < copySplit ? injectSplit : copySplit;
-                unsigned const     second    = injectSplit < copySplit ? copySplit : injectSplit;
-                ID3D12CommandList* firstList = injectSplit < copySplit ? injectList : copyList;
-                ID3D12CommandList* secondList = injectSplit < copySplit ? copyList : injectList;
-                gOriginalExecuteCommandLists(queue, first, lists);
-                gOriginalExecuteCommandLists(queue, 1, &firstList);
-                gOriginalExecuteCommandLists(queue, second - first, lists + first);
-                gOriginalExecuteCommandLists(queue, 1, &secondList);
-                if (count > second) {
-                    gOriginalExecuteCommandLists(queue, count - second, lists + second);
-                }
-            } else if (injectSplit && copySplit) {
-                gOriginalExecuteCommandLists(queue, injectSplit, lists);
-                gOriginalExecuteCommandLists(queue, 1, &injectList);
-                gOriginalExecuteCommandLists(queue, 1, &copyList);
-                if (count > injectSplit) {
-                    gOriginalExecuteCommandLists(queue, count - injectSplit, lists + injectSplit);
-                }
-            } else if (injectSplit) {
-                gOriginalExecuteCommandLists(queue, injectSplit, lists);
-                gOriginalExecuteCommandLists(queue, 1, &injectList);
-                if (count > injectSplit) {
-                    gOriginalExecuteCommandLists(queue, count - injectSplit, lists + injectSplit);
-                }
-            } else {
-                gOriginalExecuteCommandLists(queue, copySplit, lists);
-                gOriginalExecuteCommandLists(queue, 1, &copyList);
-                if (count > copySplit) {
-                    gOriginalExecuteCommandLists(queue, count - copySplit, lists + copySplit);
-                }
+    // Up to three inserted lists, each right after its own cutting list: product
+    // injection (arg10 writer), hudless copy (pre-UI), finished-frame copy (after the
+    // engine's RT -> PRESENT). Everything else is forwarded in order, so the queue
+    // never sees our lists out of the frame's order.
+    ID3D12CommandList* const injectList =
+        injectSplit ? static_cast<ID3D12CommandList*>(probe::vv::inject::list()) : nullptr;
+    ID3D12CommandList* const copyList =
+        copySplit ? static_cast<ID3D12CommandList*>(fg::hudless::list()) : nullptr;
+#ifdef TEST
+    ID3D12CommandList* const finalList =
+        finalSplit ? static_cast<ID3D12CommandList*>(fg::finalshot::list()) : nullptr;
+#else
+    ID3D12CommandList* const finalList = nullptr;
+#endif
+    if ((injectSplit || copySplit || finalSplit) && injectSplit <= count && copySplit <= count
+        && finalSplit <= count && (!injectSplit || injectList) && (!copySplit || copyList)
+        && (!finalSplit || finalList)) {
+        struct Insert {
+            unsigned           split{};
+            ID3D12CommandList* list{};
+        };
+        Insert   inserts[3]{};
+        unsigned used{};
+        if (injectSplit) inserts[used++] = {injectSplit, injectList};
+        if (copySplit) inserts[used++] = {copySplit, copyList};
+        if (finalSplit) inserts[used++] = {finalSplit, finalList};
+        std::sort(inserts, inserts + used, [](Insert const& a, Insert const& b) { return a.split < b.split; });
+        unsigned cursor = 0;
+        for (unsigned i = 0; i < used; ++i) {
+            if (inserts[i].split > cursor) {
+                gOriginalExecuteCommandLists(queue, inserts[i].split - cursor, lists + cursor);
             }
-            if (injectSplit) probe::vv::inject::submitted();
-            if (copySplit) fg::hudless::submitted();
-            return;
+            gOriginalExecuteCommandLists(queue, 1, &inserts[i].list);
+            cursor = inserts[i].split;
         }
+        if (count > cursor) {
+            gOriginalExecuteCommandLists(queue, count - cursor, lists + cursor);
+        }
+        if (injectSplit) probe::vv::inject::submitted();
+        if (copySplit) fg::hudless::submitted();
+#ifdef TEST
+        if (finalSplit) fg::finalshot::submitted();
+#else
+        (void) finalSplit;
+#endif
+        return;
     }
     gOriginalExecuteCommandLists(queue, count, lists);
+#ifdef TEST
+    if (injectSplit || copySplit || finalSplit) {
+        // A cut was recognised but one of the lists is missing: the finished-frame copy
+        // must not sit recorded waiting for a submission that will not happen. A
+        // submission with no cut at all must NOT touch the probe - the frame's real
+        // submission may still be ahead (EXP-0313: this cleared the arm before it fired).
+        fg::finalshot::drop();
+    }
+#endif
 }
 
 } // namespace
+
 
 // ---------------------------------------------------------------------------
 // Overlay
 // ---------------------------------------------------------------------------
 
 void* overlayGameQueue() { return gGameQueue; }
+
+void noteFlipBoundary() {
+    // EXP-0313: the file is the engine's own frame, copied inside its submission; the
+    // flip is where the previous frame's copy is complete, and the only place this
+    // synchronous readback is allowed to run.
+    auto const shot = fg::finalshot::publishIfRequested(gScreenshotDirectory);
+    if (shot.status == fg::finalshot::Shot::Status::Written) {
+        notifyScreenshot(shot.path);
+    } else if (shot.status == fg::finalshot::Shot::Status::Failed) {
+        notifyScreenshot({});
+    }
+}
 
 void renderForFg(void* swapChain) {
     render(static_cast<IDXGISwapChain*>(swapChain));
@@ -2120,7 +2134,7 @@ void Overlay::uninstall() {
     gConsumeEscapeRelease = false;
     gHeldKeys.fill(false);
     gConsumedKeyReleases.fill(false);
-    gScreenshotRequested.store(false, std::memory_order_release);
+    fg::finalshot::uninstall();
     screenshot::releaseCache();
     gGameKeysDown.fill(false);
     gGameMouseButtonsDown.fill(false);

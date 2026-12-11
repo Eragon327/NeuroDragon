@@ -16,10 +16,34 @@ namespace neurodragon::ui {
 // replaced.
 [[nodiscard]] void* overlayGameQueue();
 
+// EXP-0314: the engine's $flip is the frame boundary. With DLSS-G on, one real frame
+// presents several frames and only the first Present after this call carries the
+// engine's own frame (EXP-0313), so the screenshot key serves requests there and
+// leaves a request pending for the next frame otherwise.
+void noteFlipBoundary();
+
 // F3 proxy Present: draw the panel once before Streamline evaluates the frame. The
 // native Present hook consumes the marker so it does not draw the same panel twice.
 void renderForFg(void* swapChain);
 [[nodiscard]] bool consumeRenderedForFg();
+
+#ifdef TEST
+// EXP-0312: A/B probe for the screenshot capture point. With DLSS-G on, the native
+// Present hook runs once per *presented* frame (the real one plus the generated
+// ones), so an F2 file cannot be assumed to be the engine's real frame. The probe
+// captures the back buffer from both cuts of one frame:
+//
+//   onFlip    engine $flip entry (fg/Flip.cpp, before Streamline's proxy Present)
+//   onPresent every native Present (before the panel is drawn)
+//
+// F7 arms it for a few frames; the files land in `<screenshots>/ab/` and the [ab]
+// lines carry the frame and present indices. Both cuts run on the engine thread.
+namespace ab {
+void arm(unsigned frames);
+void onFlip(void* swapChain);
+void onPresent(void* swapChain);
+} // namespace ab
+#endif
 
 // ---------------------------------------------------------------------------
 // Hotkeys

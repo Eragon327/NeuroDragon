@@ -3,6 +3,7 @@
 #include "neurodragon/fg/Streamline.h"
 #include "neurodragon/fg/SwapchainProbe.h"
 #include "neurodragon/probe/CrashProbe.h"
+#include "neurodragon/ui/Overlay.h"
 #include "neurodragon/utils/Utils.h"
 
 #include "ll/api/memory/Hook.h"
@@ -41,6 +42,10 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     // The Streamline bootstrap + F0 factory/chain probe: the hooks are a product path
     // (release installs them too); only the diagnostics around them are TEST-only.
     ::neurodragon::fg::probe::installSwapChainHook(this->m_swapChain);
+    // The screenshot path: the flip is the frame boundary, and the previous frame's
+    // engine-side copy is complete by now (fg/FinalShot.h).
+    ::neurodragon::ui::noteFlipBoundary();
+
     // F2: constants + Depth/MV tags, once per frame, before the original flip (and thus
     // before Streamline's proxy Present).
     ::neurodragon::fg::inputs::presentFrame(this->m_swapChain);

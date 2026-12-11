@@ -353,7 +353,13 @@ bool enqueue(Job&& job) {
 } // namespace
 
 std::wstring
-save(ID3D11Device* device, ID3D11DeviceContext* context, ID3D11Texture2D* buffer, std::wstring const& directory) {
+save(
+    ID3D11Device*        device,
+    ID3D11DeviceContext* context,
+    ID3D11Texture2D*     buffer,
+    std::wstring const&  directory,
+    std::wstring const&  name
+) {
     if (!device || !context || !buffer || directory.empty()) {
         return {};
     }
@@ -392,7 +398,15 @@ save(ID3D11Device* device, ID3D11DeviceContext* context, ID3D11Texture2D* buffer
 
     std::error_code error;
     std::filesystem::create_directories(directory, error);
-    std::wstring const path = makePath(directory);
+    std::wstring path;
+    if (name.empty()) {
+        path = makePath(directory);
+    } else {
+        std::filesystem::path named = directory;
+        named /= name;
+        auto const absolute = std::filesystem::absolute(named, error);
+        path = (error ? named : absolute).wstring();
+    }
 
     Job job;
     job.path   = path;
@@ -415,6 +429,49 @@ save(ID3D11Device* device, ID3D11DeviceContext* context, ID3D11Texture2D* buffer
         static_cast<unsigned>(desc.Format),
         ms
     );
+    return path;
+}
+
+std::vector<std::uint8_t>
+convertToBgra8(std::uint8_t const* source, unsigned sourcePitch, unsigned width, unsigned height, unsigned format) {
+    std::vector<std::uint8_t> out;
+    if (!source || !sourcePitch || !width || !height) {
+        return out;
+    }
+    toBgra8(source, sourcePitch, width, height, static_cast<DXGI_FORMAT>(format), out);
+    return out;
+}
+
+std::wstring saveBgra8(
+    std::vector<std::uint8_t>&& bgra,
+    unsigned                    width,
+    unsigned                    height,
+    std::wstring const&         directory,
+    std::wstring const&         name
+) {
+    if (bgra.empty() || !width || !height || directory.empty()) {
+        return {};
+    }
+    std::error_code error;
+    std::filesystem::create_directories(directory, error);
+    std::wstring path;
+    if (name.empty()) {
+        path = makePath(directory);
+    } else {
+        std::filesystem::path named = directory;
+        named /= name;
+        auto const absolute = std::filesystem::absolute(named, error);
+        path                = (error ? named : absolute).wstring();
+    }
+    Job job;
+    job.path   = path;
+    job.width  = width;
+    job.height = height;
+    job.pixels = std::move(bgra);
+    if (!enqueue(std::move(job))) {
+        shotLog(1, "[shot] 编码线程启动失败，这一张丢弃");
+        return {};
+    }
     return path;
 }
 
