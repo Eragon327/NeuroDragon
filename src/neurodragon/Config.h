@@ -35,6 +35,12 @@ inline constexpr bool kDefaultFgEnabled   = false;
 struct Nr {
     bool enabled = kDefaultNrEnabled;
 
+    // Keep NR running outside a world (2026-12-11, user). The main menu still hands the
+    // engine's NGX an evaluation every frame, so an enabled NR keeps paying its ~3.5 ms
+    // for a black picture. Default off: leaving the level stops the evaluation, joining
+    // one starts it again; this switch is only for players who want the menu covered.
+    bool runInMenu = false;
+
     // Placement (docs/N), the position axis: 0 = before the engine's upscaler
     // (NR sees Color at the render size and its result becomes the upscaler's
     // input - the original behaviour); 1 = after it (NR sees the engine's Output
@@ -171,6 +177,10 @@ struct Fg {
     // must not generate any until the player turns it on. A saved config from an older
     // build keeps whatever it says - only the defaults and a missing file change here.
     bool enabled = kDefaultFgEnabled;
+    // Same world gate as NR (2026-12-11, user): off means leaving the level switches
+    // DLSS-G off instead of leaving it requested-but-idle, and joining a world turns it
+    // back on by itself. On would keep the main menu in generation mode for no picture.
+    bool runInMenu = false;
     // Total presented frames per rendered frame, not the number of generated frames.
     // The renderer clamps this preference to the runtime's advertised capability.
     int multiplier = 2;
@@ -224,7 +234,7 @@ struct Ui {
 };
 
 struct Config {
-    int version = 11;
+    int version = 12;
     Nr  nr{};
     Sr  sr{};
     Fg  fg{};
@@ -240,6 +250,20 @@ static_assert(
 );
 
 Config& get();
+
+// The world gate in one place (2026-12-11, user): an enabled feature still needs a loaded
+// level unless the player asked it to keep running in the main menu. Both the renderer
+// (NR's evaluation gate, FG's requested mode) and the panel's live state call these, so
+// "suspended outside a world" cannot be true in one place and false in another.
+[[nodiscard]] inline bool nrActive(bool inWorld) {
+    auto const& c = get();
+    return c.nr.enabled && (c.nr.runInMenu || inWorld);
+}
+
+[[nodiscard]] inline bool fgActive(bool inWorld) {
+    auto const& c = get();
+    return c.fg.enabled && (c.fg.runInMenu || inWorld);
+}
 
 // Loads <mod dir>/config/config.json, creating it with the defaults above when
 // it is missing or older than `version`. False only when the file cannot be

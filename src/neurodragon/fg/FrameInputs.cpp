@@ -30,6 +30,7 @@
 #undef D3D12_RAYTRACING_GEOMETRY_DESC
 
 #include "neurodragon/Config.h"
+#include "neurodragon/probe/RenderProbe.h"
 #include "neurodragon/probe/VvProbe.h"
 #include "neurodragon/utils/Utils.h"
 #include "neurodragon/vv/VvSr.h"
@@ -983,7 +984,9 @@ void install() {
     // presentSequence is deliberately NOT reset: it is the DLSS-G frame index and has to
     // stay monotonic for the life of the process, including across a mod reload.
     g.readyLogged = false;
-    g.requestedEnabled.store(config::get().fg.enabled, std::memory_order_relaxed);
+    // World gate (Config.h fgActive): no level means the main menu, where DLSS-G must
+    // be off rather than requested-but-idle. A join turns it back on by itself.
+    g.requestedEnabled.store(config::fgActive(probe::levelInWorld()), std::memory_order_relaxed);
     g.requestedMultiplier.store(config::get().fg.multiplier, std::memory_order_relaxed);
     {
         std::lock_guard lock(g.stateMutex);
@@ -1010,7 +1013,7 @@ void presentFrame(void* swapChain) {
     if (!gAwaitingSecond) pair::poll();
     recorder::poll();
 #endif
-    g.requestedEnabled.store(config::get().fg.enabled, std::memory_order_relaxed);
+    g.requestedEnabled.store(config::fgActive(probe::levelInWorld()), std::memory_order_relaxed);
     g.requestedMultiplier.store(config::get().fg.multiplier, std::memory_order_relaxed);
     StatePublish statePublish; // destroyed last: sees this flip's mode update
     ModeUpdate   modeUpdate;
