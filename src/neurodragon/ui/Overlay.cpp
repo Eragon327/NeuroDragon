@@ -1913,16 +1913,13 @@ void __stdcall executeCommandListsHook(ID3D12CommandQueue* queue, UINT count, ID
     // it is recorded independently of the arg10 injection. Both lists can be submitted
     // in one frame: [0..a) inject [a..b) copy [b..end). It declines outside a world.
     unsigned const copySplit = fg::hudless::prepare(queue, count, reinterpret_cast<void* const*>(lists), preUiSplit);
-#ifdef TEST
-    // EXP-0313: the finished-frame copy is submitted right after the engine's own
-    // RT -> PRESENT list (the list whose barrier trace proves the display resource),
-    // so queue order puts it after the UI composite and before the present. A copy
-    // taken at $flip instead raced that submission in EXP-0312 (FG off: 3/3 older
-    // frames); this one cannot.
+    // The screenshot source. This is product code, not a probe: F2 is served from this
+    // copy (EXP-0315). It goes right after the engine's own RT -> PRESENT list - the
+    // list whose barrier trace proves the display resource - so queue order puts it
+    // after the UI composite and before the present. Reading the chain at $flip instead
+    // raced the submission (EXP-0312), and gating on "the first present" landed on a
+    // generated frame (EXP-0314); this copy cannot.
     unsigned const finalSplit = fg::finalshot::prepare(queue, count, reinterpret_cast<void* const*>(lists), preUiSplit);
-#else
-    unsigned const finalSplit = 0;
-#endif
 
     // Up to three inserted lists, each right after its own cutting list: product
     // injection (arg10 writer), hudless copy (pre-UI), finished-frame copy (after the
@@ -1932,12 +1929,8 @@ void __stdcall executeCommandListsHook(ID3D12CommandQueue* queue, UINT count, ID
         injectSplit ? static_cast<ID3D12CommandList*>(probe::vv::inject::list()) : nullptr;
     ID3D12CommandList* const copyList =
         copySplit ? static_cast<ID3D12CommandList*>(fg::hudless::list()) : nullptr;
-#ifdef TEST
     ID3D12CommandList* const finalList =
         finalSplit ? static_cast<ID3D12CommandList*>(fg::finalshot::list()) : nullptr;
-#else
-    ID3D12CommandList* const finalList = nullptr;
-#endif
     if ((injectSplit || copySplit || finalSplit) && injectSplit <= count && copySplit <= count
         && finalSplit <= count && (!injectSplit || injectList) && (!copySplit || copyList)
         && (!finalSplit || finalList)) {
@@ -1964,23 +1957,17 @@ void __stdcall executeCommandListsHook(ID3D12CommandQueue* queue, UINT count, ID
         }
         if (injectSplit) probe::vv::inject::submitted();
         if (copySplit) fg::hudless::submitted();
-#ifdef TEST
         if (finalSplit) fg::finalshot::submitted();
-#else
-        (void) finalSplit;
-#endif
         return;
     }
     gOriginalExecuteCommandLists(queue, count, lists);
-#ifdef TEST
     if (injectSplit || copySplit || finalSplit) {
         // A cut was recognised but one of the lists is missing: the finished-frame copy
         // must not sit recorded waiting for a submission that will not happen. A
-        // submission with no cut at all must NOT touch the probe - the frame's real
-        // submission may still be ahead (EXP-0313: this cleared the arm before it fired).
+        // submission with no cut at all must NOT touch it - the frame's real submission
+        // may still be ahead (EXP-0313).
         fg::finalshot::drop();
     }
-#endif
 }
 
 } // namespace
