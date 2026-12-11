@@ -10,7 +10,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 |---|---|
 | 游戏 | Minecraft Bedrock **1.26.51**（1.26.5101.0） |
 | 加载器 | LeviLamina **client** `26.51.*` |
-| 显卡 | NVIDIA RTX（DLSS 超分：20 系起即可；NR 按显卡代数自动选模型，50 系已实测，20/30/40 系待实机） |
+| 显卡 | NVIDIA RTX（DLSS 超分：20 系起即可；NR 按显卡代数自动选模型，50/40 系已实测，20/30 系受 core 架构下限限制） |
 | 驱动 | NR 需要 **≥ 616.56**；DLSS 超分只要驱动带 NGX 核心 |
 | 系统 | Windows 10 / 11 x64 |
 
@@ -55,7 +55,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    `nvngx_dlssnr*.dll` 归档进 `nr-runtime/`，并按文件内容改名（310.8 类 → `nvngx_dlssnr_310.8.dll`，
    原厂 → `nvngx_dlssnr.dll`），不需要手动重命名。
 
-   **NR 已在 RTX 5070 Laptop 上验证。** 40 系（Ada）走 310.8 类构建的 runtime 路径：`nr-runtime/`
+   **NR 已在 RTX 5070 Laptop 与 RTX 4070 SUPER 上验证。** 40 系（Ada）走 310.8 类构建的 runtime 路径：`nr-runtime/`
    里放一份 310.8 就会自动铺到游戏根，由模型 DLL 自己创建 NR（NGX core 会先拒它，属预期）；
    20/30 系仍受 core 的 `0x1B0` 架构下限限制。SR 与帧生成各自判断支持情况。
    见 [NR 模型选型与原始日志](docs/specs/nr.md#nr-rtx-models)。
@@ -124,7 +124,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
   首次创建 NR 时，模组用 `WinVerifyTrust` 记录已就位文件的签名状态；签名有效时，可在 NGX 日志的
   `nvngx_dlssnr.dll` 段对照本卡架构与 `Snippet expects at least`。
   面板「神经渲染 → 使用的模型」第一项是「自动」，选具体文件则固定用它。
-- 完整游戏内效果已在 **RTX 5070 Laptop + 1.26.5101.0 + LeviLamina 26.51** 上验证。
+- 完整游戏内效果已在 **RTX 5070 Laptop（50 系）与 RTX 4070 SUPER（40 系）+ 1.26.5101.0 + LeviLamina 26.51** 上验证。
   在别的机器上跑完把 `logs/latest.log` 发回即可判定，见 `scripts/analysis/nr-old-card-check.py`。
 
 ## 从源码构建
