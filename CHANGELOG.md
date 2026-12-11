@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-（暂无）
+### 打包（2026-12-11：PDB 移进 zip）
+
+- `dist/NeuroDragon-<version>.zip` 现在除 `NeuroDragon.dll`、`manifest.json`、`lang/*.json` 之外
+  还带 `NeuroDragon.pdb`，符号与本次发布的 DLL 严格同源，崩溃报告能直接解栈；`dist/` 根下不再
+  单独放 `.pdb`，GitHub release 也只挂 zip 一个资产（CI 的 `bin/`+`dist/` artifact 照旧留着）。
+  代价是下载包变大：v0.3.0 实测 zip 由 0.66 MB 到 3.19 MB（10.6 MB 的 PDB 压到 2.5 MB）。
+  `scripts/release.py` 在 `bin/` 缺 PDB 时只告警、不失败。
 
 ## [0.3.0] - 2026-12-11
 

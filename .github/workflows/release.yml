@@ -62,12 +62,11 @@ jobs:
             bin/
             dist/
 
-      - name: Attach zip and pdb to the release
+      - name: Attach the zip to the release
         uses: softprops/action-gh-release@v3
         with:
           body: |
             ${{ steps.notes.outputs.release_notes }}
           files: |
             dist/NeuroDragon-*.zip
-            dist/NeuroDragon-*.pdb
           overwrite_files: true

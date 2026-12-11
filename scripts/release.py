@@ -119,11 +119,15 @@ def main() -> int:
     shutil.copy2(manifest_path, package / "manifest.json")
     if lang.is_dir():
         shutil.copytree(lang, package / "lang")
-    # The PDB is a 20 MB debugging artefact; it does not belong in a player download.
-    # Keep it next to the zip for crash reports instead.
+    # The PDB ships inside the zip: a crash report is only resolvable if the
+    # symbols travel with the exact DLL the player ran. It costs every player
+    # the download size, so it stays optional - a missing PDB only loses the
+    # stack traces, not the mod.
     pdb = BIN / "NeuroDragon.pdb"
     if pdb.is_file():
-        shutil.copy2(pdb, dist / f"NeuroDragon-{version}.pdb")
+        shutil.copy2(pdb, package / "NeuroDragon.pdb")
+    else:
+        print("release: bin/ has no NeuroDragon.pdb; the zip carries no symbols")
 
     leaked = [p.name for p in package.rglob("*")
               if p.name in PLAYER_SUPPLIED or p.name in PLAYER_SUPPLIED_DIRS]
@@ -136,6 +140,10 @@ def main() -> int:
 
     print(f"\npackage {package}")
     print(f"zip     {zip_path}  ({zip_path.stat().st_size} bytes)")
+    print("  contents:")
+    for path in sorted(package.rglob("*")):
+        if path.is_file():
+            print(f"    {str(path.relative_to(package)):<24} {path.stat().st_size:>10} bytes")
     print("\nplayer must supply (never packed):")
     print("  nvngx_dlssnr.dll  -> mods/NeuroDragon/nr-runtime/  (NR model, ~266 MB; any file name, start-up archives it)")
     print("  nvngx_dlss.dll    -> game root, next to the exe   (DLSS-SR payload)")

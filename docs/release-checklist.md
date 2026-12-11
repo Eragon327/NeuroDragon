@@ -55,7 +55,9 @@ python scripts/release.py
 - `pivots=` / `unmapped=` 各 ≥1；
 - `turnPose:` / `turnPalette:` / `prevworld offset: applied` / `commands.jsonl` / `panel-script` 全为 0；
 - 包里没有 `nvngx_dlssnr.dll`、没有 `fg-runtime/`；
-- 产物：`dist/NeuroDragon-<version>/` 与 `dist/NeuroDragon-<version>.zip`，以及同目录留存的 `.pdb`。
+- 产物：`dist/NeuroDragon-<version>/` 与 `dist/NeuroDragon-<version>.zip`；zip 里是
+  `NeuroDragon.dll`、`manifest.json`、`lang/*.json` 和 `NeuroDragon.pdb`（符号跟着这次的 DLL 走，
+  崩溃报告才对得上），`dist/` 根下不再留存单独的 `.pdb`。
 
 ## 5. 实机验证（**必须**，至少一次）
 
