@@ -88,26 +88,18 @@ function pack_mod(target, mod_define)
     -- NGX feature runtimes (NVIDIA RTX SDKs License, not CC0 - vendor/ngx/README.md).
     -- They ride inside the package and utils::ensureApplicationRuntime links them next
     -- to the exe at load time, because NGX only looks there.
-    local ngxsrc = path.join(os.projectdir(), "vendor", "ngx")
+    import("lib.detect.find_program")
+    local python = find_program("python") or find_program("python3")
+    assert(python, "Python required to prepare NGX runtimes")
+    os.execv(python, {path.join(os.projectdir(), "scripts", "release.py"), "--fetch-ngx"})
+    local ngxsrc = path.join(os.projectdir(), ".cache", "ngx", "310.9.16")
     local ngxdst = path.join(outdir, "ngx")
     os.rm(ngxdst)
-    if os.isdir(ngxsrc) then
-        os.mkdir(ngxdst)
-        local packed = 0
-        for _, name in ipairs({ "nvngx_dlss.dll", "nvngx_dlssg.dll", "nvngx_dlss.license.txt" }) do
-            local src = path.join(ngxsrc, name)
-            if os.isfile(src) then
-                os.cp(src, path.join(ngxdst, name))
-                packed = packed + 1
-            else
-                cprint("${bright yellow}warn: ${reset}vendor/ngx/%s is missing", name)
-            end
-        end
-        cprint("${bright green}[mod Packer]: ${reset}ngx/ (%d files, NVIDIA RTX SDKs)", packed)
-    else
-        cprint("${bright yellow}warn: ${reset}vendor/ngx is missing - "
-               .. "the package would carry no nvngx_dlss/dlssg runtime")
+    os.mkdir(ngxdst)
+    for _, name in ipairs({"nvngx_dlss.dll", "nvngx_dlssg.dll"}) do
+        os.cp(path.join(ngxsrc, name), path.join(ngxdst, name))
     end
+    os.cp(path.join(os.projectdir(), "vendor", "ngx", "nvngx_dlss.license.txt"), ngxdst)
 
     cprint("${bright green}[mod Packer]: ${reset}mod already generated to " .. outdir)
 end

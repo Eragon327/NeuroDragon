@@ -182,11 +182,11 @@ scripts/      # 构建后打包、字形收集
 
 [CC0 1.0 Universal](LICENSE)。
 
-**例外（第三方二进制，不在 CC0 之下）：**
+第三方代码、头文件及二进制不适用 CC0。见 [第三方声明](THIRD_PARTY_NOTICES.md) 和随包的 `licenses/`（Dear ImGui、MinHook、LeviLamina）。
 
-- `vendor/ngx/`（发布包里的 `ngx/`）里两份 `nvngx_dlss*.dll` 是 NVIDIA 的二进制，适用
+- 构建时从 NVIDIA 官方 Streamline SDK 获取的两份（发布包 `ngx/` 下的） `nvngx_dlss*.dll` 是 NVIDIA 的二进制，适用
   **NVIDIA RTX SDKs License**，许可文本随包附带（`ngx/nvngx_dlss.license.txt`）；来源、哈希与
-  「为什么这两份可以随、NR 模型不可以」见 `vendor/ngx/README.md`。
+  分发条件见 `vendor/ngx/README.md`。首次构建自动下载并校验；离线可设置 `NEURODRAGON_SDK_ZIP` 指向官方 2.14.16 原始 ZIP。
 - `vendor/streamline/`（发布包里的 `fg-runtime/`）是 **MIT**，随包附 `fg-runtime/LICENSE-Streamline.txt`
   与 `fg-runtime/THIRD_PARTY_NOTICES.md`，来源见 `vendor/streamline/README.md`。
 

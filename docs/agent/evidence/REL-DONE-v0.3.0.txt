@@ -1,0 +1,26 @@
+# REL-DONE v0.3.0 2026-12-11T12:21:21+08:00
+## tag
+2382bfbeed0cc887db98680aec0436216fef2137 docs: record the v0.3.0 final L2 and minecart ghosting as a known limit
+v0.3.0
+## manifest
+{
+    "name": "NeuroDragon",
+    "entry": "NeuroDragon.dll",
+    "version": "0.3.0",
+    "type": "native",
+    "platform": "client"
+}
+## zip
+dc6046559cb97a8a9d6c3b625441e23090f558fb69021c20de8bdfe2c16143e3  dist/NeuroDragon-0.3.0.zip
+['lang/', 'lang/en_US.json', 'lang/zh_CN.json', 'manifest.json', 'NeuroDragon.dll']
+dll sha256 b89de5f6804109349ae2062ff38834b900c6787591f7ce34b7b800d4a615f615
+## §1 verify
+agentflow gate: 2 finding(s), 0 error(s), 0 waived
+## §1 doctor
+agentflow doctor: clean
+## §1 unittest
+Ran 74 tests in 54.153s
+
+OK
+## §1 fg_sanitize
+PASS

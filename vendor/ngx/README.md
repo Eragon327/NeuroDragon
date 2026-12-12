@@ -1,8 +1,7 @@
-# NGX runtime (vendored, NVIDIA RTX SDKs License — **not** CC0)
+# NGX runtime (fetched at build time, NVIDIA RTX SDKs License — **not** CC0)
 
 These two DLLs are the NGX feature runtimes the mod needs next to
-`Minecraft.Windows.exe`. They are **third-party binaries**: everything in this
-repository is CC0 1.0 *except* them, and they stay under NVIDIA's
+`Minecraft.Windows.exe`. They are **third-party binaries**: they remain under NVIDIA's
 **RTX SDKs License** (`nvngx_dlss.license.txt` in this directory).
 
 | Upstream | Value |
@@ -12,7 +11,7 @@ repository is CC0 1.0 *except* them, and they stay under NVIDIA's
 | Asset URL | <https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip> |
 | Asset sha256 | `32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b` |
 | License | NVIDIA RTX SDKs License — `nvngx_dlss.license.txt` (26 727 B) |
-| Vendored on | 2026-12-12 |
+| Pinned on | 2026-12-12 |
 
 ## Files
 
@@ -31,10 +30,12 @@ incorporated in object code format into a software application", under the
 §2 requirements. What that means for this project:
 
 - they ride **inside the mod package** as part of the mod, never as a
-  stand-alone download (that is §3.b's prohibition);
-- `nvngx_dlss.license.txt` travels with them (§2.c);
+  stand-alone download (that is §4.b's prohibition);
+- `nvngx_dlss.license.txt` travels with them. The text alone does not establish
+  compliance: §2.c requires at least equally protective downstream terms and
+  protection of user rights. See also §2.d and the SDK exhibit;
 - they are **not** relicensed by this repository: they are not CC0, and nothing
-  here may be read as putting them under an open-source licence (§3.e). Hence
+  here may be read as putting them under an open-source licence (§4.e). Hence
   this file and the exclusion note in `README.md` §许可.
 
 ## Why `nvngx_dlssg.dll` has to be next to the exe
@@ -62,15 +63,14 @@ public NVIDIA distribution — neither this SDK nor the DLSS SDK — so no licen
 in this repository covers it. It stays player-supplied (`nr-runtime/`). See
 `docs/specs/nr.md`.
 
-## Refreshing
+## Build and refresh
 
-```bash
-SDK=/path/to/streamline-sdk-v<version>
-cp "$SDK"/bin/x64/nvngx_dlss.dll "$SDK"/bin/x64/nvngx_dlssg.dll vendor/ngx/
-cp "$SDK"/bin/x64/nvngx_dlss.license.txt vendor/ngx/
-sha256sum vendor/ngx/*.dll
-```
+Only this documentation and the license are tracked here. The xmake post-build
+step runs `python scripts/release.py --fetch-ngx`. It verifies the two cached
+DLLs in `.cache/ngx/310.9.16/` or downloads the pinned official ZIP, verifies
+its SHA-256 and extracts only the two production DLLs. To build offline set
+`NEURODRAGON_SDK_ZIP` to the original ZIP; an explicit override is always checked.
+Release packaging independently checks the staged DLLs and license.
 
-Then update the table above and `NGX_PINS` in `scripts/release.py`, and re-run
-the §5 frame-generation acceptance: a newer `nvngx_dlssg.dll` can change the
-multiplier cap, which is exactly what players see.
+When upgrading, review the new license, update the SDK and runtime pins, cache
+version in Python and Lua, notices and this table. Repeat FG acceptance.

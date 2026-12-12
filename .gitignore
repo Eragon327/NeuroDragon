@@ -550,12 +550,10 @@ fabric.properties
 /.idea/
 /bin/
 
-# The binary dependencies that ship to players. Streamline is MIT; the two
-# vendor/ngx DLLs stay under NVIDIA's RTX SDKs License and are NOT CC0 - see
-# vendor/ngx/README.md. `*.dll` above comes from the Visual Studio template and
-# would otherwise swallow all of them.
+# Only the MIT Streamline runtime is tracked. Fetch NGX from the pinned SDK.
 !vendor/streamline/*.dll
-!vendor/ngx/*.dll
+/vendor/ngx/*.dll
+/.cache/ngx/
 # release packages: `scripts/release.py` writes the player-facing folder + zip here.
 /dist/
 

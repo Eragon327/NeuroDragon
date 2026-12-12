@@ -36,7 +36,7 @@ add_requires("levibuildscript")
 -- panel above the game's HUD by hooking DXGI Present and rendering on the
 -- D3D11On12-wrapped back buffer, which is what those two projects prove out.
 add_requires("imgui v1.91.9", {configs = {shared = false, win32 = true, dx11 = true, no_demo_windows = true}})
-add_requires("minhook", {configs = {shared = false}})
+add_requires("minhook v1.3.4", {configs = {shared = false}})
 
 if not has_config("vs_runtime") then
     set_runtimes("MD")
