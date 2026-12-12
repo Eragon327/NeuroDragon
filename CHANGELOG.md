@@ -28,6 +28,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `requested=4 max=6 accepted=1 rollback=0 restored=1`，诊断日志 `presented=4` 共 11 次，
   退出有「正在禁用 NeuroDragon v0.3.2」且 `logs/crash/` 为空；实例里五个 DLL 的文件版本均为
   2.14.16.0（NVIDIA），sha256 与 `vendor/streamline` 逐个一致。证据在 `docs/agent/evidence/EXP-0327/`。
+- **面板文案对齐「随包」这个现实（EXP-0328）**：FG 的五条原因（缺 `fg-runtime/`、签名无效、
+  五个 DLL 不齐、接口不匹配、无 Reflex）不再教玩家「按 README 安装 Streamline 2.14.x」，改为
+  「用发布包自带的 `fg-runtime/` **整个文件夹**覆盖回去，不要逐个拷」。NR 节点在模型缺失、NR 已打开时
+  由「不可用」改成「**缺模型**」——缺的是模型，不是运行时；`ui.state.unavailable` 只被 NR 的
+  `Stage::Unavailable` 用到，改它不影响其他节点。NR 未打开时仍显示「已关闭」（那是玩家的选择，
+  不该报错）。
 
 ## [0.3.1] - 2026-12-11
 
