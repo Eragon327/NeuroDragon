@@ -746,10 +746,16 @@ def cmd_deploy(root: Path, args) -> int:
         (paths(root)["bin"] / "NeuroDragon.pdb", mod_dir / "NeuroDragon.pdb"),
         (paths(root)["bin"] / "manifest.json", mod_dir / "manifest.json"),
     ]
+    # The vendored Streamline set ships inside the build (after_build copies
+    # vendor/streamline into bin/), so a deploy that dropped it would leave the
+    # instance running whatever fg-runtime was there before - an FG run would
+    # then judge a runtime this build no longer contains.
+    fg_src = paths(root)["bin"] / "fg-runtime"
     print(f"deploy {exp['id']} -> {mod_dir}")
     for src, dst in plan:
         print(f"  {src.name:18} {'ok' if src.is_file() else 'MISSING'}  -> {dst}")
-    print(f"  lang/              {'ok' if (paths(root)["bin"] / 'lang').is_dir() else 'MISSING'}")
+    print(f"  lang/              {'ok' if (paths(root)['bin'] / 'lang').is_dir() else 'MISSING'}")
+    print(f"  fg-runtime/        {'ok' if fg_src.is_dir() else 'MISSING'}")
     if args.dry_run:
         print("dry run: nothing copied, nothing recorded")
         return 0
@@ -763,12 +769,20 @@ def cmd_deploy(root: Path, args) -> int:
     lang_src = paths(root)["bin"] / "lang"
     if lang_src.is_dir():
         shutil.copytree(lang_src, mod_dir / "lang", dirs_exist_ok=True)
+    fg_hashes = {}
+    if fg_src.is_dir():
+        fg_dst = mod_dir / "fg-runtime"
+        if fg_dst.is_dir():
+            shutil.rmtree(fg_dst)
+        shutil.copytree(fg_src, fg_dst)
+        fg_hashes = {p.name: sha256_file(p) for p in sorted(fg_src.iterdir()) if p.is_file()}
 
     dll = mod_dir / "NeuroDragon.dll"
     digest = sha256_file(dll)
     append(root, {"kind": "deploy", "exp": exp["id"], "instance": str(inst), "tree": tree,
                   "head": head_sha(root),
                   "dll_sha256": digest, "dll_size": dll.stat().st_size,
+                  "fg_runtime": fg_hashes,
                   "waived": [f["id"] for f in waived_findings], "why": args.why or ""})
     print(f"deployed {dll.name} sha256={digest[:16]} (recorded; `doctor` will notice any bypass)")
     return 0

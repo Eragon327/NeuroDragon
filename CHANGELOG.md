@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `bin/NeuroDragon/fg-runtime/`，`flow.py deploy` 与发布包共用同一份布局，不再靠人手放。
 - 代价：zip 从 3.13 MB 到 4.65 MB（2.90 MB 的 DLL 压到 1.32 MB）。
 - **验收面变了**：FG 的行为要按 2.14.16 重跑一遍实机（§5 第 2、3 条），上一版 2.14.1 的日志不能当本版证据。
+- **实机复验通过（EXP-0327，2026-12-12）**：2.14.16 上帧生成与 2.14.1 一致——4x
+  `requested=4 max=6 accepted=1 rollback=0 restored=1`，诊断日志 `presented=4` 共 11 次，
+  退出有「正在禁用 NeuroDragon v0.3.2」且 `logs/crash/` 为空；实例里五个 DLL 的文件版本均为
+  2.14.16.0（NVIDIA），sha256 与 `vendor/streamline` 逐个一致。证据在 `docs/agent/evidence/EXP-0327/`。
 
 ## [0.3.1] - 2026-12-11
 

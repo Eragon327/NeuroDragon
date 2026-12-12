@@ -1,0 +1,29 @@
+# EXP-0327 runtime provenance — what the game actually loaded on 2026-12-12
+# instance: /e/LeviLauncher/Instances/1.26.51.01/mods/NeuroDragon
+
+manifest:
+    "version": "0.3.2",
+
+NeuroDragon.dll:
+7ef8beed3498d1c4afedc34f5af23372a382fde290d42f64bfb50e701613036d  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\NeuroDragon.dll
+
+fg-runtime (must equal vendor/streamline/README.md pins):
+38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.common.dll
+3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.dlss_g.dll
+b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.interposer.dll
+5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.pcl.dll
+443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime\sl.reflex.dll
+
+file versions:
+sl.common.dll 2.14.16.0 NVIDIA
+sl.dlss_g.dll 2.14.16.0 NVIDIA
+sl.interposer.dll 2.14.16.0 NVIDIA
+sl.pcl.dll 2.14.16.0 NVIDIA
+sl.reflex.dll 2.14.16.0 NVIDIA
+
+package:
+d3ff9950afbe040e2465a619b4ae8452fbf328555d6a80b7b7e6534b4fd6740e  dist/NeuroDragon-0.3.2.zip
+
+note: fg-runtime was installed from dist/NeuroDragon-0.3.2.zip by hand because
+      flow.py deploy did not copy fg-runtime/ at the time (fixed in the next commit);
+      the DLL bytes are identical to bin/NeuroDragon/fg-runtime.
