@@ -39,12 +39,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   无关——缺模型时概览页的 NR 节点直接写「**缺模型**」（以前写「已关闭」，和玩家自己关掉长得一模一样），
   「神经渲染」页的启用开关同时变灰、标签后带「!」写明缺什么。日志新增
   `[ui] nr panel: node=missing-model model=0 enabled=0`，这条以后由 smoke 守，不靠人眼。
-- **更正：`nvngx_dlssg.dll` 不是「驱动自带就够」（2026-12-12 实测）**。驱动目录的兜底件是
-  **310.2.1**，被 NGX 加载后 `numFramesToGenerateMax=1`，帧生成页上限只有 **2x**；把 DLSS SDK 的
-  **310.9.16** 那份 `nvngx_dlssg.dll`（约 7.3 MB）放进游戏根目录后上限回到 **6x**。两份都是 RTX SDK
-  许可，都不随包。判据在 `mods/NeuroDragon/logs/sl.log`：`Loaded library from path (…)` 指向
-  `DriverStore\FileRepository\nvami.inf_amd64_*` 就是兜底件，`feature dlssg snippet: … version:`
-  会写出实际版本。此前 README 写的「由驱动目录自动查找，不需要手放」是错的。
+- **超分与帧生成的 NGX 运行时也随包了（`ngx/`）**：`nvngx_dlss.dll` + `nvngx_dlssg.dll`，都是
+  **310.9.16**，NVIDIA 签名有效；启动时由 `utils::ensureApplicationRuntime` **硬链接**到
+  `Minecraft.Windows.exe` 同级（NGX 只从应用目录取这两个文件），玩家不用再手放。你手动放过的
+  那份优先，模组不覆盖。
+  这两份是 **NVIDIA RTX SDKs License**，许可允许「作为应用的一部分以目标码分发」（§1.c），因此
+  **不在本项目的 CC0 之下**：许可文本随包附带，仓库里 `vendor/ngx/README.md` 写明来源/哈希/边界，
+  README 的许可段也已标注例外。**NR 模型（`nvngx_dlssnr.dll`）仍然不能随**——它不在任何 NVIDIA
+  公开发布的 SDK 里，没有授权载体。
+- **不再移动、也不再读游戏根目录里的模型**：以前有两个"自愈"行为——启动时把模组根目录/游戏目录里
+  散落的 `nvngx_dlssnr*.dll` 归档进 `nr-runtime/` 并按体积改名；`nr-runtime/` 空着时采纳游戏目录那份。
+  它们和"硬链接到游戏目录"互相喂养：删掉 `nr-runtime/` 里那份，根目录的链接被搬回去；删掉根目录那份，
+  又被重新链出来，玩家没法表达"我不要这个模型"。现在规则只有一条——**`nr-runtime/` 是唯一来源**：
+  里面有能用的模型就硬链接到游戏目录，没有就报「缺模型」，一个字节都不搬、不改名、不删除，游戏根目录
+  那份完全不看。文件名照样随意（按体积识别构建）。
+- **顺带修掉一个真 bug**：之前 README 说 `nvngx_dlssg.dll`「由驱动目录自动查找，不需要手放」。
+  实测驱动兜底件是 **310.2.1**，NGX 加载它之后 `numFramesToGenerateMax=1`，帧生成上限只有 **2x**；
+  随包的 310.9.16 才给到 **6x**。所以「只装 zip、什么都不放」现在也能 6x 了。
 
 ## [0.3.1] - 2026-12-11
 

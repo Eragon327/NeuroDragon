@@ -1,4 +1,18 @@
 {
+    "ngx": {
+        "info": {
+            "runtimeKept": "游戏目录已有 {0}（{1}），保留它，不覆盖",
+            "runtimeLinked": "已把 {0} 链接到游戏目录：{1}",
+            "runtimeCopied": "已把 {0} 复制到游戏目录（{1}）"
+        },
+        "warn": {
+            "runtimeMissing": "模组的 ngx/ 里没有 {0}：{1}；NGX 会退回驱动自带的那份（帧生成上限可能只有 2x）",
+            "runtimeFailed": "无法把 {0} 放到游戏目录（硬链接错误 {1}，复制错误 {2}）：{3}"
+        },
+        "error": {
+            "noExeDir": "取不到游戏可执行文件目录，NGX 运行时无法就位"
+        }
+    },
     "nr": {
         "info": {
             "enabled": "NR 已启用（config/config.json：nr.enabled = true）",
@@ -30,7 +44,7 @@
         },
         "error": {
             "noExeDir": "取不到游戏可执行文件目录，NR 不可用",
-            "modelMissing": "缺少 NR 模型：{0} 不存在，NR 不可用。把 nvngx_dlssnr.dll 放进 mods/NeuroDragon/nr-runtime/ 即可（放进模组根目录或游戏目录也会在启动时自动归档）",
+            "modelMissing": "缺少 NR 模型：{0} 不存在，NR 不可用。把 nvngx_dlssnr.dll 放进 mods/NeuroDragon/nr-runtime/ 即可（文件名随意，按体积识别；模组不会移动你的文件）",
             "modelUnwritable": "游戏目录不可写：无法把 NR 模型放到 {0}（硬链接错误 {1}，复制错误 {2}）。请手动把 {3} 复制到 {0}",
             "createFailed": "NR 创建失败（{0:#x}：{1}），本次运行 NR 不可用",
             "evalFailed": "NR 求值失败（{0:#x}：{1}），画面保持上一帧（第 {2} 次）",
@@ -176,7 +190,7 @@
         "neural": {
             "disabledHint": "神经渲染当前是关闭的；下面这些参数会在重新启用后生效。",
             "modelMissingWhy": "缺模型：nr-runtime 里没有能用的模型。把 nvngx_dlssnr.dll 放进 mods/NeuroDragon/nr-runtime/ 并重启游戏，这个开关才能打开。",
-            "modelUnavailableHint": "NR 模型不可用：nr-runtime 里没有能用的模型，也没能放到游戏目录。本次运行 NR 不会启动，超分与帧生成不受影响；放入模型后重启游戏即可恢复。",
+            "modelUnavailableHint": "NR 模型不可用：nr-runtime 里没有能用的模型。本次运行 NR 不会启动，超分与帧生成不受影响；把模型放进 nr-runtime 再重启游戏即可恢复。",
             "runInMenu": "主界面也运行",
             "runInMenuHint": "默认关闭：退出存档后停止 NR，进入世界自动恢复；打开后主界面也运行 NR。",
             "placementSection": "位置（Placement）",
@@ -216,7 +230,7 @@
             "model": "模型文件",
             "modelFile": "使用的模型",
             "modelDefault": "自动（按显卡选）",
-            "modelHint": "第一项「自动」按显卡选：50 系用 nr-runtime 里的 nvngx_dlssnr.dll（原厂模型）；40 系用 310.8 类构建走 runtime 路径（原版与 310.8 都在也优先 310.8）；20/30 系保持不可用。启动时模组根目录与游戏目录里散落的 nvngx_dlssnr*.dll 会自动归档进 nr-runtime，并按文件内容改名（310.8 类 → nvngx_dlssnr_310.8.dll）。选具体文件会固定该构建（下次启动生效）。",
+            "modelHint": "第一项「自动」按显卡选：50 系用 nr-runtime 里的 nvngx_dlssnr.dll（原厂模型）；40 系用 310.8 类构建走 runtime 路径（原版与 310.8 都在也优先 310.8）；20/30 系保持不可用。文件名随意（按体积识别是哪一类）；模组不会移动或改名你的文件。选具体文件会固定该构建（下次启动生效）。",
             "hardware": "显卡与模型",
             "gpu": "渲染显卡",
             "gpuNone": "未检测到 NVIDIA 显卡",
@@ -229,7 +243,7 @@
             "modelBlackwellHint": "20/30 系达不到 core 的架构下限 0x1B0（Blackwell，50 系）：所有 NR 模型都声明这个下限。（40 系用 310.8 走 runtime 路径，不受这条限制。）",
             "modelLegacyUnusableHint": "nr-runtime 里的 310.8 类构建没有用：core 对原厂 310.8 的架构下限同样是 0x1B0，被改过签名的会被 core 拒收；30 系走 runtime 路径是否可行尚未测过。已保留原版模型。",
             "modelLegacyRuntimeHint": "40 系用 310.8 走 runtime 路径：310.8 类构建已放到游戏目录，NGX core 会拒它（属预期），由模型 DLL 自己创建 NR。",
-            "model40NeedsLegacyHint": "40 系要用 310.8：把 nvngx_dlssnr_310.8.dll 放进 nr-runtime（直接丢模组根目录也行，启动时自动归档），重启后自动铺到游戏目录并走 runtime 路径（原厂 310.9.16 在这张卡上会被 runtime 拒）。",
+            "model40NeedsLegacyHint": "40 系要用 310.8：把 310.8 类构建（任取文件名）放进 nr-runtime，重启后自动铺到游戏目录并走 runtime 路径（原厂 310.9.16 在这张卡上会被 runtime 拒）。",
             "modelMismatchHint": "实际渲染显卡与启动时检测的不一致，已按实际显卡重选模型；若 NR 仍然失败，重启游戏。",
             "series20": "20 系",
             "series30": "30 系",

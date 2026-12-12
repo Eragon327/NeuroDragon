@@ -1,0 +1,65 @@
+# EXP-0331 state BEFORE the run (2026-12-12, build ca6ad182)
+
+## game root, nvngx* / *.dll of interest
+-rwxrwxrwx 2 Eragon         Eragon   1042504 2026-09-28 19:38:44 CoreMessagingXP.dll
+-rwxrwxrwx 2 Eragon         Eragon   2369568 2026-09-28 19:38:44 DwmSceneI.dll
+-rwxrwxrwx 2 Administrators Eragon    379904 2026-11-24 12:06:10 LeviLauncher.dll
+-rwxrwxrwx 2 Eragon         Eragon    305184 2026-09-28 19:38:44 MRM.dll
+-rwxrwxrwx 2 Eragon         Eragon    997840 2026-09-28 19:38:44 MediaDecoders.WindowsDesktop.dll
+-rwxrwxrwx 2 Eragon         Eragon    661536 2026-09-28 19:38:44 Microsoft.DirectManipulation.dll
+-rwxrwxrwx 2 Eragon         Eragon    227400 2026-09-28 19:38:44 Microsoft.Graphics.Display.dll
+-rwxrwxrwx 2 Eragon         Eragon    448544 2026-09-28 19:38:44 Microsoft.InputStateManager.dll
+-rwxrwxrwx 2 Eragon         Eragon    927152 2026-09-28 19:38:44 Microsoft.Internal.FrameworkUdk.dll
+-rwxrwxrwx 2 Eragon         Eragon     67616 2026-09-28 19:38:44 Microsoft.UI.Composition.OSSupport.dll
+-rwxrwxrwx 2 Eragon         Eragon    120864 2026-09-28 19:38:44 Microsoft.UI.Designer.dll
+-rwxrwxrwx 2 Eragon         Eragon   1710152 2026-09-28 19:38:44 Microsoft.UI.Input.dll
+-rwxrwxrwx 2 Eragon         Eragon    542752 2026-09-28 19:38:44 Microsoft.UI.Windowing.Core.dll
+-rwxrwxrwx 2 Eragon         Eragon    550944 2026-09-28 19:38:44 Microsoft.UI.Windowing.dll
+-rwxrwxrwx 2 Eragon         Eragon   6590536 2026-09-28 19:38:44 Microsoft.UI.Xaml.Controls.dll
+-rwxrwxrwx 2 Eragon         Eragon    935496 2026-09-28 19:38:44 Microsoft.UI.Xaml.Internal.dll
+-rwxrwxrwx 2 Eragon         Eragon   1099296 2026-09-28 19:38:44 Microsoft.UI.Xaml.Phone.dll
+-rwxrwxrwx 2 Eragon         Eragon    174152 2026-09-28 19:38:44 Microsoft.UI.dll
+-rwxrwxrwx 2 Eragon         Eragon     87624 2026-09-28 19:38:44 Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll
+-rwxrwxrwx 2 Eragon         Eragon    157256 2026-09-28 19:38:44 Microsoft.Windows.ApplicationModel.Resources.dll
+-rwxrwxrwx 2 Eragon         Eragon    399944 2026-09-28 19:38:44 Microsoft.WindowsAppRuntime.Bootstrap.dll
+-rwxrwxrwx 2 Eragon         Eragon   2336288 2026-09-28 19:38:44 Microsoft.WindowsAppRuntime.dll
+-rwxrwxrwx 2 Eragon         Eragon   1922576 2026-09-28 19:38:44 Microsoft.Xbox.Services.GDK.C.Thunks.dll
+-rwxrwxrwx 2 Eragon         Eragon  15044680 2026-09-28 19:38:44 Microsoft.ui.xaml.dll
+-rwxrwxrwx 2 Eragon         Eragon    566304 2026-09-28 19:38:44 Microsoft.ui.xaml.resources.19h1.dll
+-rwxrwxrwx 2 Eragon         Eragon     55328 2026-09-28 19:38:44 Microsoft.ui.xaml.resources.common.dll
+-rwxrwxrwx 2 Eragon         Eragon   1823776 2026-09-28 19:38:45 PlayFabMultiplayerGDK.dll
+-rwxrwxrwx 2 Eragon         Eragon  10884096 2026-10-20 22:49:37 PreLoader.dll
+-rwxrwxrwx 2 Eragon         Eragon     34848 2026-09-28 19:38:45 PushNotificationsLongRunningTask.ProxyStub.dll
+-rwxrwxrwx 2 Eragon         Eragon   2069464 2026-09-28 19:38:45 RenoirCore.WindowsDesktop.dll
+-rwxrwxrwx 2 Eragon         Eragon     44544 2026-09-28 19:38:46 WERHandler.dll
+-rwxrwxrwx 2 Eragon         Eragon    165488 2026-09-28 19:38:46 WebView2Loader.dll
+-rwxrwxrwx 2 Eragon         Eragon     58368 2026-09-28 19:38:46 WinPixEventRuntime.dll
+-rwxrwxrwx 2 Eragon         Eragon   3420192 2026-09-28 19:38:46 WinUIEdit.dll
+-rwxrwxrwx 2 Eragon         Eragon    199032 2026-09-28 19:38:46 XCurl.dll
+-rwxrwxrwx 2 Eragon         Eragon   7514576 2026-09-28 19:38:44 cohtml.WindowsDesktop.dll
+-rwxrwxrwx 2 Eragon         Eragon   1688528 2026-09-28 19:38:44 cohtml_icuuc.dll
+-rwxrwxrwx 2 Eragon         Eragon   1652768 2026-09-28 19:38:44 dcompi.dll
+-rwxrwxrwx 2 Eragon         Eragon   2848800 2026-09-28 19:38:44 dwmcorei.dll
+-rwxrwxrwx 2 Eragon         Eragon   1746944 2026-09-28 19:38:44 fmod.dll
+-rwxrwxrwx 2 Eragon         Eragon    246136 2026-09-28 19:38:44 libHttpClient.GDK.dll
+-rwxrwxrwx 2 Eragon         Eragon    505888 2026-09-28 19:38:44 marshal.dll
+-rwxrwxrwx 2 Eragon         Eragon  23793616 2026-09-28 19:38:46 v8.dll
+-rwxrwxrwx 2 Eragon         Eragon    305104 2026-09-28 19:38:46 v8_libbase.dll
+-rwxrwxrwx 2 Eragon         Eragon    200144 2026-09-28 19:38:46 v8_libplatform.dll
+-rwxrwxrwx 2 Eragon         Eragon    155096 2026-09-28 19:38:46 v8_zlib.dll
+-rwxrwxrwx 2 Eragon         Eragon    497696 2026-09-28 19:38:46 wuceffectsi.dll
+
+## mods/NeuroDragon
+total 12747
+-rwxrwxrwx 1 Eragon Eragon  1418752 2026-12-12 13:09:08 NeuroDragon.dll
+-rwxrwxrwx 1 Eragon Eragon 11628544 2026-12-12 13:09:08 NeuroDragon.pdb
+drwxrwxrwx 1 Eragon Eragon        0 2026-12-12 12:25:15 config
+drwxrwxrwx 1 Eragon Eragon     4096 2026-12-12 13:10:02 fg-runtime
+drwxrwxrwx 1 Eragon Eragon        0 2026-12-12 13:10:02 lang
+drwxrwxrwx 1 Eragon Eragon        0 2026-12-12 12:25:17 logs
+-rwxrwxrwx 1 Eragon Eragon      141 2026-12-12 13:10:02 manifest.json
+drwxrwxrwx 1 Eragon Eragon        0 2026-12-12 13:10:02 ngx
+drwxrwxrwx 1 Eragon Eragon        0 2026-12-12 12:35:50 nr-runtime
+
+## nr-runtime (inode, link count, size, mtime)
+1970324838211623 2 266424944 2026-12-12 12:35:50.941400700 +0800 E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\nr-runtime\nvngx_dlssnr.dll

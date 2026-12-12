@@ -55,6 +55,18 @@ std::filesystem::path modDirectory(ll::mod::NativeMod& mod);
 // the source of truth the panel and the selection read.
 std::filesystem::path nrRuntimeDirectory(ll::mod::NativeMod& mod);
 
+// <mod>/ngx: the NGX feature runtimes that ride inside the package (nvngx_dlss.dll,
+// nvngx_dlssg.dll). NGX only loads them from the executable's own directory, so
+// load() materialises them there. They are the two NVIDIA binaries this project
+// may redistribute as part of the mod; the NR model is not one of them
+// (vendor/ngx/README.md).
+std::filesystem::path ngxRuntimeDirectory(ll::mod::NativeMod& mod);
+
+// Hard link (same volume: no bytes copied) then copy 'source' next to the executable
+// under its own file name. A file the player already put there is kept, never
+// replaced. Returns true when the target exists afterwards.
+bool ensureApplicationRuntime(std::filesystem::path const& source);
+
 // What a model build is, decided by its bytes first and by its name only as a
 // fallback. Every NR build NVIDIA ships is called nvngx_dlssnr.dll, so the name
 // cannot say which generation it serves; the measured builds differ in size instead

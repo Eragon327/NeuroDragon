@@ -1,0 +1,15 @@
+# EXP-0333 — the 13:27 run (build 3a9d976f) with nr-runtime empty and a leftover model next to the exe
+
+## the whole [nr] + panel story
+[2026-12-12 13:27:52.001 WRN][NeuroDragon] [nr] model: load mode=auto series=50 pick=<none> reason=missing signature=unchecked replaced=0 target=""
+[2026-12-12 13:28:01.938 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=2 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-12 13:28:02.217 IFO][NeuroDragon] [sr] DLSS runtime: E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll (58956912 bytes)
+[2026-12-12 13:28:21.088 IFO][NeuroDragon] [ui] nr panel: node=missing-model model=0 enabled=0
+
+## the leftover file: untouched (name, inode, link count, size, mtime all as before)
+1970324838211623 2 266424944 2026-12-12 12:35:50.941400700 +0800 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll
+
+## nr-runtime stays empty
+
+## nothing in this run's [nr] text names the game-root file (the 13:24 build did, this one does not)
+0

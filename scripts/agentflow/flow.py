@@ -720,7 +720,13 @@ def cmd_deploy(root: Path, args) -> int:
     if not artifact.is_file():
         print(f"agentflow: {artifact} is missing - build first")
         return 1
-    if artifact.stat().st_mtime < newest_source_mtime(root):
+    # The build is the whole product tree, not just the DLL: a lang-only change re-copies
+    # bin/lang without relinking, and probing the DLL alone then calls a fresh build stale
+    # (twice on 2026-12-12). xmake is the only writer of bin/, so the newest artifact is
+    # what "the build is up to date" means.
+    build_mtime = max((p.stat().st_mtime for p in artifact.parent.rglob("*") if p.is_file()),
+                      default=0.0)
+    if build_mtime < newest_source_mtime(root):
         print("agentflow: the build is older than the newest source file - rebuild before deploying")
         return 1
 
@@ -741,21 +747,26 @@ def cmd_deploy(root: Path, args) -> int:
                 return 1
 
     mod_dir = inst / "mods" / "NeuroDragon"
+    bin_dir = paths(root)["bin"]
     plan = [
-        (paths(root)["bin"] / "NeuroDragon.dll", mod_dir / "NeuroDragon.dll"),
-        (paths(root)["bin"] / "NeuroDragon.pdb", mod_dir / "NeuroDragon.pdb"),
-        (paths(root)["bin"] / "manifest.json", mod_dir / "manifest.json"),
+        (bin_dir / "NeuroDragon.dll", mod_dir / "NeuroDragon.dll"),
+        (bin_dir / "NeuroDragon.pdb", mod_dir / "NeuroDragon.pdb"),
+        (bin_dir / "manifest.json", mod_dir / "manifest.json"),
     ]
-    # The vendored Streamline set ships inside the build (after_build copies
-    # vendor/streamline into bin/), so a deploy that dropped it would leave the
-    # instance running whatever fg-runtime was there before - an FG run would
-    # then judge a runtime this build no longer contains.
-    fg_src = paths(root)["bin"] / "fg-runtime"
+    # The directories scripts/after_build.lua produces. Mirroring them is not optional:
+    # the run judges the bytes this build shipped, and a hard-coded list is how a deploy
+    # ends up silently running an older runtime (fg-runtime did exactly that until
+    # 2026-12-12). Anything else in bin/ is someone's experiment - say so, do not deploy.
+    product_dirs = ("lang", "fg-runtime", "ngx")
+    mirror_dirs = [bin_dir / name for name in product_dirs if (bin_dir / name).is_dir()]
+    stray = sorted(d.name for d in bin_dir.iterdir() if d.is_dir() and d.name not in product_dirs)
     print(f"deploy {exp['id']} -> {mod_dir}")
     for src, dst in plan:
         print(f"  {src.name:18} {'ok' if src.is_file() else 'MISSING'}  -> {dst}")
-    print(f"  lang/              {'ok' if (paths(root)['bin'] / 'lang').is_dir() else 'MISSING'}")
-    print(f"  fg-runtime/        {'ok' if fg_src.is_dir() else 'MISSING'}")
+    for d in mirror_dirs:
+        print(f"  {d.name + '/':18} ok  (mirrored)")
+    if stray:
+        print(f"  not deployed       {', '.join(stray)} (not produced by after_build)")
     if args.dry_run:
         print("dry run: nothing copied, nothing recorded")
         return 0
@@ -766,23 +777,20 @@ def cmd_deploy(root: Path, args) -> int:
     for src, dst in plan:
         if src.is_file():
             shutil.copy2(src, dst)
-    lang_src = paths(root)["bin"] / "lang"
-    if lang_src.is_dir():
-        shutil.copytree(lang_src, mod_dir / "lang", dirs_exist_ok=True)
-    fg_hashes = {}
-    if fg_src.is_dir():
-        fg_dst = mod_dir / "fg-runtime"
-        if fg_dst.is_dir():
-            shutil.rmtree(fg_dst)
-        shutil.copytree(fg_src, fg_dst)
-        fg_hashes = {p.name: sha256_file(p) for p in sorted(fg_src.iterdir()) if p.is_file()}
+    dir_hashes = {}
+    for d in mirror_dirs:
+        dst = mod_dir / d.name
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(d, dst)
+        dir_hashes[d.name] = {p.name: sha256_file(p) for p in sorted(dst.iterdir()) if p.is_file()}
 
     dll = mod_dir / "NeuroDragon.dll"
     digest = sha256_file(dll)
     append(root, {"kind": "deploy", "exp": exp["id"], "instance": str(inst), "tree": tree,
                   "head": head_sha(root),
                   "dll_sha256": digest, "dll_size": dll.stat().st_size,
-                  "fg_runtime": fg_hashes,
+                  "dirs": dir_hashes,
                   "waived": [f["id"] for f in waived_findings], "why": args.why or ""})
     print(f"deployed {dll.name} sha256={digest[:16]} (recorded; `doctor` will notice any bypass)")
     return 0

@@ -1,0 +1,22 @@
+# EXP-0330 — the run at 13:18 loaded the shipped nvngx_dlssg.dll from the game root
+
+## the two link lines (mod -> game root, from ngx/)
+[2026-12-12 13:18:37.428 IFO][NeuroDragon] 已把 nvngx_dlss.dll 链接到游戏目录：E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll
+[2026-12-12 13:18:37.429 IFO][NeuroDragon] 已把 nvngx_dlssg.dll 链接到游戏目录：E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssg.dll
+
+## capability the runtime reported
+[2026-12-12 13:18:47.914 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=2 max=6 active=0 presented=1 reflex=0 code=0
+
+## SR found the linked payload
+[2026-12-12 13:18:48.177 IFO][NeuroDragon] [sr] DLSS runtime: E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll (58956912 bytes)
+
+## sl.log: which dlssg was loaded
+[Unknown(32765)] [2026-12-12 13:18:42] [NGXLoadLibrary:34] Loaded library from path (E:\LeviLauncher\Instances\1.26.51.01\/nvngx_dlssg.dll)
+[Unknown(32765)] [2026-12-12 13:18:42] [NGXLoadLibrary:34] Loaded library from path (C:\Windows\System32\DriverStore\FileRepository\nvami.inf_amd64_d3b44a50a40d6b73/nvngx_dlssg.dll)
+[Unknown(32765)] [2026-12-12 13:18:42] [NGXSecureLoadFeature:1621] app 876232C feature dlssg snippet: E:\LeviLauncher\Instances\1.26.51.01\/nvngx_dlssg.dll version: 310.9.16
+
+## game root now (links, same inode as ngx/)
+2814749768343600 1 58956912 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll
+1125899908079680 1 7506544 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssg.dll
+1970324838211620 1 58956912 E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\ngx\nvngx_dlss.dll
+1125899908079682 1 7506544 E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\ngx\nvngx_dlssg.dll

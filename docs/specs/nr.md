@@ -173,7 +173,8 @@ replaced=0`（游戏目录本来就是 310.8）与 `replaced=1`（游戏目录�
 
 `reason`：`mainline`（原版）、`legacy-runtime`（40 系，铺了 310.8 类构建、走 runtime 路径）、`legacy-fallback`
 （50 系没有原版，用 310.8 类构建顶）、`legacy-unusable`（20/30 系，有 310.8 但不铺）、`no-legacy-build`
-（20/30 系，模组目录里没有构建）、`manual`（面板选的）、`missing`、`exe-dir`、`too-old`。
+（20/30 系，模组目录里没有构建）、`manual`（面板选的）、`missing`、`too-old`。
+（`exe-dir` 已于 2026-12-12 退役：`nr-runtime/` 是唯一来源，游戏根目录那份不再被采纳。）
 `signature`：`unchecked`（load 阶段没验）/ `valid` / `invalid` / `unknown`。
 
 **在别的机器上验证**（判据全在日志，不需要人眼）：

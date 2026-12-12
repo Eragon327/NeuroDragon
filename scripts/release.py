@@ -2,20 +2,24 @@
 
 Two things this deliberately does NOT do (they are the maintainer's job):
   * publish anywhere (no upload, no tag push),
-  * supply the models NVIDIA's licence keeps out of this repo
-    (nvngx_dlssnr.dll, nvngx_dlss.dll).
+  * supply the NR model NVIDIA never publishes (nvngx_dlssnr.dll).
 
-The Streamline runtime *is* packed. Those five sl.*.dll files are MIT, are
-vendored under vendor/streamline/ (provenance in its README), and land in
-fg-runtime/ so frame generation works on a fresh install. They are hash-pinned:
-a bin/ built from anything else is refused instead of shipped quietly.
+Everything else the mod needs at run time ships in the zip:
+
+  * fg-runtime/ - Streamline 2.14.16, MIT (vendor/streamline/),
+  * ngx/        - nvngx_dlss.dll + nvngx_dlssg.dll, NVIDIA RTX SDKs License,
+                  **not** CC0 (vendor/ngx/). load() hard-links them next to the
+                  executable, which is the only place NGX looks.
+
+Both directories are hash-pinned: a bin/ built from anything else is refused
+instead of shipped quietly.
 
 Usage:
     python scripts/release.py [--dist dist] [--force-tag]
 
 Exit codes: 0 ok, 2 build/product missing, 3 version mismatch with the git tag,
 4 release-marker scan failed, 5 an excluded large file leaked into the package,
-6 the Streamline runtime is missing or is not the pinned one.
+6 a vendored runtime is missing or is not the pinned one.
 """
 from __future__ import annotations
 
@@ -37,8 +41,12 @@ RELEASE_MARKERS = ("pivots=", "unmapped=")
 TEST_MARKERS = ("turnPose:", "turnPalette:", "prevworld offset: applied",
                 "commands.jsonl", "panel-script")
 # Files a player must supply themselves; never pack them even if they sit in bin/.
+# nvngx_dlss.dll is on this list and still allowed inside ngx/ - see NGX_VENDORED.
 PLAYER_SUPPLIED = ("nvngx_dlssnr.dll", "nvngx_dlss.dll")
 PLAYER_SUPPLIED_DIRS = ("nr-runtime",)
+# ...the one place a player-supplied name is legitimately ours: the vendored NGX
+# runtimes. Anything else under that name anywhere else in the package is a leak.
+NGX_VENDORED = ("ngx/nvngx_dlss.dll", "ngx/nvngx_dlssg.dll")
 
 # Streamline 2.14.16 (Streamline DK licence = MIT). vendor/streamline/README.md
 # carries the upstream release URL and the signed-file table; these are the
@@ -54,6 +62,15 @@ STREAMLINE_PINS = {
 # Shipped next to the DLLs so the MIT terms and the third-party notices travel
 # with the binaries they cover.
 STREAMLINE_EXTRAS = ("LICENSE-Streamline.txt", "THIRD_PARTY_NOTICES.md")
+
+# NVIDIA RTX SDKs Licence (§1.c: object code distributed as part of an
+# application). These are NOT CC0 - vendor/ngx/README.md and the licence text
+# that ships in the zip say so.
+NGX_PINS = {
+    "nvngx_dlss.dll": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+    "nvngx_dlssg.dll": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7",
+}
+NGX_EXTRAS = ("nvngx_dlss.license.txt",)
 
 
 def fail(code: int, message: str) -> "NoReturn":  # type: ignore[name-defined]
@@ -99,31 +116,31 @@ def scan_markers(dll: Path) -> None:
         fail(4, "DLL is not a clean release build: " + "; ".join(bad))
 
 
-def pack_fg_runtime(package: Path) -> None:
-    """Copy the Streamline runtime out of the build, verifying every pinned hash."""
-    src = BIN / "fg-runtime"
+def pack_pinned(name: str, package: Path, pins: dict[str, str], extras, label: str) -> None:
+    """Copy one vendored runtime directory out of the build, checking every hash."""
+    src = BIN / name
     if not src.is_dir():
         fail(2, f"no {src}; run `xmake -y` first "
-                "(scripts/after_build.lua copies vendor/streamline/ into the build)")
-    dst = package / "fg-runtime"
+                "(scripts/after_build.lua copies vendor/ into the build)")
+    dst = package / name
     dst.mkdir()
-    print("  fg-runtime (Streamline 2.14.16, MIT):")
-    for name, expected in STREAMLINE_PINS.items():
-        path = src / name
+    print(f"  {name}/ ({label}):")
+    for file_name, expected in pins.items():
+        path = src / file_name
         if not path.is_file():
-            fail(6, f"{name} missing from {src}; the build did not copy vendor/streamline/")
+            fail(6, f"{name}/{file_name} missing from {src}; the build did not copy vendor/{name}/")
         actual = sha256(path)
         if actual != expected:
-            fail(6, f"{name} in bin/ is {actual}, pinned {expected}; "
-                    "vendor/streamline/ and this tree disagree - rebuild, do not ship")
-        shutil.copy2(path, dst / name)
-        print(f"    {name:<18} {path.stat().st_size:>8} bytes  sha256 ok")
-    for name in STREAMLINE_EXTRAS:
-        path = src / name
+            fail(6, f"{name}/{file_name} in bin/ is {actual}, pinned {expected}; "
+                    "vendor/ and this tree disagree - rebuild, do not ship")
+        shutil.copy2(path, dst / file_name)
+        print(f"    {file_name:<22} {path.stat().st_size:>10} bytes  sha256 ok")
+    for file_name in extras:
+        path = src / file_name
         if not path.is_file():
-            fail(6, f"{name} missing from {src}; the licence and notices must ship with the DLLs")
-        shutil.copy2(path, dst / name)
-        print(f"    {name:<18} {path.stat().st_size:>8} bytes")
+            fail(6, f"{name}/{file_name} missing from {src}; it must ship with the binaries it covers")
+        shutil.copy2(path, dst / file_name)
+        print(f"    {file_name:<22} {path.stat().st_size:>10} bytes")
 
 
 def main() -> int:
@@ -177,10 +194,14 @@ def main() -> int:
     else:
         print("release: bin/ has no NeuroDragon.pdb; the zip carries no symbols")
 
-    pack_fg_runtime(package)
+    pack_pinned("fg-runtime", package, STREAMLINE_PINS, STREAMLINE_EXTRAS, "Streamline 2.14.16, MIT")
+    pack_pinned("ngx", package, NGX_PINS, NGX_EXTRAS, "NVIDIA RTX SDKs Licence, not CC0")
 
-    leaked = [p.name for p in package.rglob("*")
-              if p.name in PLAYER_SUPPLIED or p.name in PLAYER_SUPPLIED_DIRS]
+    leaked = [str(p.relative_to(package)).replace("\\", "/") for p in package.rglob("*")
+              if p.is_file() and p.name in PLAYER_SUPPLIED
+              and str(p.relative_to(package)).replace("\\", "/") not in NGX_VENDORED]
+    leaked += [str(p.relative_to(package)).replace("\\", "/") for p in package.rglob("*")
+               if p.name in PLAYER_SUPPLIED_DIRS]
     if leaked:
         fail(5, "player-supplied files leaked into the package: " + ", ".join(sorted(leaked)))
 
@@ -196,8 +217,6 @@ def main() -> int:
             print(f"    {str(path.relative_to(package)):<28} {path.stat().st_size:>10} bytes")
     print("\nplayer must supply (never packed):")
     print("  nvngx_dlssnr.dll  -> mods/NeuroDragon/nr-runtime/  (NR model, ~266 MB; any file name, start-up archives it)")
-    print("  nvngx_dlss.dll    -> game root, next to the exe   (DLSS-SR payload)")
-    print("  nvngx_dlssg.dll   -> not needed; NGX takes it from the driver (DriverStore)")
     print("\nnot done here: signing, uploading, deploying to an instance, or testing in game.")
     return 0
 

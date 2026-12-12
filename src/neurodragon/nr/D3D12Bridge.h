@@ -550,7 +550,8 @@ enum ModelReason : int {
     kModelAutoMissing    = 3, // auto: no model in the mod folder
     kModelManual         = 4, // the panel's pick
     kModelTooOld         = 5, // older than RTX 20: NR cannot run
-    kModelExeDir         = 6, // no source in the mod folder; the exe-directory copy is used
+    // 6 was kModelExeDir ("no source in the folder, use the exe-directory copy"); retired
+    // 2026-12-12 - nr-runtime is the only source, a copy next to the exe is ignored.
     kModelAutoFallback   = 7, // auto: no mainline build at all, a 310.8-class one stands in
     kModelLegacyUnused   = 8, // auto: 20/30 card, a 310.8-class build is there but untested
     kModelLegacyRuntime  = 9, // auto: 40 series, the 310.8-class build for the runtime path

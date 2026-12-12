@@ -1,0 +1,49 @@
+[2026-12-12 13:18:37.050 IFO][LeviLamina]                                                                       
+[2026-12-12 13:18:37.050 IFO][LeviLamina]          _               _ _                    _                     
+[2026-12-12 13:18:37.050 IFO][LeviLamina]         | |    _____   _(_) |    __ _ _ __ ___ (_)_ __   __ _         
+[2026-12-12 13:18:37.050 IFO][LeviLamina]         | |   / _ \ \ / / | |   / _` | '_ ` _ \| | '_ \ / _` |        
+[2026-12-12 13:18:37.050 IFO][LeviLamina]         | |__|  __/\ V /| | |__| (_| | | | | | | | | | | (_| |        
+[2026-12-12 13:18:37.050 IFO][LeviLamina]         |_____\___| \_/ |_|_____\__,_|_| |_| |_|_|_| |_|\__,_|        
+[2026-12-12 13:18:37.050 IFO][LeviLamina]                                                                       
+[2026-12-12 13:18:37.050 IFO][LeviLamina]         ------------   Light-Weight Mod Loader   -------------        
+[2026-12-12 13:18:37.050 IFO][LeviLamina]                                                                       
+[2026-12-12 13:18:37.050 IFO][LeviLamina]                                                                       
+[2026-12-12 13:18:37.050 IFO][LeviLamina] LeviLamina 是一款以 LGPLv3 许可证发布的自由软件
+[2026-12-12 13:18:37.050 IFO][LeviLamina] 帮助我们翻译和改进文本 -> https://translate.levimc.org/
+[2026-12-12 13:18:37.064 IFO][CrashLogger] CrashLogger 启用成功
+[2026-12-12 13:18:37.065 IFO][LeviLamina] 正在加载模组……
+[2026-12-12 13:18:37.066 IFO][LeviLamina] 正在加载 NeuroDragon v0.3.2
+[2026-12-12 13:18:37.428 IFO][NeuroDragon] 已把 nvngx_dlss.dll 链接到游戏目录：E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll
+[2026-12-12 13:18:37.429 IFO][NeuroDragon] 已把 nvngx_dlssg.dll 链接到游戏目录：E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssg.dll
+[2026-12-12 13:18:37.430 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-12 13:18:37.432 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=1 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-12 13:18:37.432 IFO][LeviLamina] NeuroDragon 已加载
+[2026-12-12 13:18:37.432 IFO][LeviLamina] 正在加载 OreUIGuard v0.0.0
+[2026-12-12 13:18:37.438 IFO][LeviLamina] OreUIGuard 已加载
+[2026-12-12 13:18:37.438 IFO][LeviLamina] 已加载 2 个模组
+[2026-12-12 13:18:39.507 WRN][Server] <LVL|3259891712> Migration started
+[2026-12-12 13:18:39.508 WRN][Server] <LVL|3259891712> Migration completed in 0.001000 seconds
+[2026-12-12 13:18:41.622 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-12 13:18:44.837 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-12 13:18:44.837 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-12 13:18:47.900 WRN][Server] <LVL|3259891712> Time played notifier not required for 'zh_CN'
+[2026-12-12 13:18:47.914 IFO][LeviLamina] 正在启用模组……
+[2026-12-12 13:18:47.914 IFO][LeviLamina] 正在启用 NeuroDragon v0.3.2
+[2026-12-12 13:18:47.914 IFO][NeuroDragon] NR 未启用：config/config.json 里 nr.enabled = false
+[2026-12-12 13:18:47.914 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=2 max=6 active=0 presented=1 reflex=0 code=0
+[2026-12-12 13:18:48.177 IFO][NeuroDragon] [sr] DLSS runtime: E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll (58956912 bytes)
+[2026-12-12 13:18:48.178 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-12 13:18:49.121 IFO][NeuroDragon] 安装游戏内面板：完成，用时 943 ms
+[2026-12-12 13:18:49.121 IFO][LeviLamina] 正在启用 OreUIGuard v0.0.0
+[2026-12-12 13:18:49.311 IFO][LeviLamina] 已在 1.4 秒内启用 2 个模组
+[2026-12-12 13:18:49.329 WRN][OreUIGuard] Suspicious resource pack (hbui + content.zipe): ".\Minecraft Bedrock\minecraftpe\packcache\resource\CycqGnvMda4="
+[2026-12-12 13:18:49.329 WRN][OreUIGuard] Resource pack scan finished, 1 suspicious pack(s) found
+[2026-12-12 13:18:52.460 WRN][Server] <LVL|3259891712> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-12 13:18:52.460 WRN][Server] <LVL|3259891712> Signing into signaling service using JsonRpc signaling, and sign-in ID: c87e50e5-338a-0d8e-c1f1-1d3fb7e3403f
+[2026-12-12 13:18:53.173 WRN][Server] <LVL|3259891712> Connecting to websocket at: wss://signaling-tm-eastasia.franchise.minecraft-services.net/ws/v1.0/messaging/connect
+[2026-12-12 13:18:53.298 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=6 enabled=0 state=off reason=off
+[2026-12-12 13:18:53.298 IFO][NeuroDragon] [ui] nr panel: node=off model=1 enabled=0
+[2026-12-12 13:19:01.050 IFO][LeviLamina] 正在禁用模组……
+[2026-12-12 13:19:01.050 IFO][LeviLamina] 正在禁用 OreUIGuard v0.0.0
+[2026-12-12 13:19:01.214 IFO][LeviLamina] 正在禁用 NeuroDragon v0.3.2
+[2026-12-12 13:19:03.259 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）

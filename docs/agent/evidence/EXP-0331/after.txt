@@ -1,0 +1,18 @@
+# EXP-0331 — the 13:18 run moved nothing
+
+## no archive line in that run (the only 'archived' in the whole log is from 12:25, before the change)
+archived lines in the 13:1x slice:
+0
+
+## the model it used, and where it came from
+[2026-12-12 13:18:37.432 IFO][NeuroDragon] [nr] model: load mode=auto series=50 pick=nvngx_dlssnr.dll reason=mainline signature=unchecked replaced=1 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+
+## the file itself: mtime still 12:35:50 (never rewritten or renamed)
+1970324838211623 2 266424944 2026-12-12 12:35:50.941400700 +0800 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll
+
+## the three files at the game root and in ngx/ (13:18 links + the 13:24 deploy refreshed ngx/)
+-rwxrwxrwx 1 Eragon Eragon 58956912 2026-12-12 12:48:43 E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\ngx\nvngx_dlss.dll
+-rwxrwxrwx 1 Eragon Eragon  7506544 2026-12-12 12:48:43 E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\ngx\nvngx_dlssg.dll
+-rwxrwxrwx 1 Eragon Eragon 58956912 2026-12-12 12:48:43 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlss.dll
+-rwxrwxrwx 1 Eragon Eragon  7506544 2026-12-12 12:48:43 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssg.dll
+-rwxrwxrwx 2 Eragon Eragon 266424944 2026-12-12 12:35:50 E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll

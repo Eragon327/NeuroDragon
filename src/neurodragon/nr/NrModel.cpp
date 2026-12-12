@@ -136,16 +136,6 @@ std::filesystem::path utf8Path(std::string const& text) {
     return std::filesystem::path(std::u8string(reinterpret_cast<char8_t const*>(text.data()), text.size()));
 }
 
-// Only the family the NGX core may load: never NeuroDragon.dll, SR's nvngx_dlss.dll
-// or FG's nvngx_dlssg.dll, which share the same directories.
-bool isLooseModelName(std::filesystem::path const& path) {
-    std::wstring name = path.filename().wstring();
-    for (wchar_t& c : name) {
-        c = static_cast<wchar_t>(::towlower(static_cast<wint_t>(c)));
-    }
-    return name.rfind(L"nvngx_dlssnr", 0) == 0 && path.extension() == L".dll";
-}
-
 std::vector<std::filesystem::path> modelFilesIn(std::filesystem::path const& folder) {
     std::vector<std::filesystem::path> out;
     std::error_code                    error;
@@ -322,8 +312,6 @@ char const* reasonName(int reason) {
         return "manual";
     case kModelTooOld:
         return "too-old";
-    case kModelExeDir:
-        return "exe-dir";
     case kModelAutoFallback:
         return "legacy-fallback";
     case kModelLegacyUnused:
@@ -335,133 +323,6 @@ char const* reasonName(int reason) {
     }
 }
 
-// Moves one loose build into nr-runtime. The target name comes from the build's own
-// bytes (utils::nrModelKind), not from the name it arrived with: that is what lets the
-// two generations coexist - the vendor calls both of them nvngx_dlssnr.dll.
-void archiveOne(std::filesystem::path const& source, std::filesystem::path const& folder, bool gameRoot) {
-    std::string const sourceName = utils::toUtf8(source.filename().wstring());
-
-    // The executable's own copy of a build already in nr-runtime is the mod's own
-    // materialisation, not a loose file: leave it where the core looks, so a restart
-    // does not delete and re-link 266 MB (materialise() then reports replaced=0).
-    if (gameRoot) {
-        for (auto const& existing : modelFilesIn(folder)) {
-            if (utils::sameFileContent(existing, source)) {
-                nrLog(
-                    3,
-                    "[nr] model: \"%s\" is the materialised copy of nr-runtime\\%s; left in place",
-                    sourceName.c_str(),
-                    utils::toUtf8(existing.filename().wstring()).c_str()
-                );
-                return;
-            }
-        }
-    }
-
-    auto const kind = utils::nrModelKind(source);
-
-    // A game-directory build whose bytes match no measured build is left where the NGX
-    // core already looks: moving it under an unrecognised name would take it out of
-    // reach of both the automatic choice and the runtime path.
-    if (gameRoot && kind == utils::NrModelKind::Other) {
-        nrLog(
-            1,
-            "[nr] model: left \"%s\" next to the executable: unrecognised NR build (size/name match none of the "
-            "measured builds)",
-            sourceName.c_str()
-        );
-        return;
-    }
-
-    std::string const     archiveName = utils::nrModelArchiveName(source, kind);
-    std::filesystem::path target      = folder / utf8Path(archiveName);
-    std::error_code       error;
-    if (std::filesystem::exists(target, error) && !error) {
-        if (utils::sameFileContent(target, source)) {
-            // Same file object (a hard link) or the same bytes: the folder already has
-            // it, so the loose copy only adds a second directory entry.
-            if (std::filesystem::remove(source, error) && !error) {
-                nrLog(
-                    3,
-                    "[nr] model: \"%s\" is already nr-runtime\\%s; dropped the loose copy",
-                    sourceName.c_str(),
-                    archiveName.c_str()
-                );
-            }
-            return;
-        }
-        target = utils::uniqueFileIn(target);
-        if (target.empty()) {
-            nrLog(
-                1,
-                "[nr] model: cannot archive \"%s\": every nr-runtime\\%s_* name is taken",
-                sourceName.c_str(),
-                archiveName.c_str()
-            );
-            return;
-        }
-    }
-
-    unsigned long const code = utils::moveFile(source, target);
-    if (code != 0) {
-        nrLog(
-            1,
-            "[nr] model: cannot archive \"%s\" into nr-runtime (Win32 %lu); left in place",
-            sourceName.c_str(),
-            code
-        );
-        return;
-    }
-    nrLog(
-        0,
-        "[nr] model: archived \"%s\" -> nr-runtime\\%s kind=%s",
-        sourceName.c_str(),
-        utils::toUtf8(target.filename().wstring()).c_str(),
-        utils::nrModelKindName(kind)
-    );
-}
-
-// Archive pass, once per load, before the selection reads the folder. Sources are the
-// mod folder root (where the install instructions used to put the build) and the
-// executable's directory (a hand-placed build, or a copy an older version
-// materialised). Only the nvngx_dlssnr family moves; SR, FG and NeuroDragon.dll stay.
-void archiveLooseModels(std::filesystem::path const& modDir, std::filesystem::path const& folder) {
-    std::error_code error;
-    std::filesystem::create_directories(folder, error);
-    if (error) {
-        nrLog(
-            1,
-            "[nr] model: cannot create \"%s\": %s",
-            utils::toUtf8(folder.wstring()).c_str(),
-            error.message().c_str()
-        );
-        return;
-    }
-
-    struct Origin {
-        std::filesystem::path directory;
-        bool                  gameRoot;
-    };
-    Origin const origins[] = {
-        {modDir, false},
-        {std::filesystem::path(utils::applicationDirectory()), true},
-    };
-
-    for (auto const& origin : origins) {
-        if (origin.directory.empty()) {
-            continue;
-        }
-        std::error_code listing;
-        for (auto const& entry : std::filesystem::directory_iterator(origin.directory, listing)) {
-            std::error_code entryError;
-            if (listing || !entry.is_regular_file(entryError) || !isLooseModelName(entry.path())) {
-                continue;
-            }
-            archiveOne(entry.path(), folder, origin.gameRoot);
-        }
-    }
-}
-
 // Places 'choice.source' next to the executable. A different build in place is
 // replaced: nr-runtime is the player's statement of what should run, and the
 // alternative - a stale 266 MB copy that silently wins - is how a "why is it still
@@ -469,17 +330,11 @@ void archiveLooseModels(std::filesystem::path const& modDir, std::filesystem::pa
 // restart does not delete and re-link 266 MB for nothing.
 bool materialise(Choice& choice, std::filesystem::path const& folder) {
     if (choice.source.empty()) {
-        // Nothing in nr-runtime: keep whatever is next to the executable (the player
-        // may have put a build there by hand, or an older version did) and let the
-        // create-time gate report what it thinks of it.
-        std::filesystem::path const target = utils::applicationModelTarget();
-        std::error_code             error;
-        bool const                  present = !target.empty() && std::filesystem::exists(target, error) && !error;
-        if (present) {
-            choice.reason = kModelExeDir;
-            copyName(gState.modelFile, "nvngx_dlssnr.dll (exe directory)");
-        }
-        return present;
+        // choose() found nothing in nr-runtime, so there is no model this run. The
+        // executable's directory is not consulted - not even to say we ignored it: the
+        // only reads are nr-runtime/, and the only write is the link for a model that was
+        // selected. That is the whole rule (2026-12-12).
+        return false;
     }
 
     std::filesystem::path const source = folder / utf8Path(choice.source);
@@ -511,7 +366,9 @@ void publish(Choice const& choice, int series, bool ok, Signature signature, cha
         reasonName(choice.reason),
         signatureName(signature),
         choice.replace ? 1 : 0,
-        utils::toUtf8(utils::applicationModelTarget().wstring()).c_str()
+        // No selection, no target: printing the would-be link path when there is no model
+        // reads as if the mod had looked at the executable's directory (it has not).
+        choice.source.empty() ? "" : utils::toUtf8(utils::applicationModelTarget().wstring()).c_str()
     );
 }
 
@@ -559,16 +416,18 @@ bool modelProvision() {
         nrLog(2, "[nr] model: no mod instance");
         return false;
     }
-    std::filesystem::path const modDir = utils::modDirectory(*mod);
     std::filesystem::path const folder = utils::nrRuntimeDirectory(*mod);
 
-    // Loose builds move into the folder first, so the selection below only ever reads
-    // one place and the vendor name collision is resolved once instead of per launch.
-    archiveLooseModels(modDir, folder);
-
+    // No archive pass: the mod never moves the player's files (2026-12-12). Moving a
+    // loose build in was convenient, but it also meant deleting nr-runtime/ was undone by
+    // the copy next to the executable - the pair kept restoring each other, and the
+    // player had no way to say "I do not want this model". Now nr-runtime/ is the only
+    // thing the selection reads, and a build next to the executable is used in place,
+    // read-only (choose() falls back to it when the folder is empty).
     Choice     choice = choose(folder, series);
     bool const ok     = materialise(choice, folder);
-    // After materialise(): it can still turn "no source" into exe-dir.
+    // materialise() can still fail with a source chosen (unwritable game directory);
+    // publish() then reports pick=… with ok=0 instead of silently pretending it worked.
     publish(choice, series, ok, Signature::Unchecked, "load");
 
     // Say which load path this card takes, once, in release. 40 series: the runtime path

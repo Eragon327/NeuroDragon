@@ -340,6 +340,10 @@ std::filesystem::path nrRuntimeDirectory(ll::mod::NativeMod& mod) {
     return modDirectory(mod) / kRuntimeFolder;
 }
 
+std::filesystem::path ngxRuntimeDirectory(ll::mod::NativeMod& mod) {
+    return modDirectory(mod) / "ngx";
+}
+
 NrModelKind nrModelKind(std::filesystem::path const& path) {
     std::error_code error;
     auto const      size = std::filesystem::file_size(path, error);
@@ -479,6 +483,43 @@ bool ensureApplicationModel(std::filesystem::path const& source, bool replaceExi
         2,
         "nr.error.modelUnwritable"_tr(target.string(), linkError, copyError, source.string())
     );
+    return false;
+}
+
+// Same shape as ensureApplicationModel, minus the model-specific names: NGX only looks
+// for nvngx_dlss.dll / nvngx_dlssg.dll in the executable's own directory, so the copies
+// that ride inside the package have to be put there. A file already in place is kept:
+// the player may be running a build they chose, and silently replacing another
+// NVIDIA-signed binary is not this function's call.
+bool ensureApplicationRuntime(std::filesystem::path const& source) {
+    std::wstring const appDir = applicationDirectory();
+    if (appDir.empty()) {
+        log::write(2, "ngx.error.noExeDir"_tr());
+        return false;
+    }
+    auto const       target = std::filesystem::path(appDir) / source.filename();
+    std::string const name  = toUtf8(source.filename().wstring());
+
+    if (::GetFileAttributesW(target.c_str()) != INVALID_FILE_ATTRIBUTES) {
+        log::write(0, "ngx.info.runtimeKept"_tr(name, fileSizeText(target)));
+        return true;
+    }
+    if (::GetFileAttributesW(source.c_str()) == INVALID_FILE_ATTRIBUTES) {
+        // Not shipped inside the package: the player supplies this one themselves, and
+        // NGX falls back to the driver's copy. Say it once, do not fail the mod.
+        log::write(1, "ngx.warn.runtimeMissing"_tr(name, source.string()));
+        return false;
+    }
+    if (::CreateHardLinkW(target.c_str(), source.c_str(), nullptr)) {
+        log::write(0, "ngx.info.runtimeLinked"_tr(name, target.string()));
+        return true;
+    }
+    DWORD const linkError = ::GetLastError();
+    if (::CopyFileW(source.c_str(), target.c_str(), TRUE)) {
+        log::write(0, "ngx.info.runtimeCopied"_tr(name, fileSizeText(target)));
+        return true;
+    }
+    log::write(1, "ngx.warn.runtimeFailed"_tr(name, linkError, ::GetLastError(), target.string()));
     return false;
 }
 

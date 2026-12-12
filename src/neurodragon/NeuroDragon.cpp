@@ -92,6 +92,16 @@ bool NeuroDragon::load() {
     // 50-series only). nr::modelProvision() places the mainline here - load() must
     // not load the module the signature gate needs (EXP-0122/0123) - logs the GPU,
     // and the first NR creation verifies a compatible build before swapping it in.
+    // The two NGX feature runtimes (nvngx_dlss.dll / nvngx_dlssg.dll) ride inside the
+    // package and are materialised next to the executable here, before anything asks NGX
+    // for a feature: NGX only looks for them in the application directory, and the
+    // driver's fallback nvngx_dlssg.dll is old enough to cap frame generation at 2x
+    // (measured 310.2.1 against the shipped 310.9.16, 2026-12-12). A file the player
+    // already put there wins - vendor/ngx/README.md has the licence reasoning.
+    for (auto const* ngxName : { "nvngx_dlss.dll", "nvngx_dlssg.dll" }) {
+        utils::ensureApplicationRuntime(utils::ngxRuntimeDirectory(getSelf()) / ngxName);
+    }
+
     if (!nr::modelProvision()) {
         // The model belongs to NR alone: DLSS SR and frame generation never load it.
         // Failing the whole mod over a missing model took those features down with it,

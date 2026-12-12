@@ -1,4 +1,18 @@
 {
+    "ngx": {
+        "info": {
+            "runtimeKept": "{0} is already next to the executable ({1}); keeping it as it is",
+            "runtimeLinked": "Linked {0} next to the executable: {1}",
+            "runtimeCopied": "Copied {0} next to the executable ({1})"
+        },
+        "warn": {
+            "runtimeMissing": "The mod's ngx/ folder has no {0}: {1}; NGX falls back to the driver's copy (frame generation may cap at 2x)",
+            "runtimeFailed": "Could not place {0} next to the executable (hard link error {1}, copy error {2}): {3}"
+        },
+        "error": {
+            "noExeDir": "Could not determine the game executable directory; the NGX runtimes cannot be placed"
+        }
+    },
     "nr": {
         "info": {
             "enabled": "NR enabled (config/config.json: nr.enabled = true)",
@@ -30,7 +44,7 @@
         },
         "error": {
             "noExeDir": "Could not determine the game executable directory; NR unavailable",
-            "modelMissing": "NR model missing: {0} does not exist, NR unavailable. Put nvngx_dlssnr.dll into mods/NeuroDragon/nr-runtime/ (a build dropped into the mod root or the game directory is archived there at start-up)",
+            "modelMissing": "NR model missing: {0} does not exist, NR unavailable. Put nvngx_dlssnr.dll into mods/NeuroDragon/nr-runtime/ (any file name; the build is recognised by its size, and the mod never moves your files)",
             "modelUnwritable": "Game directory is not writable: cannot place the NR model at {0} (hard link error {1}, copy error {2}). Copy {3} to {0} manually",
             "createFailed": "NR creation failed ({0:#x}: {1}); NR unavailable for this run",
             "evalFailed": "NR evaluation failed ({0:#x}: {1}); the frame keeps its previous content (attempt {2})",
@@ -176,7 +190,7 @@
         "neural": {
             "disabledHint": "Neural rendering is off; these values take effect once it is enabled again.",
             "modelMissingWhy": "Model missing: there is no usable model in nr-runtime. Put nvngx_dlssnr.dll into mods/NeuroDragon/nr-runtime/ and restart the game to unlock this switch.",
-            "modelUnavailableHint": "The NR model is unavailable: there is no usable model in nr-runtime and none next to the game executable. NR will not start this run; SR and frame generation are unaffected. Put the model in place and restart to restore NR.",
+            "modelUnavailableHint": "The NR model is unavailable: there is no usable model in nr-runtime. NR will not start this run; SR and frame generation are unaffected. Put the model in nr-runtime and restart to restore NR.",
             "runInMenu": "Also run in the main menu",
             "runInMenuHint": "Off by default: leaving a world stops NR and joining one restores it. Turn this on to also run NR in the main menu.",
             "placementSection": "Placement",
@@ -216,7 +230,7 @@
             "model": "Model file",
             "modelFile": "Model in use",
             "modelDefault": "Auto (by GPU)",
-            "modelHint": "The first entry is automatic, by GPU: 50 series use nvngx_dlssnr.dll from nr-runtime (NVIDIA's own model), 40 series use a 310.8-class build through the runtime path (310.8 wins when both are there), 20/30 series stay off. At start-up, nvngx_dlssnr*.dll files lying in the mod root or the game directory are archived into nr-runtime and renamed from their content (a 310.8-class build becomes nvngx_dlssnr_310.8.dll). Picking a file pins that build (next start).",
+            "modelHint": "The first entry is automatic, by GPU: 50 series use nvngx_dlssnr.dll from nr-runtime (NVIDIA's own model), 40 series use a 310.8-class build through the runtime path (310.8 wins when both are there), 20/30 series stay off. Any file name works (the class is recognised by size) and the mod never moves or renames your files. Picking a file pins that build (next start).",
             "hardware": "GPU and model",
             "gpu": "Render GPU",
             "gpuNone": "No NVIDIA GPU detected",
@@ -229,7 +243,7 @@
             "modelBlackwellHint": "20/30 series are below the core's architecture floor of 0x1B0 (Blackwell, 50 series): every NR model declares it. (40 series are the exception: they run the runtime path with a 310.8-class build.)",
             "modelLegacyUnusableHint": "The 310.8-class build in nr-runtime cannot help: the core sees the same 0x1B0 floor on NVIDIA's own 310.8, and a patched copy is refused by the core. Whether 30 series can take the runtime path is untested. The mainline model stays in place.",
             "modelLegacyRuntimeHint": "RTX 40 series runs NR through the runtime path with the 310.8-class build now placed next to the game executable. The NGX core refuses that file (expected); the model DLL creates the feature instead.",
-            "model40NeedsLegacyHint": "RTX 40 series needs a 310.8-class build: put nvngx_dlssnr_310.8.dll into nr-runtime (dropping it into the mod root also works; it is archived at start-up) and restart; it is placed next to the game executable automatically and NR runs through the runtime path (the runtime refuses 310.9.16 on this card).",
+            "model40NeedsLegacyHint": "RTX 40 series needs a 310.8-class build: put it into nr-runtime under any file name and restart; it is placed next to the game executable automatically and NR runs through the runtime path (the runtime refuses 310.9.16 on this card).",
             "modelMismatchHint": "The GPU that renders differs from the one detected at start-up; the model was re-picked for it. Restart if NR still fails.",
             "series20": "20 series",
             "series30": "30 series",

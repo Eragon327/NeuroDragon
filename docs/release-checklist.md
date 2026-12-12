@@ -54,21 +54,26 @@ python scripts/release.py
 
 - `pivots=` / `unmapped=` 各 ≥1；
 - `turnPose:` / `turnPalette:` / `prevworld offset: applied` / `commands.jsonl` / `panel-script` 全为 0；
-- 包里没有 `nvngx_dlssnr.dll`、没有 `nvngx_dlss.dll`（脚本按文件名扫描，两者都拒）；
+- 包里没有 `nvngx_dlssnr.dll`（NR 模型不随包）；`nvngx_dlss.dll` **只允许出现在 `ngx/` 下**，
+  别的路径出现即判泄漏（脚本按「名字 + 是否在 NGX_VENDORED」比对）；
 - 包里的 `fg-runtime/` 恰好是 7 个文件：5 个 Streamline DLL（**2.14.16**）+ `LICENSE-Streamline.txt`
-  + `THIRD_PARTY_NOTICES.md`；五个哈希与 `vendor/streamline/README.md` 的表一致，脚本自己比对，
+  + `THIRD_PARTY_NOTICES.md`；`ngx/` 恰好是 3 个文件：两个 **310.9.16** 的 `nvngx_dlss*.dll` +
+  `nvngx_dlss.license.txt`。两组哈希都与各自 `vendor/*/README.md` 的表一致，脚本自己比对，
   不一致就退出码 6 并打印「bin/ 里的是什么 / 钉住的是什么」——这种时候重构建，别改钉值；
 - 产物：`dist/NeuroDragon-<version>/` 与 `dist/NeuroDragon-<version>.zip`；zip 里是
   `NeuroDragon.dll`、`manifest.json`、`lang/*.json`、`NeuroDragon.pdb`（符号跟着这次的 DLL 走，
-  崩溃报告才对得上）和 `fg-runtime/`，`dist/` 根下不再留存单独的 `.pdb`。
+  崩溃报告才对得上）、`fg-runtime/` 和 `ngx/`，`dist/` 根下不再留存单独的 `.pdb`。
 
 ## 5. 实机验证（**必须**，至少一次）
 
-干净实例，装上 §4 的包 + 玩家自备文件（NR 模型 `nvngx_dlssnr.dll`、`nvngx_dlss.dll`）。
-`fg-runtime/` 随包，**不要另外拷**：先把实例里手工放的旧目录删掉，别让 2.14.1 和随包的 2.14.16
-混在一起（混版本会让 Streamline 在建链阶段就失败，表现为帧生成「未接入」）。
-游戏根目录还要有 DLSS SDK 的 `nvngx_dlssg.dll`（310.9.x，约 7.3 MB）：只靠驱动兜底件（310.2.1）
-时上限只有 2x，那是环境差异不是回归——`sl.log` 的 `Loaded library from path (…)` 会指出加载了哪一份。
+干净实例，装上 §4 的包 + 玩家自备文件（只剩 NR 模型 `nvngx_dlssnr.dll`）。
+`fg-runtime/` 和 `ngx/` 都随包，**不要另外拷**：
+
+- 先把实例里手工放的旧 `fg-runtime/` 删掉，别让 2.14.1 和随包的 2.14.16 混在一起（混版本会让
+  Streamline 在建链阶段就失败，表现为帧生成「未接入」）；
+- **游戏根目录里手工放过的 `nvngx_dlss*.dll` 也要删掉**：模组保留玩家自己放的那份、不覆盖，
+  留着它们测到的就不是包里的字节。判据：启动日志有两行 `[ngx] … 链接到游戏目录`，
+  且 `sl.log` 的 `feature dlssg snippet: … version:` 是 **310.9.16** 而不是 `310.2.1`。
 
 1. 进世界，面板「帧生成」页显示设备上限 6x、当前 4x，日志有
    `[ui] fg panel: node=4x row=4x max=6 enabled=1`。帧生成默认关闭（0.3.0 起）：
