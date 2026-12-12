@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-12
+
+### 打包（2026-12-12：Streamline 运行时随包）
+
+- **帧生成开箱即用**：`dist/NeuroDragon-<version>.zip` 现在带 `fg-runtime/`——`sl.interposer.dll`、
+  `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll` 五个 DLL（共 2.90 MB）连同
+  `LICENSE-Streamline.txt`、`THIRD_PARTY_NOTICES.md`。这套是 **Streamline 2.14.16**（此前手工准备的
+  是 2.14.1），MIT 许可，五个文件都是 NVIDIA 签名有效的原厂二进制；来源 URL 与逐文件 sha256 记在
+  `vendor/streamline/README.md`。装完包、上采样设为 TAAU、分辨率调离 100%，帧生成页直接可用。
+- **仍然需要自备**：NR 模型 `nvngx_dlssnr.dll`（~266 MB；NVIDIA 从未公开发布过它，任何"下载"都只能
+  指向第三方镜像）与 DLSS 超分 `nvngx_dlss.dll`（RTX SDK 许可，与本仓库 CC0 不相容）。`nvngx_dlssg.dll`
+  由驱动提供（`DriverStore\FileRepository\nvami.inf_amd64_*\nvngx_dlssg.dll`），不用放。
+- **发布脚本守哈希**：`scripts/release.py` 把五个 DLL 的 sha256 钉在脚本里，`bin/` 里的字节对不上就
+  退出码 6 拒绝打包（"重构建，别改钉值"）；`scripts/after_build.lua` 从 `vendor/streamline/` 铺进
+  `bin/NeuroDragon/fg-runtime/`，`flow.py deploy` 与发布包共用同一份布局，不再靠人手放。
+- 代价：zip 从 3.13 MB 到 4.65 MB（2.90 MB 的 DLL 压到 1.32 MB）。
+- **验收面变了**：FG 的行为要按 2.14.16 重跑一遍实机（§5 第 2、3 条），上一版 2.14.1 的日志不能当本版证据。
+
+## [0.3.1] - 2026-12-11
+
 ### 打包（2026-12-11：PDB 移进 zip）
 
 - `dist/NeuroDragon-<version>.zip` 现在除 `NeuroDragon.dll`、`manifest.json`、`lang/*.json` 之外

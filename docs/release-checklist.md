@@ -54,14 +54,19 @@ python scripts/release.py
 
 - `pivots=` / `unmapped=` 各 ≥1；
 - `turnPose:` / `turnPalette:` / `prevworld offset: applied` / `commands.jsonl` / `panel-script` 全为 0；
-- 包里没有 `nvngx_dlssnr.dll`、没有 `fg-runtime/`；
+- 包里没有 `nvngx_dlssnr.dll`、没有 `nvngx_dlss.dll`（脚本按文件名扫描，两者都拒）；
+- 包里的 `fg-runtime/` 恰好是 7 个文件：5 个 Streamline DLL（**2.14.16**）+ `LICENSE-Streamline.txt`
+  + `THIRD_PARTY_NOTICES.md`；五个哈希与 `vendor/streamline/README.md` 的表一致，脚本自己比对，
+  不一致就退出码 6 并打印「bin/ 里的是什么 / 钉住的是什么」——这种时候重构建，别改钉值；
 - 产物：`dist/NeuroDragon-<version>/` 与 `dist/NeuroDragon-<version>.zip`；zip 里是
-  `NeuroDragon.dll`、`manifest.json`、`lang/*.json` 和 `NeuroDragon.pdb`（符号跟着这次的 DLL 走，
-  崩溃报告才对得上），`dist/` 根下不再留存单独的 `.pdb`。
+  `NeuroDragon.dll`、`manifest.json`、`lang/*.json`、`NeuroDragon.pdb`（符号跟着这次的 DLL 走，
+  崩溃报告才对得上）和 `fg-runtime/`，`dist/` 根下不再留存单独的 `.pdb`。
 
 ## 5. 实机验证（**必须**，至少一次）
 
-干净实例，装上 §4 的包 + 玩家自备文件（NR 模型、`nvngx_dlss.dll`、`fg-runtime/*`）：
+干净实例，装上 §4 的包 + 玩家自备文件（NR 模型 `nvngx_dlssnr.dll`、`nvngx_dlss.dll`）。
+`fg-runtime/` 随包，**不要另外拷**：先把实例里手工放的旧目录删掉，别让 2.14.1 和随包的 2.14.16
+混在一起（混版本会让 Streamline 在建链阶段就失败，表现为帧生成「未接入」）。
 
 1. 进世界，面板「帧生成」页显示设备上限 6x、当前 4x，日志有
    `[ui] fg panel: node=4x row=4x max=6 enabled=1`。帧生成默认关闭（0.3.0 起）：
@@ -74,7 +79,9 @@ python scripts/release.py
 4. 退出游戏：日志有 `正在禁用 NeuroDragon` 且 `logs/crash/` 无新 dump。
    （release 构建没有 TEST 的 `shutdown result=0` 行——那是 `ND_DEBUG`，release 编译掉。）
 
-判据：1–4 全成立才算这一版可发。缺 `fg-runtime/` 时另跑一次，应显示「未接入」且游戏正常。
+判据：1–4 全成立才算这一版可发。**0.3.2 换过 Streamline（2.14.1 → 2.14.16），第 2、3 条必须在
+随包的 2.14.16 上重跑**，不能拿上一版的 FG 日志交差；另跑一次把 `fg-runtime/` 改名（负样本），
+应显示「未接入」且游戏正常。
 
 ## 6. 发布（本轮不做）
 

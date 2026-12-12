@@ -2,14 +2,20 @@
 
 Two things this deliberately does NOT do (they are the maintainer's job):
   * publish anywhere (no upload, no tag push),
-  * supply the models/runtimes that NVIDIA's licence keeps out of this repo
-    (nvngx_dlssnr.dll, nvngx_dlss.dll, the Streamline sl.*.dll set).
+  * supply the models NVIDIA's licence keeps out of this repo
+    (nvngx_dlssnr.dll, nvngx_dlss.dll).
+
+The Streamline runtime *is* packed. Those five sl.*.dll files are MIT, are
+vendored under vendor/streamline/ (provenance in its README), and land in
+fg-runtime/ so frame generation works on a fresh install. They are hash-pinned:
+a bin/ built from anything else is refused instead of shipped quietly.
 
 Usage:
     python scripts/release.py [--dist dist] [--force-tag]
 
 Exit codes: 0 ok, 2 build/product missing, 3 version mismatch with the git tag,
-4 release-marker scan failed, 5 an excluded large file leaked into the package.
+4 release-marker scan failed, 5 an excluded large file leaked into the package,
+6 the Streamline runtime is missing or is not the pinned one.
 """
 from __future__ import annotations
 
@@ -32,7 +38,22 @@ TEST_MARKERS = ("turnPose:", "turnPalette:", "prevworld offset: applied",
                 "commands.jsonl", "panel-script")
 # Files a player must supply themselves; never pack them even if they sit in bin/.
 PLAYER_SUPPLIED = ("nvngx_dlssnr.dll", "nvngx_dlss.dll")
-PLAYER_SUPPLIED_DIRS = ("fg-runtime", "nr-runtime")
+PLAYER_SUPPLIED_DIRS = ("nr-runtime",)
+
+# Streamline 2.14.16 (Streamline DK licence = MIT). vendor/streamline/README.md
+# carries the upstream release URL and the signed-file table; these are the
+# bytes the §5 frame-generation acceptance ran on. `scripts/after_build.lua`
+# copies them into bin/ so the package is built from the build, not from here.
+STREAMLINE_PINS = {
+    "sl.interposer.dll": "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf",
+    "sl.common.dll": "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75",
+    "sl.dlss_g.dll": "3ed9538df724993bea8a050195a6a78b9c8c8a566d5b05ade477aab3c390e90f",
+    "sl.reflex.dll": "443577e869352436ff7ec8f4d9c90418d3e95368436ce219261e0f4f07a38122",
+    "sl.pcl.dll": "5698c38e722318681f215c9fe68e45b9bedd51378acc699d8eee26e961e57770",
+}
+# Shipped next to the DLLs so the MIT terms and the third-party notices travel
+# with the binaries they cover.
+STREAMLINE_EXTRAS = ("LICENSE-Streamline.txt", "THIRD_PARTY_NOTICES.md")
 
 
 def fail(code: int, message: str) -> "NoReturn":  # type: ignore[name-defined]
@@ -76,6 +97,33 @@ def scan_markers(dll: Path) -> None:
             bad.append(f"{marker} present (TEST build?)")
     if bad:
         fail(4, "DLL is not a clean release build: " + "; ".join(bad))
+
+
+def pack_fg_runtime(package: Path) -> None:
+    """Copy the Streamline runtime out of the build, verifying every pinned hash."""
+    src = BIN / "fg-runtime"
+    if not src.is_dir():
+        fail(2, f"no {src}; run `xmake -y` first "
+                "(scripts/after_build.lua copies vendor/streamline/ into the build)")
+    dst = package / "fg-runtime"
+    dst.mkdir()
+    print("  fg-runtime (Streamline 2.14.16, MIT):")
+    for name, expected in STREAMLINE_PINS.items():
+        path = src / name
+        if not path.is_file():
+            fail(6, f"{name} missing from {src}; the build did not copy vendor/streamline/")
+        actual = sha256(path)
+        if actual != expected:
+            fail(6, f"{name} in bin/ is {actual}, pinned {expected}; "
+                    "vendor/streamline/ and this tree disagree - rebuild, do not ship")
+        shutil.copy2(path, dst / name)
+        print(f"    {name:<18} {path.stat().st_size:>8} bytes  sha256 ok")
+    for name in STREAMLINE_EXTRAS:
+        path = src / name
+        if not path.is_file():
+            fail(6, f"{name} missing from {src}; the licence and notices must ship with the DLLs")
+        shutil.copy2(path, dst / name)
+        print(f"    {name:<18} {path.stat().st_size:>8} bytes")
 
 
 def main() -> int:
@@ -129,6 +177,8 @@ def main() -> int:
     else:
         print("release: bin/ has no NeuroDragon.pdb; the zip carries no symbols")
 
+    pack_fg_runtime(package)
+
     leaked = [p.name for p in package.rglob("*")
               if p.name in PLAYER_SUPPLIED or p.name in PLAYER_SUPPLIED_DIRS]
     if leaked:
@@ -143,12 +193,11 @@ def main() -> int:
     print("  contents:")
     for path in sorted(package.rglob("*")):
         if path.is_file():
-            print(f"    {str(path.relative_to(package)):<24} {path.stat().st_size:>10} bytes")
+            print(f"    {str(path.relative_to(package)):<28} {path.stat().st_size:>10} bytes")
     print("\nplayer must supply (never packed):")
     print("  nvngx_dlssnr.dll  -> mods/NeuroDragon/nr-runtime/  (NR model, ~266 MB; any file name, start-up archives it)")
     print("  nvngx_dlss.dll    -> game root, next to the exe   (DLSS-SR payload)")
-    for name in ("sl.interposer.dll", "sl.common.dll", "sl.dlss_g.dll", "sl.reflex.dll", "sl.pcl.dll"):
-        print(f"  {name:<17} -> mods/NeuroDragon/fg-runtime/   (Streamline 2.14.x)")
+    print("  nvngx_dlssg.dll   -> not needed; NGX takes it from the driver (DriverStore)")
     print("\nnot done here: signing, uploading, deploying to an instance, or testing in game.")
     return 0
 

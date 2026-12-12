@@ -27,7 +27,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **帧生成（FG）**：DLSS-G 走 Streamline 代理交换链，在游戏 UI 之后、原始 Present 之前 dispatch。
   面板「帧生成」页可选 **2–6x**（只列运行时实际支持的档位），显示设备上限与当前生效倍率，
   未接入时置灰显示 `unavailable`。菜单、加载、Resize、缺有效世界输入时直通。
-  需要自备 Streamline 运行时（见「安装」第 5 步）。
+  Streamline 运行时随包附带（见「安装」第 5 步），不需要自己准备。
 - **RCAS 锐化**：在引擎 DLSS 之后、调色与 UI 之前做锐化，HUD 与文字不受影响。
 - **游戏内面板**：`End` 打开，六个页签（概览 / 神经渲染 / 超分辨率 / 帧生成 / 性能与诊断 / 设置），改完设置按「应用」生效
   （需要重启才生效的项，面板会标注）。
@@ -46,7 +46,7 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    ├── manifest.json
    ├── lang/
    ├── nr-runtime/          # NR 模型（放进来的 dll 会自动归档到这里）
-   └── fg-runtime/          # 可选：Streamline 运行时
+   └── fg-runtime/          # Streamline 运行时（随包附带，可整组替换）
    ```
 
 3. **放入 NR 模型**：原版 `nvngx_dlssnr.dll`（310.9.16，约 266 MB）放进 `mods/NeuroDragon/nr-runtime/`，
@@ -63,11 +63,13 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    （`Minecraft.Windows.exe` 同级）——NGX 从应用目录取它。NGX 核心 `_nvngx.dll` 由 NVIDIA 驱动
    提供，模组依次从驱动目录（`DriverStore\FileRepository\nv*.inf_amd64_*`，多个命中取最新一份）、
    `System32`、模组自己的目录里找，不需要手动放，也不需要动系统目录。
-5. **（可选，帧生成）放入 Streamline 运行时**：在 `mods/NeuroDragon/fg-runtime/` 放
-   `sl.interposer.dll`（Streamline **2.14.x**，必须带有效签名——未签名会被拒绝加载）以及同目录的
-   `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll`。`nvngx_dlssg.dll` 由驱动目录
-   （`DriverStore\FileRepository`）自动查找，不需要手放。缺这个目录时游戏与超分照常，帧生成页显示
-   「未接入」。
+5. **（帧生成运行时已随包附带）**：`mods/NeuroDragon/fg-runtime/` 里已经有 `sl.interposer.dll`、
+   `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll`（Streamline **2.14.16**，MIT，
+   NVIDIA 签名有效）以及 `LICENSE-Streamline.txt`、`THIRD_PARTY_NOTICES.md`，不用自己准备。
+   要换别的 Streamline 版本就**整组**替换这五个文件（版本混用会让 FG 在建链时就失败）——
+   必须带有效签名，未签名的 `sl.interposer.dll` 会被拒绝加载。
+   `nvngx_dlssg.dll` 由驱动目录（`DriverStore\FileRepository`）自动查找，不需要手放。
+   缺 `fg-runtime/` 时游戏与超分照常，帧生成页显示「未接入」。
 6. 启动游戏。模组会在加载时把选定模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
    跨卷则复制）。模组根目录与游戏根目录里散落的 `nvngx_dlssnr*.dll` 会先被归档进 `nr-runtime/`
    （按内容改名、去重）；游戏目录里扫描不到对应构建的文件保持原位。若游戏目录不可写，日志会打印
@@ -109,8 +111,9 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **「放大后」位置较贵**：100% 时约 9.8 ms（1440p），66/50 的降本档还没做。
 - **75% / 78% 内部分辨率不提供**：DLSS 没有对应的原生质量槽，强行借用会被动态范围夹住。
 - **mip LOD 偏置、光线重建**：未实现。
-- **帧生成需要自备 Streamline 运行时**（`mods/NeuroDragon/fg-runtime/`）；缺 `sl.interposer.dll`
-  时游戏按原样呈现、面板显示「未接入」。倍率上限由运行时上报（本机 6x），超过上限的档位不会列出。
+- **帧生成依赖随包的 Streamline 运行时**（`mods/NeuroDragon/fg-runtime/`，2.14.16）；删掉这个目录、
+  或 `sl.interposer.dll` 签名无效时，游戏按原样呈现、面板显示「未接入」。倍率上限由运行时上报
+  （本机 6x），超过上限的档位不会列出。
 - **FG 的「请求被拒 → 回退」路径没有实机样本**：本机 2–6x 全部被接受（`accepted=1 rollback=0`），
   `rollback=1` 只是代码路径；日志会如实记录，但不把「未触发」当作已验证。
 - **FG 只在世界内生效**：菜单、加载、Resize 与无有效输入时直通原始 Present。

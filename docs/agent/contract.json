@@ -1,5 +1,5 @@
 {
-  "goal": "v0.3.0 本地发版收尾：清掉发版前的诊断残留与 VV 设备重复挂钩，补齐文档与 CHANGELOG，按发布清单完成实机验收、打 tag 并本地打包（不含对外发布）",
+  "goal": "0.3.2 发版：把 MIT 许可的 Streamline 2.14.16 五件套随包（脚本守哈希，README/发布清单/CHANGELOG 同步），按发布清单完成 FG 实机复验，打 tag v0.3.2 并产出本地 zip；对外发布仍由用户执行",
   "criteria": [
     {
       "kind": "stage",
@@ -21,8 +21,8 @@
     }
   ],
   "out_of_scope": [
-    "对外发布与传播方式|DLSS/NR 运行时 DLL 的分发|新功能|FG 倍率与画质行为改动|SR/NR 选型与门槛改动|旧卡（20/30 系）验证|CrashProbe 进 release 构建"
+    "对外发布与传播方式；DLSS/NR 运行时 DLL 的分发（限 nvngx_*，Streamline sl.* 五件套是 MIT，0.3.2 起随包）；新功能；FG 倍率与画质行为改动；SR/NR 选型与门槛改动；旧卡（20/30 系）验证；CrashProbe 进 release 构建"
   ],
   "stage": 1,
-  "updated": "2026-12-11T12:18:57.464+08:00"
+  "updated": "2026-12-12T11:45:50.257+08:00"
 }

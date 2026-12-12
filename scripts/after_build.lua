@@ -9,6 +9,11 @@
 -- archives loose copies and renames them by content). utils::ensureApplicationModel
 -- links the chosen build next to the executable at load time, which is where the
 -- NGX core looks.
+--
+-- The Streamline runtime IS packaged: those five sl.*.dll files are MIT and live
+-- in vendor/streamline/ (provenance there), so fg-runtime/ is copied into the
+-- build. `scripts/release.py` re-hashes every one of them against its pin, so a
+-- stale or edited vendor directory fails the release instead of shipping.
 
 function string_formatter(str, variables)
     return str:gsub("%${(.-)}", function(var)
@@ -53,6 +58,31 @@ function pack_mod(target, mod_define)
         cprint("${bright green}[mod Packer]: ${reset}lang/ (%d files)", count)
     else
         cprint("${bright yellow}warn: ${reset}src/lang is missing, the mod will log i18n keys")
+    end
+
+    -- Streamline runtime for frame generation. Kept in vendor/ (git) and copied
+    -- into the build so `flow.py deploy` and the release zip share one layout.
+    local fgsrc = path.join(os.projectdir(), "vendor", "streamline")
+    local fgdst = path.join(outdir, "fg-runtime")
+    os.rm(fgdst)
+    if os.isdir(fgsrc) then
+        os.mkdir(fgdst)
+        local packed = 0
+        for _, name in ipairs({ "sl.interposer.dll", "sl.common.dll", "sl.dlss_g.dll",
+                                "sl.reflex.dll", "sl.pcl.dll",
+                                "LICENSE-Streamline.txt", "THIRD_PARTY_NOTICES.md" }) do
+            local src = path.join(fgsrc, name)
+            if os.isfile(src) then
+                os.cp(src, path.join(fgdst, name))
+                packed = packed + 1
+            else
+                cprint("${bright yellow}warn: ${reset}vendor/streamline/%s is missing", name)
+            end
+        end
+        cprint("${bright green}[mod Packer]: ${reset}fg-runtime/ (%d files, Streamline 2.14.16)", packed)
+    else
+        cprint("${bright yellow}warn: ${reset}vendor/streamline is missing - "
+               .. "the package would have no frame generation runtime")
     end
 
     cprint("${bright green}[mod Packer]: ${reset}mod already generated to " .. outdir)

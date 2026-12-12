@@ -549,6 +549,11 @@ fabric.properties
 # Project specific ignores
 /.idea/
 /bin/
+
+# The one binary dependency that ships to players: Streamline 2.14.16 is MIT and
+# is vendored so release builds are reproducible offline.  `*.dll` above comes
+# from the Visual Studio template and would otherwise swallow it.
+!vendor/streamline/*.dll
 # release packages: `scripts/release.py` writes the player-facing folder + zip here.
 /dist/
 
