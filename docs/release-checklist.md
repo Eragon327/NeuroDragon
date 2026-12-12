@@ -67,6 +67,8 @@ python scripts/release.py
 干净实例，装上 §4 的包 + 玩家自备文件（NR 模型 `nvngx_dlssnr.dll`、`nvngx_dlss.dll`）。
 `fg-runtime/` 随包，**不要另外拷**：先把实例里手工放的旧目录删掉，别让 2.14.1 和随包的 2.14.16
 混在一起（混版本会让 Streamline 在建链阶段就失败，表现为帧生成「未接入」）。
+游戏根目录还要有 DLSS SDK 的 `nvngx_dlssg.dll`（310.9.x，约 7.3 MB）：只靠驱动兜底件（310.2.1）
+时上限只有 2x，那是环境差异不是回归——`sl.log` 的 `Loaded library from path (…)` 会指出加载了哪一份。
 
 1. 进世界，面板「帧生成」页显示设备上限 6x、当前 4x，日志有
    `[ui] fg panel: node=4x row=4x max=6 enabled=1`。帧生成默认关闭（0.3.0 起）：

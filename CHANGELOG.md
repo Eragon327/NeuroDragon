@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `sl.common.dll`、`sl.dlss_g.dll`、`sl.reflex.dll`、`sl.pcl.dll` 五个 DLL（共 2.90 MB）连同
   `LICENSE-Streamline.txt`、`THIRD_PARTY_NOTICES.md`。这套是 **Streamline 2.14.16**（此前手工准备的
   是 2.14.1），MIT 许可，五个文件都是 NVIDIA 签名有效的原厂二进制；来源 URL 与逐文件 sha256 记在
-  `vendor/streamline/README.md`。装完包、上采样设为 TAAU、分辨率调离 100%，帧生成页直接可用。
+  `vendor/streamline/README.md`。装完包、上采样设为 TAAU、分辨率调离 100%，帧生成页直接可用；
+  **但倍率上限还取决于游戏根目录有没有 310.x 的 `nvngx_dlssg.dll`**（见下面那条更正，缺了只有 2x）。
 - **仍然需要自备**：NR 模型 `nvngx_dlssnr.dll`（~266 MB；NVIDIA 从未公开发布过它，任何"下载"都只能
   指向第三方镜像）与 DLSS 超分 `nvngx_dlss.dll`（RTX SDK 许可，与本仓库 CC0 不相容）。`nvngx_dlssg.dll`
   由驱动提供（`DriverStore\FileRepository\nvami.inf_amd64_*\nvngx_dlssg.dll`），不用放。
@@ -38,6 +39,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   无关——缺模型时概览页的 NR 节点直接写「**缺模型**」（以前写「已关闭」，和玩家自己关掉长得一模一样），
   「神经渲染」页的启用开关同时变灰、标签后带「!」写明缺什么。日志新增
   `[ui] nr panel: node=missing-model model=0 enabled=0`，这条以后由 smoke 守，不靠人眼。
+- **更正：`nvngx_dlssg.dll` 不是「驱动自带就够」（2026-12-12 实测）**。驱动目录的兜底件是
+  **310.2.1**，被 NGX 加载后 `numFramesToGenerateMax=1`，帧生成页上限只有 **2x**；把 DLSS SDK 的
+  **310.9.16** 那份 `nvngx_dlssg.dll`（约 7.3 MB）放进游戏根目录后上限回到 **6x**。两份都是 RTX SDK
+  许可，都不随包。判据在 `mods/NeuroDragon/logs/sl.log`：`Loaded library from path (…)` 指向
+  `DriverStore\FileRepository\nvami.inf_amd64_*` 就是兜底件，`feature dlssg snippet: … version:`
+  会写出实际版本。此前 README 写的「由驱动目录自动查找，不需要手放」是错的。
 
 ## [0.3.1] - 2026-12-11
 

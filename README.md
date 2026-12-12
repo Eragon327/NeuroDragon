@@ -68,7 +68,10 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
    NVIDIA 签名有效）以及 `LICENSE-Streamline.txt`、`THIRD_PARTY_NOTICES.md`，不用自己准备。
    要换别的 Streamline 版本就**整组**替换这五个文件（版本混用会让 FG 在建链时就失败）——
    必须带有效签名，未签名的 `sl.interposer.dll` 会被拒绝加载。
-   `nvngx_dlssg.dll` 由驱动目录（`DriverStore\FileRepository`）自动查找，不需要手放。
+   **另需 `nvngx_dlssg.dll`（不随包：DLSS SDK 里的 310.x，约 7.3 MB）放在游戏根目录**——
+   它是 3x/4x/6x 的前提。只靠驱动自带的兜底件（本机实测 **310.2.1**）时运行时只上报 1 个生成帧，
+   帧生成页上限只有 **2x**；实际加载的是哪一份写在 `mods/NeuroDragon/logs/sl.log` 的
+   `Loaded library from path (…nvngx_dlssg.dll)` 与 `feature dlssg snippet: … version:` 两行里。
    缺 `fg-runtime/` 时游戏与超分照常，帧生成页显示「未接入」。
 6. 启动游戏。模组会在加载时把选定模型**硬链接**到 `Minecraft.Windows.exe` 同级目录（同卷零拷贝；
    跨卷则复制）。模组根目录与游戏根目录里散落的 `nvngx_dlssnr*.dll` 会先被归档进 `nr-runtime/`
@@ -111,6 +114,10 @@ RenderDragon 管线，在 3D 世界画完之后、UI 与色调映射之前插入
 - **「放大后」位置较贵**：100% 时约 9.8 ms（1440p），66/50 的降本档还没做。
 - **75% / 78% 内部分辨率不提供**：DLSS 没有对应的原生质量槽，强行借用会被动态范围夹住。
 - **mip LOD 偏置、光线重建**：未实现。
+- **帧生成上限只有 2x 一般是缺 `nvngx_dlssg.dll`**：驱动目录的兜底件版本旧（本机 310.2.1），
+  NGX 加载它之后运行时只上报 1 个生成帧，上限被压到 2x。把 DLSS SDK 的 310.x 那份放进游戏根目录
+  重启即回到设备上限（本机 6x）。判据：`sl.log` 里 `Loaded library from path (…)` 指向的是
+  `DriverStore\FileRepository\nvami.inf_amd64_*` 还是游戏根目录。
 - **帧生成依赖随包的 Streamline 运行时**（`mods/NeuroDragon/fg-runtime/`，2.14.16）；删掉这个目录、
   或 `sl.interposer.dll` 签名无效时，游戏按原样呈现、面板显示「未接入」。倍率上限由运行时上报
   （本机 6x），超过上限的档位不会列出。
