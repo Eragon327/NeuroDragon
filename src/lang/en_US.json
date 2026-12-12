@@ -175,6 +175,7 @@
         },
         "neural": {
             "disabledHint": "Neural rendering is off; these values take effect once it is enabled again.",
+            "modelMissingWhy": "Model missing: there is no usable model in nr-runtime. Put nvngx_dlssnr.dll into mods/NeuroDragon/nr-runtime/ and restart the game to unlock this switch.",
             "modelUnavailableHint": "The NR model is unavailable: there is no usable model in nr-runtime and none next to the game executable. NR will not start this run; SR and frame generation are unaffected. Put the model in place and restart to restore NR.",
             "runInMenu": "Also run in the main menu",
             "runInMenuHint": "Off by default: leaving a world stops NR and joining one restores it. Turn this on to also run NR in the main menu.",

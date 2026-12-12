@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   由「不可用」改成「**缺模型**」——缺的是模型，不是运行时；`ui.state.unavailable` 只被 NR 的
   `Stage::Unavailable` 用到，改它不影响其他节点。NR 未打开时仍显示「已关闭」（那是玩家的选择，
   不该报错）。
+- **缺模型不必先打开才看得见，开关也不再骗人（EXP-0329）**：NR 的状态改为先看模型在不在，与启用开关
+  无关——缺模型时概览页的 NR 节点直接写「**缺模型**」（以前写「已关闭」，和玩家自己关掉长得一模一样），
+  「神经渲染」页的启用开关同时变灰、标签后带「!」写明缺什么。日志新增
+  `[ui] nr panel: node=missing-model model=0 enabled=0`，这条以后由 smoke 守，不靠人眼。
 
 ## [0.3.1] - 2026-12-11
 

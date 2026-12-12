@@ -267,12 +267,15 @@ Live sampleLive() {
     gNrFailures.observe(live.stats.evalFailures, now);
     gSrFailures.observe(live.srStats.evalFailures, now);
 
-    if (!config::nrActive(probe::levelInWorld())) {
-        live.nr = Stage::Off;
-    } else if (!live.stats.modelAvailable) {
+    // The model is a capability, not a preference, so it is reported before the enable
+    // switch can matter: the node must not say 已关闭 when the truth is "there is no
+    // model to run". The 神经渲染 page greys its switch on this same fact (2026-12-12).
+    if (!live.stats.modelAvailable) {
         // load() could not materialise the model: NR cannot start this run. SR and FG
         // are unaffected, so this is NR's own state rather than an overall failure.
         live.nr = Stage::Unavailable;
+    } else if (!config::nrActive(probe::levelInWorld())) {
+        live.nr = Stage::Off;
     } else if (!live.stats.featureCreated) {
         live.nr = Stage::Configured;
     } else {
@@ -328,6 +331,24 @@ std::string stageName(Stage stage) {
     case Stage::Off:
     default:
         return "ui.state.off"_tr();
+    }
+}
+
+// Machine-readable twin of stageName(): the panel log lines print this token, never the
+// localized label, so a smoke can assert the state without depending on a translation.
+char const* stageToken(Stage stage) {
+    switch (stage) {
+    case Stage::Running:
+        return "running";
+    case Stage::Created:
+        return "created";
+    case Stage::Configured:
+        return "configured";
+    case Stage::Unavailable:
+        return "missing-model";
+    case Stage::Off:
+    default:
+        return "off";
     }
 }
 
@@ -761,6 +782,22 @@ void drawPipeline(Layout const& layout, Live const& live) {
             utils::logger().info("{}", line);
         }
     }
+    {
+        // Same contract as the line above, for NR: one line per change, so a smoke can
+        // assert "the node reports missing-model while NR is off" without reading a label
+        // (2026-12-12: the node used to say 已关闭 and only mention the model once armed).
+        static bool  first     = true;
+        static Stage lastStage = Stage::Off;
+        static bool  lastModel = true;
+        if (first || live.nr != lastStage || live.stats.modelAvailable != lastModel) {
+            first     = false;
+            lastStage = live.nr;
+            lastModel = live.stats.modelAvailable;
+            utils::logger().info("[ui] nr panel: node={} model={} enabled={}",
+                stageToken(live.nr), live.stats.modelAvailable ? 1 : 0,
+                gDraft.enabled ? 1 : 0);
+        }
+    }
 
     bool const worldActive = live.backend.renderWidth != 0 && live.backend.renderHeight != 0;
     bool const outActive   = live.backend.displayWidth != 0 && live.backend.displayHeight != 0;
@@ -1000,12 +1037,17 @@ void drawTabNeural() {
     gDraft.replace = 6;
 
     widgets::sectionHeader("ui.neural.enableSection"_tr().c_str());
-    if (widgets::toggle("ui.neural.enable"_tr().c_str(), &gDraft.enabled)) onDraftEdited();
+    // Without a model this run can never create NR, whatever the switch says, so the
+    // switch is greyed and the reason rides its "!" instead of the section looking
+    // functional until it silently stays "configured, never created". Same contract the
+    // frame-generation page has used for its own runtime (2026-12-12, user).
+    bool const canArmNr = nr::modelAvailable();
+    if (widgets::toggle("ui.neural.enable"_tr().c_str(), &gDraft.enabled,
+                        "ui.neural.modelMissingWhy"_tr().c_str(), canArmNr)) {
+        onDraftEdited();
+    }
     if (!gDraft.enabled) widgets::hint("ui.neural.disabledHint"_tr().c_str());
-    // The model is provisioned at load time; without it this run can never create NR,
-    // however the toggles below are set. Say that here instead of letting the section
-    // look functional until it silently stays "configured, never created".
-    if (gDraft.enabled && !nr::modelAvailable()) widgets::hint("ui.neural.modelUnavailableHint"_tr().c_str());
+    if (!canArmNr) widgets::hint("ui.neural.modelUnavailableHint"_tr().c_str());
     // World gate (Config.h nrActive): off outside a world unless this switch says the
     // menu should keep paying for NR. The switch is the player's override, never the
     // in-world behaviour.

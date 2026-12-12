@@ -175,6 +175,7 @@
         },
         "neural": {
             "disabledHint": "神经渲染当前是关闭的；下面这些参数会在重新启用后生效。",
+            "modelMissingWhy": "缺模型：nr-runtime 里没有能用的模型。把 nvngx_dlssnr.dll 放进 mods/NeuroDragon/nr-runtime/ 并重启游戏，这个开关才能打开。",
             "modelUnavailableHint": "NR 模型不可用：nr-runtime 里没有能用的模型，也没能放到游戏目录。本次运行 NR 不会启动，超分与帧生成不受影响；放入模型后重启游戏即可恢复。",
             "runInMenu": "主界面也运行",
             "runInMenuHint": "默认关闭：退出存档后停止 NR，进入世界自动恢复；打开后主界面也运行 NR。",

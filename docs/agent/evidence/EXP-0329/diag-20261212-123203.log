@@ -1,0 +1,49 @@
+[2026-12-12 12:32:04.331 IFO][NeuroDragon:diag] [fg] streamline: DXGI factory/device hooks installed (release bootstrap)
+[2026-12-12 12:32:04.337 IFO][NeuroDragon] [nr] gpu: count=1 desc="NVIDIA GeForce RTX 5070 Laptop GPU" series=50 pci=PCI\VEN_10DE&DEV_2D58&SUBSYS_10641043&REV_A1
+[2026-12-12 12:32:04.338 WRN][NeuroDragon] [nr] model: load mode=auto series=50 pick=<none> reason=missing signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-12 12:32:04.338 IFO][NeuroDragon] NR 模型不可用，模组继续加载：本次运行只跳过神经渲染，超分与帧生成不受影响
+[2026-12-12 12:32:08.353 IFO][NeuroDragon] [fg] streamline: init result=0 runtime=E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\fg-runtime
+[2026-12-12 12:32:08.674 IFO][NeuroDragon:diag] [fg] device: removed-reason watch armed 0x27e935709f0
+[2026-12-12 12:32:10.412 IFO][NeuroDragon] [fg] streamline: DLSS_G supported result=0
+[2026-12-12 12:32:10.412 IFO][NeuroDragon] [fg] streamline: DLSS_G loaded=1 result=0
+[2026-12-12 12:32:10.412 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G options set=0 state=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=0
+[2026-12-12 12:32:10.923 IFO][NeuroDragon:diag] [fg] streamline: SL proxy chain hooked
+[2026-12-12 12:32:12.663 IFO][NeuroDragon] NR 未启用：config/config.json 里 nr.enabled = false
+[2026-12-12 12:32:12.664 IFO][NeuroDragon:diag] [fg] inputs: ready=1 token=1 const=1 tag=1 state=1 off=1
+[2026-12-12 12:32:12.664 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=1 result=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=1
+[2026-12-12 12:32:12.664 WRN][NeuroDragon:diag] [fg] inputs: frame=1 token=1 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:12.664 IFO][NeuroDragon] [fg] state: frame=1 state=off reason=off requested=0 req=2 max=2 active=0 presented=1 reflex=0 code=0
+[2026-12-12 12:32:13.359 IFO][NeuroDragon:diag] [fg] prevworld: hooks actor=1 batch=1 generateFrame=1
+[2026-12-12 12:32:13.424 IFO][NeuroDragon] 安装游戏内面板：开始…
+[2026-12-12 12:32:14.260 IFO][NeuroDragon] 安装游戏内面板：完成，用时 836 ms
+[2026-12-12 12:32:14.434 IFO][NeuroDragon:diag] [fg] prevworld: enabled=1 verified=0 inserts=0 flips=0 moved=0 stepMatch=0 applied=0 rejected=0 pivots=0 unmapped=0
+[2026-12-12 12:32:14.436 WRN][NeuroDragon:diag] [fg] inputs: frame=2 token=2 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:14.722 IFO][NeuroDragon:diag] [sr] ctx call #1 engine=0000027E8E260040 ctx=0000027E81544DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.098 IFO][NeuroDragon:diag] [fg] hudless cut: none lists=47 (no adjacent world-write/UI pair on a shared target in the tail)
+[2026-12-12 12:32:15.102 WRN][NeuroDragon:diag] [fg] inputs: frame=3 token=3 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:15.105 IFO][NeuroDragon:diag] [sr] ctx call #2 engine=0000027E8E260040 ctx=0000027E823C5780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.272 IFO][NeuroDragon:diag] [fg] hudless cut: split=45/48 world=45 handle=0x2816b298810 target=handle
+[2026-12-12 12:32:15.280 IFO][NeuroDragon:diag] [sr] ctx call #3 engine=0000027E8E260040 ctx=0000027E81544DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.288 IFO][NeuroDragon:diag] [sr] ctx call #4 engine=0000027E8E260040 ctx=0000027E823C5780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.296 IFO][NeuroDragon:diag] [sr] ctx call #5 engine=0000027E8E260040 ctx=0000027E81544DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.303 IFO][NeuroDragon:diag] [sr] ctx call #6 engine=0000027E8E260040 ctx=0000027E823C5780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.308 IFO][NeuroDragon:diag] [sr] ctx call #7 engine=0000027E8E260040 ctx=0000027E81544DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.314 IFO][NeuroDragon:diag] [sr] ctx call #8 engine=0000027E8E260040 ctx=0000027E823C5780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.319 IFO][NeuroDragon:diag] [sr] ctx call #9 engine=0000027E8E260040 ctx=0000027E81544DC0 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:15.326 IFO][NeuroDragon:diag] [sr] ctx call #10 engine=0000027E8E260040 ctx=0000027E823C5780 mode=0 q=0 flags=0x0 f=-1.000 extra=1.000 | aq=0 rq=0 af=-1.000 rf=-1.000 render=2560x1440 tail=1.000 valid=1
+[2026-12-12 12:32:18.431 IFO][NeuroDragon] [ui] fg panel: node=off row=off max=2 enabled=0 state=off reason=off
+[2026-12-12 12:32:18.431 IFO][NeuroDragon] [ui] nr panel: node=missing-model model=0 enabled=0
+[2026-12-12 12:32:20.044 IFO][NeuroDragon] [world] level: joined; NR/FG world gate open
+[2026-12-12 12:32:20.055 WRN][NeuroDragon:diag] [fg] inputs: frame=594 token=594 skip=3 reason=no-sr-snapshot const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:20.115 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=600 result=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=1
+[2026-12-12 12:32:20.115 WRN][NeuroDragon:diag] [fg] inputs: frame=600 token=600 skip=3 reason=no-sr-snapshot const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:20.123 IFO][NeuroDragon:diag] [vv] frame time: avg=9.49 ms min=3.19 max=664.77 long=15 over 599 presents
+[2026-12-12 12:32:21.202 IFO][NeuroDragon:diag] [fg] prevworld: source verified=1 (moved=31 stepMatch=30)
+[2026-12-12 12:32:24.403 IFO][NeuroDragon:diag] [fg] clock: rendered=99.2 ms=10.08 output=99.2 generating=0
+[2026-12-12 12:32:24.440 IFO][NeuroDragon:diag] [fg] prevworld: enabled=1 verified=1 inserts=1025 flips=361 moved=340 stepMatch=339 applied=1230 rejected=0 pivots=16 unmapped=307
+[2026-12-12 12:32:26.905 IFO][NeuroDragon:diag] [fg] streamline: DLSS_G state frame=1200 result=0 mode=0 frames=1 status=0x0 maxFrames=1 presented=1
+[2026-12-12 12:32:26.905 WRN][NeuroDragon:diag] [fg] inputs: frame=1200 token=1200 skip=3 reason=no-sr-snapshot const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:26.915 IFO][NeuroDragon:diag] [vv] frame time: avg=11.32 ms min=4.38 max=212.96 long=8 over 600 presents
+[2026-12-12 12:32:30.718 IFO][NeuroDragon] [world] level: exited; NR/FG world gate closed
+[2026-12-12 12:32:30.735 WRN][NeuroDragon:diag] [fg] inputs: frame=1562 token=1562 skip=2 reason=no-world const=0 tag=0 status=0x0 fence=1/0
+[2026-12-12 12:32:35.059 IFO][NeuroDragon] [sr] RCAS 已停止；纹理等 GPU 对象随进程释放（避免卸载时释放正在使用的资源）

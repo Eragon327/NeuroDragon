@@ -1,0 +1,22 @@
+# EXP-0329 what the game ran — 2026-12-12 12:32 (post-deploy)
+
+deployed NeuroDragon.dll (ledger deploy record):
+b625010ccbdba8a8d5042caaca775efb02124d0fbe294bd05d0e5f1c5e6ad8fb  E:\LeviLauncher\Instances\1.26.51.01\mods\NeuroDragon\NeuroDragon.dll
+
+manifest:
+    "version": "0.3.2",
+
+nr-runtime contents (model deliberately absent for this run):
+
+fg-runtime:
+LICENSE-Streamline.txt
+THIRD_PARTY_NOTICES.md
+sl.common.dll
+sl.dlss_g.dll
+sl.interposer.dll
+sl.pcl.dll
+sl.reflex.dll
+
+the two lines this experiment turns on:
+[2026-12-12 12:32:04.338 WRN][NeuroDragon] [nr] model: load mode=auto series=50 pick=<none> reason=missing signature=unchecked replaced=0 target="E:\LeviLauncher\Instances\1.26.51.01\nvngx_dlssnr.dll"
+[2026-12-12 12:32:18.431 IFO][NeuroDragon] [ui] nr panel: node=missing-model model=0 enabled=0
